@@ -63,7 +63,7 @@ public class QuickStyleBarModel {
 	private final StylebarPositioner positioner;
 	private final GeoElementPropertiesFactory propertiesFactory;
 
-	private List<GeoElement> elements;
+	private @Nullable List<GeoElement> elements;
 	private BooleanProperty isFixedProperty;
 	private final MutableState<@Nullable List<Button>> buttons = new MutableState<>(null);
 	private final MutableState<@Nullable Integer> selectedButtonIndex = new MutableState<>(null);
@@ -179,10 +179,10 @@ public class QuickStyleBarModel {
 	}
 
 	/**
-	 * Requests opening the object settings and closes the submenu.
+	 * Requests opening the object settings and closes the submenu. Does nothing if hidden.
 	 */
 	public void onMorePressed() {
-		if (delegate != null) {
+		if (delegate != null && elements != null) {
 			delegate.openObjectSettings(elements);
 		}
 		hideSubmenu();

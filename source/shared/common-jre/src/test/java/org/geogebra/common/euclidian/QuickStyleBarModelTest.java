@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import java.util.List;
 
@@ -34,6 +35,7 @@ import org.geogebra.common.properties.PropertyResource;
 import org.geogebra.common.properties.PropertyView;
 import org.geogebra.common.properties.factory.GeoElementPropertiesFactory;
 import org.geogebra.test.BaseAppTestSetup;
+import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -162,6 +164,15 @@ class QuickStyleBarModelTest extends BaseAppTestSetup {
 		verify(delegate).openObjectSettings(elements);
 		assertNull(model.getSubmenuItems().get());
 		assertNotNull(model.getButtons().get());
+	}
+
+	@Test
+	@Issue("APPS-8211")
+	void morePressedWhenHiddenDoesNothing() {
+		model.show(List.of(evaluateGeoElement("(1,2)")));
+		model.hide();
+		model.onMorePressed();
+		verifyNoInteractions(delegate);
 	}
 
 	@Test
