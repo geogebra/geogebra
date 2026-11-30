@@ -15,33 +15,34 @@
     <exclude-pattern>.*/org/geogebra/common/kernel/prover/polynomial/.*</exclude-pattern>
     <exclude-pattern>.*/org/geogebra/editor/share/io/latex.*</exclude-pattern>
     <exclude-pattern>.*/org/geogebra/desktop/gui/editor/.*</exclude-pattern>
-    <!-- We'll use the entire 'strings' ruleset -->
     <rule ref="category/java/bestpractices.xml">
-        <exclude name="UseCollectionIsEmpty"/>
-        <exclude name="ControlFlowInTest"/>
-        <exclude name="ConstantsInInterface"/>
-        <exclude name="UseVarargs"/>
-        <exclude name="GuardLogStatement"/>
-        <exclude name="ForLoopCanBeForeach"/>
-        <exclude name="LooseCoupling"/>
-        <exclude name="ArrayIsStoredDirectly"/>
-        <exclude name="AvoidStringBufferField"/>
-        <exclude name="MethodReturnsInternalArray"/>
-        <exclude name="DefaultLabelNotLastInSwitch"/>
+        <!-- keep-sorted start -->
         <exclude name="AbstractClassWithoutAbstractMethod"/>
+        <exclude name="ArrayIsStoredDirectly"/>
+        <exclude name="AvoidReassigningLoopVariables"/>
+        <exclude name="AvoidStringBufferField"/>
+        <exclude name="ConstantsInInterface"/>
+        <exclude name="ControlFlowInTest"/>
+        <exclude name="DefaultLabelNotLastInSwitch"/>
+        <exclude name="EnumComparison"/>
+        <exclude name="ExhaustiveSwitchHasDefault"/>
+        <exclude name="ForLoopCanBeForeach"/>
+        <exclude name="ForLoopVariableCount"/>
+        <exclude name="GuardLogStatement"/>
         <exclude name="ImplicitFunctionalInterface"/>
+        <exclude name="LiteralsFirstInComparisons"/>
+        <exclude name="LooseCoupling"/>
+        <exclude name="MethodReturnsInternalArray"/>
         <exclude name="NonExhaustiveSwitch"/>
         <exclude name="OneDeclarationPerLine"/>
         <exclude name="ReplaceJavaUtilVector"/>
-        <exclude name="AvoidReassigningLoopVariables"/>
-        <exclude name="LiteralsFirstInComparisons"/>
-        <exclude name="ForLoopVariableCount"/>
         <exclude name="UnitTestAssertionsShouldIncludeMessage"/>
         <exclude name="UnitTestContainsTooManyAsserts"/>
         <exclude name="UnitTestShouldIncludeAssert"/>
+        <exclude name="UseCollectionIsEmpty"/>
         <exclude name="UseEnumCollections"/>
-        <exclude name="ExhaustiveSwitchHasDefault"/>
-        <exclude name="EnumComparison"/>
+        <exclude name="UseVarargs"/>
+        <!-- keep-sorted end -->
     </rule>
     <rule ref="category/java/bestpractices.xml/UnusedAssignment">
         <properties>
@@ -54,32 +55,34 @@
         </properties>
     </rule>
     <rule ref="category/java/codestyle.xml">
+        <!-- keep-sorted start -->
         <exclude name="AtLeastOneConstructor"/>
-        <exclude name="ShortClassName"/>
-        <exclude name="TooManyStaticImports"/>
-        <exclude name="ShortMethodName"/>
-        <exclude name="OnlyOneReturn"/>
-        <exclude name="CallSuperInConstructor"/>
-        <exclude name="ConfusingTernary"/>
-        <exclude name="FieldNamingConventions"/>
-        <exclude name="LocalVariableNamingConventions"/>
-        <exclude name="FormalParameterNamingConventions"/>
-        <exclude name="CommentDefaultAccessModifier"/>
-        <exclude name="PackageCase"/>
-        <exclude name="ShortVariable"/>
         <exclude name="BooleanGetMethodName"/>
-        <exclude name="MethodArgumentCouldBeFinal"/>
-        <exclude name="LocalVariableCouldBeFinal"/>
-        <exclude name="LongVariable"/>
-        <exclude name="ModifierOrder"/>
-        <exclude name="VariableCanBeInlined"/>
-        <exclude name="UnnecessaryLocalBeforeReturn"/>
+        <exclude name="CallSuperInConstructor"/>
+        <exclude name="CommentDefaultAccessModifier"/>
+        <exclude name="ConfusingTernary"/>
         <exclude name="EmptyMethodInAbstractClassShouldBeAbstract"/>
-        <exclude name="PrematureDeclaration"/>
+        <exclude name="FieldNamingConventions"/>
+        <exclude name="FormalParameterNamingConventions"/>
         <exclude name="LinguisticNaming"/>
-        <exclude name="UseUnderscoresInNumericLiterals"/>
-        <exclude name="UseShortArrayInitializer"/>
+        <exclude name="LocalVariableCouldBeFinal"/>
         <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
+        <exclude name="LocalVariableNamingConventions"/>
+        <exclude name="LongVariable"/>
+        <exclude name="MethodArgumentCouldBeFinal"/>
+        <exclude name="ModifierOrder"/>
+        <exclude name="OnlyOneReturn"/>
+        <exclude name="PackageCase"/>
+        <exclude name="PrematureDeclaration"/>
+        <exclude name="ShortClassName"/>
+        <exclude name="ShortMethodName"/>
+        <exclude name="ShortVariable"/>
+        <exclude name="TooManyStaticImports"/>
+        <exclude name="UnnecessaryLocalBeforeReturn"/>
+        <exclude name="UseShortArrayInitializer"/>
+        <exclude name="UseUnderscoresInNumericLiterals"/>
+        <exclude name="VariableCanBeInlined"/>
+        <!-- keep-sorted end -->
     </rule>
     <rule ref="category/java/codestyle.xml/UnnecessaryFullyQualifiedName">
         <properties>
@@ -100,35 +103,36 @@
         </properties>
     </rule>
     <rule ref="category/java/design.xml">
-        <exclude name="ImmutableField"/>
-        <exclude name="UseObjectForClearerAPI"/>
-        <exclude name="ExcessiveImports"/>
-        <exclude name="DataClass"/>
-        <exclude name="TooManyFields"/>
-        <exclude name="AvoidRethrowingException"/>
-        <exclude name="ExcessivePublicCount"/>
-        <exclude name="LoosePackageCoupling"/>
-        <exclude name="ExcessiveParameterList"/>
-        <exclude name="SignatureDeclareThrowsException"/>
+        <!-- keep-sorted start -->
         <exclude name="AvoidCatchingGenericException"/>
+        <exclude name="AvoidRethrowingException"/>
         <exclude name="AvoidThrowingRawExceptionTypes"/>
-        <exclude name="SingularField"/>
+        <exclude name="AvoidUncheckedExceptionsInSignatures"/>
         <exclude name="CognitiveComplexity"/>
+        <exclude name="CollapsibleIfStatements"/>
+        <exclude name="CouplingBetweenObjects"/>
         <exclude name="CyclomaticComplexity"/>
+        <exclude name="DataClass"/>
+        <exclude name="DoNotExtendJavaLangError"/>
+        <exclude name="ExcessiveImports"/>
+        <exclude name="ExcessiveParameterList"/>
+        <exclude name="ExcessivePublicCount"/>
+        <exclude name="GodClass"/>
+        <exclude name="ImmutableField"/>
+        <exclude name="InstantiableUtilityClass"/>
+        <exclude name="LawOfDemeter"/>
+        <exclude name="LoosePackageCoupling"/>
+        <exclude name="MutableStaticState"/>
         <exclude name="NPathComplexity"/>
         <exclude name="NcssCount"/>
-        <exclude name="CollapsibleIfStatements"/>
-        <exclude name="GodClass"/>
-        <exclude name="CouplingBetweenObjects"/>
-        <exclude name="TooManyMethods"/>
-        <exclude name="TooManyFields"/>
-        <exclude name="LawOfDemeter"/>
-        <exclude name="SwitchDensity"/>
-        <exclude name="InstantiableUtilityClass"/>
-        <exclude name="DoNotExtendJavaLangError"/>
-        <exclude name="AvoidUncheckedExceptionsInSignatures"/>
-        <exclude name="MutableStaticState"/>
+        <exclude name="SignatureDeclareThrowsException"/>
         <exclude name="SimplifyBooleanReturns" />
+        <exclude name="SingularField"/>
+        <exclude name="SwitchDensity"/>
+        <exclude name="TooManyFields"/>
+        <exclude name="TooManyMethods"/>
+        <exclude name="UseObjectForClearerAPI"/>
+        <!-- keep-sorted end -->
     </rule>
     <rule ref="category/java/design.xml/UselessOverridingMethod">
         <properties>
@@ -154,24 +158,26 @@
         </properties>
     </rule>
     <rule ref="category/java/errorprone.xml">
-        <exclude name="MissingSerialVersionUID"/>
-        <exclude name="ReturnEmptyCollectionRatherThanNull"/>
-        <exclude name="CompareObjectsWithEquals"/>
-        <exclude name="AvoidDuplicateLiterals"/>
-        <exclude name="AvoidCatchingThrowable"/>
-        <exclude name="ImplicitSwitchFallThrough"/>
-        <exclude name="ConstructorCallsOverridableMethod"/>
-        <exclude name="AvoidLiteralsInIfCondition"/>
-        <exclude name="NullAssignment"/>
-        <exclude name="AvoidDecimalLiteralsInBigDecimalConstructor"/>
-        <exclude name="ProperLogger"/>
+        <!-- keep-sorted start -->
         <exclude name="AssignmentInOperand"/>
+        <exclude name="AvoidCatchingThrowable"/>
+        <exclude name="AvoidDecimalLiteralsInBigDecimalConstructor"/>
+        <exclude name="AvoidDuplicateLiterals"/>
         <exclude name="AvoidFieldNameMatchingMethodName"/>
+        <exclude name="AvoidLiteralsInIfCondition"/>
         <exclude name="CloseResource"/>
-        <exclude name="NonSerializableClass"/>
-        <exclude name="TestClassWithoutTestCases"/>
-        <exclude name="ReplaceJavaUtilDate"/>
         <exclude name="CollectionTypeMismatch"/>
+        <exclude name="CompareObjectsWithEquals"/>
+        <exclude name="ConstructorCallsOverridableMethod"/>
+        <exclude name="ImplicitSwitchFallThrough"/>
+        <exclude name="MissingSerialVersionUID"/>
+        <exclude name="NonSerializableClass"/>
+        <exclude name="NullAssignment"/>
+        <exclude name="ProperLogger"/>
+        <exclude name="ReplaceJavaUtilDate"/>
+        <exclude name="ReturnEmptyCollectionRatherThanNull"/>
+        <exclude name="TestClassWithoutTestCases"/>
+        <!-- keep-sorted end -->
     </rule>
     <rule ref="category/java/errorprone.xml/AvoidCatchingGenericException">
         <properties>
@@ -191,29 +197,33 @@
         </properties>
     </rule>
     <rule ref="category/java/multithreading.xml">
-        <exclude name="NonThreadSafeSingleton"/>
-        <exclude name="DoNotUseThreads"/>
-        <exclude name="AvoidUsingVolatile"/>
-        <exclude name="UseConcurrentHashMap"/>
+        <!-- keep-sorted start -->
         <exclude name="AvoidSynchronizedAtMethodLevel"/>
-        <exclude name="UnsynchronizedStaticFormatter"/>
         <exclude name="AvoidSynchronizedStatement"/>
+        <exclude name="AvoidUsingVolatile"/>
+        <exclude name="DoNotUseThreads"/>
+        <exclude name="NonThreadSafeSingleton"/>
+        <exclude name="UnsynchronizedStaticFormatter"/>
+        <exclude name="UseConcurrentHashMap"/>
+        <!-- keep-sorted end -->
     </rule>
     <rule ref="category/java/performance.xml">
-        <exclude name="InsufficientStringBufferDeclaration"/>
-        <exclude name="TooFewBranchesForSwitch"/>
-        <exclude name="AppendCharacterWithChar"/>
-        <exclude name="RedundantFieldInitializer"/>
-        <exclude name="AvoidInstantiatingObjectsInLoops"/>
+        <!-- keep-sorted start -->
         <exclude name="AddEmptyString"/>
-        <exclude name="StringInstantiation"/>
+        <exclude name="AppendCharacterWithChar"/>
         <exclude name="AvoidArrayLoops"/>
-        <exclude name="OptimizableToArrayCall"/>
-        <exclude name="ConsecutiveLiteralAppends"/>
-        <exclude name="UseIndexOfChar"/>
-        <exclude name="ConsecutiveAppendsShouldReuse"/>
-        <exclude name="UseStringBufferForStringAppends"/>
         <exclude name="AvoidFileStream"/>
+        <exclude name="AvoidInstantiatingObjectsInLoops"/>
+        <exclude name="ConsecutiveAppendsShouldReuse"/>
+        <exclude name="ConsecutiveLiteralAppends"/>
+        <exclude name="InsufficientStringBufferDeclaration"/>
+        <exclude name="OptimizableToArrayCall"/>
+        <exclude name="RedundantFieldInitializer"/>
+        <exclude name="StringInstantiation"/>
+        <exclude name="TooFewBranchesForSwitch"/>
+        <exclude name="UseIndexOfChar"/>
+        <exclude name="UseStringBufferForStringAppends"/>
+        <!-- keep-sorted end -->
     </rule>
 
     <rule name="UseJSpecify"
