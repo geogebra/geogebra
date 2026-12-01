@@ -26,7 +26,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import org.geogebra.common.euclidian.event.AbstractEvent;
 import org.geogebra.common.euclidian.event.PointerEventType;
@@ -60,6 +62,7 @@ public class PointerEventHandlerTest {
 	private Element element;
 	private HTMLCanvasElement canvas;
 	private final Map<String, EventListener> elementListeners = new HashMap<>();
+	private final Set<Integer> pressedPointers = new HashSet<>();
 
 	/**
 	 * Attach a handler to a mocked view element and collect its listeners.
@@ -96,6 +99,7 @@ public class PointerEventHandlerTest {
 		elemental2.dom.PointerEvent event = new elemental2.dom.PointerEvent(eventType);
 		event.pointerId = pointerId;
 		event.pointerType = pointerType;
+		event.buttons = pressedPointers.contains(pointerId) ? 1 : 0;
 		event.offsetX = x;
 		event.offsetY = y;
 		event.target = canvas;
@@ -103,6 +107,7 @@ public class PointerEventHandlerTest {
 	}
 
 	private void down(int pointerId, String pointerType, double x, double y) {
+		pressedPointers.add(pointerId);
 		fire("pointerdown", pointerId, pointerType, x, y);
 	}
 
@@ -111,6 +116,7 @@ public class PointerEventHandlerTest {
 	}
 
 	private void up(int pointerId, String pointerType, double x, double y) {
+		pressedPointers.remove(pointerId);
 		fire("pointerup", pointerId, pointerType, x, y);
 	}
 

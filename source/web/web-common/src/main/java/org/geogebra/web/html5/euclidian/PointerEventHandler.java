@@ -70,16 +70,19 @@ public class PointerEventHandler {
 		private double y;
 		private final double id;
 		private final String type;
+		private final int button;
 
 		private PointerState(elemental2.dom.PointerEvent e) {
 			id = e.pointerId;
 			type = e.pointerType;
+			button = e.button;
 			setCoords(e);
 		}
 
 		private PointerState(int id, String type) {
 			this.id = id;
 			this.type = type;
+			this.button = 0;
 		}
 
 		private void setCoords(elemental2.dom.PointerEvent e) {
@@ -290,6 +293,9 @@ public class PointerEventHandler {
 	}
 
 	private void onPointerMove(elemental2.dom.PointerEvent e, Element element) {
+		if (isMouseReleaseLost(e)) {
+			releaseLostPointer(e);
+		}
 		if (isPenStrokeInterrupted(e)) {
 			onPointerDown(e, element);
 		}
@@ -334,7 +340,42 @@ public class PointerEventHandler {
 		return pointerState != null && pointerState.id == event.pointerId;
 	}
 
+	private @Nullable PointerState findPointer(elemental2.dom.PointerEvent event) {
+		if (match(first, event)) {
+			return first;
+		} else if (match(second, event)) {
+			return second;
+		} else {
+			return match(third, event) ? third : null;
+		}
+	}
+
+	private boolean isMouseReleaseLost(elemental2.dom.PointerEvent event) {
+		// Mouse considered as pressed with no button held
+		return "mouse".equals(event.pointerType)
+				&& event.buttons == 0
+				&& (match(first, event) || match(second, event));
+	}
+
+	private void releaseLostPointer(elemental2.dom.PointerEvent event) {
+		PointerState lostPointer = findPointer(event);
+		// converter holds the coordinates of the *last* processed event
+		PointerEvent release = convertWithCoords(event, new GPoint2D(converter.x, converter.y));
+		if (lostPointer != null) {
+			release.setButton(lostPointer.button);
+		}
+		reset();
+		setCapture(null);
+		singleUp(release);
+		setPointerType(event, false);
+		CopyPasteW.stopCollectingCopyCalls();
+	}
+
 	private void onPointerDown(elemental2.dom.PointerEvent e, Element element) {
+		if (findPointer(e) != null) {
+			// Pointer went down twice without going up in between --> up-event was lost
+			releaseLostPointer(e);
+		}
 		if (isTouch(e) && (tc.usesTouchGestureArbiter() || !gestureTouches.isEmpty())) {
 			onTouchDown(e, element);
 			return;
