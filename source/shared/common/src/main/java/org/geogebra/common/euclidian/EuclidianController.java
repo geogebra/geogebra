@@ -10025,7 +10025,8 @@ public abstract class EuclidianController implements SpecialPointsListener {
 				&& boundingBoxHandler.isDiagonal()) {
 			inline.onResizeEnd();
 		}
-		if (resizedInline != null) {
+		if (resizedInline != null
+				&& (!isDraggingOccurredBeyondThreshold() || !resizedInline.hasContent())) {
 			resizedInline.toForeground(event.getX(), event.getY());
 		}
 		if (handleResizeFinished()) {
