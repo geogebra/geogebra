@@ -707,7 +707,7 @@ public class Macro {
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
 		sb.append(cmdName);
-		sb.append("[ ");
+		sb.append("( ");
 
 		// input types
 		for (int i = 0; i < macroInput.length; ++i) {
@@ -718,7 +718,7 @@ public class Macro {
 			sb.append(macroInput[i].translatedTypeString());
 			sb.append('>');
 		}
-		sb.append(" ]");
+		sb.append(" )");
 
 		return sb.toString();
 	}

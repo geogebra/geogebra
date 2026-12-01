@@ -146,6 +146,11 @@ public class AutocompleteProvider {
 		if (englishOnly) {
 			internalCommandName = app.englishToInternal(localizedCommandName);
 		}
+		if (internalCommandName == null) {
+			// not a built-in command, e.g. a custom tool (macro names are not localized)
+			Macro macro = isCas() ? null : app.getKernel().getMacro(localizedCommandName);
+			return macro == null ? "" : macro.toString();
+		}
 		if (functionAliasSyntaxes.containsKey(internalCommandName)) {
 			return localizedCommandName + functionAliasSyntaxes.get(internalCommandName);
 		}
@@ -167,14 +172,7 @@ public class AutocompleteProvider {
 
 		if (syntaxString.endsWith(Localization.syntaxCAS)
 				|| syntaxString.endsWith(Localization.syntaxStr)) {
-			// command not found, check for macros
-			Macro macro = isCas() ? null : app.getKernel().getMacro(internalCommandName);
-			if (macro != null) {
-				return macro.toString();
-			} else {
-				// syntaxes.add(cmdInt + "[]");
-				Log.debug("Can't find syntax for: " + internalCommandName);
-			}
+			Log.debug("Can't find syntax for: " + internalCommandName);
 			return "";
 		}
 		return syntaxString;

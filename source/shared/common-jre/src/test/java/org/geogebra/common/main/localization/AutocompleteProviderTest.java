@@ -36,9 +36,11 @@ import java.util.stream.Stream;
 
 import org.geogebra.common.AppCommonFactory;
 import org.geogebra.common.BaseUnitTest;
+import org.geogebra.common.gui.dialog.ToolCreationDialogModel;
 import org.geogebra.common.kernel.commands.CommandDispatcher;
 import org.geogebra.common.kernel.commands.Commands;
 import org.geogebra.common.kernel.commands.selector.CommandFilter;
+import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.main.App;
 import org.geogebra.common.main.AppConfig;
 import org.geogebra.common.main.settings.config.AppConfigCas;
@@ -127,6 +129,27 @@ class AutocompleteProviderTest extends BaseUnitTest {
 		AutocompleteProvider casProvider = new AutocompleteProvider(getApp(), true);
 		assertEquals(3, casProvider.getCompletions("Groebner").count());
 		assertEquals(0, casProvider.getCompletions("ExpSimplify").count());
+	}
+
+	@Test
+	@Issue("APPS-8232")
+	void shouldReturnSyntaxOfCustomTool() {
+		GeoElement a = add("A=(1,1)");
+		GeoElement b = add("B=(2,2)");
+		GeoElement f = add("f=Line(A,B)");
+		ToolCreationDialogModel toolBuilder = new ToolCreationDialogModel(getApp(), () -> {
+			/* no UI to update */
+		});
+		toolBuilder.addToInput(a);
+		toolBuilder.addToInput(b);
+		toolBuilder.addToOutput(f);
+		toolBuilder.createTool();
+		toolBuilder.finish(getApp(), "MyLine", "MyLine", "", false, null);
+		// adds the custom tool to the command dictionary
+		getApp().resetCommandDict();
+
+		assertEquals(List.of("MyLine( <Point>, <Point> )"), provider.getSyntaxes("MyLine"));
+		assertEquals(List.of("MyLine( <Point>, <Point> )"), getCompletions("MyLi").get(0).syntaxes);
 	}
 
 	private Stream<AutocompleteProvider.Completion> getExactSyntaxMatchOf(
