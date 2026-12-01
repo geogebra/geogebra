@@ -23,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.concurrent.atomic.AtomicReference;
+
 import org.geogebra.common.AppCommonFactory;
 import org.geogebra.common.jre.headless.AppCommon;
 import org.geogebra.editor.share.controller.MatrixResizeController;
@@ -124,6 +126,21 @@ class MatrixResizeControllerTest {
 		matrixResizeController.removeRow();
 		assertThrows(IllegalStateException.class, matrixResizeController::removeRow);
 		assertEditorContents("$vector(1,2)");
+	}
+
+	@Test
+	void testUpdateOnKeyEvent() {
+		AtomicReference<String> columns = new AtomicReference<>(null);
+		matrixResizeController.addListener(state -> columns.set(
+				state.popupState() == null ? null : state.popupState().controlState().columns()));
+		checker.insert("{{1,2,3}, {4,5,6}}").left(1);
+		assertEquals("3", columns.get());
+		// move out
+		checker.right(1);
+		assertNull(columns.get());
+		// move back in
+		checker.left(1);
+		assertEquals("3", columns.get());
 	}
 
 	private void assertEditorContents(String ascii) {

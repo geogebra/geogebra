@@ -128,10 +128,12 @@ public class LaTeXTreeItem extends RadioTreeItem {
 							Js.<FocusEvent>uncheckedCast(blurEvent.getNativeEvent()).relatedTarget)) {
 				onEditorBlur(blurEvent);
 			}
+			mf.getInternal().getMatrixResizeController().removeListener(resizePopup);
 		});
 		mf.setOnFocus(focusEvent -> {
 			setFocusedStyle(true, false);
 			mf.getInternal().getMatrixResizeController().addListener(resizePopup);
+			resizePopup.stateChanged(mf.getInternal().getMatrixResizeController().getState());
 			piecewiseButtons.attach();
 			updateAriaLabel();
 		});
