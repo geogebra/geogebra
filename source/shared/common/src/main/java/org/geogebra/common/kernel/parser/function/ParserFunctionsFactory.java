@@ -279,6 +279,7 @@ public class ParserFunctionsFactory {
 		pf.addReserved(Unicode.pi + "");
 		pf.addReserved("freehand");
 		pf.addReserved("deg");
+		pf.addReserved("rad");
 	}
 
 	private static void addTranslatable(ParserFunctionsImpl pf) {
