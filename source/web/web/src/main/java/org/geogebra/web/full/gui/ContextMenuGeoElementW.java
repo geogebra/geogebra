@@ -472,7 +472,10 @@ public class ContextMenuGeoElementW extends ContextMenuGeoElement implements Att
 
 	private void addFixSizeMenuItem(boolean fixedSize, boolean isFixedSizeEnabled, Runnable command) {
 		final GCheckmarkMenuItem cmItem = factory.newCheckmarkMenuItem(
-				null, loc.getMenu("ObjectProperties.FixSize"), fixedSize, command::run);
+				generalIconResource.getImageResource(GeneralIcon.FIX_SIZE),
+				loc.getMenu("ObjectProperties.FixSize"),
+				fixedSize,
+				command::run);
 		cmItem.getMenuItem().removeStyleName("no-image");
 		cmItem.getMenuItem().setEnabled(isFixedSizeEnabled);
 		wrappedPopup.addItem(cmItem);

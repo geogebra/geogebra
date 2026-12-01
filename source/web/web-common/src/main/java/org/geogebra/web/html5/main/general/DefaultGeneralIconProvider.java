@@ -42,6 +42,7 @@ public class DefaultGeneralIconProvider implements GeneralIconProvider {
 			case COPY -> res.copy();
 			case PASTE -> res.paste();
 			case LOCK -> res.lock();
+			case FIX_SIZE -> res.fix_size();
 			case SETTINGS -> res.settings();
 			case ARROW_RIGHT -> res.arrow_right();
 			case ARROW_LEFT -> res.arrow_left();

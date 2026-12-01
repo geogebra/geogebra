@@ -27,6 +27,7 @@ public enum GeneralIcon {
 	NO_COLOR,
 	CHECK_MARK,
 	LOCK,
+	FIX_SIZE,
 	SETTINGS,
 	ARROW_RIGHT,
 	ARROW_LEFT,

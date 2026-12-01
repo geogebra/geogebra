@@ -64,6 +64,12 @@ public interface DefaultGeneralIconResources extends ClientBundle {
 			"org/geogebra/common/icons/svg/web/matDesignIcons/contextMenu/ic_lock_outline_black_24px.svg")
 	SVGResource lock();
 
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/contextMenu/fix_size_ggb.svg")
+	SVGResource fix_size();
+
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/contextMenu/fix-size.svg")
+	SVGResource fix_size_fontawesome();
+
 	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/ev/ic_settings_black_24px.svg")
 	SVGResource settings();
 
