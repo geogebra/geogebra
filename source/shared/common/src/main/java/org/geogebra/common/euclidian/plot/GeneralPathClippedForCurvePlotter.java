@@ -189,7 +189,11 @@ public class GeneralPathClippedForCurvePlotter extends GeneralPathClipped implem
 		// point (x0, y0)
 		// note: lineTo will automatically do a moveTo if this is the first gp
 		// point
-		if (moveToAllowed == Gap.MOVE_TO) {
+		// the RESET_* gaps connect from the current point, so they need a
+		// non-empty path; on an empty path, just move to the first point.
+		// Defensive: the path can be cleared by a concurrent update of the same
+		// drawable (e.g. file loading on Android, APPS-8231)
+		if (moveToAllowed == Gap.MOVE_TO || getCurrentPoint() == null) {
 			drawTo(x0, y0, false);
 		} else if (moveToAllowed == Gap.LINE_TO || moveToAllowed == Gap.CORNER) {
 			drawTo(x0, y0, true);
