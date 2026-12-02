@@ -8432,7 +8432,7 @@ public abstract class EuclidianController implements SpecialPointsListener {
 		int dx = event.getX() - startPosition.getX();
 		int dy = event.getY() - startPosition.getY();
 		if (inlinePreviewRectangle == null) {
-			if (keepAspectRatio && Math.abs(dx) <= DRAG_THRESHOLD && Math.abs(dy) <= DRAG_THRESHOLD) {
+			if (Math.abs(dx) <= DRAG_THRESHOLD && Math.abs(dy) <= DRAG_THRESHOLD) {
 				return;
 			}
 			inlinePreviewRectangle = AwtFactory.getPrototype().newRectangle();

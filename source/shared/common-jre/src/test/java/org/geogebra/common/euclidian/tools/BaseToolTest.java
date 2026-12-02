@@ -31,6 +31,7 @@ import org.geogebra.common.euclidian.EuclidianView;
 import org.geogebra.common.kernel.MyPoint;
 import org.geogebra.common.kernel.StringTemplate;
 import org.geogebra.common.kernel.geos.GeoElement;
+import org.geogebra.common.kernel.geos.GeoInline;
 import org.geogebra.common.kernel.geos.GeoLocusStroke;
 import org.geogebra.common.kernel.geos.GeoText;
 import org.geogebra.test.TestEvent;
@@ -246,5 +247,15 @@ public class BaseToolTest extends BaseEuclidianControllerTest {
 					cx + (int) Math.round(rx * Math.cos(angle)), cy + (int) Math.round(ry * Math.sin(angle)));
 		}
 		pointerRelease(cx + rx, cy);
+	}
+
+	protected void assertDraggedSize(GeoInline geo, double width, double height, double scale) {
+		getDrawable(geo).update();
+		assertEquals(width, geo.getWidth());
+		assertEquals(height, geo.getHeight());
+
+		double zoom = scale / EuclidianView.SCALE_STANDARD;
+		assertEquals(width / zoom, geo.getContentWidth());
+		assertEquals(height / zoom, geo.getContentHeight());
 	}
 }

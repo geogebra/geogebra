@@ -24,19 +24,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 
 import org.geogebra.common.jre.headless.AppCommon;
-import org.geogebra.common.kernel.Construction;
 import org.geogebra.common.kernel.Kernel;
 import org.geogebra.common.kernel.geos.GeoElement;
-import org.geogebra.common.kernel.geos.GeoInline;
-import org.geogebra.common.kernel.geos.GeoInlineText;
 import org.geogebra.common.plugin.EuclidianStyleConstants;
 import org.geogebra.test.TestEvent;
 import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 
 @SuppressWarnings("javadoc")
 class EuclidianControllerTest extends BaseEuclidianControllerTest {
@@ -352,66 +347,6 @@ class EuclidianControllerTest extends BaseEuclidianControllerTest {
 	}
 
 	@Test
-	void inlineTextTool() {
-		setMode(EuclidianConstants.MODE_MEDIA_TEXT);
-		click(30, 40);
-		setMode(EuclidianConstants.MODE_MEDIA_TEXT);
-		dragStart(70, 80);
-		dragEnd(80, 220); // try to make the text 10x140px
-		events.clear();
-
-		checkContent("a", "b");
-
-		Construction cons = getApp().getKernel().getConstruction();
-		GeoInlineText a = (GeoInlineText) cons.lookupLabel("a");
-		GeoInlineText b = (GeoInlineText) cons.lookupLabel("b");
-
-		assertEquals(0.6, a.getLocation().getX(), Kernel.MAX_PRECISION);
-		assertEquals(-0.8, a.getLocation().getY(), Kernel.MAX_PRECISION);
-
-		assertEquals(1.4, b.getLocation().getX(), Kernel.MAX_PRECISION);
-		assertEquals(-1.6, b.getLocation().getY(), Kernel.MAX_PRECISION);
-
-		assertEquals(250, a.getWidth(), Kernel.MAX_PRECISION);
-		assertEquals(36, a.getHeight(), Kernel.MAX_PRECISION);
-
-		assertEquals(36, b.getWidth(), Kernel.MAX_PRECISION);
-		assertEquals(140, b.getHeight(), Kernel.MAX_PRECISION);
-	}
-
-	@ParameterizedTest
-	@ValueSource(doubles = {25, 50, 100, 200, 400})
-	@Issue("MOW-1945")
-	void inlineTextToolKeepsDraggedSizeWhenZoomed(double scale) {
-		EuclidianView view = getApp().getActiveEuclidianView();
-		view.setCoordSystem(0, 0, scale, scale);
-		setMode(EuclidianConstants.MODE_MEDIA_TEXT);
-		dragStart(0, 0);
-		dragEnd(220, 140);
-
-		GeoInline text = (GeoInline) getApp().getKernel().getConstruction().getLastGeoElement();
-		assertDraggedSize(text, 220, 140, scale);
-
-		view.setCoordSystem(0, 0, scale * 2, scale * 2);
-		getDrawable(text).update();
-		assertEquals(440, text.getWidth());
-		assertEquals(280, text.getHeight());
-	}
-
-	@ParameterizedTest
-	@ValueSource(ints = {EuclidianConstants.MODE_EQUATION, EuclidianConstants.MODE_MIND_MAP})
-	@Issue("MOW-1945")
-	void inlineToolsKeepDraggedSizeWhenZoomed(int mode) {
-		getApp().getActiveEuclidianView().setCoordSystem(0, 0, 25, 25);
-		setMode(mode);
-		dragStart(50, 30);
-		dragEnd(350, 130);
-
-		GeoInline geo = (GeoInline) getApp().getKernel().getConstruction().getLastGeoElement();
-		assertDraggedSize(geo, 300, 100, 25);
-	}
-
-	@Test
 	@Issue("MOW-1911")
 	void onlyHttpsHttpAndMailtoLinksCanBeOpened() {
 		assertTrue(EuclidianController.isSupportedLinkProtocol("https://geogebra.org"));
@@ -436,15 +371,5 @@ class EuclidianControllerTest extends BaseEuclidianControllerTest {
 		lastVisibility = visibility;
 		lastCheck = desc;
 		super.checkContentWithVisibility(visibility, desc);
-	}
-
-	private void assertDraggedSize(GeoInline geo, double width, double height, double scale) {
-		getDrawable(geo).update();
-		assertEquals(width, geo.getWidth());
-		assertEquals(height, geo.getHeight());
-
-		double zoom = scale / EuclidianView.SCALE_STANDARD;
-		assertEquals(width / zoom, geo.getContentWidth());
-		assertEquals(height / zoom, geo.getContentHeight());
 	}
 }
