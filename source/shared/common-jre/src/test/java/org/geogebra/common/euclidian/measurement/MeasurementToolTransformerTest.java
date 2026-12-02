@@ -24,30 +24,39 @@ import java.util.List;
 
 import org.geogebra.common.AppCommonFactory;
 import org.geogebra.common.BaseUnitTest;
+import org.geogebra.common.awt.GPoint;
 import org.geogebra.common.awt.GPoint2D;
+import org.geogebra.common.euclidian.EuclidianBoundingBoxHandler;
 import org.geogebra.common.euclidian.EuclidianView;
+import org.geogebra.common.euclidian.event.PointerEventType;
 import org.geogebra.common.jre.headless.AppCommon;
+import org.geogebra.common.jre.headless.EuclidianControllerNoGui;
+import org.geogebra.common.jre.headless.MyImageCommon;
 import org.geogebra.common.kernel.Construction;
 import org.geogebra.common.kernel.geos.GeoImage;
 import org.geogebra.common.kernel.geos.GeoPoint;
+import org.geogebra.common.main.settings.config.AppConfigNotes;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class MeasurementToolTransformerTest extends BaseUnitTest {
 
 	private EuclidianView view;
 	private MeasurementController measurementController;
+	private GeoImage image;
 
 	@Override
 	public AppCommon createAppCommon() {
-		return AppCommonFactory.create3D();
+		return AppCommonFactory.create3D(new AppConfigNotes());
 	}
 
 	@BeforeEach
 	void setUp() {
 		view = getApp().getActiveEuclidianView();
 		measurementController = new MeasurementController((mode, file) ->
-				createToolImage(mode, file, getConstruction(), getApp().getActiveEuclidianView()));
+				image = createToolImage(mode, file, getConstruction(), getApp().getActiveEuclidianView()));
 	}
 
 	/**
@@ -60,6 +69,7 @@ class MeasurementToolTransformerTest extends BaseUnitTest {
 	static GeoImage createToolImage(
 			int mode, String fileName, Construction cons, EuclidianView view) {
 		GeoImage image = new GeoImage(cons);
+		image.setMeasurementTool(true);
 		image.setImageFileName(fileName, 400, mode == MODE_RULER ? 40 : 300);
 		image.initStartPoint(new GeoPoint(cons, rwX(100.0, view), rwY(300, view), 1), 0);
 		image.initStartPoint(new GeoPoint(cons, rwX(500, view), rwY(300, view), 1), 1);
@@ -88,5 +98,23 @@ class MeasurementToolTransformerTest extends BaseUnitTest {
 		// 302 = bottom coordinate + line thickness
 		assertEquals(0, new GPoint2D(200, 302).distance(previewPoints.get(0)), 0.5);
 		assertEquals(0, new GPoint2D(220, 302).distance(previewPoints.get(1)), 0.5);
+	}
+
+	@ParameterizedTest
+	@CsvSource({
+		"100,260,TOP_LEFT",
+		"100,300,BOTTOM_LEFT",
+		"300,300,UNDEFINED",
+		"500,300,BOTTOM_RIGHT",
+		"500,260,TOP_RIGHT",
+		"0,0,UNDEFINED"
+	})
+	void shouldHaveCornerHandlers(int x, int y, EuclidianBoundingBoxHandler handler) {
+		((EuclidianControllerNoGui) view.getEuclidianController())
+				.setRotationImage(new MyImageCommon(24, 24));
+		measurementController.toggleActiveTool(MODE_RULER);
+		getApp().getSelectionManager().addSelectedGeo(image);
+		view.getBoundingBoxHandlerHit(new GPoint(x, y), PointerEventType.MOUSE);
+		assertEquals(handler, view.getHitHandler());
 	}
 }

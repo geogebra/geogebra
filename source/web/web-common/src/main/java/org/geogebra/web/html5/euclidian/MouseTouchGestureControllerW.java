@@ -219,13 +219,6 @@ public class MouseTouchGestureControllerW extends MouseTouchGestureController
 		event.release();
 	}
 
-	/**
-	 * TODO remove?
-	 */
-	public void resetToolTipManager() {
-		// not implemented
-	}
-
 	@Override
 	public LinkedList<PointerEvent> getMouseEventPool() {
 		return mousePool;

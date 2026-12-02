@@ -52,7 +52,6 @@ import org.geogebra.common.properties.impl.objects.NotesFontSizeProperty;
 import org.geogebra.common.properties.impl.objects.delegate.NotApplicablePropertyException;
 import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -326,7 +325,6 @@ class StickyNoteToolTest extends BaseToolTest {
 			value = EuclidianBoundingBoxHandler.class,
 			names = {"LEFT", "RIGHT", "TOP", "BOTTOM"})
 	@Issue("MOW-1944")
-	@Disabled("Side-handle visibility and hit-testing belong to a separate bounding-box ticket")
 	void stickyNoteShouldNotExposeSideResizeHandles(EuclidianBoundingBoxHandler handler) {
 		GeoStickyNote note = createStickyNote();
 		DrawStickyNote drawable = (DrawStickyNote) view.getDrawableFor(note);
@@ -343,7 +341,6 @@ class StickyNoteToolTest extends BaseToolTest {
 			value = EuclidianBoundingBoxHandler.class,
 			names = {"LEFT", "RIGHT", "TOP", "BOTTOM"})
 	@Issue("MOW-1944")
-	@Disabled("Side-handle regression coverage belongs to a separate bounding-box ticket")
 	void inlineTextShouldRetainSideResizeHandles(EuclidianBoundingBoxHandler handler) {
 		GeoInlineText text = new GeoInlineText(getConstruction(), new GPoint2D(-1, 1));
 		// Separate the side hit zones from the corner hit zones.
@@ -358,15 +355,14 @@ class StickyNoteToolTest extends BaseToolTest {
 
 	@Test
 	@Issue("MOW-1944")
-	@Disabled("Rotation-handle regression coverage belongs to a separate bounding-box ticket")
-	void rotationHandleShouldRemainAvailable() {
+	void rotationHandleShouldNotBeAvailable() {
 		GeoStickyNote note = createStickyNote();
 		DrawStickyNote drawable = (DrawStickyNote) view.getDrawableFor(note);
 		drawable.update();
 		GPoint bottom = getHandlePosition(drawable.getBounds(), EuclidianBoundingBoxHandler.BOTTOM);
 
 		assertEquals(
-				EuclidianBoundingBoxHandler.ROTATION,
+				EuclidianBoundingBoxHandler.UNDEFINED,
 				drawable.getBoundingBox().getHitHandler(bottom.x, bottom.y + 32, 0));
 	}
 

@@ -6480,7 +6480,9 @@ public abstract class EuclidianController implements SpecialPointsListener {
 		return false;
 	}
 
-	protected abstract void resetToolTipManager();
+	protected void resetToolTipManager() {
+		// only makes sense in desktop
+	}
 
 	/**
 	 * Process mouse exit event.

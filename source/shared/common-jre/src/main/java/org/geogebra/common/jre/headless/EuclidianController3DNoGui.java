@@ -35,12 +35,6 @@ public class EuclidianController3DNoGui extends EuclidianController3D {
 	}
 
 	@Override
-	protected void resetToolTipManager() {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
 	public void setView(EuclidianView view) {
 		super.setView3D(view);
 	}

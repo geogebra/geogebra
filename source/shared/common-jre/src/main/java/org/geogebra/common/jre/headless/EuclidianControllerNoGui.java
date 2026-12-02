@@ -16,11 +16,14 @@
 
 package org.geogebra.common.jre.headless;
 
+import org.geogebra.common.awt.MyImage;
 import org.geogebra.common.euclidian.EuclidianController;
 import org.geogebra.common.kernel.Kernel;
 import org.geogebra.common.main.App;
 
 public class EuclidianControllerNoGui extends EuclidianController {
+
+	private MyImage rotationImage;
 
 	/**
 	 * @param app
@@ -34,7 +37,11 @@ public class EuclidianControllerNoGui extends EuclidianController {
 	}
 
 	@Override
-	protected void resetToolTipManager() {
-		// TODO Auto-generated method stub
+	public MyImage getRotationImage() {
+		return rotationImage;
+	}
+
+	public void setRotationImage(MyImage image) {
+		this.rotationImage = image;
 	}
 }

@@ -33,14 +33,4 @@ public class EuclidianController3DForExport extends EuclidianController3D {
 		super(app);
 		setKernel(app.getKernel());
 	}
-
-	@Override
-	protected void initToolTipManager() {
-		// no need
-	}
-
-	@Override
-	protected void resetToolTipManager() {
-		// no need
-	}
 }

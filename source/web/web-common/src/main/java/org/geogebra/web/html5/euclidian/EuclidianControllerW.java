@@ -160,11 +160,6 @@ public class EuclidianControllerW extends EuclidianController
 	}
 
 	@Override
-	protected void resetToolTipManager() {
-		mtg.resetToolTipManager();
-	}
-
-	@Override
 	public boolean isInputBoxClicked(int x, int y, PointerEventType type) {
 		if (isComboboxFocused()) {
 			this.draggingOccurred = false;

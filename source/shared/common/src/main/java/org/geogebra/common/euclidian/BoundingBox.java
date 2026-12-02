@@ -315,6 +315,9 @@ public abstract class BoundingBox<T extends GShape> {
 
 	private static boolean hit(GShape shape, int x, int y, int hitThreshold) {
 		GRectangle bounds = shape.getBounds();
+		if (bounds.getWidth() == 0) {
+			return false;
+		}
 		int r = getSelectionThreshold(hitThreshold);
 		double dx = bounds.getX() + bounds.getWidth() / 2 - x;
 		double dy = bounds.getY() + bounds.getHeight() / 2 - y;
