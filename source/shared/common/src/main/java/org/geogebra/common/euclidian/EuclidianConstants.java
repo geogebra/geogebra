@@ -435,7 +435,7 @@ public final class EuclidianConstants {
 	public static final int MODE_TABLE = 123;
 	/** Equation */
 	public static final int MODE_EQUATION = 124;
-
+	/** Mind map (for Notes) */
 	public static final int MODE_MIND_MAP = 126;
 	/** Ruler */
 	public static final int MODE_RULER = 127;
@@ -445,10 +445,13 @@ public final class EuclidianConstants {
 	 * Triangle protractor
 	 */
 	public static final int MODE_TRIANGLE_PROTRACTOR = 129;
-
+	/** Stadium shape (for Notes) */
 	public static final int MODE_SHAPE_STADIUM = 130;
+	/** Parallelogram shape (for Notes) */
 	public static final int MODE_SHAPE_PARALLELOGRAM = 131;
+	/** Bézier curve (for Notes) */
 	public static final int MODE_SHAPE_CURVE = 132;
+	/** Sticky note (for Notes) */
 	public static final int MODE_STICKY_NOTE = 133;
 
 	/** macro tools ID offset */
@@ -979,15 +982,11 @@ public final class EuclidianConstants {
 	 */
 	public static boolean isMoveOrSelectionModeCompatibleWithDragging(
 			int mode, boolean draggingOccurred) {
-		switch (mode) {
-			case MODE_MOVE:
-				return !draggingOccurred;
-			case MODE_SELECT:
-			case MODE_SELECT_MOW:
-				return true;
-			default:
-				return false;
-		}
+		return switch (mode) {
+			case MODE_MOVE -> !draggingOccurred;
+			case MODE_SELECT, MODE_SELECT_MOW -> true;
+			default -> false;
+		};
 	}
 
 	/**
@@ -1040,70 +1039,41 @@ public final class EuclidianConstants {
 	 * @return name of the manual page for the given tool
 	 */
 	public static String getModeHelpPage(int mode) {
-		switch (mode) {
-			case MODE_JOIN:
-				return "Line"; // Join
-			case MODE_CIRCLE_TWO_POINTS:
-				return "Circle_with_Center_through_Point"; // Circle2
-			case MODE_CIRCLE_THREE_POINTS:
-				return "Circle_through_3_Points"; // Circle3
-			case MODE_CONIC_FIVE_POINTS:
-				return "Conic_through_5_Points"; // Conic5
-			case MODE_MIDPOINT:
-				return "Midpoint_or_Center"; // Midpoint.Tool
-			case MODE_SEMICIRCLE:
-				return "Semicircle_through_2_Points"; // Semicircle.Tool
-			case MODE_CIRCLE_POINT_RADIUS:
-				return "Circle_with_Center_and_Radius"; // CirclePointRadius
-			case MODE_DISTANCE:
-				return "Distance_or_Length"; // Distance
-			case MODE_POLAR_DIAMETER:
-				return "Polar_or_Diameter_Line"; // PolarDiameter
-			case MODE_SEGMENT_FIXED:
-				return "Segment_with_Given_Length"; // SegmentFixed
-			case MODE_ANGLE_FIXED:
-				return "Angle_with_Given_Size"; // AngleFixed
-			case MODE_FITLINE:
-				return "Best_Fit_Line"; // FitLine
-			case MODE_SELECTION_LISTENER:
-			case MODE_SELECT:
-				return "Select_Objects"; // Select
-			case MODE_PLANE_THREE_POINTS:
-				return "Plane_through_3_Points"; // PlaneThreePoint
-			case MODE_ORTHOGONAL_THREE_D:
-				return "Perpendicular_Line"; // OrthogonalThreeD
-			case MODE_SPHERE_POINT_RADIUS:
-				return "Sphere_with_Center_and_Radius"; // SpherePointRadius
-			case MODE_SPHERE_TWO_POINTS:
-				return "Sphere_with_Center_through_Point"; // Sphere2
-			case MODE_EXTRUSION:
-				return "Extrude_to_Prism_or_Cylinder"; // Extrusion
-			case MODE_CONIFY:
-				return "Extrude_to_Pyramid_or_Cone"; // Conify
-			case MODE_TETRAHEDRON:
-				return "Regular_Tetrahedron"; // Tetrahedron
-			case MODE_ROTATEVIEW:
-				return "Rotate_3D_Graphics_View"; // RotateView
-			case MODE_CIRCLE_POINT_RADIUS_DIRECTION:
-				return "Circle_with_Center_Radius_and_Direction"; // CirclePointRadiusDirection
-			case MODE_CIRCLE_AXIS_POINT:
-				return "Circle_with_Axis_through_Point"; // CircleAxisPoint
-			case MODE_CAS_NUMERICAL_SOLVE:
-				return "Solve_Numerically"; // NSolve
-			case MODE_SPREADSHEET_CREATE_POLYLINE:
-				return "Polyline"; // CreatePolyLine
-			case MODE_SPREADSHEET_ONEVARSTATS:
-				return "One_Variable_Analysis"; // OneVarStats
-			case MODE_SPREADSHEET_TWOVARSTATS:
-				return "Two_Variable_Regression_Analysis"; // TwoVarStats
-			case MODE_SPREADSHEET_MULTIVARSTATS:
-				return "Multiple_Variable_Analysis"; // MultiVarStats
-			case MODE_VIEW_IN_FRONT_OF:
-				return "View_in_front_of";
-			default:
-				return toTitleCase(
-						getModeTextSimple(mode).replaceAll("(.)([A-Z])", "$1_$2").replace("_/_", "_"));
-		}
+		return switch (mode) {
+			case MODE_JOIN -> "Line"; // Join
+			case MODE_CIRCLE_TWO_POINTS -> "Circle_with_Center_through_Point"; // Circle2
+			case MODE_CIRCLE_THREE_POINTS -> "Circle_through_3_Points"; // Circle3
+			case MODE_CONIC_FIVE_POINTS -> "Conic_through_5_Points"; // Conic5
+			case MODE_MIDPOINT -> "Midpoint_or_Center"; // Midpoint.Tool
+			case MODE_SEMICIRCLE -> "Semicircle_through_2_Points"; // Semicircle.Tool
+			case MODE_CIRCLE_POINT_RADIUS -> "Circle_with_Center_and_Radius"; // CirclePointRadius
+			case MODE_DISTANCE -> "Distance_or_Length"; // Distance
+			case MODE_POLAR_DIAMETER -> "Polar_or_Diameter_Line"; // PolarDiameter
+			case MODE_SEGMENT_FIXED -> "Segment_with_Given_Length"; // SegmentFixed
+			case MODE_ANGLE_FIXED -> "Angle_with_Given_Size"; // AngleFixed
+			case MODE_FITLINE -> "Best_Fit_Line"; // FitLine
+			case MODE_SELECTION_LISTENER, MODE_SELECT -> "Select_Objects"; // Select
+			case MODE_PLANE_THREE_POINTS -> "Plane_through_3_Points"; // PlaneThreePoint
+			case MODE_ORTHOGONAL_THREE_D -> "Perpendicular_Line"; // OrthogonalThreeD
+			case MODE_SPHERE_POINT_RADIUS -> "Sphere_with_Center_and_Radius"; // SpherePointRadius
+			case MODE_SPHERE_TWO_POINTS -> "Sphere_with_Center_through_Point"; // Sphere2
+			case MODE_EXTRUSION -> "Extrude_to_Prism_or_Cylinder"; // Extrusion
+			case MODE_CONIFY -> "Extrude_to_Pyramid_or_Cone"; // Conify
+			case MODE_TETRAHEDRON -> "Regular_Tetrahedron"; // Tetrahedron
+			case MODE_ROTATEVIEW -> "Rotate_3D_Graphics_View"; // RotateView
+			case MODE_CIRCLE_POINT_RADIUS_DIRECTION ->
+				"Circle_with_Center_Radius_and_Direction"; // CirclePointRadiusDirection
+			case MODE_CIRCLE_AXIS_POINT -> "Circle_with_Axis_through_Point"; // CircleAxisPoint
+			case MODE_CAS_NUMERICAL_SOLVE -> "Solve_Numerically"; // NSolve
+			case MODE_SPREADSHEET_CREATE_POLYLINE -> "Polyline"; // CreatePolyLine
+			case MODE_SPREADSHEET_ONEVARSTATS -> "One_Variable_Analysis"; // OneVarStats
+			case MODE_SPREADSHEET_TWOVARSTATS -> "Two_Variable_Regression_Analysis"; // TwoVarStats
+			case MODE_SPREADSHEET_MULTIVARSTATS -> "Multiple_Variable_Analysis"; // MultiVarStats
+			case MODE_VIEW_IN_FRONT_OF -> "View_in_front_of";
+			case MODE_SHOW_HIDE_CHECKBOX -> "Checkbox"; // CheckBox
+			default ->
+				toTitleCase(getModeTextSimple(mode).replaceAll("(.)([A-Z])", "$1_$2").replace("_/_", "_"));
+		};
 	}
 
 	private static String toTitleCase(String name) {
