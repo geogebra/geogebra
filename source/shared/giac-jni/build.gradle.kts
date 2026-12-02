@@ -13,20 +13,15 @@ tasks.register("unzipNatives") {
         // Copying native Giac DLLs into the same directory where the non-native JAR takes place.
         val giacNatives = project(":desktop").configurations.getByName("runtime").filter { it.name.contains("giac") && it.name.contains("natives") }
         for (giacNative in giacNatives) {
-            val myBit = System.getProperty("sun.arch.data.model")
-            val thisBit = if (giacNative.name.contains("i586")) 32 else 64
-            println("file $giacNative ($thisBit) can run on a $myBit machine?")
-            if (myBit == thisBit.toString()) {
-                ant.withGroovyBuilder {
-                    "unzip"("src" to giacNative.path, "dest" to nativesDir)
-                }
+            ant.withGroovyBuilder {
+                "unzip"("src" to giacNative.path, "dest" to nativesDir)
+            }
 
-                if (org.gradle.internal.os.OperatingSystem.current().isLinux) { // FIXME: do something similar for Windows if needed
-                    val sofile = file("$nativesDir/libjavagiac64.so")
-                    if (sofile.exists()) {
-                        ant.withGroovyBuilder {
-                            "move"("file" to sofile, "tofile" to "$nativesDir/libjavagiac.so")
-                        }
+            if (org.gradle.internal.os.OperatingSystem.current().isLinux) { // FIXME: do something similar for Windows if needed
+                val sofile = file("$nativesDir/libjavagiac64.so")
+                if (sofile.exists()) {
+                    ant.withGroovyBuilder {
+                        "move"("file" to sofile, "tofile" to "$nativesDir/libjavagiac.so")
                     }
                 }
             }

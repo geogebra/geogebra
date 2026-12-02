@@ -66,9 +66,7 @@ public class CASgiacD extends CASgiacJre {
 			if (!giacLoaded) {
 				// "classic" method
 				// for Webstart, eg loading
-				// javagiac.dll from javagiac-win32.jar
 				// javagiac64.dll from javagiac-win64.jar
-				// libjavagiac.so from javagiac-linux32.jar
 				// libjavagiac64.so from javagiac-linux64.jar
 				// libjavagiac.jnilib from javagiac-mac.jar
 
