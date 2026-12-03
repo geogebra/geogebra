@@ -77,6 +77,9 @@ import com.himamis.retex.renderer.share.platform.FactoryProvider;
 class SpreadsheetControllerTest
 		implements SpreadsheetControlsDelegate<String>, SpreadsheetConstructionDelegate {
 
+	private static final Modifiers CTRL = new Modifiers(false, true, false, false);
+	private static final Modifiers CTRL_SHIFT = new Modifiers(false, true, true, false);
+
 	private AppCommon app;
 	private SpreadsheetController<String> controller;
 	private TabularData<String> tabularData;
@@ -371,6 +374,180 @@ class SpreadsheetControllerTest
 		controller.handleKeyPressed(JavaKeyCodes.VK_DOWN, "", new Modifiers(false, false, true, false));
 		assertEquals(4, controller.getLastSelection().getRange().getToColumn());
 		assertEquals(4, controller.getLastSelection().getRange().getToRow());
+	}
+
+	@ParameterizedTest
+	@Issue("APPS-8125")
+	@CsvSource({
+		"37, 5, 0", // Left
+		"38, 0, 5", // Up
+		"39, 5, 99", // Right
+		"40, 99, 5" // Down
+	})
+	void testCtrlArrowOnEmptySheetMovesToEdge(int keyCode, int row, int column) {
+		controller.selectCell(5, 5, false, false);
+		controller.handleKeyPressed(keyCode, "", CTRL);
+		assertEquals(new TabularRange(row, column), controller.getLastSelection().getRange());
+		// moving to the edge must not grow the table
+		assertEquals(100, layout.numberOfRows());
+		assertEquals(100, layout.numberOfColumns());
+	}
+
+	@ParameterizedTest
+	@Issue("APPS-8125")
+	@CsvSource({
+		"37, 5, 0, 5, 5", // Left
+		"38, 0, 5, 5, 5", // Up
+		"39, 5, 5, 5, 99", // Right
+		"40, 5, 5, 99, 5" // Down
+	})
+	void testCtrlShiftArrowOnEmptySheetExtendsToEdge(
+			int keyCode, int minRow, int minColumn, int maxRow, int maxColumn) {
+		controller.selectCell(5, 5, false, false);
+		controller.handleKeyPressed(keyCode, "", CTRL_SHIFT);
+		TabularRange range = controller.getLastSelection().getRange();
+		assertEquals(minRow, range.getMinRow());
+		assertEquals(minColumn, range.getMinColumn());
+		assertEquals(maxRow, range.getMaxRow());
+		assertEquals(maxColumn, range.getMaxColumn());
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlShiftArrowKeepsSelectionAnchor() {
+		controller.select(new TabularRange(2, 2, 4, 4), false, false);
+		controller.handleKeyPressed(JavaKeyCodes.VK_UP, "", CTRL_SHIFT);
+		TabularRange range = controller.getLastSelection().getRange();
+		assertEquals(0, range.getMinRow());
+		assertEquals(2, range.getMaxRow());
+		assertEquals(2, range.getMinColumn());
+		assertEquals(4, range.getMaxColumn());
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlDownAtLastRowDoesNotAddRow() {
+		addCellDescriptionBuilderAndAccessibilityDelegate(controller, tabularData);
+		controller.selectCell(99, 0, false, false);
+		accessibilityAnnouncements.clear();
+		controller.handleKeyPressed(JavaKeyCodes.VK_DOWN, "", CTRL);
+		assertEquals(100, layout.numberOfRows());
+		assertEquals(new TabularRange(99, 0), controller.getLastSelection().getRange());
+		assertTrue(accessibilityAnnouncements.contains("No more cells."));
+	}
+
+	@ParameterizedTest
+	@Issue("APPS-8125")
+	@ValueSource(
+			ints = {JavaKeyCodes.VK_LEFT, JavaKeyCodes.VK_UP, JavaKeyCodes.VK_RIGHT, JavaKeyCodes.VK_DOWN
+			})
+	void testArrowKeysWithCtrlAreConsumed(int keyCode) {
+		controller.selectCell(5, 5, false, false);
+		assertTrue(controller.handleKeyPressed(keyCode, "", CTRL));
+		assertTrue(controller.handleKeyPressed(keyCode, "", CTRL_SHIFT));
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testUnhandledCtrlShortcutIsNotConsumed() {
+		controller.selectCell(5, 5, false, false);
+		assertFalse(controller.handleKeyPressed(JavaKeyCodes.VK_S, "s", CTRL));
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlDownMovesBetweenDataBoundaries() {
+		fillCells(new TabularRange(2, 0, 4, 0));
+		fillCells(new TabularRange(6, 0, 8, 0));
+		controller.selectCell(0, 0, false, false);
+		for (int expectedRow : List.of(2, 4, 6, 8, 99, 99)) {
+			controller.handleKeyPressed(JavaKeyCodes.VK_DOWN, "", CTRL);
+			assertEquals(
+					new TabularRange(expectedRow, 0), controller.getLastSelection().getRange());
+		}
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlUpMovesBetweenDataBoundaries() {
+		fillCells(new TabularRange(2, 0, 4, 0));
+		fillCells(new TabularRange(6, 0, 8, 0));
+		controller.selectCell(99, 0, false, false);
+		for (int expectedRow : List.of(8, 6, 4, 2, 0, 0)) {
+			controller.handleKeyPressed(JavaKeyCodes.VK_UP, "", CTRL);
+			assertEquals(
+					new TabularRange(expectedRow, 0), controller.getLastSelection().getRange());
+		}
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlRightAndLeftMoveBetweenDataBoundaries() {
+		fillCells(new TabularRange(0, 2, 0, 4));
+		controller.selectCell(0, 0, false, false);
+		for (int expectedColumn : List.of(2, 4, 99)) {
+			controller.handleKeyPressed(JavaKeyCodes.VK_RIGHT, "", CTRL);
+			assertEquals(
+					new TabularRange(0, expectedColumn), controller.getLastSelection().getRange());
+		}
+		for (int expectedColumn : List.of(4, 2, 0)) {
+			controller.handleKeyPressed(JavaKeyCodes.VK_LEFT, "", CTRL);
+			assertEquals(
+					new TabularRange(0, expectedColumn), controller.getLastSelection().getRange());
+		}
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlArrowFromEmptyCellBetweenBlocks() {
+		fillCells(new TabularRange(2, 0, 4, 0));
+		fillCells(new TabularRange(6, 0, 8, 0));
+		controller.selectCell(5, 0, false, false);
+		controller.handleKeyPressed(JavaKeyCodes.VK_DOWN, "", CTRL);
+		assertEquals(new TabularRange(6, 0), controller.getLastSelection().getRange());
+		controller.selectCell(5, 0, false, false);
+		controller.handleKeyPressed(JavaKeyCodes.VK_UP, "", CTRL);
+		assertEquals(new TabularRange(4, 0), controller.getLastSelection().getRange());
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlShiftDownExtendsSelectionToDataBoundaries() {
+		fillCells(new TabularRange(2, 0, 4, 0));
+		fillCells(new TabularRange(6, 0, 8, 0));
+		controller.selectCell(2, 0, false, false);
+		for (int expectedMaxRow : List.of(4, 6, 8, 99)) {
+			controller.handleKeyPressed(JavaKeyCodes.VK_DOWN, "", CTRL_SHIFT);
+			TabularRange range = controller.getLastSelection().getRange();
+			assertEquals(2, range.getMinRow());
+			assertEquals(expectedMaxRow, range.getMaxRow());
+		}
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlShiftArrowOnlyScansColumnOfMovingCorner() {
+		fillCells(new TabularRange(3, 1, 3, 1));
+		fillCells(new TabularRange(5, 2, 7, 2));
+		controller.select(new TabularRange(1, 1, 2, 2), false, false);
+		controller.handleKeyPressed(JavaKeyCodes.VK_DOWN, "", CTRL_SHIFT);
+		TabularRange range = controller.getLastSelection().getRange();
+		assertEquals(1, range.getMinRow());
+		assertEquals(5, range.getMaxRow());
+		assertEquals(1, range.getMinColumn());
+		assertEquals(2, range.getMaxColumn());
+	}
+
+	@Test
+	@Issue("APPS-8125")
+	void testCtrlArrowOnRowOrColumnSelectionMovesByOneCell() {
+		controller.selectColumn(2, false, false);
+		controller.handleKeyPressed(JavaKeyCodes.VK_DOWN, "", CTRL);
+		assertEquals(new TabularRange(1, 2), controller.getLastSelection().getRange());
+
+		controller.selectRow(3, false, false);
+		controller.handleKeyPressed(JavaKeyCodes.VK_RIGHT, "", CTRL_SHIFT);
+		assertEquals(new TabularRange(3, -1, 3, -1), controller.getLastSelection().getRange());
 	}
 
 	@Test
@@ -1549,6 +1726,10 @@ class SpreadsheetControllerTest
 
 	private void fakeDownArrowPress() {
 		controller.handleKeyPressed(40, "", Modifiers.NONE);
+	}
+
+	private void fillCells(TabularRange range) {
+		range.forEach((row, column) -> tabularData.setContent(row, column, "1"));
 	}
 
 	private void simulateCellMouseClick(int row, int column, int nrClicks) {

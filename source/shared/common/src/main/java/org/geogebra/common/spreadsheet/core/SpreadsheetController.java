@@ -1200,20 +1200,23 @@ public final class SpreadsheetController<T> {
 		if (selectionController.hasSelection()) {
 			switch (keyCode) {
 				case JavaKeyCodes.VK_LEFT:
-					moveLeft(modifiers.shift);
+					moveByArrowKey(Direction.Left, modifiers);
 					cellSelectionChanged = true;
 					break;
 				case JavaKeyCodes.VK_TAB:
-				case JavaKeyCodes.VK_RIGHT:
 					moveRight(modifiers.shift);
 					cellSelectionChanged = true;
 					break;
+				case JavaKeyCodes.VK_RIGHT:
+					moveByArrowKey(Direction.Right, modifiers);
+					cellSelectionChanged = true;
+					break;
 				case JavaKeyCodes.VK_UP:
-					moveUp(modifiers.shift);
+					moveByArrowKey(Direction.Up, modifiers);
 					cellSelectionChanged = true;
 					break;
 				case JavaKeyCodes.VK_DOWN:
-					moveDown(modifiers.shift);
+					moveByArrowKey(Direction.Down, modifiers);
 					cellSelectionChanged = true;
 					break;
 				case JavaKeyCodes.VK_A:
@@ -1273,8 +1276,10 @@ public final class SpreadsheetController<T> {
 			updateConstructionSelection();
 			adjustViewportIfNeeded();
 		}
-		// Ctrl not pressed: we just opened the editor, handled an arrow or opened the menu
-		return !modifiers.ctrlOrCmd;
+		// Moves are always consumed, otherwise the global key dispatcher could interfere by
+		// changing cell values or moving the GV.
+		// Other keys with Ctrl may be global shortcuts.
+		return cellSelectionChanged || !modifiers.ctrlOrCmd;
 	}
 
 	/**
@@ -1397,6 +1402,90 @@ public final class SpreadsheetController<T> {
 			insertColumnRight();
 		}
 		selectionController.moveRight(extendingCurrentSelection, layout.numberOfColumns());
+	}
+
+	/**
+	 * Moves the selection by one cell, or with Ctrl to the next data boundary
+	 * (see {@link #findDataBoundary}). Shift extends the selection instead.
+	 * Selections of whole rows/columns always move by one cell.
+	 */
+	private void moveByArrowKey(Direction direction, @NonNull Modifiers modifiers) {
+		Selection lastSelection = selectionController.getLastSelection();
+		if (!modifiers.ctrlOrCmd
+				|| lastSelection == null
+				|| lastSelection.getType() != SelectionType.CELLS) {
+			switch (direction) {
+				case Up -> moveUp(modifiers.shift);
+				case Down -> moveDown(modifiers.shift);
+				case Left -> moveLeft(modifiers.shift);
+				case Right -> moveRight(modifiers.shift);
+			}
+			return;
+		}
+		TabularRange range = lastSelection.getRange();
+		// when extending, continue from the corner opposite to the anchor
+		int row = modifiers.shift ? range.getToRow() : range.getFromRow();
+		int column = modifiers.shift ? range.getToColumn() : range.getFromColumn();
+		SpreadsheetCoords target = findDataBoundary(row, column, direction);
+		if (target.row == row && target.column == column) {
+			readNoMoreCells();
+		}
+		selectionController.selectCell(target.row, target.column, modifiers.shift, false);
+	}
+
+	/**
+	 * Finds the target of Ctrl+Arrow - The last cell of the current block of non-empty cells,
+	 * otherwise the first cell of the next block if there is any,
+	 * otherwise the first/last cell of the row/column.
+	 * @param row Start row
+	 * @param column Start column
+	 * @param direction Direction of the move
+	 * @return The target cell, or the start cell if it is already at the edge.
+	 */
+	private @NonNull SpreadsheetCoords findDataBoundary(int row, int column, Direction direction) {
+		int rowStep =
+				switch (direction) {
+					case Up -> -1;
+					case Down -> 1;
+					default -> 0;
+				};
+		int columnStep =
+				switch (direction) {
+					case Left -> -1;
+					case Right -> 1;
+					default -> 0;
+				};
+		int targetRow = row + rowStep;
+		int targetColumn = column + columnStep;
+		if (!isInTable(targetRow, targetColumn)) {
+			return new SpreadsheetCoords(row, column);
+		}
+		if (!isEmptyCell(row, column) && !isEmptyCell(targetRow, targetColumn)) {
+			// move to its last cell when inside a block
+			while (isInTable(targetRow + rowStep, targetColumn + columnStep)
+					&& !isEmptyCell(targetRow + rowStep, targetColumn + columnStep)) {
+				targetRow += rowStep;
+				targetColumn += columnStep;
+			}
+		} else { // move to the first cell of the next block, or to the edge if there is none
+			while (isEmptyCell(targetRow, targetColumn)
+					&& isInTable(targetRow + rowStep, targetColumn + columnStep)) {
+				targetRow += rowStep;
+				targetColumn += columnStep;
+			}
+		}
+		return new SpreadsheetCoords(targetRow, targetColumn);
+	}
+
+	private boolean isInTable(int row, int column) {
+		return row >= 0
+				&& column >= 0
+				&& row < tabularData.numberOfRows()
+				&& column < tabularData.numberOfColumns();
+	}
+
+	private boolean isEmptyCell(int row, int column) {
+		return tabularData.contentAt(row, column) == null;
 	}
 
 	private boolean isCellMoveBlocked(Direction direction) {

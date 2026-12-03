@@ -63,15 +63,19 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 		boolean ctrlDown = AppD.isControlDown(e) // Windows ctrl/Mac Meta
 				|| e.isControlDown(); // Fudge (Mac ctrl key)
 
-		int row = table.getSelectedRow();
-		int column = table.getSelectedColumn();
+		int row = e.isShiftDown()
+				? table.getSelectionModel().getLeadSelectionIndex()
+				: table.getSelectedRow();
+		int column = e.isShiftDown()
+				? table.getColumnModel().getSelectionModel().getLeadSelectionIndex()
+				: table.getSelectedColumn();
 
 		switch (keyCode) {
 			case KeyEvent.VK_UP:
 				if (AppD.isControlDown(e)) {
 
-					if (model.getValueAt(row, column) != null) {
-						// move to top of current "block"
+					if (hasValue(row, column) && hasValue(row - 1, column)) {
+						// inside a block: move to its top
 						// if shift pressed, select cells too
 						while (row > 0 && model.getValueAt(row - 1, column) != null) {
 							row--;
@@ -82,7 +86,7 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 						while (row > 0 && model.getValueAt(row - 1, column) == null) {
 							row--;
 						}
-						table.changeSelection(Math.max(0, row - 1), column, false, false);
+						table.changeSelection(Math.max(0, row - 1), column, false, e.isShiftDown());
 					}
 					e.consume();
 				}
@@ -101,8 +105,8 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 			case KeyEvent.VK_LEFT:
 				if (AppD.isControlDown(e)) {
 
-					if (model.getValueAt(row, column) != null) {
-						// move to left of current "block"
+					if (hasValue(row, column) && hasValue(row, column - 1)) {
+						// inside a block: move to its left end
 						// if shift pressed, select cells too
 						while (column > 0 && model.getValueAt(row, column - 1) != null) {
 							column--;
@@ -113,7 +117,7 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 						while (column > 0 && model.getValueAt(row, column - 1) == null) {
 							column--;
 						}
-						table.changeSelection(row, Math.max(0, column - 1), false, false);
+						table.changeSelection(row, Math.max(0, column - 1), false, e.isShiftDown());
 					}
 
 					e.consume();
@@ -137,9 +141,8 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 					// getView().getRowHeader().revalidate(); //G.STURR 2010-1-9
 				} else if (AppD.isControlDown(e)) {
 
-					if (model.getValueAt(row, column) != null) {
-
-						// move to bottom of current "block"
+					if (hasValue(row, column) && hasValue(row + 1, column)) {
+						// inside a block: move to its bottom
 						// if shift pressed, select cells too
 						while (row < table.getRowCount() - 1 && model.getValueAt(row + 1, column) != null) {
 							row++;
@@ -150,7 +153,8 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 						while (row < table.getRowCount() - 1 && model.getValueAt(row + 1, column) == null) {
 							row++;
 						}
-						table.changeSelection(Math.min(table.getRowCount() - 1, row + 1), column, false, false);
+						table.changeSelection(
+								Math.min(table.getRowCount() - 1, row + 1), column, false, e.isShiftDown());
 					}
 
 					e.consume();
@@ -218,9 +222,8 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 					table.changeSelection(row, column + 1, false, false);
 					e.consume();
 				} else if (AppD.isControlDown(e)) {
-
-					if (model.getValueAt(row, column) != null) {
-						// move to bottom of current "block"
+					if (hasValue(row, column) && hasValue(row, column + 1)) {
+						// inside a block: move to its right end
 						// if shift pressed, select cells too
 						while (column < table.getColumnCount() - 1
 								&& model.getValueAt(row, column + 1) != null) {
@@ -234,7 +237,7 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 							column++;
 						}
 						table.changeSelection(
-								row, Math.min(table.getColumnCount() - 1, column + 1), false, false);
+								row, Math.min(table.getColumnCount() - 1, column + 1), false, e.isShiftDown());
 					}
 					e.consume();
 				}
@@ -443,5 +446,13 @@ public class SpreadsheetKeyListenerD implements KeyListener {
 	@Override
 	public void keyReleased(KeyEvent e) {
 		// only handle key pressed
+	}
+
+	private boolean hasValue(int row, int column) {
+		return row >= 0
+				&& column >= 0
+				&& row < table.getRowCount()
+				&& column < table.getColumnCount()
+				&& model.getValueAt(row, column) != null;
 	}
 }
