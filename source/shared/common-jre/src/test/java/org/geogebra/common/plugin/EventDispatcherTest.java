@@ -22,12 +22,14 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+import java.util.ArrayList;
 import java.util.Collections;
 
 import org.geogebra.common.AppCommonFactory;
 import org.geogebra.common.BaseUnitTest;
 import org.geogebra.common.euclidian.EuclidianController;
 import org.geogebra.common.jre.headless.AppCommon;
+import org.geogebra.common.jre.plugin.ScriptManagerJre;
 import org.geogebra.test.EventAccumulator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -53,7 +55,18 @@ class EventDispatcherTest extends BaseUnitTest implements EventListener {
 
 	@Test
 	void dispatchEvent() {
-		scriptManager = spy(ScriptManager.class);
+		scriptManager = spy(new ScriptManagerJre(getApp()) {
+
+			@Override
+			protected Object toNativeArray(ArrayList<String> args) {
+				return args;
+			}
+
+			@Override
+			protected void evalJavaScript(String jsFunction) {
+				// mock
+			}
+		});
 		eventDispatcher.addEventListener(scriptManager);
 		scriptManager.registerClientListener("fake");
 		verifyClientListenersNotified(EventType.SIDE_PANEL_CLOSED);
