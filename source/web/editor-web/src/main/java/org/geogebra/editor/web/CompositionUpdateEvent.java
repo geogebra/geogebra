@@ -27,7 +27,7 @@ import jsinterop.base.Js;
 public class CompositionUpdateEvent extends DomEvent<CompositionHandler> {
 
 	/**
-	 * Event type for focus events. Represents the meta-data associated with
+	 * Event type for focus events. Represents the metadata associated with
 	 * this event.
 	 */
 	private static final Type<CompositionHandler> TYPE =
@@ -43,11 +43,13 @@ public class CompositionUpdateEvent extends DomEvent<CompositionHandler> {
 	}
 
 	/**
-	 * Protected constructor, use
+	 * Use
 	 * {@link DomEvent#fireNativeEvent(elemental2.dom.Event, org.gwtproject.event.shared.HasHandlers)}
 	 * to fire focus events.
 	 */
-	protected CompositionUpdateEvent() {}
+	protected CompositionUpdateEvent() {
+		// Protected constructor
+	}
 
 	@Override
 	public final Type<CompositionHandler> getAssociatedType() {

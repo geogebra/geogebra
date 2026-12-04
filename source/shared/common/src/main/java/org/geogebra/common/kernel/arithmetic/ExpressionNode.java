@@ -92,11 +92,6 @@ public class ExpressionNode extends ValidExpression
 	private AlgoElement secretMaskingAlgo;
 
 	/**
-	 * Creates dummy expression node
-	 */
-	public ExpressionNode() {}
-
-	/**
 	 * Creates new ExpressionNode
 	 *
 	 * @param kernel

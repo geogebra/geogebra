@@ -81,7 +81,9 @@ public class PathMoverGeneric implements PathMover {
 	/**
 	 * Creates new path mover
 	 */
-	public PathMoverGeneric() {}
+	public PathMoverGeneric() {
+		// TODO used by SliderMover, not null safe (!)
+	}
 
 	@Override
 	public void init(GeoPointND p, int min_steps) {

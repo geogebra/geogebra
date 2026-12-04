@@ -98,9 +98,7 @@ public final class CustomizeToolbarGUI extends MyHeaderPanel implements Customiz
 	/** localization */
 	Localization loc;
 
-	private static class ToolTreeResources implements Tree.Resources {
-
-		protected ToolTreeResources() {}
+	private static final class ToolTreeResources implements Tree.Resources {
 
 		@Override
 		public ImageResource treeClosed() {

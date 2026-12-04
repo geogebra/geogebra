@@ -43,11 +43,13 @@ public class CompositionEndEvent extends DomEvent<CompositionEndHandler> {
 	}
 
 	/**
-	 * Protected constructor, use
+	 * Use
 	 * {@link DomEvent#fireNativeEvent(elemental2.dom.Event, org.gwtproject.event.shared.HasHandlers)}
 	 * to fire focus events.
 	 */
-	protected CompositionEndEvent() {}
+	protected CompositionEndEvent() {
+		// Protected constructor
+	}
 
 	@Override
 	public final Type<CompositionEndHandler> getAssociatedType() {

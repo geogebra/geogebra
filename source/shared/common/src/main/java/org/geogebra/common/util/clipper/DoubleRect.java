@@ -22,7 +22,9 @@ public class DoubleRect {
 	public double right;
 	public double bottom;
 
-	public DoubleRect() {}
+	public DoubleRect() {
+		// 0 x 0 rectangle
+	}
 
 	/**
 	 * @param left left

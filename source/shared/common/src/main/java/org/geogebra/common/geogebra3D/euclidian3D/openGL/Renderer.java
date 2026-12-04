@@ -302,7 +302,9 @@ public abstract class Renderer {
 	/**
 	 * dummy renderer (when no GL available)
 	 */
-	public Renderer() {}
+	public Renderer() {
+		// dummy renderer
+	}
 
 	/**
 	 *

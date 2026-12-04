@@ -329,8 +329,6 @@ public class PlotterSurfaceElements extends PlotterSurface {
 		protected double maxFadingStartBottom;
 		protected double maxFadingEndBottom;
 
-		protected DrawHyperboloidOneSheet() {}
-
 		void set(
 				PlotterSurface surface,
 				Coords center,

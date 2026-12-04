@@ -28,11 +28,11 @@ import org.geogebra.desktop.main.AppD;
 import org.geogebra.desktop.main.GeoGebraServer;
 import org.geogebra.desktop.util.GuiResourcesD;
 
-public class GeoGebra {
+public final class GeoGebra {
 
 	private static Frame splashFrame = null;
 
-	protected GeoGebra() {}
+	private GeoGebra() {}
 
 	/**
 	 * Run the app.

@@ -147,7 +147,6 @@
     </rule>
     <rule ref="category/java/documentation.xml">
         <exclude name="CommentSize"/>
-        <exclude name="UncommentedEmptyConstructor"/>
     </rule>
     <rule ref="category/java/documentation.xml/CommentRequired">
         <properties>

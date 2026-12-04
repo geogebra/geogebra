@@ -66,11 +66,6 @@ public abstract class ScriptManager implements EventListener {
 	}
 
 	/**
-	 * For tests only.
-	 */
-	ScriptManager() {}
-
-	/**
 	 * @param app
 	 *            application
 	 */

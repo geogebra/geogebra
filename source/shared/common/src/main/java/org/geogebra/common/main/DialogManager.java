@@ -55,14 +55,12 @@ public abstract class DialogManager {
 	@Weak
 	protected App app;
 
-	private Localization loc;
+	private final Localization loc;
 
 	/**
 	 * Dialog for styling text objects.
 	 */
 	protected TextInputDialog textInputDialog;
-
-	public DialogManager() {}
 
 	/**
 	 * @param app

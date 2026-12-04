@@ -46,7 +46,9 @@ public class CoordsDouble3 extends Coords3 {
 	/**
 	 * constructor
 	 */
-	public CoordsDouble3() {}
+	public CoordsDouble3() {
+		// coordinates (0, 0, 0)
+	}
 
 	/**
 	 * constructor

@@ -159,11 +159,9 @@ public final class FunctionSoundD extends FunctionSound implements LineListener 
 	 *
 	 * Plays sounds from time-valued functions.
 	 *********************************************************/
-	private class SoundThread implements Runnable {
+	private final class SoundThread implements Runnable {
 
 		private volatile boolean stopped = false;
-
-		protected SoundThread() {}
 
 		@Override
 		public void run() {

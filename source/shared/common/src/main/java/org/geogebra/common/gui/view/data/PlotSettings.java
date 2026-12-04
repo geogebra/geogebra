@@ -48,7 +48,9 @@ public class PlotSettings {
 	/**
 	 * Default constructor
 	 */
-	public PlotSettings() {}
+	public PlotSettings() {
+		// empty settings
+	}
 
 	/**
 	 * Partial default constructor

@@ -1087,10 +1087,8 @@ public class CoordMatrix {
 		}
 	}
 
-	private static class PivotSolResDegenerate extends PivotSolRes {
+	private static final class PivotSolResDegenerate extends PivotSolRes {
 		private boolean[] nonZeroIndices;
-
-		protected PivotSolResDegenerate() {}
 
 		@Override
 		void divideAndSub(

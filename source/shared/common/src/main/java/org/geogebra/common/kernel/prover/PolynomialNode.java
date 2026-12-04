@@ -51,7 +51,9 @@ public class PolynomialNode {
 	/**
 	 * Creates an empty polynomial node.
 	 */
-	public PolynomialNode() {}
+	public PolynomialNode() {
+		// empty node
+	}
 
 	/**
 	 * Getter for the left node of the polynomial node.

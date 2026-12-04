@@ -1221,7 +1221,7 @@ public class FunctionNVar extends ValidExpression implements FunctionalNVar {
 	 *            a11
 	 */
 	public void matrixTransform(double a00, double a01, double a10, double a11) {
-		ExpressionNode dummy = new ExpressionNode();
+		MyDouble dummy = new MyDouble(kernel);
 		expression.replace(fVars[0], dummy).wrap();
 		MyDouble ma00 = new MyDouble(kernel, a00);
 		MyDouble ma01 = new MyDouble(kernel, a01);
@@ -1269,7 +1269,7 @@ public class FunctionNVar extends ValidExpression implements FunctionalNVar {
 			double a20,
 			double a21,
 			double a22) {
-		ExpressionNode dummy = new ExpressionNode();
+		MyDouble dummy = new MyDouble(kernel);
 		expression = expression.replace(fVars[0], dummy).wrap();
 		double[][] b = MyMath.adjoint(a00, a01, a02, a10, a11, a12, a20, a21, a22);
 		MyDouble[][] mbTrans = new MyDouble[3][3];

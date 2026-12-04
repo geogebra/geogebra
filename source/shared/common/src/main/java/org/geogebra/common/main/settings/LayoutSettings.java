@@ -44,7 +44,9 @@ public class LayoutSettings extends AbstractSettings<LayoutSettings> {
 	/**
 	 *
 	 */
-	public LayoutSettings() {}
+	public LayoutSettings() {
+		super();
+	}
 
 	public LayoutSettings(LinkedList<SettingListener<LayoutSettings>> listeners) {
 		super(listeners);

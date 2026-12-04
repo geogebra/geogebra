@@ -46,9 +46,7 @@ public class CurveEvaluableForPlane implements CurveEvaluable {
 	 * @author mathieu
 	 *
 	 */
-	private class FunMustBeZero implements UnivariateFunction {
-
-		protected FunMustBeZero() {}
+	private final class FunMustBeZero implements UnivariateFunction {
 
 		@Override
 		public double value(double t) {

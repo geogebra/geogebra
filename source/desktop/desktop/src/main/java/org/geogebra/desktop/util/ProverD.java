@@ -44,8 +44,7 @@ public class ProverD extends Prover {
 	 * Starts computation of the proof, based on the defined subsystem.
 	 */
 	/* This code works in JVM only. */
-	private class ComputeThread implements Runnable {
-		protected ComputeThread() {}
+	private final class ComputeThread implements Runnable {
 
 		@Override
 		public void run() {

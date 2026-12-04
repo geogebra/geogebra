@@ -57,7 +57,7 @@ public class DialogManagerNoGui extends DialogManager implements ErrorHandler {
 	 *            prefilled inputs
 	 */
 	public DialogManagerNoGui(App app, String[] inputs) {
-		this.app = app;
+		super(app);
 		this.inputs = inputs;
 	}
 
