@@ -41,6 +41,7 @@ public class EquationSolver implements EquationSolverInterface {
 	// gamma is unlikely to coincide with roots of a polynomials
 	private static final double LAGUERRE_START_ALT = MyDouble.EULER_GAMMA;
 	private static final int LAGUERRE_MAX_EVAL = 100;
+	private static final int POLISH_MAX_ITER = 10;
 	private static final double LAGUERRE_EPS = 1E-5;
 
 	private static final int BELOW = -2;
@@ -96,6 +97,9 @@ public class EquationSolver implements EquationSolverInterface {
 
 			case 3:
 				realRoots = solveCubicS(roots, roots, Kernel.STANDARD_PRECISION);
+				break;
+			case 4:
+				realRoots = solveQuartic(roots, roots, Kernel.STANDARD_PRECISION, true);
 				break;
 
 			default:
@@ -536,7 +540,7 @@ public class EquationSolver implements EquationSolverInterface {
 	 *            coefficients of polynomial
 	 * @param validCoeff number of valid coefficients
 	 */
-	private int laguerreAll(double[] eqn, int validCoeff) {
+	int laguerreAll(double[] eqn, int validCoeff) {
 		// for fast evaluation of polynomial (used for root polishing)
 		double[] coeff = (validCoeff == eqn.length) ? eqn : Arrays.copyOf(eqn, validCoeff);
 		PolyFunction polyFunc = new PolyFunction(coeff, coeff.length);
@@ -673,9 +677,7 @@ public class EquationSolver implements EquationSolverInterface {
 
 		TreeSet<Complex> sortedSet = new TreeSet<>(getComparatorReal());
 
-		for (int i = 0; i < complexRoots.length; i++) {
-			sortedSet.add(complexRoots[i]);
-		}
+		sortedSet.addAll(Arrays.asList(complexRoots));
 
 		int roots = 0;
 		Complex temp;
@@ -699,11 +701,64 @@ public class EquationSolver implements EquationSolverInterface {
 	 */
 
 	@Override
-	public int solveQuartic(double[] eqn, double[] res, double eps) {
-
-		if (Math.abs(eqn[4]) < 0) {
+	public int solveQuartic(double[] eqn, double[] res, double eps, boolean sorted) {
+		if (eqn[4] == 0) {
 			return solveCubicS(eqn, res, Kernel.STANDARD_PRECISION);
 		}
+		// eqn and res may be the same array
+		double[] coeff = eqn == res ? Arrays.copyOf(eqn, 5) : eqn;
+		int roots = solveQuarticClosedForm(eqn, res, eps);
+		if (sorted) {
+			Arrays.sort(res, 0, roots);
+			for (int i = 0; i < roots; i++) {
+				boolean doubleRoot = i < roots - 1 && res[i] == res[i + 1];
+				boolean tripleRoot = i < roots - 2 && res[i] == res[i + 2];
+				double polished = polishRoot(coeff, res[i]);
+				if ((i == 0 || polished > res[i - 1])
+						&& (i == roots - 1 || polished < res[i + 1] || doubleRoot)) {
+					res[i] = polished;
+					if (doubleRoot) {
+						res[++i] = polished;
+					}
+					if (tripleRoot) {
+						res[++i] = polished;
+					}
+				}
+			}
+		}
+		return roots;
+	}
+
+	/**
+	 * Improves a root approximation using Newton's method; a step is only
+	 * accepted if it reduces the absolute value of the polynomial.
+	 * @param coeff polynomial coefficients (constant term first)
+	 * @param root root approximation
+	 * @return polished root
+	 */
+	private static double polishRoot(double[] coeff, double root) {
+		double x = root;
+		double value = Math.abs(solveEqn(coeff, coeff.length - 1, x));
+		for (int iter = 0; iter < POLISH_MAX_ITER && value > 0; iter++) {
+			double deriv = coeff[coeff.length - 1] * (coeff.length - 1);
+			for (int k = coeff.length - 2; k > 0; k--) {
+				deriv = deriv * x + k * coeff[k];
+			}
+			if (deriv == 0 || !Double.isFinite(deriv)) {
+				break;
+			}
+			double next = x - solveEqn(coeff, coeff.length - 1, x) / deriv;
+			double nextValue = Math.abs(solveEqn(coeff, coeff.length - 1, next));
+			if (nextValue >= value) {
+				break;
+			}
+			x = next;
+			value = nextValue;
+		}
+		return x;
+	}
+
+	private int solveQuarticClosedForm(double[] eqn, double[] res, double eps) {
 
 		final double a = eqn[3] / eqn[4], b = eqn[2] / eqn[4], c = eqn[1] / eqn[4], d = eqn[0] / eqn[4];
 
@@ -744,6 +799,7 @@ public class EquationSolver implements EquationSolverInterface {
 			}
 		}
 		int roots = 0;
+		boolean realDoubleRoot = false;
 		if (0.0 == c && 0.0 == d) {
 			res[roots++] = 0.0;
 			res[roots++] = 0.0;
@@ -802,16 +858,27 @@ public class EquationSolver implements EquationSolverInterface {
 					u[0] = -rc / 3;
 					u[1] = -rc / 3;
 					u[2] = -rc / 3;
-				} else if (MyDouble.exactEqual(CR2, CQ3)) {
+				} else if ((CR2 == 0.0 && CQ3 == 0)
+						|| Double.isFinite(CQ3) && DoubleUtil.isRatioEqualTo1(CR2, CQ3, Kernel.MAX_PRECISION)) {
+					// resolvent cubic has a double root, quartic has a multiple root
 					double sqrtQ = Math.sqrt(Q);
-					if (R > 0) {
-						u[0] = -2 * sqrtQ - rc / 3;
-						u[1] = sqrtQ - rc / 3;
-						u[2] = sqrtQ - rc / 3;
+					double simpleRoot = R > 0 ? -2 * sqrtQ - rc / 3 : 2 * sqrtQ - rc / 3;
+					double doubleRoot = R > 0 ? sqrtQ - rc / 3 : -sqrtQ - rc / 3;
+					if (Math.abs(doubleRoot) <= Kernel.MAX_PRECISION * Math.abs(simpleRoot)) {
+						// two real double roots, avoid sign issues due to rounding
+						doubleRoot = 0;
+					}
+					u[0] = simpleRoot;
+					u[1] = doubleRoot;
+					if (simpleRoot > 0 && doubleRoot < 0) {
+						// real double root + pair of complex roots: use the layout of
+						// the "one real + complex pair" case (u[2] = imaginary part)
+						u[2] = 0;
+						realDoubleRoot = true;
+						disc = 1;
 					} else {
-						u[0] = -sqrtQ - rc / 3;
-						u[1] = -sqrtQ - rc / 3;
-						u[2] = 2 * sqrtQ - rc / 3;
+						u[2] = doubleRoot;
+						disc = 0;
 					}
 				} else if (CR2 < CQ3) {
 					double sqrtQ = Math.sqrt(Q);
@@ -921,7 +988,10 @@ public class EquationSolver implements EquationSolverInterface {
 			}
 
 			/* Solve the quadratic to obtain the roots to the quartic */
-			w3r = qq / 8.0 * (w1i * w2i - w1r * w2r) / (w1i * w1i + w1r * w1r) / (w2i * w2i + w2r * w2r);
+			double w1Norm = w1i * w1i + w1r * w1r;
+			double w2Norm = w2i * w2i + w2r * w2r;
+			// if w1 or w2 is zero, so is w3 (resolvent roots ordered by modulus)
+			w3r = w1Norm == 0 || w2Norm == 0 ? 0 : qq / 8.0 * (w1i * w2i - w1r * w2r) / w1Norm / w2Norm;
 			h = a / 4.0;
 
 			double[] zarr = new double[4];
@@ -941,6 +1011,9 @@ public class EquationSolver implements EquationSolverInterface {
 				} else {
 					return 0;
 				}
+			} else if (realDoubleRoot) {
+				res[0] = zarr[0];
+				return 1;
 			} else {
 				res[roots++] = zarr[0];
 				res[roots] = zarr[1];

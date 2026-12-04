@@ -22,6 +22,7 @@ import static org.geogebra.editor.share.util.Unicode.DEGREE_STRING;
 import static org.geogebra.test.TestStringUtil.unicode;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -52,6 +53,7 @@ import org.geogebra.common.plugin.GeoClass;
 import org.geogebra.common.util.ImageManagerCommon;
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.editor.share.util.Unicode;
+import org.geogebra.test.annotation.Issue;
 import org.geogebra.test.commands.AlgebraTestHelper;
 import org.hamcrest.core.StringContains;
 import org.junit.jupiter.api.Test;
@@ -213,12 +215,32 @@ class CommandsTest extends CommandTestSetup {
 				"2x y - 2x - 9y = -108",
 				"-5x y + 5y² + 6x + 7y = 724",
 				"{(-0.34925, 11.20776), (463.84925, 0.89224), (10, -8)}");
-		intersectSym(
-				"-9x² + 20x + 2y = -1106",
-				"5x y + 6x - 2y = 96",
-				"{(-10, -3), (0.36626, -556.05895), (12.25596, 0.37895)}");
 		intersectSym("-x² + 6x + 20y = -291", "-x y - x + 2y = -83", "{(-7, -10), (22, 3.05)}");
 		intersectSym("-4x y + 2x - 7y = -88", "x² + y² + 2x + 8y = 3", "{(-5, -6)}");
+		intersectSym(
+				"x y = 1",
+				"x^2 + 100.01y^2 - 22.0001x - 220.012y + 141.0021 = 0",
+				"{(1, 1), (1.0001, 0.9999), (10, 0.1)}");
+	}
+
+	@Test
+	@Issue("APPS-8132")
+	void intersectConicWithMultiplicity() {
+		assertAll(
+				// wrong: {(-0.66667, -3.33333), (-0.66667, -3.33333), (4, -1), (-0.66667, -3.33333)}
+				() -> intersectSym(
+						"3x ^ (2) - 4x - 12y = 44", "-3x y - 6x + 4y = -16", "{(-0.66667, -3.33333), (4, -1)}"),
+				// wrong: {(-6.43649, 0.43649), (-3, 0), (-3, 0), (-2.56351, -3.43649)}
+				() -> intersectSym(
+						"-2 x y+x-5 y=-3",
+						"-x^(2)-y^(2)-10 x-4 y=21",
+						"{(-6.43649, 0.43649), (-3, 0), (-2.56351, -3.43649)}"),
+				// wrong: {(-9, -25), (-9, -25), (6, 5)}
+				() -> intersectSym("-x^(2)-5 x+y=-61", "-x y+x-7 y=-59", "{(-9, -25), (6, 5)}"),
+				// wrong: {(0.58333, -9), (0, -2), (0, -2)}
+				() -> intersectSym("y^(2)-12 x+10 y=-16", "-2 x y-6 x+y=-2", "{(0.58333, -9), (0, -2)}"),
+				// wrong: {(3, -4.66667), (8, 2), (3, -4.66667), (3, -4.66667)}
+				() -> intersectSym("-9 y^(2)-16 x-12 y=-188", "x y+6 x-9 y=46", "{(3, -4.66667), (8, 2)}"));
 	}
 
 	private void intersectSym(String in1, String in2, String expected) {
@@ -242,8 +264,6 @@ class CommandsTest extends CommandTestSetup {
 				"{Intersect[x y - x + 3y = -15, x² + y² - 12x - 2y = 143]}",
 				"{(-6, 7), (-1.3923, -10.19615), (19.3923, 0.19615)}");
 		tRound("{Intersect[-7x y - 10x - 7y = 10, 2x y - 9x + 2y = 9]}", "{(?, ?)}");
-		tRound("{Intersect(-4x y + 2x - 7y = -88, x² + y² + 2x + 8y = 3)}", "{(-5, -6)}");
-		tRound("{Intersect(-x² + 6x + 20y = -291, -x y - x + 2y = -83)}", "{(-7, -10), (22, 3.05)}");
 		tRound(
 				"{Intersect(-7x² - 10x + 18y = 118, -5x² - 5y² - 7x - 3y = -272)}",
 				"{(-2, 7), (0.57571, 7.00428)}");

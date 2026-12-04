@@ -23,15 +23,13 @@ package org.geogebra.common.kernel;
 public interface EquationSolverInterface {
 
 	/**
-	 * @param equation
-	 *            coefficients
-	 * @param roots
-	 *            roots
-	 * @param eps
-	 *            precision
+	 * @param equation coefficients
+	 * @param roots roots, may be the same array as {@code equation}
+	 * @param eps precision
+	 * @param sorted whether to sort and polish the roots
 	 * @return number of roots
 	 */
-	int solveQuartic(double[] equation, double[] roots, double eps);
+	int solveQuartic(double[] equation, double[] roots, double eps, boolean sorted);
 
 	/**
 	 * Computes all roots of a polynomial using Laguerre's method for degrees &gt;

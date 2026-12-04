@@ -683,7 +683,7 @@ public abstract class GeoConicND extends GeoQuadricND
 				hc_2 * hc_2
 			};
 		}
-		cons.getKernel().getEquationSolver().solveQuartic(eqn, roots, Kernel.STANDARD_PRECISION);
+		cons.getKernel().getEquationSolver().solveQuartic(eqn, roots, Kernel.STANDARD_PRECISION, false);
 		return roots;
 	}
 

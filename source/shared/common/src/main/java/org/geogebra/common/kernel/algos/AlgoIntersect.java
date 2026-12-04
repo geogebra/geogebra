@@ -39,8 +39,12 @@ public abstract class AlgoIntersect extends AlgoIntersectND {
 	@Override
 	protected void avoidDoubleTangentPoint() {
 		GeoPoint[] points = getIntersectionPoints();
-		if (!points[1].isLabelSet() && points[0].isEqual(points[1])) {
-			points[1].setUndefined();
+		for (int i = 0; i < points.length; i++) {
+			for (int j = i + 1; j < points.length; j++) {
+				if (!points[j].isLabelSet() && points[i].isEqual(points[j])) {
+					points[j].setUndefined();
+				}
+			}
 		}
 	}
 
