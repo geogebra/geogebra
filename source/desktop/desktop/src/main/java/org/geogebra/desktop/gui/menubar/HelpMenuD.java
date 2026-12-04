@@ -40,7 +40,7 @@ class HelpMenuD extends BaseMenu {
 	private AbstractAction tutorialAction;
 	private AbstractAction forumAction;
 	private AbstractAction infoAction;
-	private AbstractAction reportBugAction;
+	private AbstractAction reportProblemAction;
 
 	/**
 	 * Creates new help menu
@@ -71,7 +71,7 @@ class HelpMenuD extends BaseMenu {
 
 		addSeparator();
 
-		add(reportBugAction);
+		add(reportProblemAction);
 
 		addSeparator();
 
@@ -100,7 +100,7 @@ class HelpMenuD extends BaseMenu {
 				}
 			};
 
-			reportBugAction = new AbstractAction(loc.getMenu("ReportBug"), app.getEmptyIcon()) {
+			reportProblemAction = new AbstractAction(loc.getMenu("ReportProblem"), app.getEmptyIcon()) {
 				private static final long serialVersionUID = 1L;
 
 				@Override

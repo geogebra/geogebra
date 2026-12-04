@@ -66,7 +66,7 @@ public final class HelpMenuW extends Submenu implements BooleanRenderable {
 		addTutorialItem(app, loc);
 		addManualItem(app, loc);
 		addForumItem(app, loc);
-		addReportBugItem(app, loc);
+		addReportProblemItem(app, loc);
 		addAboutItem();
 		addPrivacyItem();
 		addVersionNumber(app);
@@ -112,10 +112,10 @@ public final class HelpMenuW extends Submenu implements BooleanRenderable {
 				}));
 	}
 
-	private void addReportBugItem(final AppW app, Localization loc) {
+	private void addReportProblemItem(final AppW app, Localization loc) {
 		bug = addItem(MainMenu.getMenuBarItem(
 				MaterialDesignResources.INSTANCE.bug_report_black(),
-				loc.getMenu("ReportBug"),
+				loc.getMenu("ReportProblem"),
 				new MenuCommand(app) {
 
 					@Override

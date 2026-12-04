@@ -384,7 +384,7 @@ class FileMenuD extends BaseMenu {
 				};
 		// Added By Loic Le Coq
 		exportPgfAction =
-				new AbstractAction(loc.getMenu("DrawingPagAsPGF") + " ...", app.getEmptyIcon()) {
+				new AbstractAction(loc.getMenu("DrawingPadAsPGF") + " ...", app.getEmptyIcon()) {
 					private static final long serialVersionUID = 1L;
 
 					@Override

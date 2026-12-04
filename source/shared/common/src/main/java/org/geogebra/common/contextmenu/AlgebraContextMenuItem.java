@@ -30,7 +30,7 @@ public enum AlgebraContextMenuItem implements ContextMenuItem {
 	DuplicateOutput("ContextMenu.DuplicateOutput"),
 	Settings("Settings"),
 	SpecialPoints("Suggestion.SpecialPoints"),
-	CreateTableValues("CreateTableValues"),
+	CreateTableValues("TableOfValues"),
 	RemoveLabel("RemoveLabel"),
 	AddLabel("AddLabel"),
 	CreateSlider("Suggestion.CreateSlider"),
