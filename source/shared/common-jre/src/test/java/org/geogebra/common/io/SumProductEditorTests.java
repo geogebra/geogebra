@@ -328,7 +328,7 @@ class SumProductEditorTests {
 			value = {
 				"a=Sum(k^2,k,1,5)		-> a=Sum(k^(2),k,1,5)",
 				"f(x)=Sum(x^k,k,1,5)	-> f(x)=Sum(x^(k),k,1,5)",
-				"b=Sum({1,2})			-> b=Somme({1,2})",
+				"b=Sum({1,2})			-> b=Somme({1,2})", // NO-TYPO
 				"c=Product(k^2,k,1,5)	-> c=Product(k^(2),k,1,5)",
 				"g(x)=Product(x^k,k,1,5)	-> g(x)=Product(x^(k),k,1,5)",
 				"d=Product({1,2})		-> d=Produit({1,2})"
