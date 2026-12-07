@@ -90,18 +90,18 @@ public final class PropertiesViewW extends PropertiesView
 		if (app.isUnbundledOrWhiteboard()) {
 			this.sideSheet = new ComponentSideSheet(app, new SideSheetData("Settings"));
 			this.wrappedPanel = sideSheet;
+			sideSheet.addAttachHandler(event -> {
+				if (!event.isAttached()) {
+					disposeProperties();
+					setAttached(false);
+					setFloatingAttached(false);
+				}
+			});
 		} else {
 			sideSheet = null;
 			wrappedPanel = new FlowPanel();
 		}
 		panelAdapter = new PropertiesPanelAdapter(app.getLocalization(), app);
-		wrappedPanel.addAttachHandler(event -> {
-			if (!event.isAttached()) {
-				disposeProperties();
-				setAttached(false);
-				setFloatingAttached(false);
-			}
-		});
 		addEscapeHandler();
 		app.setPropertiesView(this);
 		wrappedPanel.addStyleName("PropertiesViewW");
