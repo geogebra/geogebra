@@ -39,7 +39,9 @@ public class Ggb2giac {
 	public static final String ELEMENT_2 =
 			"when(%1>0&&%1<=size(%0),(%0)[%1-when(type(%0)==DOM_LIST,1,0)],?)";
 
-	private static final String GGBVECT_TYPE = "27";
+	/** Giac subtype used for GeoGebra vectors. */
+	static final String GGBVECT_TYPE = "27";
+
 	private static final Map<String, String> commandMap = new TreeMap<>();
 
 	/**
@@ -1213,7 +1215,7 @@ public class Ggb2giac {
 		p(
 				"Rationalize.1",
 				"[[ggbratarg0:=%0],if type(ggbratarg0)==DOM_RAT then ggbratarg0 else normal(exact(ggbratarg0)) fi][1]");
-		p("Reverse.1", "revlist(%0)");
+		p("Reverse.1", "ggbreverse(%0)");
 
 		p("ReducedRowEchelonForm.1", "rref(%0)");
 		// evalf first, to handle computations outside of double range

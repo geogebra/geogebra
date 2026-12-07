@@ -174,6 +174,15 @@ public abstract class CASgiac implements CASGenericInterface {
 				"ggbListDifference(x,y):=flatten1(map(x,e->when(member(e, y)==0,[e],[])))"),
 
 		/**
+		 * Reverse lists, excluding vectors. A helper keeps the guard out of Zip's quoted expression
+		 * and evaluates the argument once.
+		 */
+		GGB_REVERSE(
+				"ggbreverse",
+				"ggbreverse(a):=when(type(a)==DOM_LIST&&subtype(a)!=" + Ggb2giac.GGBVECT_TYPE
+						+ ",revlist(a),?)"),
+
+		/**
 		 * Used by Zip.N
 		 *
 		 * TODO check if it's easier to implement with giac's zip command
