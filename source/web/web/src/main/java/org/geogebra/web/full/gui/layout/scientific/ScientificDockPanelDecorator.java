@@ -144,8 +144,8 @@ public final class ScientificDockPanelDecorator implements DockPanelDecorator {
 			}
 		}.attachTo(app);
 
-		defFuncBtn =
-				BaseWidgetFactory.INSTANCE.newTextButton(app.getLocalization().getMenu("DefineFunctions"));
+		defFuncBtn = BaseWidgetFactory.INSTANCE.newOutlinedButton(
+				app.getLocalization().getMenu("DefineFunctions"));
 		table.getButtonHolder().add(defFuncBtn);
 		defFuncBtn.setTabIndex(0);
 		defFuncBtn.addFastClickHandler((event) -> table.openDefineFunctions());
