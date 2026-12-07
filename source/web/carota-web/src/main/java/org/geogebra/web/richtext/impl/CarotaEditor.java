@@ -33,8 +33,8 @@ public class CarotaEditor implements Editor {
 
 	private static final String INVISIBLE = "invisible";
 
-	private Widget widget;
-	private CarotaDocument editor;
+	private final Widget widget;
+	private final CarotaDocument editor;
 	private EditorChangeListener listener;
 	private int width = -1;
 

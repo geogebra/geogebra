@@ -38,7 +38,7 @@ import org.geogebra.keyboard.base.model.impl.factory.CharacterProvider;
 
 public class SolverDefaultKeyboardFactory implements KeyboardModelFactory {
 
-	private CharacterProvider charProvider;
+	private final CharacterProvider charProvider;
 
 	public SolverDefaultKeyboardFactory(CharacterProvider characterProvider) {
 		charProvider = characterProvider;

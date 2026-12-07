@@ -48,9 +48,9 @@ public final class CASTableW extends Grid implements CASTable {
 
 	private CASLaTeXEditor editor;
 	private CASTableCellW editing;
-	private AppW app;
+	private final AppW app;
 	private int[] selectedRows = new int[0];
-	private CASTableControllerW ml;
+	private final CASTableControllerW ml;
 	private final CASViewW view;
 
 	/**

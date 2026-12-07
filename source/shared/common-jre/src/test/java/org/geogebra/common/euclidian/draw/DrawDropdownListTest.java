@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 
 class DrawDropdownListTest extends BaseUnitTest {
 
-	private GGraphics2D graphics2D = new GGraphicsCommon();
+	private final GGraphics2D graphics2D = new GGraphicsCommon();
 
 	@Test
 	void dropdownShouldSelectFirstItem() {

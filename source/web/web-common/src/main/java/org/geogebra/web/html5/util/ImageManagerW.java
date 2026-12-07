@@ -60,7 +60,7 @@ public class ImageManagerW extends ImageManager {
 
 	private HashMap<String, HTMLImageElement> externalImageTable = new HashMap<>();
 	private HashMap<String, ArchiveEntry> externalImageSrcs = new HashMap<>();
-	private HashMap<String, HTMLImageElement> internalImageTable = new HashMap<>();
+	private final HashMap<String, HTMLImageElement> internalImageTable = new HashMap<>();
 
 	private boolean preventAuxImage;
 	protected int imagesLoaded = 0;
@@ -90,9 +90,8 @@ public class ImageManagerW extends ImageManager {
 	@Override
 	public @Nullable MyImage getExternalImage(@NonNull String path) {
 		if (externalImageTable.containsKey(path)) {
-			MyImageW myImageW = new MyImageW(
+			return new MyImageW(
 					externalImageTable.get(path), FileExtensions.SVG == StringUtil.getFileExtension(path));
-			return myImageW;
 		}
 		return null;
 	}

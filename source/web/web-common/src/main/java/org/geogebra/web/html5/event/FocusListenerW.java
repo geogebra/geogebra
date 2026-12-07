@@ -31,8 +31,8 @@ import org.jspecify.annotations.NonNull;
  */
 public class FocusListenerW implements FocusHandler, BlurHandler {
 
-	private FocusListenerDelegate delegate;
-	private ScrollableSuggestBox textField;
+	private final FocusListenerDelegate delegate;
+	private final ScrollableSuggestBox textField;
 
 	/**
 	 * @param listener

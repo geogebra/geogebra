@@ -29,9 +29,9 @@ import org.geogebra.web.html5.util.ArchiveEntry;
  */
 public class SafeImage {
 	private final FileExtensions extension;
-	private SafeImageProvider provider;
-	private List<ImagePreprocessor> preprocessors;
-	private ArchiveEntry imageFile;
+	private final SafeImageProvider provider;
+	private final List<ImagePreprocessor> preprocessors;
+	private final ArchiveEntry imageFile;
 
 	/**
 	 * @param imageFile the original image.

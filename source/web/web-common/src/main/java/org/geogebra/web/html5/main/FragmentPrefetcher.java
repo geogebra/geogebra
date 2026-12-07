@@ -38,12 +38,12 @@ import jsinterop.base.JsPropertyMap;
  */
 public final class FragmentPrefetcher implements AjaxCallback {
 	private static final int LAST_FRAGMENT = 14;
-	private static Map<Integer, FragmentPrefetcher> idToPrefetcher = new HashMap<>();
+	private static final Map<Integer, FragmentPrefetcher> idToPrefetcher = new HashMap<>();
 
 	private AsyncOperation<String> fetchCallback;
 	private String content;
 
-	private int splitPoint;
+	private final int splitPoint;
 
 	private FragmentPrefetcher(int splitPoint) {
 		this.splitPoint = splitPoint;

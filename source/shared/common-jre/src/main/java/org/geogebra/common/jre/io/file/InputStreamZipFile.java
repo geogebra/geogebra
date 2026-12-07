@@ -22,7 +22,7 @@ import org.geogebra.common.io.file.ZipFile;
 
 public class InputStreamZipFile implements ZipFile {
 
-	private InputStream zipData;
+	private final InputStream zipData;
 
 	public InputStreamZipFile(InputStream zipData) {
 		this.zipData = zipData;

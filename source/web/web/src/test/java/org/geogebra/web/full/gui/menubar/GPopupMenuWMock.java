@@ -23,7 +23,7 @@ import org.geogebra.web.html5.main.AppW;
 import org.gwtproject.core.client.Scheduler;
 
 public class GPopupMenuWMock extends GPopupMenuW {
-	private GMenuBarMock menuBarMock;
+	private final GMenuBarMock menuBarMock;
 
 	/**
 	 * @param app application

@@ -25,7 +25,7 @@ import org.geogebra.keyboard.base.model.WeightedButton;
 
 public class WeightedButtonImpl extends ButtonImpl implements WeightedButton {
 
-	private float weight;
+	private final float weight;
 
 	/**
 	 * @param resourceName

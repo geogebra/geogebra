@@ -31,7 +31,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class InputStreamTransformer {
 
-	private XmlExtractor xmlExtractor;
+	private final XmlExtractor xmlExtractor;
 
 	public InputStreamTransformer() {
 		this.xmlExtractor = new XmlExtractor();

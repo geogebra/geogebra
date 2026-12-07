@@ -30,8 +30,8 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  */
 public final class CASSubDialogW extends CASSubDialog {
 	private CASSubstituteDialogW dialog;
-	private AppW app;
-	private CASViewW casView;
+	private final AppW app;
+	private final CASViewW casView;
 
 	/**
 	 * Substitute dialog for CAS.

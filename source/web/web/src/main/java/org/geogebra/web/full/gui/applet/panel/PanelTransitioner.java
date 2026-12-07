@@ -33,7 +33,7 @@ public final class PanelTransitioner {
 
 	private static final int Z_INDEX = 100;
 
-	private FrameWithHeaderAndKeyboard mainFrame;
+	private final FrameWithHeaderAndKeyboard mainFrame;
 	private MyHeaderPanel currentPanel;
 
 	/**

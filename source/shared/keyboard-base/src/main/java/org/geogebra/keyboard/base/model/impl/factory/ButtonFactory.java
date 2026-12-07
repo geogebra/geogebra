@@ -30,7 +30,7 @@ import org.geogebra.keyboard.base.model.impl.WeightedButtonImpl;
  */
 public class ButtonFactory {
 
-	private KeyModifier[] modifiers;
+	private final KeyModifier[] modifiers;
 
 	/**
 	 * Creates a ButtonFactory with key modifiers.

@@ -26,8 +26,8 @@ import org.geogebra.web.html5.main.AppW;
 
 public class GMenuBarMock extends GMenuBar {
 	public static final String SEPARATOR = "SEPARATOR";
-	private ArrayList<String> items;
-	private Map<String, GCheckmarkMenuItem> checkMarks = new HashMap<>();
+	private final ArrayList<String> items;
+	private final Map<String, GCheckmarkMenuItem> checkMarks = new HashMap<>();
 
 	/**
 	 * @param title title

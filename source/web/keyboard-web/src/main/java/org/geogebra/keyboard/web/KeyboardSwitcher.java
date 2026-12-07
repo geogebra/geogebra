@@ -30,7 +30,7 @@ import org.gwtproject.user.client.ui.Widget;
 
 public class KeyboardSwitcher extends FlowPanel {
 
-	private TabbedKeyboard tabbedkeyboard;
+	private final TabbedKeyboard tabbedkeyboard;
 
 	private FlowPanel contents;
 	private Map<KeyboardType, SwitcherButton> switches;
@@ -38,7 +38,7 @@ public class KeyboardSwitcher extends FlowPanel {
 
 	public class SwitcherButton extends Button {
 
-		private KeyPanelBase keyboard;
+		private final KeyPanelBase keyboard;
 
 		/**
 		 * Create a new SwitcherButton

@@ -26,7 +26,7 @@ import org.geogebra.web.html5.main.AppW;
  */
 public class PopupMenuButtonWithDefault extends PopupMenuButtonW {
 
-	private ImageOrText defaultIcon;
+	private final ImageOrText defaultIcon;
 
 	/**
 	 * @param app

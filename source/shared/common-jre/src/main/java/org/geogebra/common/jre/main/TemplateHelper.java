@@ -26,7 +26,7 @@ import org.geogebra.common.main.App;
 
 public class TemplateHelper {
 	private final Kernel kernel;
-	private App app;
+	private final App app;
 
 	/**
 	 * @param app target app

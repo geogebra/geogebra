@@ -17,7 +17,7 @@
 package org.geogebra.desktop.util;
 
 public class ImageResourceDImpl implements ImageResourceD {
-	private String fn;
+	private final String fn;
 
 	/**
 	 * @param fn

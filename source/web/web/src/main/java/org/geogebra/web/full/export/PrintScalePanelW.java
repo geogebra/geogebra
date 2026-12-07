@@ -36,13 +36,13 @@ import org.gwtproject.user.client.ui.TextBox;
  */
 public final class PrintScalePanelW extends FlowPanel {
 
-	private TextBox tfScale1;
-	private TextBox tfScale2;
-	private TextBox tfScaleFixed;
-	private EuclidianView ev;
-	private ComponentDropDown exportModeDropDown;
-	private FlowPanel cmModePanel;
-	private FlowPanel fixedSizeModePanel;
+	private final TextBox tfScale1;
+	private final TextBox tfScale2;
+	private final TextBox tfScaleFixed;
+	private final EuclidianView ev;
+	private final ComponentDropDown exportModeDropDown;
+	private final FlowPanel cmModePanel;
+	private final FlowPanel fixedSizeModePanel;
 
 	/** for each field remember if update handller is running */
 	HashMap<TextBox, Boolean> handlers = new HashMap<>();

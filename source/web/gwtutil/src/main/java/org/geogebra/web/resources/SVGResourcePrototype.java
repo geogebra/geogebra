@@ -37,8 +37,8 @@ public class SVGResourcePrototype implements SVGResource {
 	private static final DOMParser parser = new DOMParser();
 	private static final XMLSerializer serializer = new XMLSerializer();
 
-	private String svg;
-	private String name;
+	private final String svg;
+	private final String name;
 
 	/**
 	 * Creates a new SVG Resource.

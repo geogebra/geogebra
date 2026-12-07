@@ -43,10 +43,10 @@ import org.geogebra.desktop.main.AppD;
  */
 public class CASDropTargetListener implements DropTargetListener {
 
-	private CASTableD table;
-	private AppD app;
-	private Kernel kernel;
-	private CASView view;
+	private final CASTableD table;
+	private final AppD app;
+	private final Kernel kernel;
+	private final CASView view;
 	private DropTarget dropTarget;
 
 	/**

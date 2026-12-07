@@ -36,7 +36,7 @@ public class DrawingEmulator {
 
 	private static final String FILE_NAME = "coords.json";
 
-	private MouseTouchGestureControllerW mouseTouchGestureController;
+	private final MouseTouchGestureControllerW mouseTouchGestureController;
 	private List<Coordinate> coordinates;
 	private int sleepIntervalSum;
 

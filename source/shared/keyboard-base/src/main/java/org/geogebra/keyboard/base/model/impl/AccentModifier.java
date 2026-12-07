@@ -32,7 +32,7 @@ public class AccentModifier implements KeyModifier {
 
 	private int currentAccent = 0;
 
-	private Accents accents = new Accents();
+	private final Accents accents = new Accents();
 
 	/**
 	 * @param accent

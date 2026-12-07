@@ -21,7 +21,7 @@ import org.geogebra.editor.share.input.KeyboardInputAdapter;
 
 public class PlainStringInput extends StringInput {
 
-	private String input;
+	private final String input;
 
 	/**
 	 * @param keyboard

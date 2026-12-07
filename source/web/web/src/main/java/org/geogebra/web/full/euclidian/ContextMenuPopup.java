@@ -34,7 +34,7 @@ public final class ContextMenuPopup extends StandardButton
 		implements CloseHandler<GPopupPanel>, RequiresResize {
 
 	private final AppW app;
-	private GPopupMenuW popup;
+	private final GPopupMenuW popup;
 
 	/**
 	 * @param app - application

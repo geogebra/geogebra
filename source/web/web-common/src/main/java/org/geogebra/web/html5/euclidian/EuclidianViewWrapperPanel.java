@@ -28,9 +28,9 @@ import org.gwtproject.user.client.ui.Panel;
  */
 public class EuclidianViewWrapperPanel extends AbsolutePanel implements EuclidianPanelWAbstract {
 	/** canvas */
-	private Canvas canvas;
+	private final Canvas canvas;
 
-	private EuclidianView ev;
+	private final EuclidianView ev;
 
 	/**
 	 * @param ev

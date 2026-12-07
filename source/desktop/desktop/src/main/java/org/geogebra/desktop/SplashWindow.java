@@ -75,7 +75,7 @@ public class SplashWindow extends Window {
 	 */
 	private static final long serialVersionUID = 1L;
 
-	private Image splashImage;
+	private final Image splashImage;
 
 	/**
 	 * This attribute indicates whether the method paint(Graphics) has been

@@ -24,7 +24,7 @@ import org.geogebra.keyboard.base.model.Row;
 
 public class KeyboardModelImpl implements KeyboardModel {
 
-	private List<Row> rows = new ArrayList<>();
+	private final List<Row> rows = new ArrayList<>();
 
 	/**
 	 * @return new row

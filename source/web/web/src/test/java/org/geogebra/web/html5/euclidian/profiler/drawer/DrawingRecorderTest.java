@@ -24,7 +24,7 @@ import org.junit.Test;
 
 public class DrawingRecorderTest {
 
-	private DrawingRecorder drawingRecorder = new DrawingRecorder();
+	private final DrawingRecorder drawingRecorder = new DrawingRecorder();
 
 	/** Clean up after. */
 	@After

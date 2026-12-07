@@ -26,7 +26,7 @@ import org.geogebra.editor.share.tree.FunctionNode;
 
 public class SyntaxController implements MathFieldInternalListener {
 
-	private SyntaxHintImpl hint = new SyntaxHintImpl();
+	private final SyntaxHintImpl hint = new SyntaxHintImpl();
 	private SyntaxTooltipUpdater updater;
 
 	/**

@@ -29,7 +29,7 @@ import org.geogebra.web.resources.SVGResource;
  * created and no special icons appear in stylebar (eg. delete mode)
  */
 public final class ToggleButtonWforEV extends ToggleButton {
-	private EuclidianStyleBarW stylebar;
+	private final EuclidianStyleBarW stylebar;
 
 	/**
 	 * @param img - image

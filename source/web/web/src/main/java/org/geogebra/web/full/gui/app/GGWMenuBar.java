@@ -29,7 +29,7 @@ import org.gwtproject.user.client.ui.FlowPanel;
  */
 public final class GGWMenuBar extends Composite {
 
-	private FlowPanel ggbmenubarwrapper;
+	private final FlowPanel ggbmenubarwrapper;
 	private MainMenu menubar;
 
 	/**

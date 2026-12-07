@@ -41,7 +41,7 @@ public class CommandLineArguments {
 	/**
 	 * Hash map to store the options.
 	 */
-	private HashMap<String, String> args;
+	private final HashMap<String, String> args;
 
 	private int noOfFiles = 0;
 	private int noOfTools;

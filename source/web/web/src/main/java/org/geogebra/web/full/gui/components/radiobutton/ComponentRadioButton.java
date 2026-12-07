@@ -28,10 +28,10 @@ import org.gwtproject.user.client.ui.SimplePanel;
 public final class ComponentRadioButton<T> extends FlowPanel implements SetLabels {
 	private boolean disabled = false;
 	private boolean selected;
-	private Label radioLabel;
-	private String ggbTransKey;
-	private T value;
-	private Localization loc;
+	private final Label radioLabel;
+	private final String ggbTransKey;
+	private final T value;
+	private final Localization loc;
 	private Runnable callback;
 
 	/**

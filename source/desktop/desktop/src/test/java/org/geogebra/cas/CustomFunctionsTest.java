@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test;
 
 class CustomFunctionsTest {
 
-	private AppDNoGui app = new AppDNoGui(new LocalizationCommon(3), false);
+	private final AppDNoGui app = new AppDNoGui(new LocalizationCommon(3), false);
 
 	@Test
 	void testCheckDerivative() throws Throwable {

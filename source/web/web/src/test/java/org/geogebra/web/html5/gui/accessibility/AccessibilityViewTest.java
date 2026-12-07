@@ -21,7 +21,6 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import java.util.ArrayList;
 import java.util.Locale;
 
 import org.geogebra.common.kernel.geos.GeoElement;
@@ -52,7 +51,6 @@ public class AccessibilityViewTest {
 	private AppW app;
 	private AccessibilityView aView;
 	private ArrayFlowPanel mockPanel;
-	private ArrayList<SliderW> sliders = new ArrayList<>();
 	private BaseWidgetFactory baseWidgetFactory;
 
 	@Before

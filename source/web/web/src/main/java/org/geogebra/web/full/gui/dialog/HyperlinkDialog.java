@@ -32,7 +32,7 @@ public final class HyperlinkDialog extends ComponentDialog {
 	private MediaInputPanel textInputPanel;
 	private MediaInputPanel linkInputPanel;
 
-	private HasTextFormat formatter;
+	private final HasTextFormat formatter;
 
 	/**
 	 * Dialog for inserting hyperlink into an inline text

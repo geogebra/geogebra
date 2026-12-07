@@ -28,10 +28,10 @@ import org.gwtproject.timer.client.Timer;
  */
 class Drawer extends Timer {
 
-	private MouseTouchGestureControllerW mouseTouchGestureController;
-	private Coordinate coordinate;
+	private final MouseTouchGestureControllerW mouseTouchGestureController;
+	private final Coordinate coordinate;
 	private PointerEvent pointerEvent;
-	private FpsProfiler fpsProfiler;
+	private final FpsProfiler fpsProfiler;
 	private boolean shouldStartTouch;
 
 	Drawer(MouseTouchGestureControllerW mouseTouchGestureController, Coordinate coordinate) {

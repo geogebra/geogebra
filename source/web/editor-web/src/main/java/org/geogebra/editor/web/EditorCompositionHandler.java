@@ -37,7 +37,7 @@ import jsinterop.base.JsPropertyMap;
 final class EditorCompositionHandler
 		implements CompositionHandler, CompositionEndHandler, KeyDownHandler, KeyUpHandler {
 
-	private MathFieldW editor;
+	private final MathFieldW editor;
 	private boolean insertOnEnd = false;
 
 	boolean backspace = false;

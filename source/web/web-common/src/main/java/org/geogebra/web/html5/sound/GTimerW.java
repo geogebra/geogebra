@@ -24,7 +24,7 @@ import org.gwtproject.timer.client.Timer;
  * Timer for Web
  */
 public class GTimerW implements GTimer {
-	private Timer timer;
+	private final Timer timer;
 	private int delay;
 
 	/**

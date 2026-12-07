@@ -27,8 +27,8 @@ public class ButtonRepeater extends Timer {
 	private static final int START_ACTION_DELAY = 600;
 	private static final int REPEAT_ACTION_DELAY = 80;
 
-	private TabbedKeyboard keyboard;
-	private Action action;
+	private final TabbedKeyboard keyboard;
+	private final Action action;
 	private boolean firstRun;
 
 	/**

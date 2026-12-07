@@ -31,7 +31,7 @@ import org.geogebra.common.util.MatchedString;
 public class AutocompleteProviderClassic {
 	protected final AutocompleteProvider provider;
 	private List<MatchedString> completions;
-	private App app;
+	private final App app;
 
 	/**
 	 * @param app

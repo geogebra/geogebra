@@ -21,7 +21,7 @@ import org.geogebra.common.awt.GAlphaComposite;
 public class GAlphaCompositeW implements GAlphaComposite {
 
 	public static final GAlphaCompositeW SRC = new GAlphaCompositeW(1.0);
-	private double alpha;
+	private final double alpha;
 
 	public GAlphaCompositeW(double alpha) {
 		this.alpha = alpha;

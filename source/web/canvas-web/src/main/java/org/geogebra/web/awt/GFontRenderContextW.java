@@ -25,7 +25,7 @@ import elemental2.dom.TextMetrics;
  */
 public class GFontRenderContextW implements GFontRenderContext {
 
-	private JLMContext2D context;
+	private final JLMContext2D context;
 
 	/**
 	 * @param ctx

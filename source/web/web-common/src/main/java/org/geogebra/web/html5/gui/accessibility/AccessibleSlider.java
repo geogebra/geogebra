@@ -29,9 +29,9 @@ import org.geogebra.web.html5.util.sliderPanel.SliderW;
  */
 public class AccessibleSlider implements AccessibleWidget, HasSliders {
 
-	private SliderW slider;
-	private AccessibilityView view;
-	private GeoNumeric numeric;
+	private final SliderW slider;
+	private final AccessibilityView view;
+	private final GeoNumeric numeric;
 
 	/**
 	 * @param geo

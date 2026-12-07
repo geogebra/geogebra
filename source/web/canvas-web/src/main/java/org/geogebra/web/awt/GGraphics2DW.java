@@ -64,7 +64,7 @@ public class GGraphics2DW implements GGraphics2DWI {
 	 */
 	private double devicePixelRatio = 1;
 
-	private double[] coords = new double[6];
+	private final double[] coords = new double[6];
 	private boolean debug = DomGlobal.location.search.contains("GeoGebraDebug=graphics");
 	private boolean setFontFailed = false;
 

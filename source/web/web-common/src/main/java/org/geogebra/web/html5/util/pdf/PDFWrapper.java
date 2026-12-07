@@ -32,7 +32,7 @@ import jsinterop.base.JsPropertyMap;
  */
 public class PDFWrapper {
 
-	private PDFListener listener;
+	private final PDFListener listener;
 	private int pageNumber = 1;
 	private PDFDocumentProxy document;
 

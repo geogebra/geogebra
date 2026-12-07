@@ -31,11 +31,11 @@ import org.geogebra.web.html5.util.sliderPanel.SliderW;
  */
 public class AccessibleGraphicsView implements AccessibleWidget, HasSliders {
 
-	private AccessibilityView view;
-	private AppW app;
-	private List<SliderInput> sliderTypes =
+	private final AccessibilityView view;
+	private final AppW app;
+	private final List<SliderInput> sliderTypes =
 			new ArrayList<>(Arrays.asList(SliderInput.ROTATE_Z, SliderInput.TILT));
-	private List<SliderW> sliders = new ArrayList<>();
+	private final List<SliderW> sliders = new ArrayList<>();
 	// TODO add toggle button for animation, fullscreen button
 
 	/**

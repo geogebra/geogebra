@@ -42,10 +42,10 @@ public class AlgoTaylorSeries extends AlgoElement {
 	// sin(cos(x)) very slow for n=10 and above
 	private static final int MAX_ORDER = 80;
 
-	private GeoFunctionable f; // input
-	private GeoNumberValue a; // series for f about the point x = a
-	private GeoNumberValue n; // order of series
-	private GeoFunction g; // output g = f'
+	private final GeoFunctionable f; // input
+	private final GeoNumberValue a; // series for f about the point x = a
+	private final GeoNumberValue n; // order of series
+	private final GeoFunction g; // output g = f'
 
 	/**
 	 * Creates new Taylor series for function f about the point x=a of order n.

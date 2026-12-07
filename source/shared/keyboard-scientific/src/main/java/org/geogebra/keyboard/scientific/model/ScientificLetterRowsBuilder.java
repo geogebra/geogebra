@@ -24,7 +24,7 @@ import org.geogebra.keyboard.base.Accents;
 
 class ScientificLetterRowsBuilder {
 
-	private StringBuilder builder = new StringBuilder();
+	private final StringBuilder builder = new StringBuilder();
 	private Map<String, String> upperKeys;
 
 	String[] rowsFrom(String topRow, String middleRow, String bottomRow) {

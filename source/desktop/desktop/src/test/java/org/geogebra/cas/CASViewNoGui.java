@@ -22,8 +22,8 @@ import org.geogebra.desktop.headless.AppDNoGui;
 
 public class CASViewNoGui extends CASView {
 
-	private AppDNoGui app;
-	private CASTableNoGui casTable;
+	private final AppDNoGui app;
+	private final CASTableNoGui casTable;
 
 	/**
 	 * @param app application

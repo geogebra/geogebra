@@ -37,13 +37,14 @@ import org.gwtproject.user.client.ui.Widget;
  *
  */
 public class AppWsimple extends AppW {
-	private GeoGebraFrameSimple frame;
+	private final GeoGebraFrameSimple frame;
 
-	/******************************************************
+	/**
 	 * Constructs AppW for applets
 	 *
-	 * @param ae
-	 *            article element
+	 * @param element
+	 *            frame's parent element
+	 * @param parameters applet parameters
 	 * @param gf
 	 *            frame
 	 *
@@ -51,11 +52,11 @@ public class AppWsimple extends AppW {
 	 *            if true you can undo by CTRL+Z and redo by CTRL+Y
 	 */
 	public AppWsimple(
-			GeoGebraElement ae,
+			GeoGebraElement element,
 			AppletParameters parameters,
 			GeoGebraFrameSimple gf,
 			final boolean undoActive) {
-		super(ae, parameters, 2, null);
+		super(element, parameters, 2, null);
 		this.frame = gf;
 		setAppletHeight(frame.getComputedHeight());
 		setAppletWidth(frame.getComputedWidth());

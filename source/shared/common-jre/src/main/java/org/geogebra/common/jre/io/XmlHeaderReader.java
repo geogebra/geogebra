@@ -31,7 +31,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class XmlHeaderReader {
 
-	private InputStreamTransformer transformer;
+	private final InputStreamTransformer transformer;
 	private final HeaderAttributes defaultHeaderAttributes;
 
 	/**

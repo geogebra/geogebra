@@ -43,10 +43,9 @@ import org.geogebra.desktop.main.ScaledIcon;
 
 public class CASDragGestureListener implements DragGestureListener, DragSourceListener {
 
-	private Kernel kernel;
-	private App app;
-	private CASTableD table;
-	private DragSource ds;
+	private final App app;
+	private final CASTableD table;
+	private final DragSource ds;
 
 	private ArrayList<String> geoLabelList;
 	private DragGestureRecognizer dgr;
@@ -57,8 +56,7 @@ public class CASDragGestureListener implements DragGestureListener, DragSourceLi
 	 */
 	public CASDragGestureListener(Kernel kern, CASTableD table) {
 		super();
-		kernel = kern;
-		app = kernel.getApplication();
+		app = kern.getApplication();
 		this.table = table;
 		ds = new DragSource();
 	}
@@ -120,8 +118,8 @@ public class CASDragGestureListener implements DragGestureListener, DragSourceLi
 			AlgebraViewTransferHandler.algebraViewFlavor, CASTransferHandler.casTableFlavor,
 		};
 
-		private ArrayList<String> geoLabels;
-		private int tableRef;
+		private final ArrayList<String> geoLabels;
+		private final int tableRef;
 		private boolean isAssignment;
 
 		/**

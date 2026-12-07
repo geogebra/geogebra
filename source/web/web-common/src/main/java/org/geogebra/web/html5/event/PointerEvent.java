@@ -46,7 +46,7 @@ public class PointerEvent extends AbstractEvent {
 
 	private GPoint point;
 	private PointerEventType type;
-	private HasOffsets off;
+	private final HasOffsets off;
 	private boolean shift;
 	private boolean control;
 	private boolean alt;

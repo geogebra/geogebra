@@ -24,8 +24,8 @@ public class ZeroOffset implements HasOffsets {
 	/** singleton instance */
 	public static final ZeroOffset INSTANCE = new ZeroOffset();
 
-	private LinkedList<PointerEvent> mousePool = new LinkedList<>();
-	private LinkedList<PointerEvent> touchPool = new LinkedList<>();
+	private final LinkedList<PointerEvent> mousePool = new LinkedList<>();
+	private final LinkedList<PointerEvent> touchPool = new LinkedList<>();
 
 	@Override
 	public LinkedList<PointerEvent> getMouseEventPool() {

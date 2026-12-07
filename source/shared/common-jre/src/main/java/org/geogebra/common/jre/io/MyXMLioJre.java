@@ -728,7 +728,7 @@ public abstract class MyXMLioJre extends MyXMLio {
 	 */
 	public static class XMLStreamInputStream implements XMLStreamJre {
 
-		private InputStream is;
+		private final InputStream is;
 		private InputStreamReader reader;
 
 		/**

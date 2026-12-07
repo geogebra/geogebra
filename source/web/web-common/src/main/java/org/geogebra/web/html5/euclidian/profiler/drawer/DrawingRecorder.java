@@ -21,7 +21,7 @@ package org.geogebra.web.html5.euclidian.profiler.drawer;
  */
 public class DrawingRecorder {
 
-	private StringBuilder events;
+	private final StringBuilder events;
 
 	/**
 	 * Constructor

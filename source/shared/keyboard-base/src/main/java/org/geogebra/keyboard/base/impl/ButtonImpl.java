@@ -27,15 +27,15 @@ import org.geogebra.keyboard.base.model.KeyModifier;
 
 public class ButtonImpl implements Button {
 
-	private String resourceName;
-	private ResourceType resourceType;
+	private final String resourceName;
+	private final ResourceType resourceType;
 
-	private List<String> actionName;
-	private List<ActionType> actionType;
+	private final List<String> actionName;
+	private final List<ActionType> actionType;
 
-	private Background background;
+	private final Background background;
 
-	private KeyModifier[] modifiers;
+	private final KeyModifier[] modifiers;
 	private final String altText;
 
 	/**

@@ -45,9 +45,9 @@ import com.himamis.retex.renderer.share.platform.graphics.stubs.GraphicsStub;
 public class MathFieldController {
 
 	@Weak
-	private MathField mathField;
+	private final MathField mathField;
 
-	private TeXSerializer texSerializer;
+	private final TeXSerializer texSerializer;
 
 	private double size = 16;
 	private int type = TeXFont.SERIF;

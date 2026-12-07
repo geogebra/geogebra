@@ -24,7 +24,7 @@ import org.geogebra.keyboard.base.model.WeightedButton;
 
 public class RowImpl implements Row {
 
-	private List<WeightedButton> buttons = new ArrayList<>();
+	private final List<WeightedButton> buttons = new ArrayList<>();
 
 	/**
 	 * Add a button to the row.

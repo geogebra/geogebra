@@ -25,12 +25,12 @@ import elemental2.dom.CanvasGradient;
  * Gradient paint for canvas.
  */
 public class GGradientPaintW implements GGradientPaint {
-	private GColor color1;
-	private GColor color2;
-	private double x1;
-	private double x2;
-	private double y1;
-	private double y2;
+	private final GColor color1;
+	private final GColor color2;
+	private final double x1;
+	private final double x2;
+	private final double y1;
+	private final double y2;
 
 	/**
 	 * Use the gradient in a context.

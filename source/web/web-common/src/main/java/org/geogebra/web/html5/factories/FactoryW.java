@@ -21,7 +21,7 @@ import org.geogebra.common.javax.swing.RelationPane;
 import org.geogebra.web.html5.main.AppW;
 
 public class FactoryW extends Factory {
-	private AppW app;
+	private final AppW app;
 
 	public FactoryW(AppW appW) {
 		this.app = appW;

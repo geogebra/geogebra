@@ -23,7 +23,7 @@ import elemental2.core.JsArray;
 
 public class NativeMatchResult implements MatchResult {
 
-	private JsArray<String> array;
+	private final JsArray<String> array;
 
 	NativeMatchResult(JsArray<String> results) {
 		array = results;

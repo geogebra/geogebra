@@ -25,7 +25,7 @@ import org.geogebra.web.html5.gui.GPopupPanel;
  * List of popups
  */
 public class PopupRegistry {
-	private List<GPopupPanel> popups = new ArrayList<>();
+	private final List<GPopupPanel> popups = new ArrayList<>();
 
 	/**
 	 * @param popup

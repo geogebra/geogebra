@@ -43,12 +43,12 @@ import elemental2.dom.Event;
  */
 public class ZoomController {
 
-	private AppW app;
+	private final AppW app;
 
 	/** after we leave fullscreen, we must reset container position */
 	private boolean homeShown;
 
-	private EuclidianView view;
+	private final EuclidianView view;
 
 	private final FullScreenState state;
 

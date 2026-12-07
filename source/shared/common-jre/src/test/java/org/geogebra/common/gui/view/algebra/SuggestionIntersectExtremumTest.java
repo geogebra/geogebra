@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 
 class SuggestionIntersectExtremumTest {
 
-	private AppCommon app = AppCommonFactory.create3D();
+	private final AppCommon app = AppCommonFactory.create3D();
 
 	@Test
 	void intersectRangeRational() {

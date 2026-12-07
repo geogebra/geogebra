@@ -21,7 +21,7 @@ import org.gwtproject.event.dom.client.KeyPressEvent;
 import org.gwtproject.event.dom.client.KeyPressHandler;
 
 public class KeyListenerW implements KeyPressHandler {
-	private KeyHandler handler;
+	private final KeyHandler handler;
 
 	public KeyListenerW(KeyHandler handler) {
 		this.handler = handler;

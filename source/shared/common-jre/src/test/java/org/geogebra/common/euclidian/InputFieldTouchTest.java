@@ -31,7 +31,7 @@ class InputFieldTouchTest extends BaseUnitTest {
 
 	private GeoInputBox input1;
 	private GeoInputBox input2;
-	private ViewTextField viewTextField = new TextFieldCommonJre();
+	private final ViewTextField viewTextField = new TextFieldCommonJre();
 	private AutoCompleteTextFieldC textField;
 
 	@BeforeEach

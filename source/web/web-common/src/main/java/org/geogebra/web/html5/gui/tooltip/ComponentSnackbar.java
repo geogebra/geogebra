@@ -39,14 +39,14 @@ public class ComponentSnackbar extends FlowPanel {
 			fadeOut.schedule(showDuration);
 		}
 	};
-	private Timer fadeOut = new Timer() {
+	private final Timer fadeOut = new Timer() {
 		@Override
 		public void run() {
 			removeStyleName("fadeIn");
 			remove.schedule(2000);
 		}
 	};
-	private Timer remove = new Timer() {
+	private final Timer remove = new Timer() {
 		@Override
 		public void run() {
 			removeFromParent();

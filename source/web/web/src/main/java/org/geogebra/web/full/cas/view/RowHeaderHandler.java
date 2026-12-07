@@ -27,9 +27,9 @@ import org.gwtproject.event.dom.client.MouseUpHandler;
  */
 public final class RowHeaderHandler implements MouseUpHandler {
 
-	private AppW app;
-	private RowHeaderWidget rowHeader;
-	private CASTableW table;
+	private final AppW app;
+	private final RowHeaderWidget rowHeader;
+	private final CASTableW table;
 
 	/**
 	 * @param appl

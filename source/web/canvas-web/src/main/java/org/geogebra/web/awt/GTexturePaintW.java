@@ -22,8 +22,7 @@ import org.geogebra.common.awt.GRectangle;
 public class GTexturePaintW implements GPaint {
 
 	private final GRectangle anchor;
-	// GRectangleW anchor = null;
-	private GBufferedImageW bi;
+	private final GBufferedImageW bi;
 
 	/**
 	 * @param image

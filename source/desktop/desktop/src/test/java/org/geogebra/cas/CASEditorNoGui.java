@@ -20,7 +20,7 @@ import org.geogebra.common.cas.view.CASTableCellEditor;
 
 public class CASEditorNoGui implements CASTableCellEditor {
 
-	private String content;
+	private final String content;
 
 	public CASEditorNoGui(String string) {
 		this.content = string;

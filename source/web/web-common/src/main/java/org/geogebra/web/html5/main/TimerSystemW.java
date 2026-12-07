@@ -49,7 +49,7 @@ public class TimerSystemW {
 
 	private final AppW app;
 
-	private Timer repaintTimer;
+	private final Timer repaintTimer;
 
 	private int idle;
 	private long browserSkipped = 0;

@@ -63,11 +63,11 @@ public final class CASTableControllerW extends CASTableCellController
 				TouchMoveHandler,
 				LongTouchHandler {
 
-	private CASViewW view;
-	private AppW app;
+	private final CASViewW view;
+	private final AppW app;
 	private int startSelectRow;
 
-	private LongTouchManager longTouchManager;
+	private final LongTouchManager longTouchManager;
 	private boolean mouseDown;
 	private boolean touchDown;
 

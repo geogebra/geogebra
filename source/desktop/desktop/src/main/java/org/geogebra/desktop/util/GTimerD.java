@@ -28,8 +28,8 @@ import org.geogebra.common.util.GTimerListener;
  * Desktop timer
  */
 public class GTimerD implements GTimer, ActionListener {
-	private Timer timer;
-	private GTimerListener listener;
+	private final Timer timer;
+	private final GTimerListener listener;
 
 	/**
 	 * @param listener

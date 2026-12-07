@@ -25,7 +25,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class DefaultKeyboardFactoryTests {
-	private double precision = 1.0E-6;
+	private static final double PRECISION = 1.0E-6;
 
 	private KeyboardFactory keyboardFactory;
 
@@ -39,7 +39,7 @@ class DefaultKeyboardFactoryTests {
 		Keyboard mathKeyboard = keyboardFactory.createMathKeyboard();
 
 		for (Row row : mathKeyboard.getModel().getRows()) {
-			assertEquals(9.2, row.getRowWeightSum(), precision);
+			assertEquals(9.2, row.getRowWeightSum(), PRECISION);
 		}
 	}
 
@@ -48,7 +48,7 @@ class DefaultKeyboardFactoryTests {
 		Keyboard functionsKeyboard = keyboardFactory.createFunctionsKeyboard();
 
 		for (Row row : functionsKeyboard.getModel().getRows()) {
-			assertEquals(9.2, row.getRowWeightSum(), precision);
+			assertEquals(9.2, row.getRowWeightSum(), PRECISION);
 		}
 	}
 
@@ -58,7 +58,7 @@ class DefaultKeyboardFactoryTests {
 				keyboardFactory.createLettersKeyboard("qwertyuiop", "asdfghjkl", "zxcvbnm");
 
 		for (Row row : lettersKeyboard.getModel().getRows()) {
-			assertEquals(10.0, row.getRowWeightSum(), precision);
+			assertEquals(10.0, row.getRowWeightSum(), PRECISION);
 		}
 	}
 
@@ -67,7 +67,7 @@ class DefaultKeyboardFactoryTests {
 		Keyboard specialSymbolsKeyboard = keyboardFactory.createSpecialSymbolsKeyboard();
 
 		for (Row row : specialSymbolsKeyboard.getModel().getRows()) {
-			assertEquals(8.0, row.getRowWeightSum(), precision);
+			assertEquals(8.0, row.getRowWeightSum(), PRECISION);
 		}
 	}
 }

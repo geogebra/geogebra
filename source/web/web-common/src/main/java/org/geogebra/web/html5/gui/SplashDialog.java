@@ -37,17 +37,7 @@ public class SplashDialog extends SimplePanel {
 	boolean appLoaded = false;
 	boolean timerElapsed = false;
 	boolean previewExists = false;
-	private GeoGebraElement geoGebraElement;
-
-	private Timer t = new Timer() {
-		@Override
-		public void run() {
-			if (appLoaded) {
-				hide();
-			}
-			timerElapsed = true;
-		}
-	};
+	private final GeoGebraElement geoGebraElement;
 
 	private final GeoGebraFrameW geogebraFrame;
 
@@ -93,6 +83,15 @@ public class SplashDialog extends SimplePanel {
 		};
 		afterConstructor.schedule(0);
 
+		Timer t = new Timer() {
+			@Override
+			public void run() {
+				if (appLoaded) {
+					hide();
+				}
+				timerElapsed = true;
+			}
+		};
 		t.schedule(SPLASH_DIALOG_DELAY);
 	}
 
