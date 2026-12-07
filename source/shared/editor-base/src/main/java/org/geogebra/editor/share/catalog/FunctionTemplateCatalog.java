@@ -70,6 +70,9 @@ class FunctionTemplateCatalog {
 						Parameter.BASIC,
 						Parameter.BASIC,
 						Parameter.BASIC),
+				new FunctionTemplate(Tag.SUM, "\\sum", Parameter.BASIC, Parameter.BASIC, Parameter.BASIC),
+				new FunctionTemplate(
+						Tag.PRODUCT, "\\prod", Parameter.BASIC, Parameter.BASIC, Parameter.BASIC),
 				new FunctionTemplate(Tag.PIECEWISE, "", Parameter.BASIC, Parameter.BASIC),
 				new FunctionTemplate(Tag.LIM_EQ, "\\lim", new Parameter[] {Parameter.BASIC}, 1),
 				new FunctionTemplate(

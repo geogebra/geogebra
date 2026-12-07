@@ -43,6 +43,8 @@ import org.geogebra.editor.share.util.IntegralHelper;
 import org.geogebra.editor.share.util.IntegralHelper.IntegralForm;
 import org.geogebra.editor.share.util.JavaKeyCodes;
 import org.geogebra.editor.share.util.PiecewiseHelper;
+import org.geogebra.editor.share.util.SumProductHelper;
+import org.geogebra.editor.share.util.TemplateCommands;
 import org.geogebra.editor.share.util.Unicode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -275,7 +277,7 @@ public class InputController {
 			return;
 		}
 
-		Tag integralTag = getIntegralTag(name);
+		Tag integralTag = Tag.lookup(getTemplateCommand(name));
 		if (ch == FUNCTION_OPEN_KEY && integralTag != null) {
 			removeFunctionsScripts(power, editorState);
 			delCharacters(editorState, name.length());
@@ -344,7 +346,16 @@ public class InputController {
 		List<String> splitCommand = CommandParser.parseCommand(commandString);
 		String commandName = splitCommand.get(0);
 		List<String> commandArguments = splitCommand.subList(1, splitCommand.size());
-		Tag integralTag = getIntegralTag(commandName);
+		Tag sumOrProductTag = SumProductHelper.getTag(getTemplateCommand(commandName));
+		if (sumOrProductTag != null && (commandArguments.isEmpty() || commandArguments.size() == 4)) {
+			removeSyntaxPlaceholderAtCursor(editorState);
+			int targetIndex = editorState.getSelectionEnd() != null
+					? SumProductHelper.EXPRESSION
+					: SumProductHelper.START_VALUE;
+			insertFunction(editorState, SumProductHelper.create(catalog, sumOrProductTag), targetIndex);
+			return true;
+		}
+		Tag integralTag = Tag.lookup(getTemplateCommand(commandName));
 		IntegralForm integralForm =
 				getInlineIntegralForm(integralTag, commandArguments.size(), commandString);
 		if (integralForm != null) {
@@ -382,10 +393,7 @@ public class InputController {
 		}
 
 		IntegralForm integralForm = commandSyntaxLookup.getIntegralForm(integralTag, commandString);
-		return integralForm == IntegralForm.INTEGRAND_LIMITS_EVALUATE
-						|| integralForm == IntegralForm.INTEGRAND_LIMITS_CURVE
-				? null
-				: integralForm;
+		return IntegralHelper.isInline(integralForm) ? integralForm : null;
 	}
 
 	/**
@@ -797,8 +805,9 @@ public class InputController {
 		} else if (currentField.getParent() != null) {
 			InternalNode parent = currentField.getParent();
 
-			// a piecewise function has no closing bracket that typing one could move across
-			boolean hasClosingBracket = !PiecewiseHelper.isPiecewise(parent);
+			// typing a closing bracket can't move across piecewise functions, sums and products
+			boolean hasClosingBracket =
+					!PiecewiseHelper.isPiecewise(parent) && !SumProductHelper.isSumOrProduct(parent);
 
 			if (currentOffset == currentField.size()
 					&& hasClosingBracket
@@ -962,7 +971,9 @@ public class InputController {
 	 * @param editorState current state
 	 */
 	public void bkspCharacter(EditorState editorState) {
-		if (handleIntegralRemove(editorState, true) || handlePiecewiseRemove(editorState, true)) {
+		if (handleIntegralRemove(editorState, true)
+				|| handleSumOrProductRemove(editorState, true)
+				|| handlePiecewiseRemove(editorState, true)) {
 			return;
 		}
 		int currentOffset = editorState.getCurrentOffsetOrSelection();
@@ -978,11 +989,16 @@ public class InputController {
 					removeOrEnterPiecewise(editorState, node, true);
 					return;
 				}
-				if (IntegralHelper.isIntegral(node) && deleteIntegralIfEmpty(editorState, node)) {
+				if ((IntegralHelper.isIntegral(node) || SumProductHelper.isSumOrProduct(node))
+						&& deleteIfAllFieldsEmpty(editorState, node)) {
 					return;
 				}
 				if (IntegralHelper.isIntegral(node)) {
 					moveToIntegralZone(editorState, node, IntegralHelper.VARIABLE, true);
+					return;
+				}
+				if (SumProductHelper.isSumOrProduct(node)) {
+					CursorController.moveToField(editorState, node, SumProductHelper.EXPRESSION, true);
 					return;
 				}
 				bkspLastFunctionArg(node, editorState);
@@ -1162,7 +1178,9 @@ public class InputController {
 	 * @param editorState current state
 	 */
 	public void delCharacter(EditorState editorState) {
-		if (handleIntegralRemove(editorState, false) || handlePiecewiseRemove(editorState, false)) {
+		if (handleIntegralRemove(editorState, false)
+				|| handleSumOrProductRemove(editorState, false)
+				|| handlePiecewiseRemove(editorState, false)) {
 			return;
 		}
 		int currentOffset = editorState.getCurrentOffset();
@@ -1183,6 +1201,10 @@ public class InputController {
 				}
 				return;
 			}
+			if ((IntegralHelper.isIntegral(next) || SumProductHelper.isSumOrProduct(next))
+					&& deleteIfAllFieldsEmpty(editorState, (FunctionNode) next)) {
+				return;
+			}
 			if (IntegralHelper.isIntegral(next)) {
 				FunctionNode integral = (FunctionNode) next;
 				moveToIntegralZone(
@@ -1192,6 +1214,11 @@ public class InputController {
 								? IntegralHelper.UPPER_LIMIT
 								: IntegralHelper.INTEGRAND,
 						false);
+				return;
+			}
+			if (SumProductHelper.isSumOrProduct(next)) {
+				CursorController.moveToField(
+						editorState, (FunctionNode) next, SumProductHelper.END_VALUE, false);
 				return;
 			}
 			CursorController.nextCharacter(editorState);
@@ -1218,15 +1245,11 @@ public class InputController {
 				|| !IntegralHelper.isIntegral(integral)) {
 			return false;
 		}
-		if (deleteIntegralIfEmpty(editorState, integral)) {
+		if (deleteIfAllFieldsEmpty(editorState, integral)) {
 			return true;
 		}
 		SequenceNode currentField = editorState.getCurrentNode();
-		int currentOffset =
-				backspace ? editorState.getCurrentOffsetOrSelection() : editorState.getCurrentOffset();
-		boolean hasCharacterToDelete =
-				backspace ? currentOffset > 0 : currentOffset < currentField.size();
-		if (hasCharacterToDelete) {
+		if (hasCharacterToDelete(editorState, backspace)) {
 			if (currentField.getParentIndex() == IntegralHelper.VARIABLE) {
 				integral.setIntegralAutoDefaultVariable(false);
 			}
@@ -1240,17 +1263,22 @@ public class InputController {
 		return true;
 	}
 
-	private boolean deleteIntegralIfEmpty(EditorState editorState, FunctionNode integral) {
-		if (integral.getChild(IntegralHelper.LOWER_LIMIT).size() != 0
-				|| integral.getChild(IntegralHelper.UPPER_LIMIT).size() != 0
-				|| integral.getChild(IntegralHelper.INTEGRAND).size() != 0
-				|| integral.getChild(IntegralHelper.VARIABLE).size() != 0) {
+	private static boolean hasCharacterToDelete(EditorState editorState, boolean backspace) {
+		return backspace
+				? editorState.getCurrentOffsetOrSelection() > 0
+				: editorState.getCurrentOffset() < editorState.getCurrentNode().size();
+	}
+
+	private boolean deleteIfAllFieldsEmpty(EditorState editorState, FunctionNode function) {
+		for (int i = 0; i < function.size(); i++) {
+			if (function.getChild(i).size() != 0) {
+				return false;
+			}
+		}
+		if (!(function.getParent() instanceof SequenceNode parent)) {
 			return false;
 		}
-		if (!(integral.getParent() instanceof SequenceNode parent)) {
-			return false;
-		}
-		int offset = integral.getParentIndex();
+		int offset = function.getParentIndex();
 		parent.deleteChild(offset);
 		editorState.setCurrentNode(parent);
 		editorState.setCurrentOffset(offset);
@@ -1265,7 +1293,7 @@ public class InputController {
 				&& IntegralHelper.hasLimits(integral.getName())) {
 			moveToIntegralZone(editorState, integral, IntegralHelper.UPPER_LIMIT, true);
 		} else {
-			moveOutsideIntegral(editorState, integral, false);
+			moveOutside(editorState, integral, false);
 		}
 	}
 
@@ -1277,7 +1305,7 @@ public class InputController {
 		} else if (currentFieldIndex == IntegralHelper.INTEGRAND) {
 			moveToIntegralZone(editorState, integral, IntegralHelper.VARIABLE, false);
 		} else {
-			moveOutsideIntegral(editorState, integral, true);
+			moveOutside(editorState, integral, true);
 		}
 	}
 
@@ -1286,15 +1314,36 @@ public class InputController {
 		if (IntegralHelper.shouldRevealLimits(integral, fieldIndex)) {
 			IntegralHelper.revealLimits(integral);
 		}
-		SequenceNode field = integral.getChild(fieldIndex);
-		editorState.setCurrentNode(field);
-		editorState.setCurrentOffset(placeAtFieldEnd ? field.size() : 0);
+		CursorController.moveToField(editorState, integral, fieldIndex, placeAtFieldEnd);
 	}
 
-	private void moveOutsideIntegral(EditorState editorState, FunctionNode integral, boolean after) {
-		if (integral.getParent() instanceof SequenceNode parent) {
+	private boolean handleSumOrProductRemove(EditorState editorState, boolean backspace) {
+		SequenceNode currentField = editorState.getCurrentNode();
+		if (!(currentField.getParent() instanceof FunctionNode function)
+				|| !SumProductHelper.isSumOrProduct(function)) {
+			return false;
+		}
+		if (deleteIfAllFieldsEmpty(editorState, function)) {
+			return true;
+		}
+		if (hasCharacterToDelete(editorState, backspace)) {
+			return false;
+		}
+		boolean inExpression = currentField.getParentIndex() == SumProductHelper.EXPRESSION;
+		if (backspace && inExpression) {
+			CursorController.moveToField(editorState, function, SumProductHelper.END_VALUE, true);
+		} else if (!backspace && !inExpression) {
+			CursorController.moveToField(editorState, function, SumProductHelper.EXPRESSION, false);
+		} else {
+			moveOutside(editorState, function, !backspace);
+		}
+		return true;
+	}
+
+	private void moveOutside(EditorState editorState, FunctionNode function, boolean after) {
+		if (function.getParent() instanceof SequenceNode parent) {
 			editorState.setCurrentNode(parent);
-			editorState.setCurrentOffset(integral.getParentIndex() + (after ? 1 : 0));
+			editorState.setCurrentOffset(function.getParentIndex() + (after ? 1 : 0));
 		}
 	}
 
@@ -1857,29 +1906,25 @@ public class InputController {
 		return syntaxAdapter == null ? exp : syntaxAdapter.convert(exp);
 	}
 
-	private @Nullable Tag getIntegralTag(String commandName) {
-		Tag tag = Tag.lookup(commandName);
-		if (tag == null && commandSyntaxLookup != null) {
-			String internalCommand = commandSyntaxLookup.getInternalCommand(commandName);
-			tag = internalCommand == null ? null : Tag.lookup(internalCommand);
-		}
-		return tag != null && IntegralHelper.isIntegral(tag) ? tag : null;
+	private @Nullable String getTemplateCommand(String commandName) {
+		String internalName =
+				TemplateCommands.isTemplateCommand(commandName) || commandSyntaxLookup == null
+						? commandName
+						: commandSyntaxLookup.getInternalCommand(commandName);
+		return TemplateCommands.isTemplateCommand(internalName) ? internalName : null;
 	}
 
 	/**
 	 * @param text input text
-	 * @return input text with a localized integral command head replaced by the internal name
+	 * @return input text with the internal integral, sum or product command name
 	 */
-	public String normalizeIntegralCommand(String text) {
+	public String normalizeTemplateCommand(String text) {
 		int commandEnd = text.indexOf(FUNCTION_OPEN_KEY);
 		if (commandEnd < 1) {
 			return text;
 		}
-		String commandName = text.substring(0, commandEnd);
-		Tag tag = getIntegralTag(commandName);
-		return tag == null || commandName.equals(tag.getKey())
-				? text
-				: tag.getKey() + text.substring(commandEnd);
+		String internalName = getTemplateCommand(text.substring(0, commandEnd));
+		return internalName == null ? text : internalName + text.substring(commandEnd);
 	}
 
 	/**

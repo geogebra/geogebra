@@ -16,11 +16,14 @@
 
 package org.geogebra.common.kernel;
 
+import java.util.function.BiPredicate;
 import java.util.function.Function;
 
 import org.geogebra.common.cas.GeoGebraCAS;
 import org.geogebra.common.export.MathmlTemplate;
 import org.geogebra.common.factories.FormatFactory;
+import org.geogebra.common.kernel.algos.AlgoElement;
+import org.geogebra.common.kernel.arithmetic.Command;
 import org.geogebra.common.kernel.arithmetic.Equation;
 import org.geogebra.common.kernel.arithmetic.ExpressionNode;
 import org.geogebra.common.kernel.arithmetic.ExpressionNodeConstants;
@@ -1258,7 +1261,9 @@ public class StringTemplate implements ExpressionNodeConstants {
 					break;
 				}
 				int leftop = ExpressionNode.opID(left);
-				if (left instanceof Equation || (leftop >= 0 && leftop < Operation.PLUS.ordinal())) {
+				if (left instanceof Equation
+						|| (leftop >= 0 && leftop < Operation.PLUS.ordinal())
+						|| endsWithSumOrProduct(left, valueForm)) {
 					appendWithBrackets(sb, leftStr, loc);
 				} else {
 					sb.append(leftStr);
@@ -1624,7 +1629,7 @@ public class StringTemplate implements ExpressionNodeConstants {
 				if (handleZeroOperand(sb, leftStr, left, rightStr, right, false)) {
 					break;
 				}
-				if (left instanceof Equation) {
+				if (left instanceof Equation || endsWithSumOrProduct(left, valueForm)) {
 					appendWithBrackets(sb, leftStr, loc);
 				} else {
 					append(sb, leftStr, left, Operation.PLUS);
@@ -1765,7 +1770,7 @@ public class StringTemplate implements ExpressionNodeConstants {
 				}
 
 				// left wing
-				if (!requiresBrackets(left, valueForm)) { // not +, -
+				if (!requiresBrackets(left, valueForm) && !endsWithSumOrProduct(left, valueForm)) {
 					if (left instanceof MinusOne) { // unary minus
 						nounary = false;
 						sb.append('-');
@@ -3112,12 +3117,44 @@ public class StringTemplate implements ExpressionNodeConstants {
 		if (val instanceof MySpecialDouble) {
 			return !((MySpecialDouble) val).isScientificNotation();
 		}
+		if (isLatex() && printsAsCommand(val.unwrap(), valueForm, Command::needsBracketsForSuffix)) {
+			return false;
+		}
 		if (valueForm && val instanceof GeoNumeric) {
 			ExpressionNode definition = ((GeoNumeric) val).getDefinition();
 			return definition == null || !definition.isFraction();
 		} else {
 			return val.isLeaf();
 		}
+	}
+
+	private static boolean printsAsCommand(
+			ExpressionValue value, boolean valueForm, BiPredicate<String, Integer> condition) {
+		if (value instanceof Command command) {
+			return condition.test(command.getName(), command.getArgumentNumber());
+		}
+		if (valueForm || !(value instanceof GeoElement geo) || geo.isLabelSet()) {
+			return false;
+		}
+		AlgoElement algo = geo.getParentAlgorithm();
+		return algo != null
+				&& algo.usesLaTeXTemplate()
+				&& condition.test(algo.getClassName().getCommand(), algo.getInputLength());
+	}
+
+	private boolean endsWithSumOrProduct(ExpressionValue value, boolean valueForm) {
+		if (!isLatex()) {
+			return false;
+		}
+		ExpressionValue unwrapped = value.unwrap();
+		if (unwrapped instanceof ExpressionNode node) {
+			return switch (node.getOperation()) {
+				case PLUS, MINUS, MULTIPLY -> endsWithSumOrProduct(node.getRight(), valueForm);
+				case FUNCTION, FUNCTION_NVAR -> endsWithSumOrProduct(node.getLeft(), valueForm);
+				default -> false;
+			};
+		}
+		return printsAsCommand(unwrapped, valueForm, Command::isSumOrProductWithLimits);
 	}
 
 	private boolean isTrigFunction(ExpressionNode expr) {

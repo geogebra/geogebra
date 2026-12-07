@@ -20,6 +20,7 @@ import static org.geogebra.common.kernel.arithmetic.ExpressionNode.getLabelOrDef
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.geogebra.common.kernel.CommandLookupStrategy;
@@ -43,6 +44,7 @@ import org.geogebra.common.main.MyError;
 import org.geogebra.common.plugin.Operation;
 import org.geogebra.common.util.debug.Log;
 import org.geogebra.editor.share.input.Character;
+import org.geogebra.editor.share.util.TemplateCommands;
 import org.geogebra.editor.share.util.Unicode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -257,6 +259,32 @@ public class Command extends ValidExpression implements ReplaceChildrenByValues,
 		return toString(symbolic, true, tpl);
 	}
 
+	/**
+	 * @param commandName internal command name
+	 * @param argumentCount number of arguments
+	 * @return whether an exponent or factorial written after the command's LaTeX would look like
+	 * part of it (e.g. ∫ x² dx² instead of (∫ x² dx)²)
+	 */
+	public static boolean needsBracketsForSuffix(@NonNull String commandName, int argumentCount) {
+		return isIntegral(commandName) || isSumOrProductWithLimits(commandName, argumentCount);
+	}
+
+	private static boolean isIntegral(String commandName) {
+		return "Integral".equals(commandName)
+				|| "NIntegral".equals(commandName)
+				|| "IntegralSymbolic".equals(commandName);
+	}
+
+	/**
+	 * @param commandName internal command name
+	 * @param argumentCount number of arguments
+	 * @return whether the command's LaTeX is a sum or product symbol with limits, which has no
+	 * closing delimiter (e.g. ∑ n + 1 instead of (∑ n) + 1)
+	 */
+	public static boolean isSumOrProductWithLimits(@NonNull String commandName, int argumentCount) {
+		return ("Sum".equals(commandName) || "Product".equals(commandName)) && argumentCount == 4;
+	}
+
 	private String toString(boolean symbolic, boolean LaTeX, StringTemplate tpl) {
 		switch (tpl.getStringType()) {
 			case GIAC:
@@ -266,30 +294,17 @@ public class Command extends ValidExpression implements ReplaceChildrenByValues,
 					sbToString = new StringBuilder();
 				}
 				sbToString.setLength(0);
-				if ("Integral".equals(name)
-						|| "NIntegral".equals(name)
-						|| "IntegralSymbolic".equals(name)) {
+				if (isIntegral(name)) {
 					return getIntegralLaTeX(tpl);
-				} else if ("Sum".equals(name) && getArgumentNumber() == 4) {
-					sbToString.append("\\sum_{");
-					sbToString.append(args.get(1).toString(tpl));
-					sbToString.append("=");
-					sbToString.append(args.get(2).toString(tpl));
-					sbToString.append("}^{");
-					sbToString.append(args.get(3).toString(tpl));
-					sbToString.append("}");
-					appendWithBrackets(tpl);
-					return sbToString.toString();
-				} else if ("Product".equals(name) && getArgumentNumber() == 4) {
-					sbToString.append("\\prod_{");
-					sbToString.append(args.get(1).toString(tpl));
-					sbToString.append("=");
-					sbToString.append(args.get(2).toString(tpl));
-					sbToString.append("}^{");
-					sbToString.append(args.get(3).toString(tpl));
-					sbToString.append("}");
-					appendWithBrackets(tpl);
-					return sbToString.toString();
+				} else if (isSumOrProductWithLimits(name, getArgumentNumber())) {
+					return getSumOrProductLaTeX(
+							tpl,
+							kernel.getLocalization(),
+							"Sum".equals(name) ? "\\sum" : "\\prod",
+							args.get(0),
+							args.get(1),
+							args.get(2),
+							args.get(3));
 				}
 			default:
 				if (tpl.isForEditorParser()) {
@@ -304,18 +319,14 @@ public class Command extends ValidExpression implements ReplaceChildrenByValues,
 				}
 				sbToString.setLength(0);
 
-				// GeoGebra command syntax
-				if (tpl.isPrintLocalizedCommandNames()) {
-					sbToString.append(app.getLocalization().getCommand(name));
-				} else {
-					sbToString.append(name);
-				}
 				if (LaTeX || tpl.hasType(StringType.LATEX)) {
 					sbToString.append(" \\left");
 				}
 				sbToString.append('(');
 				int size = args.size();
+				List<String> arguments = new ArrayList<>(size);
 				for (int i = 0; i < size; i++) {
+					int argumentStart = sbToString.length();
 					sbToString.append(toString(args.get(i), symbolic, LaTeX, tpl));
 					// Integral[f,0,1]
 					// make sure that we add the parameter of the function too
@@ -328,6 +339,7 @@ public class Command extends ValidExpression implements ReplaceChildrenByValues,
 							sbToString.append("(").append(casCell.getFunctionVariable()).append(")");
 						}
 					}
+					arguments.add(sbToString.substring(argumentStart));
 					if (i < size - 1) {
 						tpl.getCommaOptionalSpace(sbToString, kernel.getLocalization());
 					}
@@ -336,19 +348,9 @@ public class Command extends ValidExpression implements ReplaceChildrenByValues,
 					sbToString.append(" \\right");
 				}
 				sbToString.append(')');
+				sbToString.insert(0, getCommandName(name, arguments, tpl, app.getLocalization()));
 
 				return sbToString.toString();
-		}
-	}
-
-	private void appendWithBrackets(StringTemplate tpl) {
-		if (args.get(0).isLeaf() || args.get(0).getOperation().compareTo(Operation.MULTIPLY) > 0) {
-			sbToString.append(args.get(0).toString(tpl));
-		} else {
-			sbToString
-					.append(tpl.leftBracket(kernel.getLocalization()))
-					.append(args.get(0).toString(tpl))
-					.append(tpl.rightBracket(kernel.getLocalization()));
 		}
 	}
 
@@ -465,6 +467,59 @@ public class Command extends ValidExpression implements ReplaceChildrenByValues,
 			default:
 				return getIntegralLaTeX(tpl, defaultVar, null, null, null, null);
 		}
+	}
+
+	/**
+	 * @param internalName internal command name
+	 * @param arguments serialized arguments
+	 * @param template output format
+	 * @param localization translations of command names
+	 * @return localized name or internal name if the command shows as a template in the editor
+	 */
+	public static @NonNull String getCommandName(
+			@NonNull String internalName,
+			@NonNull List<String> arguments,
+			@NonNull StringTemplate template,
+			@NonNull Localization localization) {
+		boolean editorTemplate =
+				template.isForEditorParser() && TemplateCommands.isTemplate(internalName, arguments);
+		boolean localize = template.isPrintLocalizedCommandNames() && !editorTemplate;
+		return localize ? localization.getCommand(internalName) : internalName;
+	}
+
+	/**
+	 * @param template LaTeX template
+	 * @param localization localization for the brackets
+	 * @param symbol LaTeX symbol, \\sum or \\prod
+	 * @param expression summand or factor
+	 * @param variable index variable
+	 * @param startValue start value of the index
+	 * @param endValue end value of the index
+	 * @return LaTeX of the sum or product with its limits
+	 */
+	public static @NonNull String getSumOrProductLaTeX(
+			@NonNull StringTemplate template,
+			@NonNull Localization localization,
+			@NonNull String symbol,
+			@NonNull ExpressionValue expression,
+			@NonNull ExpressionValue variable,
+			@NonNull ExpressionValue startValue,
+			@NonNull ExpressionValue endValue) {
+		ExpressionValue definition = expression;
+		if (expression instanceof GeoElement geo && !geo.isLabelSet()) {
+			definition = geo instanceof FunctionalNVar function
+					? function.getFunctionExpression()
+					: geo.getDefinition();
+		}
+		String body = getLabelOrDefinition(expression, template);
+		if (definition instanceof ExpressionNode node
+				&& !node.isLeaf()
+				&& node.getOperation().compareTo(Operation.MULTIPLY) <= 0) {
+			body = template.leftBracket(localization) + body + template.rightBracket(localization);
+		}
+		return symbol + "_{" + getLabelOrDefinition(variable, template) + "="
+				+ getLabelOrDefinition(startValue, template) + "}^{"
+				+ getLabelOrDefinition(endValue, template) + "}" + body;
 	}
 
 	/**

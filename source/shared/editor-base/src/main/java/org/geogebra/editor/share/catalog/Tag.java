@@ -60,6 +60,10 @@ public enum Tag {
 
 	INTEGRAL_SYMBOLIC("IntegralSymbolic"),
 
+	SUM("$sum"),
+
+	PRODUCT("$product"),
+
 	/** Piecewise function: alternating expression and condition fields, one pair per case. */
 	PIECEWISE("$piecewise"),
 

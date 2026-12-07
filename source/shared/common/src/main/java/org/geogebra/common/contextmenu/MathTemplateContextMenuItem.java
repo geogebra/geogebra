@@ -27,6 +27,8 @@ public enum MathTemplateContextMenuItem implements ContextMenuItem {
 	Vector("Vector"),
 	Matrix("Matrix"),
 	Integral("Integral"),
+	Sum("SumTemplate"),
+	Product("ProductTemplate"),
 	PiecewiseFunction("PiecewiseFunction");
 
 	private final String translationKey;

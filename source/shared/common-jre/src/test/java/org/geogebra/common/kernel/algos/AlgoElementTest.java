@@ -20,6 +20,7 @@ import static org.geogebra.common.BaseUnitTest.hasValue;
 import static org.geogebra.test.TestStringUtil.unicode;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.List;
@@ -35,11 +36,13 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 import org.geogebra.common.kernel.geos.GeoPoint;
 import org.geogebra.common.kernel.geos.MoveGeos;
 import org.geogebra.common.kernel.matrix.Coords;
+import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.plugin.script.GgbScript;
 import org.geogebra.common.util.MockedCasValues;
 import org.geogebra.common.util.MockedCasValuesExtension;
 import org.geogebra.test.BaseAppTestSetup;
 import org.geogebra.test.annotation.Issue;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -52,6 +55,11 @@ class AlgoElementTest extends BaseAppTestSetup {
 	@BeforeEach
 	void setupApp() {
 		setupApp(SuiteSubApp.G3D);
+	}
+
+	@AfterEach
+	void tearDown() {
+		PreviewFeature.setPreviewFeaturesEnabled(false);
 	}
 
 	@ParameterizedTest
@@ -95,14 +103,137 @@ class AlgoElementTest extends BaseAppTestSetup {
 	@CsvSource(
 			delimiterString = "->",
 			value = {
-				"Sum(n-k,n,1,3)		-> \\sum_{n=1}^{3}\\left(n - k \\right)",
-				"Sum(n,n,1,3)		-> \\sum_{n=1}^{3}n",
-				"Sum(n^k,n,1,3)		-> \\sum_{n=1}^{3}n^{k}",
-				"Sum(sin(n),n,1,3)	-> \\sum_{n=1}^{3}\\operatorname{sin} \\left( n \\right)",
+				// sum
+				"Sum(n-k,n,1,3)			-> \\sum_{n=1}^{3}\\left(n - k \\right)",
+				"Sum(n,n,1,3)			-> \\sum_{n=1}^{3}n",
+				"Sum(n^k,n,1,3)			-> \\sum_{n=1}^{3}n^{k}",
+				"Sum(sin(n),n,1,3)		-> \\sum_{n=1}^{3}\\operatorname{sin} \\left( n \\right)",
+				// brackets before plus or minus
+				"Sum(n,n,1,3)+1			-> \\left(\\sum_{n=1}^{3}n \\right) + 1",
+				"Sum(n,n,1,3)-1			-> \\left(\\sum_{n=1}^{3}n \\right) - 1",
+				"1+Sum(n,n,1,3)			-> 1 + \\sum_{n=1}^{3}n",
+				"1+Sum(n,n,1,3)+2		-> \\left(1 + \\sum_{n=1}^{3}n \\right) + 2",
+				"Product(n,n,1,3)+1		-> \\left(\\prod_{n=1}^{3}n \\right) + 1",
+				"Product(n,n,1,3)-1		-> \\left(\\prod_{n=1}^{3}n \\right) - 1",
+				"1+Product(n,n,1,3)		-> 1 + \\prod_{n=1}^{3}n",
+				"1+Product(n,n,1,3)+2	-> \\left(1 + \\prod_{n=1}^{3}n \\right) + 2",
+				"Integral(x^2,0,1)+1	-> \\int\\limits_{0}^{1}x^{2}\\,\\mathrm{d}x + 1",
+				// brackets before exponent or factorial
+				"Sum(n,n,1,3)^2			-> \\left(\\sum_{n=1}^{3}n \\right)^{2}",
+				"Sum(n,n,1,3)!			-> \\left(\\sum_{n=1}^{3}n \\right)!",
+				"Product(n,n,1,3)^2		-> \\left(\\prod_{n=1}^{3}n \\right)^{2}",
+				"Product(n,n,1,3)!		-> \\left(\\prod_{n=1}^{3}n \\right)!",
+				"Integral(x^2,0,1)^2	-> \\left(\\int\\limits_{0}^{1}x^{2}\\,\\mathrm{d}x \\right)^{2}",
+				"Integral(x^2,0,1)!		-> \\left(\\int\\limits_{0}^{1}x^{2}\\,\\mathrm{d}x \\right)!",
 			})
-	void latexSum(String cmd, String latex) {
+	void latexInSymbolicMode(String cmd, String latex) {
 		getKernel().setSymbolicMode(SymbolicMode.SYMBOLIC_AV);
 		assertEquals(latex, evaluateGeoElement(cmd).getDefinition(StringTemplate.latexTemplate));
+	}
+
+	@ParameterizedTest
+	@CsvSource(
+			delimiterString = "->",
+			value = {
+				// sum and product
+				"Sum(n,n,1,3)				-> \\sum_{n=1}^{3}n",
+				"Sum(n+1,n,1,3)				-> \\sum_{n=1}^{3}\\left(n + 1 \\right)",
+				"Sum(x^n,n,1,3)				-> \\sum_{n=1}^{3}x^{n}",
+				"Sum(x+k,k,1,3)				-> \\sum_{k=1}^{3}\\left(x + k \\right)",
+				"Sum(x+y+k,k,1,3)			-> \\sum_{k=1}^{3}\\left(x + y + k \\right)",
+				"2Sum(n,n,1,3)				-> 2 \\; \\sum_{n=1}^{3}n",
+				"Product(n,n,1,3)			-> \\prod_{n=1}^{3}n",
+				"Product(n+1,n,1,3)			-> \\prod_{n=1}^{3}\\left(n + 1 \\right)",
+				"Product(x^n,n,1,3)			-> \\prod_{n=1}^{3}x^{n}",
+				"Product(x+k,k,1,3)			-> \\prod_{k=1}^{3}\\left(x + k \\right)",
+				"Product(x+y+k,k,1,3)		-> \\prod_{k=1}^{3}\\left(x + y + k \\right)",
+				"2Product(n,n,1,3)			-> 2 \\; \\prod_{n=1}^{3}n",
+				// brackets before plus or minus
+				"Sum(n,n,1,3)+1				-> \\left(\\sum_{n=1}^{3}n \\right) + 1",
+				"Sum(n,n,1,3)-1				-> \\left(\\sum_{n=1}^{3}n \\right) - 1",
+				"1+Sum(n,n,1,3)				-> 1 + \\sum_{n=1}^{3}n",
+				"1+Sum(n,n,1,3)+2			-> \\left(1 + \\sum_{n=1}^{3}n \\right) + 2",
+				"2Sum(n,n,1,3)-1			-> \\left(2 \\; \\sum_{n=1}^{3}n \\right) - 1",
+				"Product(n,n,1,3)+1			-> \\left(\\prod_{n=1}^{3}n \\right) + 1",
+				"Product(n,n,1,3)-1			-> \\left(\\prod_{n=1}^{3}n \\right) - 1",
+				"1+Product(n,n,1,3)			-> 1 + \\prod_{n=1}^{3}n",
+				"1+Product(n,n,1,3)+2		-> \\left(1 + \\prod_{n=1}^{3}n \\right) + 2",
+				"2Product(n,n,1,3)-1		-> \\left(2 \\; \\prod_{n=1}^{3}n \\right) - 1",
+				"f(x)=Sum(x^k,k,1,3)+1		-> \\left(\\sum_{k=1}^{3}x^{k} \\right) + 1",
+				"f(x)=Sum(x^k,k,1,3)-x		-> \\left(\\sum_{k=1}^{3}x^{k} \\right) - x",
+				"f(x)=Product(x+k,k,1,3)+1	-> \\left(\\prod_{k=1}^{3}\\left(x + k \\right) \\right) + 1",
+				"f(x,y)=Sum(x^k y,k,1,3)+1	-> \\left(\\sum_{k=1}^{3}\\left(x^{k} \\; y \\right) \\right) + 1",
+				// brackets before multiplication
+				"Sum(n,n,1,3)*2				-> \\left(\\sum_{n=1}^{3}n \\right) \\cdot 2",
+				"Sum(n,n,1,3)*2+1			-> \\left(\\sum_{n=1}^{3}n \\right) \\cdot 2 + 1",
+				"2Sum(n,n,1,3)*3			-> \\left(2 \\; \\sum_{n=1}^{3}n \\right) \\cdot 3",
+				"Product(n,n,1,3)*2			-> \\left(\\prod_{n=1}^{3}n \\right) \\cdot 2",
+				"Product(n,n,1,3)*2+1		-> \\left(\\prod_{n=1}^{3}n \\right) \\cdot 2 + 1",
+				"2Product(n,n,1,3)*3		-> \\left(2 \\; \\prod_{n=1}^{3}n \\right) \\cdot 3",
+				"f(x)=Sum(x^k,k,1,3)*2		-> \\left(\\sum_{k=1}^{3}x^{k} \\right) \\cdot 2",
+				"f(x)=Product(x+k,k,1,3)*2	-> \\left(\\prod_{k=1}^{3}\\left(x + k \\right) \\right) \\cdot 2",
+				// brackets before exponent or factorial
+				"Sum(n,n,1,3)^2				-> \\left(\\sum_{n=1}^{3}n \\right)^{2}",
+				"Sum(n,n,1,3)!				-> \\left(\\sum_{n=1}^{3}n \\right)!",
+				"Product(n,n,1,3)^2			-> \\left(\\prod_{n=1}^{3}n \\right)^{2}",
+				"Product(n,n,1,3)!			-> \\left(\\prod_{n=1}^{3}n \\right)!",
+			})
+	void latexSumAndProductInGraphing(String cmd, String latex) {
+		PreviewFeature.setPreviewFeaturesEnabled(true);
+		setupApp(SuiteSubApp.GRAPHING);
+		assertEquals(latex, evaluateGeoElement(cmd).getDefinition(StringTemplate.latexTemplate));
+	}
+
+	@ParameterizedTest
+	@CsvSource(
+			delimiterString = "->",
+			value = {
+				"Integral(x^2,0,1)^2	-> \\left(\\int\\limits_{0}^{1}x^{2}\\,\\mathrm{d}x \\right)^{2}",
+				"Integral(x^2,0,1)!		-> \\left(\\int\\limits_{0}^{1}x^{2}\\,\\mathrm{d}x \\right)!",
+			})
+	void latexIntegralAsPowerBaseOrFactorial(String cmd, String latex) {
+		assertEquals(latex, evaluateGeoElement(cmd).getDefinition(StringTemplate.latexTemplate));
+	}
+
+	@ParameterizedTest
+	@CsvSource(
+			delimiterString = "->",
+			value = {
+				"Sum(n,n,1,3)^2		-> 6^{2}",
+				"Sum(n,n,1,3)!		-> 6!",
+				"Product(n,n,1,3)^2	-> 6^{2}",
+				"Product(n,n,1,3)!	-> 6!",
+			})
+	void latexValueFormShouldNotWrapNumericResultInBrackets(String cmd, String expected) {
+		setupApp(SuiteSubApp.GRAPHING);
+		assertEquals(
+				expected,
+				evaluateGeoElement(cmd).getDefinition().toValueString(StringTemplate.latexTemplate));
+	}
+
+	@Test
+	void isSinglePowerArgShouldNotThrowWhenAlgoClassNameIsNull() {
+		GeoNumeric geo = new GeoNumeric(getKernel().getConstruction(), 1);
+		AlgoElement algoWithNullClassName = new AlgoElement(getKernel().getConstruction()) {
+			@Override
+			protected void setInputOutput() {
+				input = new GeoElement[0];
+				setOnlyOutput(geo);
+				setDependencies();
+			}
+
+			@Override
+			public void compute() {
+				// no-op
+			}
+
+			@Override
+			public GetCommand getClassName() {
+				return null;
+			}
+		};
+		algoWithNullClassName.setInputOutput();
+		assertTrue(StringTemplate.latexTemplate.isSinglePowerArg(geo, false));
 	}
 
 	@Test

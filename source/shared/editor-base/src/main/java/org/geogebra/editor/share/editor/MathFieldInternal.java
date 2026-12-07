@@ -857,7 +857,7 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 			KeyboardInputAdapter.type(this, text);
 		} else {
 			try {
-				String normalizedText = inputController.normalizeIntegralCommand(text);
+				String normalizedText = inputController.normalizeTemplateCommand(text);
 				SequenceNode root =
 						new Parser(mathField.getCatalog()).parse(normalizedText).getRootNode();
 

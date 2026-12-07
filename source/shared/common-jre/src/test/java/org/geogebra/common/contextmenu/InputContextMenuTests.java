@@ -62,6 +62,8 @@ class InputContextMenuTests extends BaseUnitTest {
 						MathTemplateContextMenuItem.Vector,
 						MathTemplateContextMenuItem.Matrix,
 						MathTemplateContextMenuItem.Integral,
+						MathTemplateContextMenuItem.Sum,
+						MathTemplateContextMenuItem.Product,
 						MathTemplateContextMenuItem.PiecewiseFunction),
 				ContextMenuFactory.makeMathTemplatesContextMenu(Set.of()));
 	}

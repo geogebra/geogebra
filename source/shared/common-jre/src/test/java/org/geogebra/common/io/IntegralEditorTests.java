@@ -338,6 +338,26 @@ class IntegralEditorTests {
 		localizedChecker.checkAsciiMath(expected);
 	}
 
+	@ParameterizedTest
+	@CsvSource(
+			delimiterString = "->",
+			value = {
+				"a=Integral(x^2,0,1)	-> a=Integral(x^(2),0,1)",
+				"f(x)=Integral(x^2)		-> f(x)=Integral(x^(2))",
+				"b=NIntegral(x^2,0,1)	-> b=NIntegral(x^(2),0,1)",
+				"c=Integral(x^2,0,1,true)	-> c=Intégrale(x^(2),0,1,true)"
+			})
+	void testEditingExistingIntegralInLocalizedApp(String input, String expected) {
+		AppCommon app = AppCommonFactory.create();
+		app.setLocale(Locale.FRENCH);
+		String definition = app.getKernel()
+				.getAlgebraProcessor()
+				.processAlgebraCommand(input, false)[0]
+				.toGeoElement()
+				.getDefinitionForEditor();
+		new EditorChecker(app).parse(definition).checkAsciiMath(expected);
+	}
+
 	@Test
 	void testReplacingVariableBySelectingAndTyping() {
 		KeyboardInputAdapter.onCommandInput(checker.getMathField().getInternal(), "Integral");

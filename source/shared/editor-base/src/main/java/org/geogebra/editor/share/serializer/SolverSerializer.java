@@ -28,6 +28,7 @@ import org.geogebra.editor.share.tree.Node;
 import org.geogebra.editor.share.tree.SequenceNode;
 import org.geogebra.editor.share.util.Greek;
 import org.geogebra.editor.share.util.IntegralHelper;
+import org.geogebra.editor.share.util.SumProductHelper;
 import org.geogebra.editor.share.util.Unicode;
 
 public class SolverSerializer extends SerializerAdapter {
@@ -185,6 +186,10 @@ public class SolverSerializer extends SerializerAdapter {
 			case INTEGRAL_SYMBOLIC:
 				serializeIntegral(function, sb);
 				break;
+			case SUM:
+			case PRODUCT:
+				serializeSumOrProduct(function, sb);
+				break;
 			case ABS:
 			case SQRT: // sqrt[x]
 			default:
@@ -306,6 +311,18 @@ public class SolverSerializer extends SerializerAdapter {
 				|| integral.getChild(IntegralHelper.UPPER_LIMIT).size() > 0;
 		sb.append(definite ? "int" : "prim");
 		serializeArgs(integral, sb, definite ? IntegralHelper.LOWER_LIMIT : IntegralHelper.INTEGRAND);
+	}
+
+	private void serializeSumOrProduct(FunctionNode function, StringBuilder sb) {
+		// "variable = start value" provides two arguments
+		StringBuilder startValue = new StringBuilder();
+		serialize(function.getChild(SumProductHelper.START_VALUE), startValue);
+		String variableAndStartValue = startValue.toString().replaceFirst("=|$", separator);
+		sb.append(function.getName() == Tag.SUM ? "Sum(" : "Product(");
+		serialize(function.getChild(SumProductHelper.EXPRESSION), sb);
+		sb.append(separator).append(variableAndStartValue).append(separator);
+		serialize(function.getChild(SumProductHelper.END_VALUE), sb);
+		sb.append(')');
 	}
 
 	private int getPlacementIndex(int closingBracketsCount, StringBuilder stringBuilder) {

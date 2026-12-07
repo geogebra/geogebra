@@ -30,6 +30,7 @@ import org.geogebra.editor.share.tree.Node;
 import org.geogebra.editor.share.tree.SequenceNode;
 import org.geogebra.editor.share.util.IntegralHelper;
 import org.geogebra.editor.share.util.PiecewiseHelper;
+import org.geogebra.editor.share.util.SumProductHelper;
 import org.geogebra.editor.share.util.Unicode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -237,6 +238,18 @@ public class GeoGebraSerializer extends SerializerAdapter {
 						&& (lowerLimit.length() != 0 || upperLimit.length() != 0)) {
 					stringBuilder.append(',').append(lowerLimit).append(',').append(upperLimit);
 				}
+				stringBuilder.append(')');
+				break;
+			case SUM, PRODUCT:
+				// "variable = start value" provides two arguments
+				StringBuilder startValue = new StringBuilder();
+				serialize(functionNode.getChild(SumProductHelper.START_VALUE), startValue);
+				String variableAndStartValue = startValue.toString().replaceFirst("=|$", ",");
+				maybeInsertTimes(functionNode, stringBuilder);
+				stringBuilder.append(functionNode.getName() == Tag.SUM ? "Sum(" : "Product(");
+				serialize(functionNode.getChild(SumProductHelper.EXPRESSION), stringBuilder);
+				stringBuilder.append(',').append(variableAndStartValue).append(',');
+				serialize(functionNode.getChild(SumProductHelper.END_VALUE), stringBuilder);
 				stringBuilder.append(')');
 				break;
 			case PIECEWISE:

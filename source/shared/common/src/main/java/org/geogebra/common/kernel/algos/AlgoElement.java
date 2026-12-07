@@ -16,6 +16,7 @@
 
 package org.geogebra.common.kernel.algos;
 
+import static org.geogebra.common.kernel.arithmetic.Command.getCommandName;
 import static org.geogebra.common.kernel.arithmetic.Command.getIntegralLaTeX;
 
 import java.util.ArrayList;
@@ -1166,6 +1167,13 @@ public abstract class AlgoElement extends ConstructionElement implements Euclidi
 		return toString(tpl);
 	}
 
+	/**
+	 * @return whether the LaTeX definition is a template (e.g. ∫ or ∑) instead of command syntax
+	 */
+	public boolean usesLaTeXTemplate() {
+		return getClassName() == Commands.Integral || getClassName() == Commands.NIntegral;
+	}
+
 	@Override
 	public String getDefinition(StringTemplate tpl) {
 		String def = getDefinitionName(tpl);
@@ -1178,34 +1186,24 @@ public abstract class AlgoElement extends ConstructionElement implements Euclidi
 		if (input == null) {
 			return null;
 		}
-		if (tpl.isLatex()
-				&& (getClassName() == Commands.Integral || getClassName() == Commands.NIntegral)) {
+		if (tpl.isLatex() && usesLaTeXTemplate()) {
 			return getIntegralLaTeXDefinition(tpl);
 		}
-		sbAE.setLength(0);
-		if (tpl.isPrintLocalizedCommandNames()) {
-			sbAE.append(getLoc().getCommand(def));
-		} else {
-			sbAE.append(def);
-		}
-
-		int length = getInputLengthForCommandDescription();
-
-		sbAE.append(tpl.leftCommandBracket(kernel.getLocalization()));
-
 		// input length is 0 for ConstructionStep[]
+		int length = getInputLengthForCommandDescription();
+		List<String> arguments = new ArrayList<>(length);
 		if (length > 0) {
-			sbAE.append(getInput(0).getLabel(tpl));
+			arguments.add(getInput(0).getLabel(tpl));
 		}
 		for (int i = 1; i < length; ++i) {
-			sbAE.append(",");
-			tpl.appendOptionalSpace(sbAE);
-			appendCheckVector(sbAE, getInput(i), tpl);
+			StringBuilder argument = new StringBuilder();
+			appendCheckVector(argument, getInput(i), tpl);
+			arguments.add(argument.toString());
 		}
-
-		sbAE.append(tpl.rightCommandBracket(kernel.getLocalization()));
-
-		return sbAE.toString();
+		return getCommandName(def, arguments, tpl, getLoc())
+				+ tpl.leftCommandBracket(kernel.getLocalization())
+				+ String.join(tpl.isForEditorParser() ? "," : ", ", arguments)
+				+ tpl.rightCommandBracket(kernel.getLocalization());
 	}
 
 	private String getIntegralLaTeXDefinition(StringTemplate tpl) {

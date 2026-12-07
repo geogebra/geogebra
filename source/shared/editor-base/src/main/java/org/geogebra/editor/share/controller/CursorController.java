@@ -34,6 +34,7 @@ import org.geogebra.editor.share.tree.PlaceholderNode;
 import org.geogebra.editor.share.tree.SequenceNode;
 import org.geogebra.editor.share.util.IntegralHelper;
 import org.geogebra.editor.share.util.PiecewiseHelper;
+import org.geogebra.editor.share.util.SumProductHelper;
 
 /**
  * Cursor movement in the expression tree.
@@ -169,6 +170,10 @@ public class CursorController {
 				moveToFirstIntegralField(editorState, (FunctionNode) node, traversal);
 				return;
 			}
+			if (SumProductHelper.isSumOrProduct(node)) {
+				moveToField(editorState, (FunctionNode) node, SumProductHelper.END_VALUE, false);
+				return;
+			}
 			if (PiecewiseHelper.isPiecewise(node)) {
 				FunctionNode piecewise = (FunctionNode) node;
 				int entryCase = traversal == Traversal.NAVIGABLE_FIELDS
@@ -251,6 +256,8 @@ public class CursorController {
 			// try to find next sibling
 		} else if (IntegralHelper.isIntegral(parent)) {
 			return nextIntegralField(editorState, (FunctionNode) parent, current, traversal);
+		} else if (SumProductHelper.isSumOrProduct(parent)) {
+			return nextSumOrProductField(editorState, (FunctionNode) parent, current, traversal);
 		} else if (PiecewiseHelper.isPiecewise(parent)) {
 			return nextPiecewiseField(editorState, (FunctionNode) parent, (SequenceNode) node, traversal);
 		} else if (parent.hasNext(current)) {
@@ -285,6 +292,10 @@ public class CursorController {
 			// try to find previous sibling
 		} else if (IntegralHelper.isIntegral(parentNode)) {
 			return previousIntegralField(editorState, (FunctionNode) parentNode, current);
+		} else if (SumProductHelper.isSumOrProduct(parentNode)) {
+			return current == SumProductHelper.EXPRESSION
+					? moveToField(editorState, (FunctionNode) parentNode, SumProductHelper.END_VALUE, true)
+					: prevField(editorState, parentNode);
 		} else if (PiecewiseHelper.isPiecewise(parentNode)) {
 			return previousPiecewiseField(editorState, (FunctionNode) parentNode, (SequenceNode) node);
 		} else if (parentNode.hasPrevious(current)) {
@@ -320,10 +331,11 @@ public class CursorController {
 	/** Up field. */
 	private static boolean upField(EditorState editorState, InternalNode node) {
 		if (moveVerticallyInIntegral(editorState, node, true)
+				|| moveVerticallyInSumOrProduct(editorState, node, true)
 				|| moveVerticallyInPiecewise(editorState, node, true)) {
 			return true;
 		}
-		if (isIntegralField(node)) {
+		if (isIntegralField(node) || SumProductHelper.isSumOrProduct(node.getParent())) {
 			return false;
 		}
 		if (node.getParent() instanceof FunctionNode) {
@@ -355,10 +367,11 @@ public class CursorController {
 	/** Down field. */
 	private static boolean downField(EditorState editorState, InternalNode node) {
 		if (moveVerticallyInIntegral(editorState, node, false)
+				|| moveVerticallyInSumOrProduct(editorState, node, false)
 				|| moveVerticallyInPiecewise(editorState, node, false)) {
 			return true;
 		}
-		if (isIntegralField(node)) {
+		if (isIntegralField(node) || SumProductHelper.isSumOrProduct(node.getParent())) {
 			return false;
 		}
 		if (node.getParent() instanceof FunctionNode function) {
@@ -403,7 +416,20 @@ public class CursorController {
 		if (revealLimits && IntegralHelper.shouldRevealLimits(integral, integralFieldIndex)) {
 			IntegralHelper.revealLimits(integral);
 		}
-		SequenceNode field = integral.getChild(integralFieldIndex);
+		return moveToField(editorState, integral, integralFieldIndex, placeAtFieldEnd);
+	}
+
+	/**
+	 * Moves the cursor into a field (argument) of a function.
+	 * @param editorState editor state
+	 * @param function function containing the field
+	 * @param fieldIndex index of the field
+	 * @param placeAtFieldEnd whether to place the cursor at the end of the field (otherwise start)
+	 * @return always {@code true}, so callers can return it as "cursor moved"
+	 */
+	static boolean moveToField(
+			EditorState editorState, FunctionNode function, int fieldIndex, boolean placeAtFieldEnd) {
+		SequenceNode field = function.getChild(fieldIndex);
 		editorState.setCurrentNode(field);
 		editorState.setCurrentOffset(placeAtFieldEnd ? field.size() : 0);
 		return true;
@@ -486,6 +512,41 @@ public class CursorController {
 				&& IntegralHelper.hasLimits(function.getName())) {
 			return moveToIntegralField(
 					editorState, function, up ? UPPER_LIMIT : LOWER_LIMIT, false, true);
+		}
+		return false;
+	}
+
+	private static boolean nextSumOrProductField(
+			EditorState editorState, FunctionNode function, int currentFieldIndex, Traversal traversal) {
+		if (currentFieldIndex == SumProductHelper.EXPRESSION) {
+			return nextField(editorState, function, traversal);
+		}
+		boolean selectionVisitsStartValue =
+				traversal == Traversal.SELECTABLE_FIELDS && currentFieldIndex == SumProductHelper.END_VALUE;
+		int nextFieldIndex =
+				selectionVisitsStartValue ? SumProductHelper.START_VALUE : SumProductHelper.EXPRESSION;
+		return moveToField(editorState, function, nextFieldIndex, false);
+	}
+
+	private static boolean moveVerticallyInSumOrProduct(
+			EditorState editorState, InternalNode node, boolean up) {
+		int targetFieldIndex = up ? SumProductHelper.END_VALUE : SumProductHelper.START_VALUE;
+		boolean cursorAtNodeStart =
+				node == editorState.getCurrentNode() && editorState.getCurrentOffset() == 0;
+		if (node instanceof SequenceNode field
+				&& field.getParent() instanceof FunctionNode function
+				&& SumProductHelper.isSumOrProduct(function)) {
+			int fieldIndex = field.getParentIndex();
+			if (fieldIndex == SumProductHelper.EXPRESSION && cursorAtNodeStart
+					|| fieldIndex == (up ? SumProductHelper.START_VALUE : SumProductHelper.END_VALUE)) {
+				return moveToField(editorState, function, targetFieldIndex, true);
+			}
+		}
+		if (node == editorState.getCurrentNode()
+				&& node instanceof SequenceNode sequence
+				&& sequence.getChild(editorState.getCurrentOffset()) instanceof FunctionNode function
+				&& SumProductHelper.isSumOrProduct(function)) {
+			return moveToField(editorState, function, targetFieldIndex, false);
 		}
 		return false;
 	}

@@ -46,6 +46,7 @@ import org.geogebra.editor.share.tree.*;
 import org.geogebra.editor.share.util.IntegralHelper;
 import org.geogebra.editor.share.util.IntegralHelper.IntegralForm;
 import org.geogebra.editor.share.util.PiecewiseHelper;
+import org.geogebra.editor.share.util.SumProductHelper;
 import org.geogebra.editor.share.util.Unicode;
 
 public class Parser {
@@ -150,6 +151,33 @@ public class Parser {
 		case INTEGRAND_VARIABLE_LIMITS: return createIntegral(tag, arguments.get(0), arguments.get(1), arguments.get(2), arguments.get(3));
 		default: return createCommand(tag.getKey(), arguments);
 		}
+	}
+
+	private FunctionNode buildSumOrProductOrCommand(InternalNode node, String commandName,
+			List<SequenceNode> arguments) {
+		// the token may end a longer name, such as LeftSum
+		String name = commandName;
+		while (node.size() > 0 && node.getChild(node.size() - 1) instanceof CharacterNode
+				&& ((CharacterNode) node.getChild(node.size() - 1)).isLetter()) {
+			name = ((CharacterNode) node.getChild(node.size() - 1)).getUnicodeString() + name;
+			node.removeChild(node.size() - 1);
+		}
+		Tag tag = SumProductHelper.getTag(name);
+		if (tag == null || arguments.size() != 4) {
+			return createCommand(name, arguments);
+		}
+		FunctionNode function = SumProductHelper.create(catalog, tag);
+		SequenceNode variableAndStartValue = arguments.get(1);
+		if (variableAndStartValue.size() > 0 || arguments.get(2).size() > 0) {
+			variableAndStartValue.addChild(createOperator("=", catalog));
+			for (Node child : arguments.get(2)) {
+				variableAndStartValue.addChild(child);
+			}
+		}
+		function.setChild(SumProductHelper.START_VALUE, variableAndStartValue);
+		function.setChild(SumProductHelper.END_VALUE, arguments.get(3));
+		function.setChild(SumProductHelper.EXPRESSION, arguments.get(0));
+		return function;
 	}
 
 	private FunctionNode createIntegral(Tag tag, SequenceNode integrand,
@@ -304,6 +332,8 @@ PARSER_END(Parser)
 	| < INTEGRAL : "Integral(" >
 	| < N_INTEGRAL : "NIntegral(" >
 	| < INTEGRAL_SYMBOLIC : "IntegralSymbolic(" >
+	| < SUM : "Sum(" >
+	| < PRODUCT : "Product(" >
 	| < PIECEWISE : "$piecewise(" >
 	| < ABS : "abs(" >
 	| < DEF_INT : "$defint" >
@@ -375,6 +405,8 @@ void atomicWrapper(InternalNode node) : {}
 	|
 	integral(node)
 	|
+	sumOrProduct(node)
+	|
 	piecewise(node)
 	|
 	defintSumProduct(node)
@@ -442,7 +474,7 @@ void mathAtomOrPower(InternalNode node) : {
 		(
 		  (mathAtomCharacter(node))+
 		  (power(node) | superscript(node) | subscript(node))?
-		  (arrayParentheses(node))?
+		  (arrayParentheses(node) | sumOrProduct(node))?
 		)
 	) (power(node) | superscript(node) | subscript(node))?
 }
@@ -674,6 +706,35 @@ void integral(InternalNode node) :
 		}
 	)* <PARENTHESES_CLOSE> {
 		node.addChild(buildIntegralOrCommand(tag, arguments));
+	}
+}
+
+/**
+* Sum or Product command; editable as a template only with all four arguments.
+* @param node parent field
+*/
+void sumOrProduct(InternalNode node) :
+{
+	Token command;
+	List<SequenceNode> arguments;
+	SequenceNode argument;
+}
+{
+	( command = <SUM> | command = <PRODUCT> ) {
+		arguments = new ArrayList<>();
+		argument = new SequenceNode();
+		internalNode(argument);
+		arguments.add(argument);
+	}
+	(
+		<COMMA> {
+			argument = new SequenceNode();
+			internalNode(argument);
+			arguments.add(argument);
+		}
+	)* <PARENTHESES_CLOSE> {
+		node.addChild(buildSumOrProductOrCommand(node,
+				command.image.substring(0, command.image.length() - 1), arguments));
 	}
 }
 

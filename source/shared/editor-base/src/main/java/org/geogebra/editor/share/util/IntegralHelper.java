@@ -23,6 +23,7 @@ import org.geogebra.editor.share.catalog.TemplateCatalog;
 import org.geogebra.editor.share.tree.FunctionNode;
 import org.geogebra.editor.share.tree.Node;
 import org.geogebra.editor.share.tree.SequenceNode;
+import org.jspecify.annotations.Nullable;
 
 /** Layout, creation and state helpers for editable integral commands. */
 public final class IntegralHelper {
@@ -55,7 +56,7 @@ public final class IntegralHelper {
 	 * @param tag template tag
 	 * @return whether the tag represents an integral command
 	 */
-	public static boolean isIntegral(Tag tag) {
+	public static boolean isIntegral(@Nullable Tag tag) {
 		return tag == Tag.INTEGRAL || tag == Tag.N_INTEGRAL || tag == Tag.INTEGRAL_SYMBOLIC;
 	}
 
@@ -108,6 +109,16 @@ public final class IntegralHelper {
 			return IntegralForm.INTEGRAND_LIMITS_CURVE;
 		}
 		return null;
+	}
+
+	/**
+	 * @param form integral argument form
+	 * @return whether the editor shows integrals of this form as a template
+	 */
+	public static boolean isInline(@Nullable IntegralForm form) {
+		return form != null
+				&& form != IntegralForm.INTEGRAND_LIMITS_EVALUATE
+				&& form != IntegralForm.INTEGRAND_LIMITS_CURVE;
 	}
 
 	/**

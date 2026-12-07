@@ -29,6 +29,7 @@ import org.geogebra.editor.share.tree.PlaceholderNode;
 import org.geogebra.editor.share.tree.SequenceNode;
 import org.geogebra.editor.share.util.IntegralHelper;
 import org.geogebra.editor.share.util.PiecewiseHelper;
+import org.geogebra.editor.share.util.SumProductHelper;
 import org.geogebra.editor.share.util.Unicode;
 import org.jspecify.annotations.Nullable;
 
@@ -317,6 +318,9 @@ public class TeXSerializer extends SerializerAdapter {
 			case INTEGRAL, N_INTEGRAL, INTEGRAL_SYMBOLIC:
 				serializeIntegral(function, stringBuilder);
 				break;
+			case SUM, PRODUCT:
+				serializeSumOrProduct(function, stringBuilder);
+				break;
 			case PIECEWISE:
 				serializePiecewise(function, stringBuilder);
 				break;
@@ -446,19 +450,28 @@ public class TeXSerializer extends SerializerAdapter {
 		stringBuilder.append(integral.getTexName());
 		if (IntegralHelper.shouldRenderLimits(integral, mCurrentField)) {
 			stringBuilder.append("\\limits_{");
-			serializeIntegralField(integral.getChild(IntegralHelper.LOWER_LIMIT), stringBuilder);
+			serializeTemplateField(integral.getChild(IntegralHelper.LOWER_LIMIT), stringBuilder);
 			stringBuilder.append("}^{");
-			serializeIntegralField(integral.getChild(IntegralHelper.UPPER_LIMIT), stringBuilder);
+			serializeTemplateField(integral.getChild(IntegralHelper.UPPER_LIMIT), stringBuilder);
 			stringBuilder.append("}");
 		} else {
 			stringBuilder.append("{}");
 		}
-		serializeIntegralField(integral.getChild(IntegralHelper.INTEGRAND), stringBuilder);
+		serializeTemplateField(integral.getChild(IntegralHelper.INTEGRAND), stringBuilder);
 		stringBuilder.append("\\,\\mathrm{d}");
-		serializeIntegralField(integral.getChild(IntegralHelper.VARIABLE), stringBuilder);
+		serializeTemplateField(integral.getChild(IntegralHelper.VARIABLE), stringBuilder);
 	}
 
-	private void serializeIntegralField(SequenceNode field, StringBuilder stringBuilder) {
+	private void serializeSumOrProduct(FunctionNode function, StringBuilder stringBuilder) {
+		stringBuilder.append(function.getTexName()).append("\\limits_{");
+		serializeTemplateField(function.getChild(SumProductHelper.START_VALUE), stringBuilder);
+		stringBuilder.append("}^{");
+		serializeTemplateField(function.getChild(SumProductHelper.END_VALUE), stringBuilder);
+		stringBuilder.append("}");
+		serializeTemplateField(function.getChild(SumProductHelper.EXPRESSION), stringBuilder);
+	}
+
+	private void serializeTemplateField(SequenceNode field, StringBuilder stringBuilder) {
 		if (field.size() == 0 && field == mCurrentField) {
 			stringBuilder.append(PLACEHOLDER);
 			if (currentSelStart == null) {
@@ -485,7 +498,7 @@ public class TeXSerializer extends SerializerAdapter {
 					.append(PIECEWISE_ROW_HEIGHT)
 					.append("em}");
 			appendHorizontalSpace(PIECEWISE_EXPRESSION_INDENT, stringBuilder);
-			serializeIntegralField(PiecewiseHelper.getExpression(piecewise, i), stringBuilder);
+			serializeTemplateField(PiecewiseHelper.getExpression(piecewise, i), stringBuilder);
 			stringBuilder.append('&');
 			appendHorizontalSpace(PIECEWISE_SEPARATOR_INDENT, stringBuilder);
 			stringBuilder.append(":&");
@@ -502,7 +515,7 @@ public class TeXSerializer extends SerializerAdapter {
 
 	private void serializePiecewiseCondition(SequenceNode condition, StringBuilder stringBuilder) {
 		if (!PiecewiseHelper.isOtherwise(condition)) {
-			serializeIntegralField(condition, stringBuilder);
+			serializeTemplateField(condition, stringBuilder);
 			return;
 		}
 		// The cursor takes the place of the "otherwise" label, but the zone keeps its width.

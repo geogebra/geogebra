@@ -36,6 +36,7 @@ import org.geogebra.editor.share.tree.SequenceNode;
 import org.geogebra.editor.share.util.IntegralHelper;
 import org.geogebra.editor.share.util.PiecewiseControl;
 import org.geogebra.editor.share.util.PiecewiseHelper;
+import org.geogebra.editor.share.util.SumProductHelper;
 import org.geogebra.editor.share.util.Unicode;
 import org.jspecify.annotations.Nullable;
 
@@ -512,6 +513,8 @@ public class TeXBuilder {
 						Symbols.INT.duplicate(), build(argument.getChild(0)), build(argument.getChild(1)));
 			case INTEGRAL, N_INTEGRAL, INTEGRAL_SYMBOLIC:
 				return buildIntegral(argument);
+			case SUM, PRODUCT:
+				return buildSumOrProduct(argument);
 			case PIECEWISE:
 				return buildPiecewise(argument);
 			case SUM_EQ:
@@ -579,20 +582,30 @@ public class TeXBuilder {
 		if (IntegralHelper.shouldRenderLimits(integral, currentNode)) {
 			integralSymbol = new ScriptsAtom(
 					integralSymbol,
-					buildIntegralField(integral.getChild(IntegralHelper.LOWER_LIMIT)),
-					buildIntegralField(integral.getChild(IntegralHelper.UPPER_LIMIT)));
+					buildTemplateField(integral.getChild(IntegralHelper.LOWER_LIMIT)),
+					buildTemplateField(integral.getChild(IntegralHelper.UPPER_LIMIT)));
 		}
 		return wrap(
 				integralSymbol,
-				buildIntegralField(integral.getChild(IntegralHelper.INTEGRAND)),
+				buildTemplateField(integral.getChild(IntegralHelper.INTEGRAND)),
 				new SpaceAtom(TeXConstants.Muskip.THIN),
 				new RomanAtom(buildString("d")),
-				buildIntegralField(integral.getChild(IntegralHelper.VARIABLE)));
+				buildTemplateField(integral.getChild(IntegralHelper.VARIABLE)));
 	}
 
-	private Atom buildIntegralField(SequenceNode field) {
+	private Atom buildSumOrProduct(FunctionNode function) {
+		String symbol = function.getName() == Tag.SUM ? "sum" : "prod";
+		return wrap(
+				new ScriptsAtom(
+						SymbolAtom.get(symbol).duplicate().changeLimits(TeXConstants.SCRIPT_LIMITS),
+						buildTemplateField(function.getChild(SumProductHelper.START_VALUE)),
+						buildTemplateField(function.getChild(SumProductHelper.END_VALUE))),
+				buildTemplateField(function.getChild(SumProductHelper.EXPRESSION)));
+	}
+
+	private Atom buildTemplateField(SequenceNode field) {
 		if (field == currentNode && field.size() == 0) {
-			// Keep focused empty integral fields sized without drawing a visible placeholder.
+			// Keep focused empty template fields sized without drawing a visible placeholder.
 			Atom placeholder =
 					new ScaleAtom(new PhantomAtom(new CharAtom('g')), 1, DEFAULT_PLACEHOLDER_Y_SCALE);
 			atomToNode.put(placeholder, SELECTION);
@@ -708,7 +721,7 @@ public class TeXBuilder {
 			return otherwise ? buildOtherwiseLabel() : build(zone);
 		}
 		if (!otherwise) {
-			return buildIntegralField(zone);
+			return buildTemplateField(zone);
 		}
 		// The cursor takes the place of the label, but the zone keeps its width.
 		Atom cursor =

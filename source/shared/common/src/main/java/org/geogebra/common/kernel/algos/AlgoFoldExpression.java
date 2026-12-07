@@ -18,15 +18,19 @@ package org.geogebra.common.kernel.algos;
 
 import org.geogebra.common.kernel.Construction;
 import org.geogebra.common.kernel.Kernel;
+import org.geogebra.common.kernel.StringTemplate;
+import org.geogebra.common.kernel.arithmetic.Command;
 import org.geogebra.common.kernel.arithmetic.VectorNDValue;
 import org.geogebra.common.kernel.commands.Commands;
 import org.geogebra.common.kernel.geos.CasEvaluableFunction;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoNumeric;
+import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.plugin.Operation;
 
 /**
- * Sum of functions, may take whole list or just several first elements
+ * Sum or product of an expression evaluated for every integer value of a variable between a start
+ * and an end value, i.e. {@code Sum/Product(<Expression>, <Variable>, <Start Value>, <End Value>)}.
  */
 public class AlgoFoldExpression extends AlgoElement {
 
@@ -39,23 +43,22 @@ public class AlgoFoldExpression extends AlgoElement {
 	private GeoNumeric var;
 
 	/**
-	 * Creates labeled function sum algo for truncated list (or whole list if
-	 * truncate == null)
+	 * Creates a labeled sum or product of an expression over a range of variable values.
 	 *
 	 * @param cons
 	 *            construction
 	 * @param label
 	 *            output label
 	 * @param expression
-	 *            list
+	 *            expression evaluated for each value of the variable
 	 * @param var
 	 *            variable
 	 * @param from
-	 *            min variable value
-	 * @param truncate
-	 *            number of elements to take
+	 *            start value of the variable
+	 * @param to
+	 *            end value of the variable
 	 * @param op
-	 *            operation
+	 *            operation used to combine the values ({@code PLUS} or {@code MULTIPLY})
 	 */
 	public AlgoFoldExpression(
 			Construction cons,
@@ -63,13 +66,13 @@ public class AlgoFoldExpression extends AlgoElement {
 			GeoElement expression,
 			GeoNumeric var,
 			GeoNumeric from,
-			GeoNumeric truncate,
+			GeoNumeric to,
 			Operation op) {
 		super(cons);
 		this.expression = expression;
 		this.var = var;
 		this.from = from;
-		this.to = truncate;
+		this.to = to;
 		this.op = op;
 		this.foldComputer = getComputer(expression);
 		resultFun = foldComputer.getTemplate(cons, expression.getGeoClassType());
@@ -160,6 +163,20 @@ public class AlgoFoldExpression extends AlgoElement {
 			this.setStopUpdateCascade(false);
 			expressionParentAlgo.update();
 		}
+	}
+
+	@Override
+	public String getDefinition(StringTemplate tpl) {
+		if (!tpl.isLatex() || !usesLaTeXTemplate()) {
+			return super.getDefinition(tpl);
+		}
+		String symbol = op == Operation.PLUS ? "\\sum" : "\\prod";
+		return Command.getSumOrProductLaTeX(tpl, getLoc(), symbol, expression, var, from, to);
+	}
+
+	@Override
+	public boolean usesLaTeXTemplate() {
+		return PreviewFeature.isAvailable(PreviewFeature.MATH_TEMPLATES);
 	}
 
 	@Override

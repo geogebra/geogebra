@@ -59,6 +59,8 @@ public class LocalizedTemplateKeyProvider implements TemplateKeyProvider {
 			case Vector -> getVectorFunction();
 			case Matrix -> getMatrixFunction();
 			case Integral -> "Integral";
+			case Sum -> "Sum";
+			case Product -> "Product";
 			case PiecewiseFunction -> Tag.PIECEWISE.getKey();
 		};
 	}
