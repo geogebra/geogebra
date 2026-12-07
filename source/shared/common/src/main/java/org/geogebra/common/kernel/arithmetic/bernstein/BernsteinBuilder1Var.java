@@ -16,8 +16,6 @@
 
 package org.geogebra.common.kernel.arithmetic.bernstein;
 
-import org.geogebra.common.util.MyMath;
-
 public class BernsteinBuilder1Var {
 
 	private double[] powerBasisCoeffs;
@@ -59,7 +57,7 @@ public class BernsteinBuilder1Var {
 			return a_nMinusI + max * lastValues[i - 1];
 		}
 
-		double binomial = MyMath.binomial(i, j);
+		double binomial = BinomialCache.get(i, j);
 		return binomial * a_nMinusI + min * lastValues[j] + max * lastValues[j - 1];
 	}
 }

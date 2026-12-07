@@ -24,7 +24,6 @@ import org.geogebra.common.kernel.MyPoint;
 import org.geogebra.common.kernel.arithmetic.bernstein.BernsteinPolynomial2D;
 import org.geogebra.common.kernel.implicit.ContourAssembler;
 import org.geogebra.common.kernel.implicit.ContourClipper;
-import org.geogebra.common.util.debug.Log;
 
 /**
  * Clips assembled contours against the rectangular viewport and exposes
@@ -36,7 +35,6 @@ import org.geogebra.common.util.debug.Log;
  * </p>
  */
 public class PerimeterContourClipper implements ContourClipper {
-	private static final boolean CLIP_RECT_DEBUG = false;
 	private final ContourAssembler assembler;
 	private PerimeterHitAlgo algo;
 	private EuclidianViewBounds bounds;
@@ -61,111 +59,20 @@ public class PerimeterContourClipper implements ContourClipper {
 	 */
 	@Override
 	public void clip(EuclidianViewBounds bounds) {
-		long totalStart = ImplicitPlotTimings.start();
-		ContourLog.bounds(bounds);
+
 		this.bounds = bounds;
 		ClipRect clipRect = new ClipRect(bounds, BernsteinPlotterSettings.MARGIN_IN_PX);
 		algo = new PerimeterHitAlgo(clipRect, ClipEpsilon.fromBounds(bounds));
 		clipContours(clipRect);
-		ImplicitPlotTimings.log(
-				"PerimeterContourClipper.clip",
-				totalStart,
-				"contours=" + assembler.getContours().size()
-						+ " hits=" + hits.size()
-						+ " fragments=" + fragmentsResult.fragments().size());
 	}
 
 	private void clipContours(ClipRect clipRect) {
-		long stageStart = ImplicitPlotTimings.start();
+
 		hits = algo.collectHits(assembler.getContours());
-		ImplicitPlotTimings.log(
-				"PerimeterContourClipper.collectHits", stageStart, "hits=" + hits.size());
-		ContourLog.hits(hits);
-		stageStart = ImplicitPlotTimings.start();
+
 		ClippedFragmentsResult result =
 				ClippedFragmentsBuilder.build(assembler.getContours(), hits, clipRect);
 		fragmentsResult = new ClippedFragmentsResult(result, clipRect);
-		ImplicitPlotTimings.log(
-				"PerimeterContourClipper.buildFragments",
-				stageStart,
-				"fragments=" + fragmentsResult.fragments().size());
-		stageStart = ImplicitPlotTimings.start();
-		validateHitsAndFragments(clipRect, hits, fragmentsResult);
-		ImplicitPlotTimings.log("PerimeterContourClipper.validate", stageStart);
-		ContourLog.fragments(fragmentsResult.fragments());
-	}
-
-	private void validateHitsAndFragments(
-			ClipRect clipRect, List<EdgeHit> hits, ClippedFragmentsResult result) {
-		if (!CLIP_RECT_DEBUG) {
-			return;
-		}
-		double eps = 1e-8;
-		for (int i = 0; i < hits.size(); i++) {
-			EdgeHit hit = hits.get(i);
-			if (!isPointOnExpectedEdge(hit.point(), hit.edge(), clipRect, eps)) {
-				Log.debug("[PerimeterContourClipper] hit/edge mismatch"
-						+ " clipRect=" + formatRect(clipRect)
-						+ " hitIndex=" + i
-						+ " edge=" + hit.edge()
-						+ " point=" + formatPoint(hit.point()));
-				return;
-			}
-		}
-		List<ClippedFragment> fragments = result.fragments();
-		for (int fragmentIndex = 0; fragmentIndex < fragments.size(); fragmentIndex++) {
-			ClippedFragment fragment = fragments.get(fragmentIndex);
-			if (logEndpointMismatch(clipRect, fragmentIndex, "start", fragment.start(), eps)) {
-				return;
-			}
-			if (logEndpointMismatch(clipRect, fragmentIndex, "end", fragment.end(), eps)) {
-				return;
-			}
-		}
-	}
-
-	private boolean logEndpointMismatch(
-			ClipRect clipRect, int fragmentIndex, String label, FragmentEndpoint endpoint, double eps) {
-		if (endpoint == null || endpoint.getEdge() == null) {
-			return false;
-		}
-		if (isPointOnExpectedEdge(endpoint.getPoint(), endpoint.getEdge(), clipRect, eps)) {
-			return false;
-		}
-		Log.debug("[PerimeterContourClipper] fragment endpoint/edge mismatch"
-				+ " clipRect=" + formatRect(clipRect)
-				+ " fragmentIndex=" + fragmentIndex
-				+ " label=" + label
-				+ " endpoint=" + endpoint);
-		return true;
-	}
-
-	private boolean isPointOnExpectedEdge(
-			MyPoint point, ClipEdge edge, ClipRect clipRect, double eps) {
-		if (point == null || edge == null) {
-			return true;
-		}
-		switch (edge) {
-			case TOP:
-				return Math.abs(point.y - clipRect.getYmax()) <= eps;
-			case RIGHT:
-				return Math.abs(point.x - clipRect.getXmax()) <= eps;
-			case BOTTOM:
-				return Math.abs(point.y - clipRect.getYmin()) <= eps;
-			case LEFT:
-				return Math.abs(point.x - clipRect.getXmin()) <= eps;
-			default:
-				return true;
-		}
-	}
-
-	private String formatRect(ClipRect clipRect) {
-		return "[" + clipRect.getXmin() + "," + clipRect.getXmax() + "]x[" + clipRect.getYmin() + ","
-				+ clipRect.getYmax() + "]";
-	}
-
-	private String formatPoint(MyPoint point) {
-		return point == null ? "null" : "(" + point.x + "," + point.y + ")";
 	}
 
 	/**

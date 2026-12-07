@@ -16,13 +16,12 @@
 
 package org.geogebra.common.kernel.arithmetic.bernstein;
 
-import static org.geogebra.common.kernel.arithmetic.bernstein.BernsteinCache.bMinus;
-import static org.geogebra.common.kernel.arithmetic.bernstein.BernsteinCache.bPlus;
 import static org.geogebra.common.kernel.arithmetic.bernstein.BernsteinCache.tmpLastPartialEval;
 import static org.geogebra.common.kernel.arithmetic.bernstein.BernsteinCache.tmpPartialEval;
 import static org.geogebra.common.kernel.arithmetic.bernstein.BinomialCoefficientsSign.from1Var;
 
 import org.geogebra.common.kernel.arithmetic.Splittable;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Single-variable polynomial in the Bernstein basis on {@code [0,1]}, with
@@ -45,10 +44,6 @@ public final class BernsteinPolynomial1D extends BernsteinPolynomial<BernsteinPo
 	final char variableName;
 	double[] bernsteinCoeffs;
 	double[] dividedCoeffs;
-	private double[][] singletonCoeffs;
-	private boolean splitRan = false;
-	private double[] tempSliceNegative;
-	public static final DoubleArrayPool pool = new DoubleArrayPool();
 
 	/**
 	 * Creates a 1D Bernstein polynomial over an original variable range.
@@ -83,7 +78,6 @@ public final class BernsteinPolynomial1D extends BernsteinPolynomial<BernsteinPo
 		for (int i = 0; i < dividedCoeffs.length; i++) {
 			dividedCoeffs[i] = bernsteinCoeffs[i] / BinomialCache.get(degree, i);
 		}
-		BernsteinCache.initPartialEvals(degree + 1);
 	}
 
 	/**
@@ -106,13 +100,14 @@ public final class BernsteinPolynomial1D extends BernsteinPolynomial<BernsteinPo
 			return dividedCoeffs[degree];
 		}
 
+		BernsteinCache.initPartialEvals(degree + 1);
 		double[] partialEval = tmpPartialEval;
 		double[] lastPartialEval = tmpLastPartialEval;
 		double oneMinusValue = 1 - value;
 
-		System.arraycopy(dividedCoeffs, 0, lastPartialEval, 0, lastPartialEval.length);
+		System.arraycopy(dividedCoeffs, 0, lastPartialEval, 0, degree + 1);
 
-		for (int i = 1; i <= degree + 1; i++) {
+		for (int i = 1; i <= degree; i++) {
 			for (int j = degree - i; j >= 0; j--) {
 				double v = lastPartialEval[j + 1];
 				partialEval[j] = oneMinusValue * lastPartialEval[j] + value * (Double.isNaN(v) ? 0 : v);
@@ -121,7 +116,7 @@ public final class BernsteinPolynomial1D extends BernsteinPolynomial<BernsteinPo
 			lastPartialEval = partialEval;
 			partialEval = temp;
 		}
-		return partialEval[0];
+		return lastPartialEval[0];
 	}
 
 	/**
@@ -139,80 +134,26 @@ public final class BernsteinPolynomial1D extends BernsteinPolynomial<BernsteinPo
 	@Override
 	public BernsteinPolynomial1D[] split() {
 		createLazyDivideCoeffs();
-		doBeforeSplit();
-		BernsteinCache.reinitSplitCache(degree + 1);
-
-		for (int i = 0; i < degree + 1; i++) {
-			bPlus.setLastNoCopy(i, singletonCoeffs[i]);
-			bMinus.setLastNoCopy(i, singletonCoeffs[i]);
+		double[] lower = new double[degree + 1];
+		double[] upper = new double[degree + 1];
+		BernsteinSubdivision.split(dividedCoeffs, 0, 1, degree, lower, upper);
+		for (int i = 0; i <= degree; i++) {
+			double binomial = BinomialCache.get(degree, i);
+			lower[i] *= binomial;
+			upper[i] *= binomial;
 		}
-
-		tempSliceNegative = pool.request(degree + 1);
-
-		for (int i = 1; i <= degree + 1; i++) {
-			double[] plusLastJ1 = bPlus.last[degree - i + 1];
-			double[] minusLastJ1 = bMinus.last[degree - i + 1];
-			for (int j = degree - i; j >= 0; j--) {
-				double[] plusLastJ = bPlus.last[j];
-				double[] minusLastJ = bMinus.last[j];
-				int newLength = i + 1;
-				getSlices(plusLastJ, plusLastJ1, minusLastJ, minusLastJ1, newLength);
-				bPlus.set(j, bernsteinCoeffs, degree + 1, newLength);
-				bMinus.set(j, tempSliceNegative, degree + 1, newLength);
-				plusLastJ1 = plusLastJ;
-				minusLastJ1 = minusLastJ;
-			}
-			bPlus.update();
-			bMinus.update();
-		}
-		pool.release(tempSliceNegative);
-		bernsteinCoeffs = bPlus.last[0];
-		setSign(from1Var(bernsteinCoeffs, degree + 1));
-		return new BernsteinPolynomial1D[] {this, newInstance(bMinus.last[0])};
+		bernsteinCoeffs = lower;
+		coefficientsChanged();
+		return new BernsteinPolynomial1D[] {this, newInstance(upper)};
 	}
 
-	private void doBeforeSplit() {
-		if (splitRan) {
-			return;
-		}
-		splitRan = true;
-		singletonCoeffs = new double[degree + 1][1];
-		for (int i = 0; i < degree + 1; i++) {
-			singletonCoeffs[i][0] = dividedCoeffs[i];
-		}
-	}
-
-	private void getSlices(
-			double[] pcoeffs,
-			double[] potherCoeffs,
-			double[] mcoeffs,
-			double[] motherCoeffs,
-			int degreeX) {
-		double prevMOtherCoeff = 0;
-		bernsteinCoeffs[0] = pcoeffs[0];
-		tempSliceNegative[0] = (mcoeffs[0] + motherCoeffs[0]) * 0.5 + prevMOtherCoeff;
-		double prevPCoeff = pcoeffs[0];
-		double prevPOtherCoeff = potherCoeffs[0];
-		prevMOtherCoeff = motherCoeffs[0];
-
-		for (int i = 1; i < degreeX - 1; i++) {
-			double pCoeff = pcoeffs[i];
-			double mCoeff = mcoeffs[i];
-			double mOtherCoeff = motherCoeffs[i];
-			bernsteinCoeffs[i] = pCoeff + (prevPCoeff + prevPOtherCoeff) * 0.5;
-			tempSliceNegative[i] = (mCoeff + mOtherCoeff) * 0.5 + prevMOtherCoeff;
-			// Update previous coefficients for the next iteration
-			prevPCoeff = pCoeff;
-			prevPOtherCoeff = potherCoeffs[i];
-			prevMOtherCoeff = mOtherCoeff;
-		}
-
-		bernsteinCoeffs[degreeX - 1] = (prevPCoeff + prevPOtherCoeff) * 0.5;
-		tempSliceNegative[degreeX - 1] = prevMOtherCoeff;
-	}
-
-	private BernsteinPolynomial1D newInstance(double[] coeffs) {
+	@NonNull BernsteinPolynomial1D newInstance(@NonNull double[] coeffs) {
 		return new BernsteinPolynomial1D(coeffs, variableName, min, max);
+	}
+
+	private void coefficientsChanged() {
+		dividedCoeffs = null;
+		setSign(from1Var(bernsteinCoeffs, degree));
 	}
 
 	/**
@@ -296,6 +237,7 @@ public final class BernsteinPolynomial1D extends BernsteinPolynomial<BernsteinPo
 		for (int i = 0; i < degree + 1; i++) {
 			bernsteinCoeffs[i] = bernsteinCoeffs[i] + bernsteinPolynomial.bernsteinCoeffs[i];
 		}
+		coefficientsChanged();
 		return this;
 	}
 
@@ -355,6 +297,7 @@ public final class BernsteinPolynomial1D extends BernsteinPolynomial<BernsteinPo
 		for (int i = 0; i < degree + 1; i++) {
 			bernsteinCoeffs[i] = bernsteinCoeffs[i] * coeff + otherPoly.bernsteinCoeffs[i] * otherCoeff;
 		}
+		coefficientsChanged();
 	}
 
 	/**

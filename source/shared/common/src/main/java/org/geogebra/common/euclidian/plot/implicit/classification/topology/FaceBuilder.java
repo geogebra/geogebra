@@ -26,7 +26,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.geogebra.common.awt.GPoint2D;
-import org.geogebra.common.euclidian.plot.implicit.ImplicitPlotTimings;
 import org.geogebra.common.euclidian.plot.implicit.classification.ViewportInfo;
 import org.geogebra.common.kernel.MyPoint;
 
@@ -70,29 +69,13 @@ final class FaceBuilder {
 	 */
 	void extract(ViewportInfo viewportInfo) {
 		this.viewportInfo = viewportInfo;
-		long stageStart = ImplicitPlotTimings.start();
 		List<BoundaryCycle> extractedCycles = boundaryCycleExtractor.extract();
-		ImplicitPlotTimings.log(
-				"PlanarGraph.extractFaces.extraction", stageStart, "cycles=" + extractedCycles.size());
 		lastExtractedBoundaryCycles = List.copyOf(extractedCycles);
-		stageStart = ImplicitPlotTimings.start();
 		List<BoundaryCycle> canonicalCycles =
 				boundaryCycleNormalizer.canonicalBoundaryCyclesOf(extractedCycles, viewportInfo);
-		ImplicitPlotTimings.log(
-				"PlanarGraph.extractFaces.canonicalization",
-				stageStart,
-				"cycles=" + canonicalCycles.size());
 		lastCanonicalBoundaryCycles = List.copyOf(canonicalCycles);
-		stageStart = ImplicitPlotTimings.start();
 		boundaryHierarchyBuilder.build(canonicalCycles);
-		ImplicitPlotTimings.log(
-				"PlanarGraph.extractFaces.hierarchy", stageStart, "cycles=" + canonicalCycles.size());
-		stageStart = ImplicitPlotTimings.start();
 		buildFacesFromBoundaryHierarchy(canonicalCycles);
-		ImplicitPlotTimings.log(
-				"PlanarGraph.extractFaces.buildFaces",
-				stageStart,
-				"faces=" + graph.getFaces().size());
 	}
 
 	/**
@@ -300,36 +283,16 @@ final class FaceBuilder {
 	 * Assigns one predicate sample point to every non-exterior face.
 	 */
 	void computeFaceSamplePoints() {
-		long contextElapsed = 0;
-		long searchElapsed = 0;
-		int sampledFaces = 0;
-		int holes = 0;
-		int boundaryEdges = 0;
 		for (Face face : graph.getFaces()) {
 			if (face.isExterior()) {
 				continue;
 			}
-			long stageStart = ImplicitPlotTimings.start();
 			FaceInteriorPointFinder.FaceContext context = sampleContextsByFaceId.get(face.getId());
 			if (context == null) {
 				context = createSampleContext(face);
 			}
-			contextElapsed += ImplicitPlotTimings.delta(stageStart);
-			holes += context.holeCount();
-			boundaryEdges += context.edgeCount();
-			stageStart = ImplicitPlotTimings.start();
 			face.setSamplePoint(computeFaceSamplePoint(face, context));
-			searchElapsed += ImplicitPlotTimings.delta(stageStart);
-			sampledFaces++;
 		}
-		ImplicitPlotTimings.log(
-				"PlanarGraph.computeFaceSamplePoints.context",
-				elapsedStart(contextElapsed),
-				"faces=" + sampledFaces + " holes=" + holes + " edges=" + boundaryEdges);
-		ImplicitPlotTimings.log(
-				"PlanarGraph.computeFaceSamplePoints.search",
-				elapsedStart(searchElapsed),
-				"faces=" + sampledFaces + " holes=" + holes + " edges=" + boundaryEdges);
 	}
 
 	private FaceInteriorPointFinder.FaceContext createSampleContext(Face face) {
@@ -384,9 +347,5 @@ final class FaceBuilder {
 	 */
 	List<BoundaryCycle> getLastCanonicalBoundaryCycles() {
 		return lastCanonicalBoundaryCycles;
-	}
-
-	private long elapsedStart(long elapsed) {
-		return System.currentTimeMillis() - elapsed;
 	}
 }

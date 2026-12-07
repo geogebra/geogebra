@@ -162,6 +162,8 @@ class BernsteinPolynomial2DTest extends BaseUnitTest {
 		double expected10 = b2var.evaluate(1, 0);
 		double expected11 = b2var.evaluate(1, 1);
 		double expected01 = b2var.evaluate(0, 1);
+		// Interior evaluation initializes the normalized rows; corner reads do not need them.
+		b2var.evaluate(0.5, 0.5);
 		BernsteinPolynomial1D[] coeffs = b2var.dividedCoeffs;
 		assertEquals(expected00, coeffs[0].evaluate(0), 0);
 		assertEquals(expected01, coeffs[0].evaluate(1), 0);

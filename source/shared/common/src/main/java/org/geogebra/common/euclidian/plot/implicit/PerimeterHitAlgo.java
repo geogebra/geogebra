@@ -47,28 +47,29 @@ public final class PerimeterHitAlgo {
 	public PerimeterHitAlgo(ClipRect clipRect, ClipEpsilon eps) {
 		this.clipRect = clipRect;
 		this.eps = eps;
-		ContourLog.clipRect(clipRect, eps);
 	}
 
 	/**
 	 * Scans all contours and returns edge hits for their segments.
 	 *
 	 * <p>Each segment is checked against all four edges. The result is sorted
-	 * by clockwise perimeter.</p>
+	 * by clockwise perimeter. Open chains stop at their end; only closed chains
+	 * include a closing segment.</p>
 	 *
-	 * @param contours closed polylines to scan
+	 * @param contours open or closed polylines to scan
 	 * @return a new list of hits; empty if no segment intersects
 	 */
 	public List<EdgeHit> collectHits(List<PointList> contours) {
 		List<EdgeHit> hits = new ArrayList<>();
-		for (int i = 0; i < contours.size(); i++) {
-			PointList contour = contours.get(i);
+		int contourId = 0;
+		for (PointList contour : contours) {
 			List<EdgeHit> hitOneContour = new ArrayList<>();
 			collectHits(contour, hitOneContour);
 			for (EdgeHit hit : hitOneContour) {
-				hit.setContourId(i);
+				hit.setContourId(contourId);
 			}
 			hits.addAll(hitOneContour);
+			contourId++;
 		}
 		sortClockWise(hits);
 		return hits;
@@ -76,10 +77,13 @@ public final class PerimeterHitAlgo {
 
 	/** Adds hits from one contour into {@code hits}. */
 	private void collectHits(PointList contour, List<EdgeHit> hits) {
-		int size = contour.size();
-		for (int i = 0; i < size; i++) {
-			MyPoint start = contour.get(i);
-			MyPoint end = contour.get((i + 1) % size); // closed loop
+		// One array-backed snapshot avoids repeated walks through the mutable linked chain.
+		List<MyPoint> points = contour.asPoints();
+		int size = points.size();
+		int segmentCount = contour.isClosed() ? size : size - 1;
+		for (int i = 0; i < segmentCount; i++) {
+			MyPoint start = points.get(i);
+			MyPoint end = points.get((i + 1) % size);
 			if (start == null || end == null) {
 				continue;
 			}

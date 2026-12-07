@@ -16,6 +16,7 @@
 
 package org.geogebra.common.kernel.implicit;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -26,6 +27,8 @@ import org.geogebra.common.kernel.MyPoint;
 import org.geogebra.common.kernel.SegmentType;
 import org.geogebra.common.kernel.matrix.CoordSys;
 import org.geogebra.common.util.DoubleUtil;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Container for a polyline-like contour consisting of a {@code start} point,
@@ -223,27 +226,26 @@ public class PointList {
 	 * @param i zero-based index into the chain
 	 * @return the point at {@code i}, or {@code null} if {@code i} is invalid
 	 */
-	public MyPoint get(int i) {
+	public @Nullable MyPoint get(int i) {
+		if (i < 0 || i >= size()) {
+			return null;
+		}
 		if (i == 0) {
 			return start;
 		}
-		if (i < pts.size()) {
+		if (i <= pts.size()) {
 			return pts.get(i - 1);
 		}
-		if (i == pts.size()) {
-			return end;
-		}
-
-		return null;
+		return end;
 	}
 
 	/**
 	 * Returns all points of this chain in traversal order.
 	 *
-	 * @return ordered list containing start, intermediate points and end
+	 * @return independent array-backed snapshot containing the original point references in order
 	 */
-	public List<MyPoint> asPoints() {
-		List<MyPoint> points = new LinkedList<>();
+	public @NonNull List<MyPoint> asPoints() {
+		List<MyPoint> points = new ArrayList<>(size());
 		points.add(start);
 		points.addAll(pts);
 		points.add(end);

@@ -19,6 +19,7 @@ package org.geogebra.common.euclidian.plot.implicit;
 import org.geogebra.common.kernel.arithmetic.Splittable;
 import org.geogebra.common.kernel.arithmetic.bernstein.BernsteinPolynomial2D;
 import org.geogebra.common.kernel.implicit.MarchingConfig;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Represents a cell in the Bernstein-plot implicit-curve algorithm.
@@ -51,7 +52,7 @@ public class BernsteinPlotCell implements Splittable<BernsteinPlotCell> {
 	public BernsteinPlotCell(BernsteinBoundingBox box, BernsteinPolynomial2D polynomial) {
 		boundingBox = box;
 		this.polynomial = polynomial;
-		kind = classify();
+		kind = classify(polynomial);
 	}
 
 	/**
@@ -62,7 +63,8 @@ public class BernsteinPlotCell implements Splittable<BernsteinPlotCell> {
 		return kind;
 	}
 
-	private BernsteinPlotCellKind classify() {
+	private static @NonNull BernsteinPlotCellKind classify(
+			@NonNull BernsteinPolynomial2D polynomial) {
 		if (polynomial.hasNoSolution()) {
 			return BernsteinPlotCellKind.CELL2;
 		}

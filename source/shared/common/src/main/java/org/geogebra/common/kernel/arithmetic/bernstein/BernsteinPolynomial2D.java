@@ -20,13 +20,17 @@ import java.util.Arrays;
 
 import org.geogebra.common.kernel.arithmetic.BoundsRectangle;
 import org.geogebra.common.kernel.arithmetic.Splittable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Bivariate polynomial in Bernstein form on {@code [0,1] x [0,1]} with
  * operations used by plotting/marching and clipping.
  * <p>
- * Coefficients are stored as an array of {@link BernsteinPolynomial1D} in
- * {@code y}, one for each Bernstein index in {@code x}. Supports evaluation,
+ * Input coefficients are rows of {@link BernsteinPolynomial1D} in {@code y}. Retained
+ * subdivision children own a flat array of weighted coefficients; rows are materialized
+ * only for operations other than subdivision, cell classification and corner evaluation.
+ * Supports evaluation,
  * subdivision (into quadrants), partial derivatives, and substitution.
  * </p>
  *
@@ -38,7 +42,7 @@ import org.geogebra.common.kernel.arithmetic.Splittable;
  *          caches/work buffers; assume single-threaded use while calling those
  *          operations.
  * @implNote Degree in {@code x} is {@code degreeX}; degree in {@code y} is the
- *           degree of each element in {@link #bernsteinCoeffs}. Subdivision
+ *           degree of each coefficient row. Subdivision
  *           preserves degrees in both variables.
  */
 public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomial2D>
@@ -46,10 +50,13 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	private final double minX;
 	private final double maxX;
 	final int degreeX;
-	final BernsteinPolynomial1D[] bernsteinCoeffs;
+	private BernsteinPolynomial1D @Nullable [] bernsteinCoeffs;
+	private double @Nullable [] flatCoeffs;
+	// An owned snapshot of row references, shared with descendants only for immutable row metadata.
+	// Coefficient values in these templates are never read by flat children.
+	private BernsteinPolynomial1D @Nullable [] rowTemplates;
+	private int flatHeight;
 	BernsteinPolynomial1D[] dividedCoeffs;
-	private static BernsteinCoefficientsCache2Var bPlus = null;
-	private static BernsteinCoefficientsCache2Var bMinus = null;
 
 	/**
 	 * Creates a 2D Bernstein polynomial from its 1D-in-{@code y} coefficient array
@@ -81,12 +88,73 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 		setSign(sign);
 	}
 
+	private BernsteinPolynomial2D(
+			@NonNull double[] coefficients,
+			int height,
+			@NonNull BernsteinPolynomial1D[] templates,
+			double minX,
+			double maxX,
+			int degreeX) {
+		this.minX = minX;
+		this.maxX = maxX;
+		this.degreeX = degreeX;
+		flatCoeffs = coefficients;
+		flatHeight = height;
+		rowTemplates = templates;
+		setSign(BinomialCoefficientsSign.Mixed);
+	}
+
+	/** @return coefficient rows, materializing owned arrays only on the cold path */
+	@NonNull BernsteinPolynomial1D[] coefficientRows() {
+		if (bernsteinCoeffs == null) {
+			BernsteinPolynomial1D[] rows = new BernsteinPolynomial1D[degreeX + 1];
+			for (int i = 0; i <= degreeX; i++) {
+				double[] coefficients = new double[flatHeight];
+				System.arraycopy(flatCoeffs, i * flatHeight, coefficients, 0, flatHeight);
+				rows[i] = rowTemplates[i].newInstance(coefficients);
+			}
+			bernsteinCoeffs = rows;
+			flatCoeffs = null;
+			rowTemplates = null;
+		}
+		return bernsteinCoeffs;
+	}
+
+	private int coefficientHeight() {
+		return flatCoeffs == null ? bernsteinCoeffs[0].degree + 1 : flatHeight;
+	}
+
+	private @NonNull BernsteinPolynomial1D[] templates() {
+		if (rowTemplates == null) {
+			// The input row array is mutable; replacing its entries must not change child metadata.
+			rowTemplates = new BernsteinPolynomial1D[bernsteinCoeffs.length];
+			System.arraycopy(bernsteinCoeffs, 0, rowTemplates, 0, bernsteinCoeffs.length);
+		}
+		return rowTemplates;
+	}
+
+	private void normalize(
+			@NonNull double[] target,
+			int height,
+			@NonNull double[] binomialsX,
+			@NonNull double[] binomialsY) {
+		for (int i = 0; i <= degreeX; i++) {
+			double binomialX = binomialsX[i];
+			int offset = i * height;
+			double[] coefficients = flatCoeffs == null ? bernsteinCoeffs[i].bernsteinCoeffs : flatCoeffs;
+			int sourceOffset = flatCoeffs == null ? 0 : offset;
+			for (int j = 0; j < height; j++) {
+				target[offset + j] = coefficients[sourceOffset + j] / binomialX / binomialsY[j];
+			}
+		}
+	}
+
 	/**
 	 * Copy constructor.
 	 * @param poly source polynomial to copy
 	 */
 	public BernsteinPolynomial2D(BernsteinPolynomial2D poly) {
-		this(poly.bernsteinCoeffs, poly.minX, poly.maxX, poly.degreeX);
+		this(poly.coefficientRows(), poly.minX, poly.maxX, poly.degreeX);
 	}
 
 	/**
@@ -131,16 +199,12 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 		if (dividedCoeffs != null) {
 			return;
 		}
+		BernsteinPolynomial1D[] rows = coefficientRows();
 		dividedCoeffs = new BernsteinPolynomial1D[degreeX + 1];
 		Arrays.setAll(dividedCoeffs, i -> {
-			dividedCoeffs[i] = bernsteinCoeffs[i].divide(BinomialCache.get(degreeX, i));
+			dividedCoeffs[i] = rows[i].divide(BinomialCache.get(degreeX, i));
 			return dividedCoeffs[i];
 		});
-		BernsteinCache.initPartialEvals2Var(degreeX + 1);
-		if (bPlus == null || bPlus.size() != degreeX + 1) {
-			bPlus = new BernsteinCoefficientsCache2Var(degreeX + 1);
-			bMinus = new BernsteinCoefficientsCache2Var(degreeX + 1);
-		}
 	}
 
 	/**
@@ -152,8 +216,18 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	 *
 	 * @apiNote Endpoints use the appropriate control rows/columns. Inputs outside
 	 *          {@code [0,1]} evaluate algebraically but may be less stable.
+	 *          Corners read coefficients directly without initializing normalization caches.
 	 */
 	public double evaluate(double x, double y) {
+		if ((x == 0 || x == 1) && (y == 0 || y == 1)) {
+			// Endpoint binomial factors are one; marching needs no normalized rows.
+			if (flatCoeffs != null) {
+				int offset = x == 0 ? 0 : degreeX * flatHeight;
+				return flatCoeffs[offset + (y == 0 ? 0 : flatHeight - 1)];
+			}
+			BernsteinPolynomial1D row = bernsteinCoeffs[x == 0 ? 0 : degreeX];
+			return row.bernsteinCoeffs[y == 0 ? 0 : row.degree];
+		}
 		createLazyDivideCoeffs();
 
 		if (x == 0) {
@@ -164,6 +238,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 			return dividedCoeffs[degreeX].evaluate(y);
 		}
 
+		BernsteinCache.initPartialEvals2Var(degreeX + 1);
 		double[] partialEval = BernsteinCache.tmpPartialEval2Var;
 		double[] lastPartialEval = BernsteinCache.tmpLastPartialEval2Var;
 		double scaledOneMinusX = 1 - x;
@@ -172,7 +247,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 			lastPartialEval[i] = dividedCoeffs[i].evaluate(y);
 		}
 
-		for (int i = 1; i <= degreeX + 1; i++) {
+		for (int i = 1; i <= degreeX; i++) {
 			for (int j = degreeX - i; j >= 0; j--) {
 				partialEval[j] = scaledOneMinusX * lastPartialEval[j] + x * lastPartialEval[j + 1];
 			}
@@ -180,7 +255,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 			lastPartialEval = partialEval;
 			partialEval = temp;
 		}
-		return partialEval[0];
+		return lastPartialEval[0];
 	}
 
 	/**
@@ -190,6 +265,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	 * @return {@code p(value, y)} as a 1D Bernstein polynomial
 	 */
 	private BernsteinPolynomial1D substituteX(double value) {
+		BernsteinPolynomial1D[] bernsteinCoeffs = coefficientRows();
 		BernsteinPolynomial1D result = bernsteinCoeffs[0].multiply(Math.pow(1 - value, degreeX));
 
 		double powX = value;
@@ -210,6 +286,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	 * @return {@code p(x, value)} as a 1D Bernstein polynomial
 	 */
 	private BernsteinPolynomial1D substituteY(double value) {
+		BernsteinPolynomial1D[] bernsteinCoeffs = coefficientRows();
 		double[] coeffs = new double[degreeX + 1];
 
 		for (int i = 0; i < degreeX + 1; i++) {
@@ -217,55 +294,6 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 		}
 
 		return new BernsteinPolynomial1D(coeffs, 'x', minX, maxX);
-	}
-
-	private BernsteinPolynomial1D[][] getSlices(
-			BernsteinPolynomial1D[] pcoeffs,
-			BernsteinPolynomial1D[] potherCoeffs,
-			BernsteinPolynomial1D[] mcoeffs,
-			BernsteinPolynomial1D[] motherCoeffs) {
-		BernsteinPolynomial1D[] slicePositive = new BernsteinPolynomial1D[pcoeffs.length + 1];
-		BernsteinPolynomial1D[] sliceNegative = new BernsteinPolynomial1D[mcoeffs.length + 1];
-
-		slicePositive[0] = pcoeffs[0];
-		for (int i = 0; i < pcoeffs.length; i++) {
-			slicePositive[i + 1] = getSlicePositive(pcoeffs, potherCoeffs, i);
-			sliceNegative[i] = getSliceNegative(mcoeffs, motherCoeffs, i);
-		}
-
-		sliceNegative[mcoeffs.length] = motherCoeffs[motherCoeffs.length - 1];
-
-		return new BernsteinPolynomial1D[][] {slicePositive, sliceNegative};
-	}
-
-	private static BernsteinPolynomial1D getSliceNegative(
-			BernsteinPolynomial1D[] mcoeffs, BernsteinPolynomial1D[] motherCoeffs, int i) {
-		BernsteinPolynomial1D slice = plusAndDivideBy2(mcoeffs, motherCoeffs, i);
-		if (i > 0) {
-			slice = slice.plus(motherCoeffs[i - 1]);
-		}
-
-		return slice;
-	}
-
-	private static BernsteinPolynomial1D plusAndDivideBy2(
-			BernsteinPolynomial1D[] mcoeffs, BernsteinPolynomial1D[] motherCoeffs, int i) {
-		return mcoeffs[i].linearCombination(0.5, motherCoeffs[i], 0.5);
-	}
-
-	private static BernsteinPolynomial1D getSlicePositive(
-			BernsteinPolynomial1D[] pcoeffs, BernsteinPolynomial1D[] potherCoeffs, int i) {
-
-		BernsteinPolynomial1D slice = plusAndDivideBy2(pcoeffs, potherCoeffs, i);
-
-		if (i < pcoeffs.length - 1) {
-			slice = slice.plus(pcoeffs[i + 1]);
-		}
-		return slice;
-	}
-
-	private BernsteinPolynomial2D newInstance(BernsteinPolynomial1D[] coeffs) {
-		return create(coeffs, minX, maxX, degreeX);
 	}
 
 	/**
@@ -283,35 +311,100 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	 *
 	 * @apiNote Designed for recursive marching/clipping; uses cached buffers to
 	 *          reduce allocations.
-	 * @implNote Subdivision preserves degrees in both variables.
+	 * @implNote Subdivision preserves degrees in both variables. Normalized control points are
+	 * split in reusable flat buffers in O(nx^2 ny + nx ny^2) operations. Returned polynomials own
+	 * their coefficient arrays; no shared workspace escapes this call.
 	 */
 	@Override
 	public BernsteinPolynomial2D[][] split() {
-		createLazyDivideCoeffs();
-		for (int i = 0; i < degreeX + 1; i++) {
-			BernsteinPolynomial1D[] coeffs = new BernsteinPolynomial1D[1];
-			coeffs[0] = dividedCoeffs[i];
-			bPlus.setLast(i, coeffs);
-			bMinus.setLast(i, coeffs);
+		int width = degreeX + 1;
+		int height = coefficientHeight();
+		int size = width * height;
+		double[] binomialsX = BinomialCache.getRow(degreeX);
+		double[] binomialsY = BinomialCache.getRow(height - 1);
+		double[] lowerLeft = BernsteinCache.subdivisionPatch(0, size);
+		double[] lowerRight = BernsteinCache.subdivisionPatch(1, size);
+		double[] upperLeft = BernsteinCache.subdivisionPatch(2, size);
+		double[] upperRight = BernsteinCache.subdivisionPatch(3, size);
+		normalize(lowerLeft, height, binomialsX, binomialsY);
+		for (int j = 0; j < height; j++) {
+			BernsteinSubdivision.split(lowerLeft, j, height, degreeX, lowerLeft, lowerRight);
 		}
-
-		for (int i = 1; i <= degreeX + 1; i++) {
-			for (int j = degreeX - i; j >= 0; j--) {
-				BernsteinPolynomial1D[][] slices =
-						getSlices(bPlus.last[j], bPlus.last[j + 1], bMinus.last[j], bMinus.last[j + 1]);
-				bPlus.set(j, slices[0]);
-				bMinus.set(j, slices[1]);
+		for (int i = 0; i < width; i++) {
+			BernsteinSubdivision.split(lowerLeft, i * height, 1, height - 1, lowerLeft, upperLeft);
+			BernsteinSubdivision.split(lowerRight, i * height, 1, height - 1, lowerRight, upperRight);
+		}
+		return new BernsteinPolynomial2D[][] {
+			{
+				fromControlPoints(lowerLeft, height, binomialsX, binomialsY),
+				fromControlPoints(upperLeft, height, binomialsX, binomialsY)
+			},
+			{
+				fromControlPoints(lowerRight, height, binomialsX, binomialsY),
+				fromControlPoints(upperRight, height, binomialsX, binomialsY)
 			}
-			bPlus.update();
-			bMinus.update();
+		};
+	}
+
+	private @Nullable BernsteinPolynomial2D fromControlPoints(
+			@NonNull double[] controlPoints,
+			int height,
+			@NonNull double[] binomialsX,
+			@NonNull double[] binomialsY) {
+		if (hasUniformSign(controlPoints, height, binomialsX, binomialsY)) {
+			return null;
 		}
+		double[] coefficients = new double[(degreeX + 1) * height];
+		scale(controlPoints, coefficients, height, binomialsX, binomialsY);
+		return new BernsteinPolynomial2D(coefficients, height, templates(), minX, maxX, degreeX);
+	}
 
-		BernsteinPolynomial2D split00 = newInstance(bPlus.last[0]);
-		BernsteinPolynomial2D split10 = newInstance(bMinus.last[0]);
+	private void scale(
+			@NonNull double[] controlPoints,
+			@NonNull double[] coefficients,
+			int height,
+			@NonNull double[] binomialsX,
+			@NonNull double[] binomialsY) {
+		for (int i = 0; i <= degreeX; i++) {
+			double binomialX = binomialsX[i];
+			for (int j = 0; j < height; j++) {
+				int index = i * height + j;
+				coefficients[index] = controlPoints[index] * binomialX * binomialsY[j];
+			}
+		}
+	}
 
-		BernsteinPolynomial2D split01 = split00 != null ? split00.splitCoefficients() : null;
-		BernsteinPolynomial2D split11 = split10 != null ? split10.splitCoefficients() : null;
-		return new BernsteinPolynomial2D[][] {{split00, split01}, {split10, split11}};
+	private boolean hasUniformSign(
+			@NonNull double[] controlPoints,
+			int height,
+			@NonNull double[] binomialsX,
+			@NonNull double[] binomialsY) {
+		// Usually only a prefix is needed to prove that a child must be retained.
+		// Inspect scaled values to preserve overflow and NaN behavior at any degree.
+		boolean positive = false;
+		boolean negative = false;
+		for (int i = 0; i <= degreeX; i++) {
+			boolean hasSign = false;
+			double binomialX = binomialsX[i];
+			for (int j = 0; j < height; j++) {
+				double coefficient = controlPoints[i * height + j] * binomialX * binomialsY[j];
+				if (coefficient >= 0) {
+					positive = true;
+					hasSign = true;
+				} else if (coefficient < 0) {
+					negative = true;
+					hasSign = true;
+				}
+				if (positive && negative) {
+					return false;
+				}
+			}
+			// An all-NaN row is None, so the 2D factory would retain the patch.
+			if (!hasSign) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -323,6 +416,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	 * @apiNote Mutates this instance (keeps one half); the returned value is the other half.
 	 */
 	public BernsteinPolynomial2D splitCoefficients() {
+		BernsteinPolynomial1D[] bernsteinCoeffs = coefficientRows();
 		int length = degreeX + 1;
 		BernsteinPolynomial1D[] bMinusCoeffs = new BernsteinPolynomial1D[length];
 		for (int i = 0; i < length; i++) {
@@ -331,6 +425,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 			bMinusCoeffs[i] = splitCoeffs[1];
 		}
 
+		dividedCoeffs = null;
 		setSign(BinomialCoefficientsSign.from2Var(bernsteinCoeffs));
 
 		return create(bMinusCoeffs, minX, maxX, degreeX);
@@ -345,6 +440,17 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	 * @apiNote Heuristic, based on sign/monotonic tests; may be conservative.
 	 */
 	public boolean onlyOnePartialDerivativeHasSolution() {
+		if (flatCoeffs != null) {
+			for (int i = 0; i < degreeX; i++) {
+				int offset = i * flatHeight;
+				if (combinationHasNoSolution(offset, -degreeX + i, i + 1)
+						!= derivativeHasNoSolution(offset)) {
+					return true;
+				}
+			}
+			return false;
+		}
+		BernsteinPolynomial1D[] bernsteinCoeffs = coefficientRows();
 		for (int i = 0; i < degreeX; i++) {
 			BernsteinPolynomial1D dx =
 					bernsteinCoeffs[i].linearCombination(-degreeX + i, bernsteinCoeffs[i + 1], i + 1);
@@ -356,12 +462,50 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 		return false;
 	}
 
+	private boolean combinationHasNoSolution(int offset, double weight, double nextWeight) {
+		boolean positive = false;
+		boolean negative = false;
+		for (int j = 0; j < flatHeight; j++) {
+			double value =
+					flatCoeffs[offset + j] * weight + flatCoeffs[offset + flatHeight + j] * nextWeight;
+			if (value >= 0) {
+				positive = true;
+			} else if (value < 0) {
+				negative = true;
+			}
+			if (positive && negative) {
+				return false;
+			}
+		}
+		return positive || negative;
+	}
+
+	private boolean derivativeHasNoSolution(int offset) {
+		boolean positive = false;
+		boolean negative = false;
+		double value = flatCoeffs[offset];
+		for (int j = 1; j < flatHeight; j++) {
+			// Preserve BernsteinPolynomial1D's recurrence, including the previous computed value.
+			value = j * flatCoeffs[offset + j] - (flatHeight - j) * value;
+			if (value > 0) {
+				positive = true;
+			} else if (value < 0) {
+				negative = true;
+			}
+			if (positive && negative) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	/**
 	 * Returns the partial derivative {@code dp/dx} in Bernstein form.
 	 *
 	 * @return a new polynomial of degree {@code degreeX - 1} in {@code x}
 	 */
 	public BernsteinPolynomial2D derivativeX() {
+		BernsteinPolynomial1D[] bernsteinCoeffs = coefficientRows();
 		BernsteinPolynomial1D[] derivedCoeffs = new BernsteinPolynomial1D[degreeX];
 		for (int i = 0; i < degreeX; i++) {
 			derivedCoeffs[i] =
@@ -376,6 +520,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 	 * @return a new polynomial with {@code y}-degree reduced by one
 	 */
 	public BernsteinPolynomial2D derivativeY() {
+		BernsteinPolynomial1D[] bernsteinCoeffs = coefficientRows();
 		BernsteinPolynomial1D[] derivedCoeffs = new BernsteinPolynomial1D[degreeX + 1];
 		for (int i = 0; i <= degreeX; i++) {
 			BernsteinPolynomial1D b2 = bernsteinCoeffs[i];
@@ -391,7 +536,7 @@ public class BernsteinPolynomial2D extends BernsteinPolynomial<BernsteinPolynomi
 
 	@Override
 	public boolean isConstant() {
-		return bernsteinCoeffs.length == 1;
+		return flatCoeffs == null ? bernsteinCoeffs.length == 1 : degreeX == 0;
 	}
 
 	/**

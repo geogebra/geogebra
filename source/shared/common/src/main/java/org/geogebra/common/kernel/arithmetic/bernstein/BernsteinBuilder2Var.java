@@ -19,7 +19,6 @@ package org.geogebra.common.kernel.arithmetic.bernstein;
 import org.geogebra.common.kernel.arithmetic.BoundsRectangle;
 import org.geogebra.common.kernel.arithmetic.Polynomial;
 import org.geogebra.common.kernel.arithmetic.Term;
-import org.geogebra.common.util.MyMath;
 
 public class BernsteinBuilder2Var {
 	private final BernsteinBuilder1Var builder1Var;
@@ -98,7 +97,7 @@ public class BernsteinBuilder2Var {
 			return lastValues[i - 1].multiply(max).plus(a_nMinusI);
 		}
 
-		double binomial = MyMath.binomial(i, j);
+		double binomial = BinomialCache.get(i, j);
 		return a_nMinusI
 				.multiply(binomial)
 				.plus(lastValues[j].multiply(min))

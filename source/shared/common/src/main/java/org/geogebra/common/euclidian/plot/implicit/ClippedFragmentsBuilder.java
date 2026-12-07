@@ -144,10 +144,11 @@ public final class ClippedFragmentsBuilder {
 			List<PointList> contours, List<EdgeHit> hits, ClipRect rect) {
 		List<ClippedFragment> fragments = new ArrayList<>();
 		Map<Integer, Map<Integer, List<EdgeHit>>> byContourSegment = indexHits(hits);
-		for (int contourId = 0; contourId < contours.size(); contourId++) {
-			PointList contour = contours.get(contourId);
+		int contourId = 0;
+		for (PointList contour : contours) {
 			fragments.addAll(buildFragmentsForContour(
 					contourId, contour, byContourSegment.getOrDefault(contourId, Map.of()), rect));
+			contourId++;
 		}
 		logSuspiciousFragments(fragments, rect);
 		return new ClippedFragmentsResult(fragments, List.copyOf(hits));

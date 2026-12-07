@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.geogebra.common.BaseUnitTest;
 import org.geogebra.common.kernel.arithmetic.bernstein.BernsteinPolynomialConverter;
 import org.geogebra.common.kernel.kernelND.GeoElementND;
+import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.Test;
 
 class BernsteinPolynomialConverterTest extends BaseUnitTest {
@@ -33,6 +34,15 @@ class BernsteinPolynomialConverterTest extends BaseUnitTest {
 		shouldNotSupport("sin(x) + cos(x) = 1");
 		shouldNotSupport("sin^3(x) + (2cos(x))/5 = 1");
 		shouldNotSupport("abs(x^3y^4)= 1");
+	}
+
+	@Test
+	@Issue("APPS-8066")
+	void degreeLimitIsUnchanged() {
+		shouldSupport("x^9 + y^9 = 1");
+		shouldNotSupport("x^10 + y = 1");
+		shouldNotSupport("x + y^10 = 1");
+		shouldNotSupport("x^64 + y^64 = 1");
 	}
 
 	private void shouldSupport(String command) {

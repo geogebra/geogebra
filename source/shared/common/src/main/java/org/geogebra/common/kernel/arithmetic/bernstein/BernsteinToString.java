@@ -75,10 +75,10 @@ public class BernsteinToString {
 	 * @return String representation of the polynomial
 	 */
 	public static String toString2Var(BernsteinPolynomial2D polynomial) {
+		BernsteinPolynomial1D[] rows = polynomial.coefficientRows();
 		StringBuilder sb = new StringBuilder();
 		for (int i = polynomial.degreeX; i >= 0; i--) {
-			BernsteinPolynomial c =
-					i < polynomial.bernsteinCoeffs.length ? polynomial.bernsteinCoeffs[i] : null;
+			BernsteinPolynomial c = i < rows.length ? rows[i] : null;
 			if (c == null || "0".equals(c.toString())) {
 				continue;
 			}

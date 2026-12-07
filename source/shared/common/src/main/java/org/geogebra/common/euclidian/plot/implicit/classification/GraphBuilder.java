@@ -29,7 +29,6 @@ import org.geogebra.common.awt.GRectangle2D;
 import org.geogebra.common.euclidian.plot.implicit.ClippedFragment;
 import org.geogebra.common.euclidian.plot.implicit.ClippedFragmentsResult;
 import org.geogebra.common.euclidian.plot.implicit.FragmentEndpoint;
-import org.geogebra.common.euclidian.plot.implicit.ImplicitPlotTimings;
 import org.geogebra.common.euclidian.plot.implicit.classification.topology.EpsilonPolicy;
 import org.geogebra.common.euclidian.plot.implicit.classification.topology.PlanarGraph;
 
@@ -85,68 +84,25 @@ public class GraphBuilder {
 		if (rect == null) {
 			return;
 		}
-		long totalStart = ImplicitPlotTimings.start();
 		List<ClippedFragment> fragments =
 				fragmentsResult != null ? fragmentsResult.fragments() : List.of();
 		long buildSignature = signature.of(rect, fragments);
 		if (hasReusableBuild && buildSignature == lastBuildSignature) {
-			ImplicitPlotTimings.log(
-					"GraphBuilder.build.reuse", totalStart, "fragments=" + fragments.size());
 			return;
 		}
 		try {
-			long stageStart = ImplicitPlotTimings.start();
 			clearGraphState();
 			state.setLastFragments(fragments);
-			ImplicitPlotTimings.log("GraphBuilder.clear", stageStart);
 			logger.logStage("after-clear", rect, fragments, buildSignature);
-			stageStart = ImplicitPlotTimings.start();
 			initializeViewport(rect);
-			ImplicitPlotTimings.log("GraphBuilder.initializeViewport", stageStart);
 			logger.logStage("after-initializeViewport", rect, fragments, buildSignature);
-			stageStart = ImplicitPlotTimings.start();
 			addViewportBoundaryVertices(rect, fragments);
-			ImplicitPlotTimings.log(
-					"GraphBuilder.addViewportBoundaryVertices",
-					stageStart,
-					"vertices=" + graph.getVertices().size());
 			logger.logStage("after-addViewportBoundaryVertices", rect, fragments, buildSignature);
-			stageStart = ImplicitPlotTimings.start();
-			long childStart = ImplicitPlotTimings.start();
 			List<BoundarySegment> boundarySegments = boundarySegmentProcessor.process(fragments);
-			ImplicitPlotTimings.log(
-					"GraphBuilder.boundarySegments",
-					childStart,
-					"fragments=" + fragments.size() + " segments=" + boundarySegments.size());
-			childStart = ImplicitPlotTimings.start();
 			contourEdgeEmitter.emit(boundarySegments);
-			ImplicitPlotTimings.log(
-					"GraphBuilder.emitContourEdges",
-					childStart,
-					"vertices=" + graph.getVertices().size() + " halfEdges="
-							+ graph.getHalfEdges().size());
-			childStart = ImplicitPlotTimings.start();
 			ensureOpenFragmentEndpointsOnViewport();
-			ImplicitPlotTimings.log(
-					"GraphBuilder.ensureOpenFragmentEndpoints",
-					childStart,
-					"openFragments=" + state.openViewportFragments().size()
-							+ " vertices=" + graph.getVertices().size()
-							+ " halfEdges=" + graph.getHalfEdges().size());
-			ImplicitPlotTimings.log(
-					"GraphBuilder.addFragmentEdges",
-					stageStart,
-					"vertices=" + graph.getVertices().size() + " halfEdges="
-							+ graph.getHalfEdges().size());
 			logger.logStage("after-addFragmentEdges", rect, fragments, buildSignature);
-			stageStart = ImplicitPlotTimings.start();
 			buildTopology();
-			ImplicitPlotTimings.log(
-					"GraphBuilder.buildTopology",
-					stageStart,
-					"faces=" + graph.getFaces().size()
-							+ " extracted=" + graph.getLastExtractedBoundaryCycles().size()
-							+ " canonical=" + graph.getLastCanonicalBoundaryCycles().size());
 			logger.logStage("after-buildTopology", rect, fragments, buildSignature);
 			hasReusableBuild = true;
 			lastBuildSignature = buildSignature;
@@ -156,12 +112,6 @@ public class GraphBuilder {
 			}
 			throw e;
 		}
-		ImplicitPlotTimings.log(
-				"GraphBuilder.build.total",
-				totalStart,
-				"fragments=" + fragments.size()
-						+ " vertices=" + graph.getVertices().size()
-						+ " halfEdges=" + graph.getHalfEdges().size());
 	}
 
 	private void initializeViewport(GRectangle2D rect) {
@@ -363,44 +313,21 @@ public class GraphBuilder {
 	}
 
 	private void computeFaceSamplePoints() {
-		long stageStart;
-		stageStart = ImplicitPlotTimings.start();
 		graph.computeFaceSamplePoints();
-		ImplicitPlotTimings.log(
-				"PlanarGraph.computeFaceSamplePoints",
-				stageStart,
-				"faces=" + graph.getFaces().size());
 	}
 
 	private void identifyExteriorFace() {
-		long stageStart = ImplicitPlotTimings.start();
 		graph.identifyExteriorFace();
-		ImplicitPlotTimings.log("PlanarGraph.identifyExteriorFace", stageStart);
 	}
 
 	private void extractFaces() {
-		long stageStart = ImplicitPlotTimings.start();
 		graph.extractFaces(viewportInfo);
-		ImplicitPlotTimings.log(
-				"PlanarGraph.extractFaces",
-				stageStart,
-				"faces=" + graph.getFaces().size()
-						+ " extracted=" + graph.getLastExtractedBoundaryCycles().size()
-						+ " canonical=" + graph.getLastCanonicalBoundaryCycles().size());
 	}
 
 	private void processOpenFragments() {
-		long stageStart = ImplicitPlotTimings.start();
 		OpenFragmentClosureResult closureResult = openFragmentClosureProcessor.process(viewportInfo);
 		logger.setLastClosureResult(closureResult);
 		logger.logClosureResult(closureResult);
-		ImplicitPlotTimings.log(
-				"GraphBuilder.overrideOpenFragmentEndpointLinks",
-				stageStart,
-				"status=" + closureResult.status()
-						+ " open=" + closureResult.openFragments()
-						+ " accepted=" + closureResult.acceptedClosures()
-						+ " skipped=" + closureResult.skippedClosures());
 		if (closureResult.isIncomplete()) {
 			throw new IllegalStateException(
 					"open fragment closure incomplete: " + logger.closureSummary(closureResult));
@@ -408,16 +335,11 @@ public class GraphBuilder {
 	}
 
 	private void linkHalfEdges() {
-		long stageStart;
-		stageStart = ImplicitPlotTimings.start();
 		graph.linkHalfEdges();
-		ImplicitPlotTimings.log("GraphBuilder.linkHalfEdges", stageStart);
 	}
 
 	private void sortVertexOutgoingHalfEdges() {
-		long stageStart = ImplicitPlotTimings.start();
 		graph.sortVertexOutgoingHalfEdges();
-		ImplicitPlotTimings.log("GraphBuilder.sortVertexOutgoingHalfEdges", stageStart);
 	}
 
 	void addContourSubEdge(GPoint2D p0, GPoint2D p1, int contourId) {

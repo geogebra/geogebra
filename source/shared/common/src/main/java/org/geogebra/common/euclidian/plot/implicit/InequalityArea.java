@@ -24,7 +24,6 @@ import org.geogebra.common.awt.GGeneralPath;
 import org.geogebra.common.awt.GPoint2D;
 import org.geogebra.common.euclidian.plot.implicit.classification.ClassifiedRegion;
 import org.geogebra.common.euclidian.plot.interval.EuclidianViewBounds;
-import org.geogebra.common.util.debug.Log;
 
 final class InequalityArea {
 	private final ViewportPanZoomDelta panZoom;
@@ -41,79 +40,37 @@ final class InequalityArea {
 
 	void update(List<ClassifiedRegion> results, EuclidianViewBounds bounds) {
 		if (panZoom.isActive()) {
-			Log.debug("PanZoom is active");
 			return;
 		}
-		final long totalStart = ImplicitPlotTimings.start();
 		GArea filled = AwtFactory.getPrototype().newArea();
-		AreaAssemblyStats stats = new AreaAssemblyStats();
-		int filledCount = 0;
-		int holeCount = 0;
 		for (ClassifiedRegion region : results) {
 			if (!region.isFilled()) {
 				continue;
 			}
-			filledCount++;
 			GGeneralPath outerBoundary = region.getOuterBoundary();
-			long stageStart = ImplicitPlotTimings.start();
 			GArea regionArea = AwtFactory.getPrototype().newArea(outerBoundary);
-			stats.createRegionAreasElapsed += ImplicitPlotTimings.delta(stageStart);
 			for (GGeneralPath hole : region.getHoles()) {
-				holeCount++;
-				stageStart = ImplicitPlotTimings.start();
 				regionArea.subtract(AwtFactory.getPrototype().newArea(hole));
-				stats.subtractHolesElapsed += ImplicitPlotTimings.delta(stageStart);
 			}
-			subtractExplicitFalseRegions(regionArea, results, region, bounds, stats);
-			stageStart = ImplicitPlotTimings.start();
+			subtractExplicitFalseRegions(regionArea, results, region, bounds);
 			filled.add(regionArea);
-			stats.addFilledRegionsElapsed += ImplicitPlotTimings.delta(stageStart);
 		}
 		area = filled;
 		panZoom.snapshot();
-		ImplicitPlotTimings.log(
-				"InequalityArea.createRegionAreas",
-				elapsedStart(stats.createRegionAreasElapsed),
-				"regions=" + results.size() + " filled=" + filledCount);
-		ImplicitPlotTimings.log(
-				"InequalityArea.subtractHoles",
-				elapsedStart(stats.subtractHolesElapsed),
-				"holes=" + holeCount);
-		ImplicitPlotTimings.log(
-				"InequalityArea.subtractExplicitFalseRegions",
-				elapsedStart(stats.subtractExplicitFalseRegionsElapsed),
-				"falseRegionsChecked=" + stats.falseRegionsChecked + " falseRegionsSubtracted="
-						+ stats.falseRegionsSubtracted);
-		ImplicitPlotTimings.log(
-				"InequalityArea.addFilledRegions",
-				elapsedStart(stats.addFilledRegionsElapsed),
-				"filled=" + filledCount);
-		ImplicitPlotTimings.log(
-				"InequalityArea.areaAssembly",
-				totalStart,
-				"regions=" + results.size()
-						+ " filled=" + filledCount
-						+ " holes=" + holeCount
-						+ " falseRegionsChecked=" + stats.falseRegionsChecked
-						+ " falseRegionsSubtracted=" + stats.falseRegionsSubtracted);
 	}
 
 	private void subtractExplicitFalseRegions(
 			GArea filledRegionArea,
 			List<ClassifiedRegion> regions,
 			ClassifiedRegion filledRegion,
-			EuclidianViewBounds bounds,
-			AreaAssemblyStats stats) {
-		long stageStart = ImplicitPlotTimings.start();
+			EuclidianViewBounds bounds) {
 		if (bounds == null) {
-			stats.subtractExplicitFalseRegionsElapsed += ImplicitPlotTimings.delta(stageStart);
 			return;
 		}
 		for (ClassifiedRegion region : regions) {
 			if (region == filledRegion || region.isFilled() || region.getOuterBoundary() == null) {
 				continue;
 			}
-			stats.falseRegionsChecked++;
 			GPoint2D samplePoint = region.getSamplePoint();
 			if (samplePoint == null
 					|| !filledRegionArea.contains(
@@ -121,22 +78,7 @@ final class InequalityArea {
 				continue;
 			}
 			filledRegionArea.subtract(areaOf(region));
-			stats.falseRegionsSubtracted++;
 		}
-		stats.subtractExplicitFalseRegionsElapsed += ImplicitPlotTimings.delta(stageStart);
-	}
-
-	private static final class AreaAssemblyStats {
-		private long createRegionAreasElapsed;
-		private long subtractHolesElapsed;
-		private long subtractExplicitFalseRegionsElapsed;
-		private long addFilledRegionsElapsed;
-		private int falseRegionsChecked;
-		private int falseRegionsSubtracted;
-	}
-
-	private long elapsedStart(long elapsed) {
-		return ImplicitPlotTimings.start() - elapsed;
 	}
 
 	private GArea areaOf(ClassifiedRegion region) {

@@ -17,6 +17,7 @@
 package org.geogebra.common.kernel.arithmetic.bernstein;
 
 import org.geogebra.common.util.MyMath;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Cache for binomials
@@ -30,6 +31,7 @@ public final class BinomialCache {
 	public static final int MAX_K = 100;
 	private static BinomialCache INSTANCE = null;
 	private double[][] table;
+	private final boolean[] completeRows = new boolean[MAX_N];
 
 	private BinomialCache() {
 		table = new double[MAX_N][MAX_K];
@@ -50,6 +52,25 @@ public final class BinomialCache {
 	 */
 	public static double get(int n, int k) {
 		return (n < MAX_N && k < MAX_K) ? get().binomial(n, k) : MyMath.binomial(n, k);
+	}
+
+	/** Returns shared read-only binomial factors for indices zero through n. */
+	static @NonNull double[] getRow(int n) {
+		if (n >= MAX_N) {
+			double[] row = new double[n + 1];
+			for (int k = 0; k <= n; k++) {
+				row[k] = MyMath.binomial(n, k);
+			}
+			return row;
+		}
+		BinomialCache cache = get();
+		if (!cache.completeRows[n]) {
+			for (int k = 0; k <= n; k++) {
+				cache.binomial(n, k);
+			}
+			cache.completeRows[n] = true;
+		}
+		return cache.table[n];
 	}
 
 	private double binomial(int n, int k) {

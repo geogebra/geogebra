@@ -16,6 +16,8 @@
 
 package org.geogebra.common.kernel.arithmetic.bernstein;
 
+import org.jspecify.annotations.NonNull;
+
 /**
  * Cache to optimize operations of {@link BernsteinPolynomial1D} and {@link BernsteinPolynomial2D}
  */
@@ -24,15 +26,15 @@ public final class BernsteinCache {
 	static double[] tmpLastPartialEval = null;
 	static double[] tmpPartialEval2Var = null;
 	static double[] tmpLastPartialEval2Var = null;
-	static BernsteinCoefficientCache bPlus;
-	static BernsteinCoefficientCache bMinus;
+	private static double[] subdivisionLine = new double[0];
+	private static final double[][] subdivisionPatches = new double[4][0];
 
 	/**
 	 * Lazy creation of temporary arrays for {@link BernsteinPolynomial1D} evaluation.
 	 * @param length of the arrays.
 	 */
 	public static void initPartialEvals(int length) {
-		if (tmpPartialEval == null || tmpPartialEval.length != length) {
+		if (tmpPartialEval == null || tmpPartialEval.length < length) {
 			tmpPartialEval = new double[length];
 			tmpLastPartialEval = new double[length];
 		}
@@ -43,22 +45,23 @@ public final class BernsteinCache {
 	 * @param length of the arrays.
 	 */
 	public static void initPartialEvals2Var(int length) {
-		if (tmpPartialEval2Var == null || tmpPartialEval2Var.length != length) {
+		if (tmpPartialEval2Var == null || tmpPartialEval2Var.length < length) {
 			tmpPartialEval2Var = new double[length];
 			tmpLastPartialEval2Var = new double[length];
 		}
 	}
 
-	/**
-	 * Recreates arrays for b+ and b- for splitting the polynomial
-	 * @param length of the arrays.
-	 */
-	public static void reinitSplitCache(int length) {
-		if (bPlus != null) {
-			return;
+	static @NonNull double[] subdivisionLine(int length) {
+		if (subdivisionLine.length < length) {
+			subdivisionLine = new double[length];
 		}
+		return subdivisionLine;
+	}
 
-		bPlus = new BernsteinCoefficientCache(length);
-		bMinus = new BernsteinCoefficientCache(length);
+	static @NonNull double[] subdivisionPatch(int index, int length) {
+		if (subdivisionPatches[index].length < length) {
+			subdivisionPatches[index] = new double[length];
+		}
+		return subdivisionPatches[index];
 	}
 }

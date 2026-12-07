@@ -187,48 +187,28 @@ public class BernsteinCurveFiller extends BernsteinPlotter {
 
 	@Override
 	public void doUpdate() {
-		final long totalStart = ImplicitPlotTimings.start();
 		EuclidianViewBounds boundsSnapshot = snapshot(getBounds());
-		long stageStart = ImplicitPlotTimings.start();
 		runAlgo();
-		ImplicitPlotTimings.log("BernsteinCurveFiller.runAlgo", stageStart);
-		stageStart = ImplicitPlotTimings.start();
 		clip(boundsSnapshot);
-		ImplicitPlotTimings.log("BernsteinCurveFiller.clip", stageStart);
 		classificationBoundsSnapshot = boundsSnapshot;
 		classificationFragmentsResult = getClippedFragmentsResult();
-		stageStart = ImplicitPlotTimings.start();
 		buildContour();
 		clippedBorderShape = gp.getGeneralPath();
 		borderPanZoom.snapshot();
-		ImplicitPlotTimings.log("BernsteinCurveFiller.buildContour", stageStart);
-		stageStart = ImplicitPlotTimings.start();
 		classifyRegions(boundsSnapshot);
 		updateSignature();
-		ImplicitPlotTimings.log("BernsteinCurveFiller.classifyRegions", stageStart);
 		reset();
-		ImplicitPlotTimings.log("BernsteinCurveFiller.doUpdate", totalStart);
 	}
 
 	private boolean classifyRegions(EuclidianViewBounds boundsSnapshot) {
 		regionClassifier.reset();
-		long processStart = ImplicitPlotTimings.start();
 		if (regionClassifier.process()) {
-			ImplicitPlotTimings.log("RegionClassifier.process", processStart);
 			try {
-				long stageStart = ImplicitPlotTimings.start();
 				List<ClassifiedRegion> results = regionClassifier.getResults(boundsSnapshot);
-				ImplicitPlotTimings.log(
-						"RegionClassifier.getResults", stageStart, "regions=" + results.size());
-				stageStart = ImplicitPlotTimings.start();
 				evaluateFilled(results);
-				ImplicitPlotTimings.log(
-						"BernsteinCurveFiller.evaluateFilled", stageStart, "regions=" + results.size());
 				logRegionClassification(results, boundsSnapshot);
 				logFalseRegionContainment(results, boundsSnapshot);
-				stageStart = ImplicitPlotTimings.start();
 				ineqArea.update(results, boundsSnapshot);
-				ImplicitPlotTimings.log("InequalityArea.update", stageStart, "regions=" + results.size());
 				return true;
 			} catch (Exception e) {
 				Log.debug("[BernsteinCurveFiller]" + e.getMessage());
@@ -236,7 +216,6 @@ public class BernsteinCurveFiller extends BernsteinPlotter {
 				return false;
 			}
 		} else {
-			ImplicitPlotTimings.log("RegionClassifier.process", processStart, "failed");
 			ineqArea.update(List.of());
 			return false;
 		}

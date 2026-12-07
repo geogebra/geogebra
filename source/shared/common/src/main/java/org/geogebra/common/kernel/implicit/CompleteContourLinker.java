@@ -19,22 +19,44 @@ package org.geogebra.common.kernel.implicit;
 import java.util.ListIterator;
 
 import org.geogebra.common.kernel.MyPoint;
+import org.jspecify.annotations.NonNull;
 
+/** Links contours using the first matching start and end in contour-list order. */
 public class CompleteContourLinker extends ContourLinker {
 
 	@Override
-	public void link(MyPoint p0, MyPoint p1, boolean canSwap) {
+	public void link(@NonNull MyPoint p0, @NonNull MyPoint p1, boolean canSwap) {
 		MyPoint[] pts = new MyPoint[] {p0, p1};
 		if (canSwap && pts[0].x > pts[1].x) {
 			MyPoint temp = pts[0];
 			pts[0] = pts[1];
 			pts[1] = temp;
 		}
-		PointList p0Start = segmentStartsWith(pts[0]);
-		PointList p0End = segmentEndsWith(pts[0]);
-
-		PointList p1Start = segmentStartsWith(pts[1]);
-		PointList p1End = segmentEndsWith(pts[1]);
+		PointList p0Start = null;
+		PointList p0End = null;
+		PointList p1Start = null;
+		PointList p1End = null;
+		ListIterator<PointList> iterator = listIterator();
+		while (iterator.hasNext()) {
+			PointList list = iterator.next();
+			// These are independent searches: a contour can match more than one endpoint.
+			// Keep each first match, including tolerant matches before later exact matches.
+			if (p0Start == null && equal(pts[0], list.start)) {
+				p0Start = list;
+			}
+			if (p0End == null && equal(pts[0], list.end)) {
+				p0End = list;
+			}
+			if (p1Start == null && equal(pts[1], list.start)) {
+				p1Start = list;
+			}
+			if (p1End == null && equal(pts[1], list.end)) {
+				p1End = list;
+			}
+			if (p0Start != null && p0End != null && p1Start != null && p1End != null) {
+				break;
+			}
+		}
 		connect(p0Start, p0End, p1Start, p1End, pts);
 	}
 
@@ -71,29 +93,5 @@ public class CompleteContourLinker extends ContourLinker {
 		if (pointList != anotherList) {
 			remove(pointList);
 		}
-	}
-
-	private PointList segmentStartsWith(MyPoint point) {
-		ListIterator<PointList> iterator = listIterator();
-		PointList list;
-		while (iterator.hasNext()) {
-			list = iterator.next();
-			if (equal(point, list.start)) {
-				return list;
-			}
-		}
-		return null;
-	}
-
-	private PointList segmentEndsWith(MyPoint point) {
-		ListIterator<PointList> iterator = listIterator();
-		PointList list;
-		while (iterator.hasNext()) {
-			list = iterator.next();
-			if (equal(point, list.end)) {
-				return list;
-			}
-		}
-		return null;
 	}
 }
