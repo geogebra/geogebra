@@ -44,6 +44,6 @@ class DrawButtonTest extends BaseAppTestSetup {
 		DrawButton btn = (DrawButton) getApp().getActiveEuclidianView().getDrawableFor(button);
 		GGraphicsCommon graphics = spy(new GGraphicsCommon());
 		Objects.requireNonNull(btn).draw(graphics);
-		verify(graphics).drawString(eq("OK"), eq(10), eq(16));
+		verify(graphics).drawString(eq("OK"), eq(30), eq(91));
 	}
 }

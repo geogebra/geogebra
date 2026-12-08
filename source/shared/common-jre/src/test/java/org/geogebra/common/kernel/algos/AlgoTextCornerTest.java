@@ -45,7 +45,7 @@ class AlgoTextCornerTest extends BaseUnitTest {
 		add("btn=Button()");
 		assertThat(
 				add("Sequence(Corner(btn,k),k,1,4)"),
-				hasValue("{(-4.3, 5.82), (-3.54, 5.82), (-3.54, 6.3), (-4.3, 6.3)}"));
+				hasValue("{(-3.9, 4.3), (-2.78, 4.3), (-2.78, 5.02), (-3.9, 5.02)}"));
 	}
 
 	@Test

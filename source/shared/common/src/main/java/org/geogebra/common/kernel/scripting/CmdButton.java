@@ -16,6 +16,7 @@
 
 package org.geogebra.common.kernel.scripting;
 
+import org.geogebra.common.gui.EdgeInsets;
 import org.geogebra.common.kernel.Kernel;
 import org.geogebra.common.kernel.arithmetic.Command;
 import org.geogebra.common.kernel.commands.CommandProcessor;
@@ -24,6 +25,7 @@ import org.geogebra.common.kernel.geos.GeoButton;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoText;
 import org.geogebra.common.main.MyError;
+import org.geogebra.common.plugin.GeoClass;
 
 /**
  * Button[],Button[caption]
@@ -32,6 +34,10 @@ import org.geogebra.common.main.MyError;
  *
  */
 public class CmdButton extends CommandProcessor {
+
+	private static final int OFFSET_X = 12;
+	private static final int OFFSET_Y = 56;
+	private static final int STACK_OFFSET_Y = 48;
 
 	/**
 	 * Create new command processor
@@ -48,28 +54,33 @@ public class CmdButton extends CommandProcessor {
 		int n = c.getArgumentNumber();
 		GeoElement[] arg;
 
-		// dummy
-
 		switch (n) {
 			case 1:
 				arg = resArgs(c, info);
 				if (arg[0].isGeoText()) {
-					String caption = ((GeoText) arg[0]).getTextString();
-					GeoButton gb = new GeoButton(cons);
-					gb.setLabelVisible(true);
-					gb.setCaption(caption);
+					GeoButton gb = createButton();
+					gb.setCaption(((GeoText) arg[0]).getTextString());
 					gb.setLabel(c.getLabel());
 					return new GeoElement[] {gb};
 				}
 				throw argErr(c, arg[0]);
 			case 0:
-				GeoButton gb = new GeoButton(cons);
-				gb.setLabelVisible(true);
+				GeoButton gb = createButton();
 				gb.setLabel(c.getLabel());
 				return new GeoElement[] {gb};
 
 			default:
 				throw argNumErr(c);
 		}
+	}
+
+	private GeoButton createButton() {
+		int count = cons.getGeoSetLabelOrder(GeoClass.BUTTON).size();
+		EdgeInsets insets = kernel.getApplication().getActiveEuclidianView().getSafeAreaInsets();
+		GeoButton button = GeoButton.getNewButton(cons);
+		button.setLabelVisible(true);
+		button.setAbsoluteScreenLoc(
+				insets.getLeft() + OFFSET_X, insets.getTop() + OFFSET_Y + STACK_OFFSET_Y * count);
+		return button;
 	}
 }
