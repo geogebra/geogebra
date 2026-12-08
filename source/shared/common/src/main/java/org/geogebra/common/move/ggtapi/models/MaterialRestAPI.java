@@ -35,6 +35,7 @@ import org.geogebra.common.util.HttpMethod;
 import org.geogebra.common.util.HttpRequest;
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.common.util.debug.Log;
+import org.jspecify.annotations.NonNull;
 
 /**
  * API connector for the MARVL restful API
@@ -460,23 +461,21 @@ public class MaterialRestAPI implements BackendAPI {
 
 	@Override
 	public void uploadMaterial(
-			String tubeID,
-			String visibility,
-			String text,
-			String base64,
-			MaterialCallbackI materialCallback,
-			MaterialType type,
-			boolean isMultiuser) {
+			@NonNull MaterialUpload upload, @NonNull MaterialCallbackI materialCallback) {
+		String tubeID = upload.id();
 		JSONObject request = new JSONObject();
 		try {
-			request.put("visibility", visibility); // per docs "S" is the only
+			request.put("visibility", upload.visibility()); // per docs "S" is the only
 			// supported visibility
-			request.put("title", text);
-			request.put("file", base64);
+			request.put("title", upload.title());
+			request.put("file", upload.base64());
+			MaterialType type = upload.type();
 			if (StringUtil.emptyOrZero(tubeID)) {
-				request.put("type", type.toString());
+				if (type != null) {
+					request.put("type", type.toString());
+				}
 			} else if (service.hasMultiuser()) {
-				request.put("multiuser", isMultiuser);
+				request.put("multiuser", upload.multiuser());
 			}
 		} catch (JSONException e) {
 			materialCallback.onError(e);

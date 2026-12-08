@@ -20,13 +20,16 @@ import java.util.List;
 
 import org.geogebra.common.main.MyError.Errors;
 import org.geogebra.common.main.OpenFileListener;
+import org.geogebra.common.main.open.MaterialOpener;
+import org.geogebra.common.main.open.OpenError;
+import org.geogebra.common.main.open.OpenHandler;
+import org.geogebra.common.main.save.MaterialSaver;
 import org.geogebra.common.move.ggtapi.models.Material;
 import org.geogebra.common.move.ggtapi.models.Material.MaterialType;
 import org.geogebra.common.move.ggtapi.models.MaterialRestAPI;
 import org.geogebra.common.move.ggtapi.models.Pagination;
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.common.util.debug.Log;
-import org.geogebra.web.full.gui.SaveControllerW;
 import org.geogebra.web.full.gui.openfileview.MaterialCard;
 import org.geogebra.web.full.gui.openfileview.MaterialCardI;
 import org.geogebra.web.full.gui.openfileview.RemoveDialog;
@@ -35,6 +38,7 @@ import org.geogebra.web.html5.main.AppW;
 import org.geogebra.web.shared.components.dialog.ComponentDialog;
 import org.geogebra.web.shared.components.dialog.DialogData;
 import org.geogebra.web.shared.ggtapi.models.MaterialCallback;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Controller for material cards, common for new and old UI.
@@ -104,28 +108,28 @@ public final class MaterialCardController implements OpenFileListener {
 
 		final long synced = getMaterial().getSyncStamp();
 
-		MaterialRestAPI api = app.getLoginOperation().getResourcesAPI();
+		new MaterialOpener(app).open(getMaterial(), new OpenHandler() {
 
-		api.getItem(getMaterial().getSharingKeySafe(), new MaterialCallback() {
 			@Override
-			public void onLoaded(final List<Material> parseResponse, Pagination meta) {
-				if (parseResponse.size() == 1) {
-					setMaterial(parseResponse.get(0));
-					getMaterial().setSyncStamp(synced);
+			public void loadContent(@NonNull Material fetched) {
+				setMaterial(fetched);
+				getMaterial().setSyncStamp(synced);
 
-					loadMaterial();
+				loadMaterial();
 
-					updateActiveMaterial();
-					app.resetUrl();
-				} else {
-					app.showError(Errors.LoadFileFailed);
-				}
+				updateActiveMaterial();
+				app.resetUrl();
 				app.getGuiManager().getBrowseView().close();
 			}
 
 			@Override
-			public void onError(Throwable error) {
+			public void onOpenFailed(@NonNull OpenError error) {
 				app.showError(Errors.LoadFileFailed);
+			}
+
+			@Override
+			public boolean opensFirstOfSeveral() {
+				return false;
 			}
 		});
 	}
@@ -237,7 +241,7 @@ public final class MaterialCardController implements OpenFileListener {
 		} else {
 			this.getMaterial()
 					.setModified(
-							Math.max(SaveControllerW.getCurrentTimestamp(app), getMaterial().getSyncStamp() + 1));
+							Math.max(MaterialSaver.getCurrentTimestamp(app), getMaterial().getSyncStamp() + 1));
 			this.app.getFileManager().rename(text, this.getMaterial());
 		}
 	}

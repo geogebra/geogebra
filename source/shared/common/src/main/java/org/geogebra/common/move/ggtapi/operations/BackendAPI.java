@@ -19,8 +19,9 @@ package org.geogebra.common.move.ggtapi.operations;
 import org.geogebra.common.move.ggtapi.models.ClientInfo;
 import org.geogebra.common.move.ggtapi.models.GeoGebraTubeUser;
 import org.geogebra.common.move.ggtapi.models.Material;
-import org.geogebra.common.move.ggtapi.models.Material.MaterialType;
+import org.geogebra.common.move.ggtapi.models.MaterialUpload;
 import org.geogebra.common.move.ggtapi.requests.MaterialCallbackI;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Common interface for backend connectors.
@@ -103,24 +104,11 @@ public interface BackendAPI {
 	void uploadLocalMaterial(Material mat, MaterialCallbackI cb);
 
 	/**
-	 * Uploads the actual opened application to ggt
-	 *
-	 * @param tubeID - tube id
-	 * @param visibility - visibility string
-	 * @param filename - String
-	 * @param base64 - base64 string
-	 * @param cb - MaterialCallback
-	 * @param type - material type
-	 * @param isMultiuser - should set to multiuser shared
+	 * Uploads the currently open construction.
+	 * @param upload what to upload
+	 * @param cb called with the created or updated material, or with the error
 	 */
-	void uploadMaterial(
-			String tubeID,
-			String visibility,
-			String filename,
-			String base64,
-			MaterialCallbackI cb,
-			MaterialType type,
-			boolean isMultiuser);
+	void uploadMaterial(@NonNull MaterialUpload upload, @NonNull MaterialCallbackI cb);
 
 	/**
 	 * @return whether anonymous user can open shared links

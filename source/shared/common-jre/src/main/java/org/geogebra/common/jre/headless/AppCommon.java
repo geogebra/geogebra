@@ -72,6 +72,7 @@ import org.geogebra.common.main.settings.config.AppConfigScientific;
 import org.geogebra.common.main.settings.config.AppConfigUnrestrictedGraphing;
 import org.geogebra.common.main.undo.DefaultUndoManager;
 import org.geogebra.common.main.undo.UndoManager;
+import org.geogebra.common.move.ggtapi.operations.LogInOperation;
 import org.geogebra.common.plugin.GgbAPI;
 import org.geogebra.common.plugin.ScriptManager;
 import org.geogebra.common.sound.SoundManager;
@@ -382,6 +383,13 @@ public class AppCommon extends App {
 					new SpreadsheetTableModelSimple(this, SPREADSHEET_INI_ROWS, SPREADSHEET_INI_COLS);
 		}
 		return tableModel;
+	}
+
+	/**
+	 * @param loginOperation login operation to be used by this app, e.g. a test double
+	 */
+	public void setLoginOperation(LogInOperation loginOperation) {
+		this.loginOperation = loginOperation;
 	}
 
 	@Override

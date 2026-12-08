@@ -28,6 +28,7 @@ import org.geogebra.common.move.ggtapi.requests.MaterialCallbackI;
 import org.geogebra.common.move.ggtapi.requests.UploadRequest;
 import org.geogebra.common.util.HttpRequest;
 import org.geogebra.common.util.debug.Log;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Common base for geogebra.org JSON API
@@ -269,19 +270,18 @@ public abstract class GeoGebraTubeAPI implements BackendAPI {
 	}
 
 	@Override
-	public void uploadMaterial(
-			String tubeID,
-			String visibility,
-			final String filename,
-			String base64,
-			final MaterialCallbackI cb,
-			MaterialType type,
-			boolean isMultiuser) {
-		if (type == MaterialType.ggsTemplate) {
-			getMaterialRestAPI()
-					.uploadMaterial(tubeID, visibility, filename, base64, cb, type, isMultiuser);
+	public void uploadMaterial(@NonNull MaterialUpload upload, @NonNull MaterialCallbackI cb) {
+		if (upload.type() == MaterialType.ggsTemplate) {
+			getMaterialRestAPI().uploadMaterial(upload, cb);
 		} else {
-			uploadMaterial(tubeID, visibility, filename, base64, cb, type, null);
+			uploadMaterial(
+					upload.id(),
+					upload.visibility(),
+					upload.title(),
+					upload.base64(),
+					cb,
+					upload.type(),
+					null);
 		}
 	}
 

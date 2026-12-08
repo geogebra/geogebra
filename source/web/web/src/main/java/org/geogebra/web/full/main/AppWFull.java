@@ -83,13 +83,15 @@ import org.geogebra.common.main.App;
 import org.geogebra.common.main.AppKeyboardType;
 import org.geogebra.common.main.ClassicInitialViewState;
 import org.geogebra.common.main.InitialViewState;
-import org.geogebra.common.main.MyError.Errors;
 import org.geogebra.common.main.OpenFileListener;
 import org.geogebra.common.main.SaveController;
 import org.geogebra.common.main.ShareController;
 import org.geogebra.common.main.error.ErrorHandler;
 import org.geogebra.common.main.error.ErrorHelper;
 import org.geogebra.common.main.localization.AutocompleteProvider;
+import org.geogebra.common.main.open.MaterialOpener;
+import org.geogebra.common.main.open.OpenError;
+import org.geogebra.common.main.open.OpenHandler;
 import org.geogebra.common.main.settings.config.AppConfigDefault;
 import org.geogebra.common.main.syntax.suggestionfilter.SyntaxFilter;
 import org.geogebra.common.main.undo.UndoHistory;
@@ -99,7 +101,6 @@ import org.geogebra.common.move.events.StayLoggedOutEvent;
 import org.geogebra.common.move.ggtapi.TubeAvailabilityCheckEvent;
 import org.geogebra.common.move.ggtapi.events.LoginEvent;
 import org.geogebra.common.move.ggtapi.models.Material;
-import org.geogebra.common.move.ggtapi.models.Pagination;
 import org.geogebra.common.move.views.EventRenderable;
 import org.geogebra.common.ownership.GlobalScope;
 import org.geogebra.common.plugin.Event;
@@ -214,7 +215,6 @@ import org.geogebra.web.html5.util.Persistable;
 import org.geogebra.web.shared.GlobalHeader;
 import org.geogebra.web.shared.components.dialog.DialogData;
 import org.geogebra.web.shared.ggtapi.LoginOperationW;
-import org.geogebra.web.shared.ggtapi.models.MaterialCallback;
 import org.gwtproject.dom.client.Element;
 import org.gwtproject.dom.style.shared.Overflow;
 import org.gwtproject.dom.style.shared.Position;
@@ -1106,34 +1106,23 @@ public class AppWFull extends AppW implements HasKeyboard, MenuViewListener {
 	 * @param onError error callback
 	 */
 	public final void doOpenMaterial(String id, final AsyncOperation<String> onError) {
-		getLoginOperation().getResourcesAPI().getItem(id, new MaterialCallback() {
+		new MaterialOpener(this).openOnline(id, new OpenHandler() {
 
 			@Override
-			public void onLoaded(final List<Material> parseResponse, Pagination meta) {
-				// may be one or more materials (in case of multi-applet activity)
-				if (!parseResponse.isEmpty()) {
-					Material material = parseResponse.get(0);
-					material.setSyncStamp(parseResponse.get(0).getModified());
-					AppWFull.this.setSyncStamp(parseResponse.get(0).getModified());
-					registerOpenFileListener(getUpdateTitleCallback(material));
-					if (!StringUtil.empty(material.getFileName())) {
-						getArchiveLoader().processFileName(material.getFileName());
-					} else {
-						getGgbApi().setBase64(material.getBase64());
-					}
-					setActiveMaterial(material);
-					ensureSupportedModeActive();
+			public void loadContent(@NonNull Material material) {
+				registerOpenFileListener(getUpdateTitleCallback(material));
+				if (!StringUtil.empty(material.getFileName())) {
+					getArchiveLoader().processFileName(material.getFileName());
 				} else {
-					onError.callback(Errors.LoadFileFailed.getKey());
+					getGgbApi().setBase64(material.getBase64());
 				}
+				setActiveMaterial(material);
+				ensureSupportedModeActive();
 			}
 
 			@Override
-			public void onError(Throwable error) {
-				onError.callback(
-						error.getMessage().contains("401")
-								? Errors.NotAuthorized.getKey()
-								: Errors.LoadFileFailed.getKey());
+			public void onOpenFailed(@NonNull OpenError error) {
+				onError.callback(error.getError().getKey());
 			}
 		});
 	}

@@ -18,6 +18,7 @@ package org.geogebra.web.full.util;
 
 import org.geogebra.common.main.Localization;
 import org.geogebra.common.main.MyError.Errors;
+import org.geogebra.common.main.save.SaveState;
 import org.geogebra.common.move.ggtapi.models.Material;
 import org.geogebra.common.move.ggtapi.models.Material.MaterialType;
 import org.geogebra.common.util.debug.AccessibilityAnalytics;
@@ -34,16 +35,6 @@ public final class SaveCallback {
 
 	private final AppW app;
 	private SaveState state;
-
-	/** possible saving outcomes */
-	public enum SaveState {
-		/** online saving OK */
-		OK,
-		/** online saving caused a fork */
-		FORKED,
-		/** online saving failed */
-		ERROR
-	}
 
 	/**
 	 * @param app

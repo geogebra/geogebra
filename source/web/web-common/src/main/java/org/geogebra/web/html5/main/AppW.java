@@ -222,7 +222,6 @@ public abstract class AppW extends App implements SetLabels, HasLanguage {
 	// random id to identify ggb files
 	// eg so that GeoGebraTube can notice it's a version of the same file
 	private int localID = -1;
-	private long syncStamp;
 
 	protected FontManagerW fontManager;
 	private SpreadsheetTableModelSimple tableModel;
@@ -1232,23 +1231,6 @@ public abstract class AppW extends App implements SetLabels, HasLanguage {
 			}
 		}
 		return false;
-	}
-
-	/**
-	 * sets the timestamp of last synchronization with ggbTube
-	 *
-	 * @param syncStamp
-	 *            long
-	 */
-	public void setSyncStamp(long syncStamp) {
-		this.syncStamp = syncStamp;
-	}
-
-	/**
-	 * @return timestamp of last synchronization with ggbTube
-	 */
-	public long getSyncStamp() {
-		return this.syncStamp;
 	}
 
 	/**

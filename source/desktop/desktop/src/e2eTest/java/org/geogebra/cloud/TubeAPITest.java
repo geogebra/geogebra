@@ -31,6 +31,7 @@ import org.geogebra.common.move.ggtapi.models.ClientInfo;
 import org.geogebra.common.move.ggtapi.models.GeoGebraTubeUser;
 import org.geogebra.common.move.ggtapi.models.Material;
 import org.geogebra.common.move.ggtapi.models.Material.MaterialType;
+import org.geogebra.common.move.ggtapi.models.MaterialUpload;
 import org.geogebra.common.move.ggtapi.models.Pagination;
 import org.geogebra.common.move.ggtapi.operations.LogInOperation;
 import org.geogebra.common.move.ggtapi.requests.MaterialCallbackI;
@@ -95,35 +96,35 @@ public class TubeAPITest {
 	private void uploadMaterial(
 			GeoGebraTubeAPID api, final ArrayList<String> titles, String id, final IdCallback callback) {
 
-		api.uploadMaterial(
+		MaterialUpload upload = new MaterialUpload(
 				id + "",
 				"O",
 				"testfile" + new Date() + Math.random(),
 				circleBase64,
-				new MaterialCallbackI() {
-
-					@Override
-					public void onLoaded(List<Material> result, Pagination meta) {
-						if (result.size() > 0) {
-							for (Material m : result) {
-								titles.add(m.getTitle());
-								if (callback != null) {
-									callback.handle(m.getSharingKey());
-								}
-							}
-						} else {
-							titles.add("FAIL nothing uploaded");
-						}
-					}
-
-					@Override
-					public void onError(Throwable exception) {
-						exception.printStackTrace();
-						titles.add("FAIL " + exception.getMessage());
-					}
-				},
 				MaterialType.ggb,
 				false);
+		api.uploadMaterial(upload, new MaterialCallbackI() {
+
+			@Override
+			public void onLoaded(List<Material> result, Pagination meta) {
+				if (result.size() > 0) {
+					for (Material m : result) {
+						titles.add(m.getTitle());
+						if (callback != null) {
+							callback.handle(m.getSharingKey());
+						}
+					}
+				} else {
+					titles.add("FAIL nothing uploaded");
+				}
+			}
+
+			@Override
+			public void onError(Throwable exception) {
+				exception.printStackTrace();
+				titles.add("FAIL " + exception.getMessage());
+			}
+		});
 	}
 
 	private static void awaitValidTitlesExact(String description, ArrayList<String> titles, int len) {

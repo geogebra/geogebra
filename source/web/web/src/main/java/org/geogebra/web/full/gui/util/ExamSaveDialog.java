@@ -16,10 +16,9 @@
 
 package org.geogebra.web.full.gui.util;
 
-import org.geogebra.common.exam.ExamController;
 import org.geogebra.common.move.ggtapi.models.Material;
-import org.geogebra.common.ownership.GlobalScope;
 import org.geogebra.common.util.StringUtil;
+import org.geogebra.web.full.gui.SaveControllerW;
 import org.geogebra.web.full.gui.components.ComponentInputDialog;
 import org.geogebra.web.full.gui.dialog.DialogManagerW;
 import org.geogebra.web.html5.main.AppW;
@@ -69,29 +68,6 @@ public final class ExamSaveDialog {
 	}
 
 	private void saveAndConfirm(AppW app, Runnable onDialogClosed) {
-		String msg = app.getLocalization().getMenu("SavedSuccessfully");
-		try {
-			Material material = app.getActiveMaterial();
-			if (material != null) {
-				material.setTitle(examSave.getInputText());
-				material.setBase64(app.getGgbApi().getBase64());
-				material.setThumbnailBase64(app.getGgbApi().getThumbnailDataURL());
-				ExamController examController = GlobalScope.getExamController(app);
-				if (examController != null) {
-					examController.saveTempMaterial(material);
-				}
-				app.setSaved();
-			} else {
-				msg = app.getLocalization().getError("SaveFileFailed");
-			}
-		} catch (RuntimeException ex) {
-			msg = app.getLocalization().getError("SaveFileFailed");
-		} finally {
-			if (onDialogClosed != null) {
-				onDialogClosed.run();
-			}
-		}
-
-		app.getToolTipManager().showBottomMessage(app.getLocalization().getMenu(msg), app);
+		((SaveControllerW) app.getSaveController()).saveInExam(examSave.getInputText(), onDialogClosed);
 	}
 }

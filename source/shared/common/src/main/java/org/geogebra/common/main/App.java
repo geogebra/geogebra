@@ -481,6 +481,7 @@ public abstract class App
 	private AutocompleteProvider autocompleteProvider;
 	// TODO: move following methods somewhere else
 	private String tubeID = null;
+	private long syncStamp;
 	private AdjustViews adjustViews = null;
 	public static final long CE_ID_COUNTER_START = 1;
 	private long ceIDcounter = CE_ID_COUNTER_START;
@@ -3726,6 +3727,22 @@ public abstract class App
 
 	public final void setTubeId(String uniqueId) {
 		this.tubeID = uniqueId;
+	}
+
+	/**
+	 * @return timestamp (seconds since epoch, server time) of the last synchronization of the
+	 * open file with the materials platform
+	 */
+	public long getSyncStamp() {
+		return syncStamp;
+	}
+
+	/**
+	 * @param syncStamp timestamp (seconds since epoch, server time) of the last synchronization
+	 * of the open file with the materials platform
+	 */
+	public void setSyncStamp(long syncStamp) {
+		this.syncStamp = syncStamp;
 	}
 
 	/**

@@ -17,6 +17,7 @@
 package org.geogebra.web.full.move.googledrive.operations;
 
 import org.geogebra.common.GeoGebraConstants;
+import org.geogebra.common.main.save.SaveState;
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.common.util.debug.Log;
 import org.geogebra.gwtutil.JsRunnable;
@@ -30,7 +31,6 @@ import org.geogebra.web.full.move.googledrive.api.GooglePickerBuilder;
 import org.geogebra.web.full.move.googledrive.api.GoogleUploadRequest;
 import org.geogebra.web.full.move.googledrive.api.GoogleViewId;
 import org.geogebra.web.full.util.SaveCallback;
-import org.geogebra.web.full.util.SaveCallback.SaveState;
 import org.geogebra.web.html5.Browser;
 import org.geogebra.web.html5.euclidian.EuclidianViewWInterface;
 import org.geogebra.web.html5.main.AppW;

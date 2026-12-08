@@ -39,6 +39,7 @@ import org.geogebra.common.move.ggtapi.models.MarvlService;
 import org.geogebra.common.move.ggtapi.models.Material;
 import org.geogebra.common.move.ggtapi.models.Material.MaterialType;
 import org.geogebra.common.move.ggtapi.models.MaterialRestAPI;
+import org.geogebra.common.move.ggtapi.models.MaterialUpload;
 import org.geogebra.common.move.ggtapi.models.Pagination;
 import org.geogebra.common.move.ggtapi.models.ResourceOrdering;
 import org.geogebra.common.move.ggtapi.models.UserPublic;
@@ -107,13 +108,15 @@ class MaterialRestAPITest {
 		UtilFactory.setPrototypeIfNull(new UtilFactoryD());
 		TestMaterialCallback t = new TestMaterialCallback();
 		api.uploadMaterial(
-				"",
-				"S",
-				"This should fail",
-				Base64.encodeToString(UtilD.loadFileIntoByteArray("src/test/resources/slides.ggs"), false),
-				t,
-				MaterialType.ggs,
-				false);
+				new MaterialUpload(
+						"",
+						"S",
+						"This should fail",
+						Base64.encodeToString(
+								UtilD.loadFileIntoByteArray("src/test/resources/slides.ggs"), false),
+						MaterialType.ggs,
+						false),
+				t);
 		t.await(5);
 		t.verifyError(".*401.*");
 	}
@@ -121,13 +124,15 @@ class MaterialRestAPITest {
 	private static void doUpload(
 			MaterialRestAPI api, String title, TestMaterialCallback testCallback) {
 		api.uploadMaterial(
-				"",
-				"S",
-				title,
-				Base64.encodeToString(UtilD.loadFileIntoByteArray("src/test/resources/slides.ggs"), false),
-				testCallback,
-				MaterialType.ggs,
-				false);
+				new MaterialUpload(
+						"",
+						"S",
+						title,
+						Base64.encodeToString(
+								UtilD.loadFileIntoByteArray("src/test/resources/slides.ggs"), false),
+						MaterialType.ggs,
+						false),
+				testCallback);
 		testCallback.await(5);
 		testCallback.verify(title);
 	}
@@ -338,14 +343,15 @@ class MaterialRestAPITest {
 				filenames[0] = mat.getFileName();
 				pause();
 				api.uploadMaterial(
-						mat.getSharingKey(),
-						"S",
-						"Test material",
-						Base64.encodeToString(
-								UtilD.loadFileIntoByteArray("src/test/resources/slides.ggs"), false),
-						reuploadCallback,
-						MaterialType.ggs,
-						false);
+						new MaterialUpload(
+								mat.getSharingKey(),
+								"S",
+								"Test material",
+								Base64.encodeToString(
+										UtilD.loadFileIntoByteArray("src/test/resources/slides.ggs"), false),
+								MaterialType.ggs,
+								false),
+						reuploadCallback);
 				return true;
 			}
 		};

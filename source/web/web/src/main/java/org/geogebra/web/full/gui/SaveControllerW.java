@@ -16,52 +16,47 @@
 
 package org.geogebra.web.full.gui;
 
-import java.util.List;
 import java.util.function.Consumer;
 
 import org.geogebra.common.main.Localization;
 import org.geogebra.common.main.MaterialVisibility;
-import org.geogebra.common.main.MaterialsManager;
 import org.geogebra.common.main.MyError.Errors;
 import org.geogebra.common.main.SaveController;
+import org.geogebra.common.main.save.MaterialSaver;
+import org.geogebra.common.main.save.SavePlatform;
+import org.geogebra.common.main.save.SaveState;
 import org.geogebra.common.move.ggtapi.models.Material;
 import org.geogebra.common.move.ggtapi.models.Material.MaterialType;
-import org.geogebra.common.move.ggtapi.models.MaterialRestAPI;
-import org.geogebra.common.move.ggtapi.models.Pagination;
-import org.geogebra.common.move.ggtapi.requests.MaterialCallbackI;
 import org.geogebra.common.util.AsyncOperation;
-import org.geogebra.common.util.StringUtil;
 import org.geogebra.common.util.debug.AccessibilityAnalytics;
 import org.geogebra.common.util.debug.AccessibilityAnalyticsContext;
-import org.geogebra.common.util.debug.Log;
 import org.geogebra.gwtutil.FileSystemAPI;
 import org.geogebra.web.full.gui.dialog.DialogManagerW;
 import org.geogebra.web.full.gui.util.SaveDialogI;
 import org.geogebra.web.full.main.FileManager;
 import org.geogebra.web.full.move.googledrive.operations.GoogleDriveOperationW;
 import org.geogebra.web.full.util.SaveCallback;
-import org.geogebra.web.full.util.SaveCallback.SaveState;
 import org.geogebra.web.html5.main.AppW;
 import org.geogebra.web.html5.util.StringConsumer;
-import org.geogebra.web.shared.ggtapi.models.MaterialCallback;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import jsinterop.base.JsPropertyMap;
 
 /**
- * Class to handle material saving.
+ * Web side of material saving. What to save where is decided by the shared
+ * {@link MaterialSaver}; this class adds what only the browser can do: dialogs, the local
+ * file picker, Google Drive, local fallback copies and user feedback.
  *
  * @author laszlo
  *
  */
-public final class SaveControllerW implements SaveController {
+public final class SaveControllerW implements SaveController, SavePlatform {
 
 	private final AppW app;
 	private final Localization loc;
-	private MaterialType saveType = null;
+	private final MaterialSaver saver;
 	private SaveListener listener = null;
-	private String fileName = "";
-	private AsyncOperation<Boolean> runAfterSave = null;
-	private AsyncOperation<Boolean> autoSaveCallback;
 
 	private final LocalSaveOptions localSaveOptions;
 
@@ -75,46 +70,18 @@ public final class SaveControllerW implements SaveController {
 		this.app = app;
 		loc = app.getLocalization();
 		localSaveOptions = new LocalSaveOptions(app);
-	}
-
-	/**
-	 * @return see {@link AppW}
-	 */
-	public AppW getAppW() {
-		return app;
-	}
-
-	/**
-	 * @return file name
-	 */
-	public String getFileName() {
-		return fileName;
-	}
-
-	/**
-	 * @return save listener
-	 */
-	public SaveListener getListener() {
-		return listener;
+		saver = new MaterialSaver(app, this);
 	}
 
 	@Override
 	public void saveActiveMaterial(AsyncOperation<Boolean> autoSaveCB) {
-		Material mat = app.getActiveMaterial();
-		if (mat != null) {
-			syncIdAndType(mat);
-			this.autoSaveCallback = autoSaveCB;
-			saveAs(mat.getTitle(), MaterialVisibility.value(mat.getVisibility()), null);
-		}
+		this.listener = null;
+		saver.saveActiveMaterial(autoSaveCB);
 	}
 
 	@Override
 	public void ensureTypeOtherThan(MaterialType type) {
-		Material activeMaterial = app.getActiveMaterial();
-		if (activeMaterial != null && activeMaterial.getType() == type) {
-			app.getKernel().getConstruction().setTitle(null);
-			app.setActiveMaterial(null);
-		}
+		saver.ensureTypeOtherThan(type);
 	}
 
 	@Override
@@ -210,77 +177,118 @@ public final class SaveControllerW implements SaveController {
 	@Override
 	public void saveAs(String name, MaterialVisibility visibility, SaveListener l) {
 		this.listener = l;
-		this.fileName = name;
-		if (app.isOffline()) {
-			app.getToolTipManager()
-					.showBottomMessage(loc.getMenu("phone_loading_materials_offline"), app);
-			showLocalSaveDialog(() -> {});
-		} else if (app.getFileManager().getFileProvider() == Material.Provider.GOOGLE) {
-			uploadToDrive();
-		} else if (app.getLoginOperation().isLoggedIn()) {
-			saveOnline(visibility);
-		} else {
-			app.getGuiManager().listenToLogin(() -> saveOnline(visibility));
-			app.getLoginOperation().showLoginDialog();
-		}
-	}
-
-	private void saveOnline(MaterialVisibility visibility) {
-		Material activeMaterial = app.getActiveMaterial();
-		if (activeMaterial == null) {
-			activeMaterial = new Material(saveType);
-			app.setActiveMaterial(activeMaterial);
-		} else if (!app.getLoginOperation().owns(activeMaterial)) {
-			activeMaterial.setSharingKey(null);
-		}
-
-		activeMaterial.setVisibility(visibility.getToken());
-		uploadToGgt(activeMaterial.getVisibility(), activeMaterial.isMultiuser());
-	}
-
-	private static String getTitleOnly(String key) {
-		return key.substring(key.indexOf("_", key.indexOf("_") + 1) + 1);
-	}
-
-	private void syncIdAndType(Material mat) {
-		getAppW().setTubeId(mat.getSharingKeySafe());
-		setSaveType(mat.getType());
+		saver.save(name, visibility);
 	}
 
 	/**
-	 * Handles the upload of the file and closes the dialog. If there are
-	 * sync-problems with a file, a new one is generated on ggt.
+	 * Saves into the temporary exam storage only.
+	 * @param name material title
+	 * @param afterSave run when saving is finished, successful or not
 	 */
-	private void uploadToGgt(final String visibility, boolean isMultiuser) {
-		final boolean titleChanged =
-				!fileName.equals(app.getKernel().getConstruction().getTitle());
-		app.getKernel().getConstruction().setTitle(fileName);
-		Material mat = app.getActiveMaterial();
-		if (!titleChanged && mat != null) {
-			syncIdAndType(mat);
-		}
-		final StringConsumer handler = base64 -> {
-			if (titleChanged && (isWorksheet() || savedAsTemplate())) {
-				Log.debug("SAVE filename changed");
-				getAppW().updateMaterialURL(null, null);
-				doUploadToGgt(
-						getAppW().getTubeId(), visibility, base64, newMaterialCB(base64, false), isMultiuser);
-			} else if (StringUtil.emptyOrZero(getAppW().getTubeId())) {
-				Log.debug("SAVE had no Tube ID");
-				doUploadToGgt(null, visibility, base64, newMaterialCB(base64, false), isMultiuser);
-			} else {
-
-				handleSync(base64, visibility, isMultiuser);
+	public void saveInExam(String name, Runnable afterSave) {
+		this.listener = null;
+		saver.setRunAfterSave(saved -> {
+			if (afterSave != null) {
+				afterSave.run();
 			}
-		};
+		});
+		saver.saveInExam(name);
+	}
 
-		app.getToolTipManager().showBottomMessage(loc.getMenu("Saving"), app);
-
-		app.getGgbApi().getBase64(true, handler);
+	private void hideListener() {
 		if (listener != null) {
 			listener.hide();
 		}
 	}
+
+	// SavePlatform
+
+	@Override
+	public void getBase64(boolean includeThumbnail, @NonNull Consumer<String> callback) {
+		if (includeThumbnail) {
+			StringConsumer handler = callback::accept;
+			app.getGgbApi().getBase64(true, handler);
+		} else {
+			callback.accept(app.getGgbApi().getBase64());
+		}
+	}
+
+	@Override
+	public boolean isOffline() {
+		return app.isOffline();
+	}
+
+	@Override
+	public void notifyCannotSaveOffline() {
+		app.getToolTipManager().showBottomMessage(loc.getMenu("phone_loading_materials_offline"), app);
+		showLocalSaveDialog(() -> {});
+	}
+
+	@Override
+	public boolean saveToExternalProvider() {
+		if (app.getFileManager().getFileProvider() == Material.Provider.GOOGLE) {
+			uploadToDrive();
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public void requestLogin(@NonNull Runnable afterLogin) {
+		app.getGuiManager().listenToLogin(afterLogin);
+		app.getLoginOperation().showLoginDialog();
+	}
+
+	@Override
+	public void notifySavingStarted() {
+		app.getToolTipManager().showBottomMessage(loc.getMenu("Saving"), app);
+		hideListener();
+	}
+
+	@Override
+	public void fillInUploadedMaterial(
+			@NonNull Material uploaded, @Nullable Material previous, boolean titleChanged) {
+		uploaded.setThumbnailBase64(app.getGgbApi().getThumbnailDataURL());
+		app.updateMaterialURL(uploaded);
+	}
+
+	/**
+	 * Keeps a local copy where the platform needs one (offline platform, or when the upload
+	 * failed), then marks the app saved and informs the user.
+	 */
+	@Override
+	public void handleUploadResult(@NonNull SaveState state, @NonNull String base64, long modified) {
+		FileManager fileManager = (FileManager) app.getFileManager();
+		if (isWorksheet()
+				&& (fileManager.shouldKeep(0)
+						|| fileManager.isOfflinePlatform()
+						|| state == SaveState.ERROR)) {
+			app.getKernel().getConstruction().setTitle(saver.getTitle());
+			fileManager.saveFile(base64, modified, new SaveCallback(app, state));
+		} else {
+			SaveCallback.onSaved(app, state, false);
+		}
+		hideListener();
+	}
+
+	@Override
+	public void notifyRemoteCheckFailed() {
+		app.showError(Errors.SaveFileFailed);
+	}
+
+	@Override
+	public void fillInExamMaterial(@NonNull Material material) {
+		material.setThumbnailBase64(app.getGgbApi().getThumbnailDataURL());
+	}
+
+	@Override
+	public void notifyExamSaveFinished(boolean success) {
+		String message = success ? loc.getMenu("SavedSuccessfully") : loc.getError("SaveFileFailed");
+		app.getToolTipManager().showBottomMessage(message, app);
+		hideListener();
+	}
+
+	// Google Drive
 
 	private void uploadToDrive() {
 		app.getToolTipManager().showBottomMessage(loc.getMenu("Saving"), app);
@@ -292,7 +300,7 @@ public final class SaveControllerW implements SaveController {
 	 *
 	 */
 	void doUploadToDrive() {
-		String saveName = fileName;
+		String saveName = saver.getTitle();
 		String prefix = ".ggb";
 		if (!saveName.endsWith(prefix)) {
 			app.getKernel().getConstruction().setTitle(saveName);
@@ -303,250 +311,54 @@ public final class SaveControllerW implements SaveController {
 					.setTitle(saveName.substring(0, saveName.length() - prefix.length()));
 		}
 		StringConsumer callback = ((GoogleDriveOperationW) app.getGoogleDriveOperation())
-				.getPutFileCallback(saveName, "GeoGebra", saveType == MaterialType.ggb);
+				.getPutFileCallback(saveName, "GeoGebra", getSaveType() == MaterialType.ggb);
 		app.getGgbApi().getBase64(true, callback);
 	}
 
-	/**
-	 * @param base64
-	 *            material base64
-	 * @param visibility
-	 *            "P" - private / "O" - public / "S" - shared
-	 */
-	void handleSync(final String base64, final String visibility, boolean isMultiuser) {
-		app.getLoginOperation().getResourcesAPI().getItem(app.getTubeId() + "", new MaterialCallback() {
-
-			@Override
-			public void onLoaded(final List<Material> parseResponse, Pagination meta) {
-				MaterialCallbackI materialCallback;
-				if (parseResponse.size() == 1) {
-					if (parseResponse.get(0).getModified() > getAppW().getSyncStamp()) {
-						Log.debug("SAVE MULTIPLE" + parseResponse.get(0).getModified() + ":"
-								+ getAppW().getSyncStamp());
-						getAppW().updateMaterialURL(null, null);
-						materialCallback = newMaterialCB(base64, true);
-					} else {
-						materialCallback = newMaterialCB(base64, false);
-					}
-					String key = parseResponse.get(0).getSharingKeySafe();
-					doUploadToGgt(key, visibility, base64, materialCallback, isMultiuser);
-				} else {
-					// if the file was deleted meanwhile
-					// (parseResponse.size() == 0)
-					getAppW().setTubeId(null);
-					materialCallback = newMaterialCB(base64, false);
-					doUploadToGgt(getAppW().getTubeId(), visibility, base64, materialCallback, isMultiuser);
-				}
-			}
-
-			@Override
-			public void onError(final Throwable exception) {
-				getAppW().showError(Errors.SaveFileFailed);
-			}
-		});
-	}
-
-	/**
-	 * Does the upload of the actual opened file to GeoGebraTube
-	 *
-	 * @param tubeID
-	 *            id in materials platform
-	 * @param visibility
-	 *            visibility string
-	 * @param base64
-	 *            material base64
-	 *
-	 * @param materialCallback
-	 *            {@link MaterialCallback}
-	 */
-	private void doUploadToGgt(
-			String tubeID,
-			String visibility,
-			String base64,
-			MaterialCallbackI materialCallback,
-			boolean isMultiuser) {
-		app.getLoginOperation()
-				.getGeoGebraTubeAPI()
-				.uploadMaterial(
-						tubeID, visibility, fileName, base64, materialCallback, this.saveType, isMultiuser);
-	}
+	// delegated to the shared logic
 
 	@Override
 	public boolean isWorksheet() {
-		return MaterialType.ggb == saveType || MaterialType.ggs == saveType;
-	}
-
-	/**
-	 * @param app
-	 *            used to get current sync stamp
-	 * @return current time in seconds since epoch OR app sync stamp + 1 if
-	 *         bigger (to avoid problems with system clock)
-	 */
-	public static long getCurrentTimestamp(AppW app) {
-		return Math.max(System.currentTimeMillis() / 1000, app.getSyncStamp() + 1);
+		return saver.isWorksheet();
 	}
 
 	@Override
 	public void setSaveType(MaterialType saveType) {
-		this.saveType = saveType;
+		saver.setSaveType(saveType);
 	}
 
 	@Override
 	public MaterialType getSaveType() {
-		return saveType;
+		return saver.getSaveType();
 	}
 
 	@Override
 	public boolean savedAsTemplate() {
-		return MaterialType.ggsTemplate == getSaveType();
-	}
-
-	/**
-	 * @param base64
-	 *            material base64
-	 * @param forked
-	 *            whether this is a fork
-	 * @return save callback
-	 */
-	MaterialCallbackI newMaterialCB(final String base64, final boolean forked) {
-		return new MaterialCallback() {
-
-			@Override
-			public void onLoaded(final List<Material> parseResponse, Pagination meta) {
-				if (isWorksheet() || savedAsTemplate()) {
-					if (parseResponse.size() == 1) {
-						Material newMat = parseResponse.get(0);
-						newMat.setThumbnailBase64(app.getGgbApi().getThumbnailDataURL());
-						getAppW().getKernel().getConstruction().setTitle(getFileName());
-
-						// last synchronization is equal to last modified
-						getAppW().setSyncStamp(newMat.getModified());
-
-						newMat.setSyncStamp(newMat.getModified());
-
-						getAppW().updateMaterialURL(newMat);
-
-						getAppW().setActiveMaterial(newMat);
-						getAppW().setSyncStamp(newMat.getModified());
-						saveLocalIfNeeded(newMat.getModified(), forked ? SaveState.FORKED : SaveState.OK);
-						// if we got there via file => new, do the file =>new
-						// now
-						runAfterSaveCallback(true);
-						runAutoSaveCallback();
-					} else {
-						resetCallback();
-						saveLocalIfNeeded(SaveControllerW.getCurrentTimestamp(getAppW()), SaveState.ERROR);
-					}
-				} else {
-					if (parseResponse.size() == 1) {
-						SaveCallback.onSaved(getAppW(), SaveState.OK, false);
-						runAutoSaveCallback();
-					} else {
-						SaveCallback.onSaved(getAppW(), SaveState.ERROR, false);
-					}
-				}
-				if (getListener() != null) {
-					getListener().hide();
-				}
-			}
-
-			@Override
-			public void onError(final Throwable exception) {
-				Log.error("SAVE Error" + exception.getMessage());
-				resetCallback();
-				if (exception.getMessage().contains("auth")) {
-					getAppW().getLoginOperation().performTokenLogin();
-				}
-				saveLocalIfNeeded(SaveControllerW.getCurrentTimestamp(getAppW()), SaveState.ERROR);
-				if (getListener() != null) {
-					getListener().hide();
-				}
-			}
-
-			private void saveLocalIfNeeded(long modified, SaveState state) {
-				FileManager fileManager = (FileManager) getAppW().getFileManager();
-				if (isWorksheet()
-						&& (fileManager.shouldKeep(0)
-								|| fileManager.isOfflinePlatform()
-								|| state == SaveState.ERROR)) {
-					getAppW().getKernel().getConstruction().setTitle(getFileName());
-					fileManager.saveFile(base64, modified, new SaveCallback(getAppW(), state));
-				} else {
-					SaveCallback.onSaved(getAppW(), state, false);
-				}
-			}
-		};
+		return saver.savedAsTemplate();
 	}
 
 	@Override
 	public void runAfterSaveCallback(boolean activeMaterial) {
-		if (getRunAfterSave() != null) {
-			getRunAfterSave().callback(activeMaterial);
-			resetCallback();
-		}
-	}
-
-	/**
-	 * method to run auto save callback
-	 */
-	public void runAutoSaveCallback() {
-		if (autoSaveCallback != null) {
-			autoSaveCallback.callback(true);
-			autoSaveCallback = null;
-		}
-	}
-
-	/**
-	 * resets the callback
-	 */
-	void resetCallback() {
-		this.setRunAfterSave(null);
+		saver.runAfterSaveCallback(activeMaterial);
 	}
 
 	@Override
 	public void dontSave() {
-		app.getAccessibilityAnalyticsContext().reset();
-		if (isWorksheet()) {
-			app.setSaved();
-			// run only if material active/created
-			runAfterSaveCallback(app.getActiveMaterial() != null);
-		}
+		saver.dontSave();
 	}
 
 	@Override
 	public void cancel() {
-		app.getAccessibilityAnalyticsContext().reset();
-		if (isWorksheet()) {
-			// run only if material active/created
-			runAfterSaveCallback(app.getActiveMaterial() != null);
-		}
-	}
-
-	private AsyncOperation<Boolean> getRunAfterSave() {
-		return runAfterSave;
+		saver.cancel();
 	}
 
 	@Override
 	public void setRunAfterSave(AsyncOperation<Boolean> runAfterSave) {
-		this.runAfterSave = runAfterSave;
+		saver.setRunAfterSave(runAfterSave);
 	}
 
 	@Override
 	public void updateSaveTitle(Consumer<String> title, String fallback) {
-		String consTitle = app.getKernel().getConstruction().getTitle();
-		if (!StringUtil.empty(consTitle)) {
-			if (consTitle.startsWith(MaterialsManager.FILE_PREFIX)) {
-				consTitle = getTitleOnly(consTitle);
-			}
-			Material activeMaterial = app.getActiveMaterial();
-			if (activeMaterial != null && !app.getLoginOperation().owns(activeMaterial)) {
-				consTitle = MaterialRestAPI.getCopyTitle(loc, consTitle);
-				title.accept(consTitle);
-				return;
-			}
-			title.accept(consTitle);
-		} else {
-			title.accept(fallback);
-		}
+		saver.updateSaveTitle(title, fallback);
 	}
 }
