@@ -196,6 +196,12 @@ public class GeoPolyLine extends GeoElement
 	}
 
 	@Override
+	public void setBasicVisualStyle(GeoElement geo) {
+		super.setBasicVisualStyle(geo);
+		setStartEndStyleFrom(geo);
+	}
+
+	@Override
 	public boolean isFillable() {
 		return false;
 	}

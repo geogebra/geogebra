@@ -44,7 +44,9 @@ import org.geogebra.common.kernel.geos.GeoLocusStroke;
 import org.geogebra.common.kernel.geos.GeoNumeric;
 import org.geogebra.common.kernel.geos.GeoPoint;
 import org.geogebra.common.kernel.geos.GeoPolygon;
+import org.geogebra.common.kernel.geos.GeoSegment;
 import org.geogebra.common.kernel.geos.GeoText;
+import org.geogebra.common.kernel.geos.SegmentStyle;
 import org.geogebra.common.kernel.kernelND.GeoElementND;
 import org.geogebra.common.kernel.kernelND.GeoSurfaceCartesian2D;
 import org.geogebra.common.main.App;
@@ -780,6 +782,22 @@ class RedefineTest extends BaseUnitTest {
 		add("f:y^2 + x = x^2");
 		GeoElement derivative = lookup("f'");
 		assertThat(derivative, hasValue("?"));
+	}
+
+	@Test
+	void redefineSegmentShouldKeepLineStartAndEnd() {
+		add("A=(0,0)");
+		add("B=(1,0)");
+		add("C=(0,2)");
+		GeoSegment segment = add("s=Segment(A,B)");
+		segment.setStartStyle(SegmentStyle.ARROW);
+		segment.setEndStyle(SegmentStyle.CIRCLE);
+
+		add("s=Segment(A,C)");
+
+		GeoSegment redefined = (GeoSegment) lookup("s");
+		assertEquals(SegmentStyle.ARROW, redefined.getStartStyle());
+		assertEquals(SegmentStyle.CIRCLE, redefined.getEndStyle());
 	}
 
 	@ParameterizedTest

@@ -49,6 +49,17 @@ public interface HasSegmentStyle extends GeoElementND {
 	}
 
 	/**
+	 * Copy start and end style from another element, if it has them.
+	 * @param geo source element
+	 */
+	default void setStartEndStyleFrom(GeoElementND geo) {
+		if (geo instanceof HasSegmentStyle source) {
+			setStartStyle(source.getStartStyle());
+			setEndStyle(source.getEndStyle());
+		}
+	}
+
+	/**
 	 * Append style information to XML
 	 * @param sb XML builder
 	 */

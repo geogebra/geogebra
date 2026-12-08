@@ -201,6 +201,7 @@ public final class GeoSegment extends GeoLine
 	@Override
 	public void setBasicVisualStyle(GeoElement geo) {
 		super.setBasicVisualStyle(geo);
+		setStartEndStyleFrom(geo);
 
 		if (geo.isGeoSegment()) {
 			GeoSegmentND seg = (GeoSegmentND) geo;

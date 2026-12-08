@@ -32,6 +32,8 @@ import org.geogebra.common.euclidian.EuclidianView;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoLine;
 import org.geogebra.common.kernel.geos.GeoPoint;
+import org.geogebra.common.kernel.geos.GeoSegment;
+import org.geogebra.common.kernel.geos.SegmentStyle;
 import org.geogebra.common.main.SelectionManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -146,6 +148,25 @@ class CopyVisualStyleToolTest extends BaseToolTest {
 		assertAll(
 				() -> assertEquals(source.getObjectColor(), target.getObjectColor()),
 				() -> assertSame(source, getApp().getGeoForCopyStyle()));
+	}
+
+	@Test
+	void clickSegmentTargetShouldCopyLineStartAndEnd() {
+		GeoSegment source = add("f = Segment((0, -1), (2, -1))");
+		source.setStartStyle(SegmentStyle.ARROW);
+		source.setEndStyle(SegmentStyle.CIRCLE);
+		source.updateRepaint();
+		GeoSegment target = add("g = Segment((0, -3), (4, -3))");
+
+		clickRW(1, -1);
+		clickRW(1, -3);
+
+		assertAll(
+				() -> assertEquals(SegmentStyle.ARROW, target.getStartStyle()),
+				() -> assertEquals(SegmentStyle.CIRCLE, target.getEndStyle()),
+				() -> assertEquals(0, target.getStartPoint().getInhomX()),
+				() -> assertEquals(4, target.getEndPoint().getInhomX()),
+				() -> assertEquals(4, target.getLength()));
 	}
 
 	@Test

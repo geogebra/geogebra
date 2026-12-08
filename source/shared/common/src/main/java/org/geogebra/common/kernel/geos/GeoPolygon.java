@@ -588,6 +588,11 @@ public class GeoPolygon extends GeoElement
 		segment.setLineThickness(getLineThickness());
 		segment.setLineType(getLineType());
 		segment.setEuclidianVisible(euclidianVisible);
+		// sides do not take Line Start and Line End from the default segment
+		if (segment instanceof HasSegmentStyle side) {
+			side.setStartStyle(SegmentStyle.DEFAULT);
+			side.setEndStyle(SegmentStyle.DEFAULT);
+		}
 
 		if (condShowObject != null) {
 			try {

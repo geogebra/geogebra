@@ -17,10 +17,13 @@
 package org.geogebra.common.kernel.geos;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.geogebra.common.BaseUnitTest;
+import org.geogebra.common.kernel.ConstructionDefaults;
+import org.geogebra.common.kernel.kernelND.GeoSegmentND;
 import org.junit.jupiter.api.Test;
 
 class GeoPolygonTest extends BaseUnitTest {
@@ -53,5 +56,27 @@ class GeoPolygonTest extends BaseUnitTest {
 				+ "Translate(B,Vector(k (1,0))),Translate(C,Vector(k (1,0)))),k,1,3)");
 		add("D=Point(l1(1))");
 		assertThat(lookup("D"), hasValue("(-0.24, 0.94)"));
+	}
+
+	@Test
+	void sidesShouldNotTakeLineStartAndEndFromDefaultSegment() {
+		GeoSegment defaultSegment = (GeoSegment) getConstruction()
+				.getConstructionDefaults()
+				.getDefaultGeo(ConstructionDefaults.DEFAULT_SEGMENT);
+		defaultSegment.setStartStyle(SegmentStyle.CIRCLE);
+		defaultSegment.setEndStyle(SegmentStyle.ARROW);
+		add("A=(0,0)");
+		add("B=(2,0)");
+		add("C=(0,2)");
+
+		GeoSegment segment = add("Segment(A,B)");
+		GeoPolygon polygon = add("Polygon(A,B,C)");
+
+		assertEquals(SegmentStyle.ARROW, segment.getEndStyle());
+		for (GeoSegmentND side : polygon.getSegments()) {
+			GeoSegment sideSegment = (GeoSegment) side;
+			assertEquals(SegmentStyle.DEFAULT, sideSegment.getStartStyle());
+			assertEquals(SegmentStyle.DEFAULT, sideSegment.getEndStyle());
+		}
 	}
 }
