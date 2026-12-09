@@ -16,6 +16,10 @@
 
 package org.geogebra.common.exam;
 
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Integral;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Matrix;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.PiecewiseFunction;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Vector;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -28,6 +32,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.geogebra.common.SuiteSubApp;
+import org.geogebra.common.contextmenu.ContextMenuFactory;
 import org.geogebra.common.gui.view.algebra.SuggestionIntersectExtremum;
 import org.geogebra.common.gui.view.table.InvalidValuesException;
 import org.geogebra.common.gui.view.table.TableValuesView;
@@ -202,6 +207,14 @@ class IbExamTests extends BaseExamTestSetup {
 			})
 	void testUnrestrictedCommandsNeededForTwoVariableStatistics(String command) {
 		assertNotNull(evaluate(command));
+	}
+
+	@Test
+	void testRestrictedMathTemplateContextMenuItems() {
+		assertEquals(
+				List.of(Vector, Matrix, Integral, PiecewiseFunction),
+				ContextMenuFactory.makeMathTemplatesContextMenu(
+						restrictionsController.getContextMenuItemFilters()));
 	}
 
 	private TableValuesView setupTableValues() throws InvalidValuesException {

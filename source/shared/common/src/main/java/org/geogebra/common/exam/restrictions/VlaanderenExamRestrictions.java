@@ -19,10 +19,12 @@ package org.geogebra.common.exam.restrictions;
 import static org.geogebra.common.SuiteSubApp.CAS;
 import static org.geogebra.common.SuiteSubApp.GRAPHING;
 import static org.geogebra.common.SuiteSubApp.SCIENTIFIC;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Integral;
 import static org.geogebra.common.plugin.Operation.DERIVATIVE;
 
 import java.util.Set;
 
+import org.geogebra.common.contextmenu.ContextMenuItemFilter;
 import org.geogebra.common.kernel.arithmetic.filter.OperationFilter;
 import org.geogebra.common.kernel.commands.Commands;
 import org.geogebra.common.kernel.commands.filter.ExamCommandArgumentFilter;
@@ -43,7 +45,7 @@ public final class VlaanderenExamRestrictions extends Restrictions {
 				createCommandFilters(),
 				Set.of(new ExamCommandArgumentFilter()),
 				createOperationFilter(),
-				null,
+				createContextMenuItemFilters(),
 				null,
 				null,
 				null,
@@ -80,5 +82,9 @@ public final class VlaanderenExamRestrictions extends Restrictions {
 
 	private static OperationFilter createOperationFilter() {
 		return operation -> operation != DERIVATIVE;
+	}
+
+	private static Set<ContextMenuItemFilter> createContextMenuItemFilters() {
+		return Set.of(contextMenuItem -> contextMenuItem != Integral);
 	}
 }

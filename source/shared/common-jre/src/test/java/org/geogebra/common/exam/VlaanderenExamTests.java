@@ -16,10 +16,18 @@
 
 package org.geogebra.common.exam;
 
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Matrix;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.PiecewiseFunction;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Product;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Sum;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Vector;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import java.util.List;
+
 import org.geogebra.common.SuiteSubApp;
+import org.geogebra.common.contextmenu.ContextMenuFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -52,5 +60,13 @@ final class VlaanderenExamTests extends BaseExamTestSetup {
 			})
 	void testRestrictedCommands(String command) {
 		assertNull(evaluate(command));
+	}
+
+	@Test
+	void testRestrictedMathTemplateContextMenuItems() {
+		assertEquals(
+				List.of(Vector, Matrix, Sum, Product, PiecewiseFunction),
+				ContextMenuFactory.makeMathTemplatesContextMenu(
+						restrictionsController.getContextMenuItemFilters()));
 	}
 }

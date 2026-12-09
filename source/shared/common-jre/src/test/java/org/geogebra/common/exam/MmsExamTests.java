@@ -23,6 +23,10 @@ import static org.geogebra.common.contextmenu.AlgebraContextMenuItem.Delete;
 import static org.geogebra.common.contextmenu.AlgebraContextMenuItem.DuplicateInput;
 import static org.geogebra.common.contextmenu.AlgebraContextMenuItem.RemoveLabel;
 import static org.geogebra.common.contextmenu.AlgebraContextMenuItem.Settings;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Integral;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Matrix;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.PiecewiseFunction;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Vector;
 import static org.geogebra.common.gui.view.algebra.AlgebraOutputFormat.APPROXIMATION;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -293,6 +297,14 @@ class MmsExamTests extends BaseExamTestSetup {
 						getAlgebraProcessor(),
 						CAS_APPCODE,
 						getAlgebraSettings(),
+						restrictionsController.getContextMenuItemFilters()));
+	}
+
+	@Test
+	void testRestrictedMathTemplateContextMenuItems() {
+		assertEquals(
+				List.of(Vector, Matrix, Integral, PiecewiseFunction),
+				ContextMenuFactory.makeMathTemplatesContextMenu(
 						restrictionsController.getContextMenuItemFilters()));
 	}
 

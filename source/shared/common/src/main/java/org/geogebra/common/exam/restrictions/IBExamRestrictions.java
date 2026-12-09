@@ -369,6 +369,8 @@ import static org.geogebra.common.plugin.Operation.RANDOM;
 import java.util.Map;
 import java.util.Set;
 
+import org.geogebra.common.contextmenu.ContextMenuItemFilter;
+import org.geogebra.common.contextmenu.MathTemplateContextMenuItem;
 import org.geogebra.common.exam.restrictions.ib.IBCommandArgumentFilter;
 import org.geogebra.common.exam.restrictions.ib.IBSyntaxFilter;
 import org.geogebra.common.exam.restrictions.ib.PointDerivativeFilter;
@@ -402,7 +404,7 @@ public final class IBExamRestrictions extends Restrictions {
 				createCommandFilters(),
 				createCommandArgumentFilters(),
 				createOperationFilter(),
-				null,
+				createContextMenuItemFilters(),
 				createSyntaxFilter(),
 				createToolCollectionFilter(),
 				createDistributionPropertyRestriction(),
@@ -720,6 +722,12 @@ public final class IBExamRestrictions extends Restrictions {
 	private static OperationFilter createOperationFilter() {
 		Set<Operation> restrictedOperations = Set.of(FRACTIONAL_PART, RANDOM);
 		return operation -> !restrictedOperations.contains(operation);
+	}
+
+	private static Set<ContextMenuItemFilter> createContextMenuItemFilters() {
+		return Set.of(contextMenuItem -> !Set.of(
+						MathTemplateContextMenuItem.Sum, MathTemplateContextMenuItem.Product)
+				.contains(contextMenuItem));
 	}
 
 	private static SyntaxFilter createSyntaxFilter() {

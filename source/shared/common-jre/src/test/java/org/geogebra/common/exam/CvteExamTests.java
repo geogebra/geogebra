@@ -16,6 +16,11 @@
 
 package org.geogebra.common.exam;
 
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Integral;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Matrix;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.PiecewiseFunction;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Sum;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Vector;
 import static org.geogebra.common.euclidian.EuclidianConstants.MODE_MOVE;
 import static org.geogebra.common.euclidian.EuclidianConstants.MODE_POINT;
 import static org.geogebra.common.kernel.commands.Commands.Curve;
@@ -34,6 +39,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import org.geogebra.common.SuiteSubApp;
+import org.geogebra.common.contextmenu.ContextMenuFactory;
 import org.geogebra.common.exam.restrictions.CvteExamRestrictions;
 import org.geogebra.common.exam.restrictions.visibility.VisibilityRestriction;
 import org.geogebra.common.gui.view.algebra.AlgebraItem;
@@ -396,5 +402,13 @@ final class CvteExamTests extends BaseExamTestSetup {
 		assertEquals(
 				"\\text{g = Tangent to c through A}",
 				AlgebraItem.getPreviewLatexForGeoElement(lookup("g")));
+	}
+
+	@Test
+	void testRestrictedMathTemplateContextMenuItems() {
+		assertEquals(
+				List.of(Vector, Matrix, Integral, Sum, PiecewiseFunction),
+				ContextMenuFactory.makeMathTemplatesContextMenu(
+						restrictionsController.getContextMenuItemFilters()));
 	}
 }

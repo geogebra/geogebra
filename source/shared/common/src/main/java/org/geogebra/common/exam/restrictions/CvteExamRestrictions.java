@@ -22,6 +22,7 @@ import static org.geogebra.common.SuiteSubApp.GEOMETRY;
 import static org.geogebra.common.SuiteSubApp.GRAPHING;
 import static org.geogebra.common.SuiteSubApp.PROBABILITY;
 import static org.geogebra.common.SuiteSubApp.SCIENTIFIC;
+import static org.geogebra.common.contextmenu.MathTemplateContextMenuItem.Product;
 import static org.geogebra.common.contextmenu.TableValuesContextMenuItem.Item.Regression;
 import static org.geogebra.common.contextmenu.TableValuesContextMenuItem.Item.Statistics1;
 import static org.geogebra.common.contextmenu.TableValuesContextMenuItem.Item.Statistics2;
@@ -254,8 +255,10 @@ public final class CvteExamRestrictions extends Restrictions {
 	}
 
 	private static Set<ContextMenuItemFilter> createContextMenuItemFilters() {
-		return Set.of(contextMenuItem -> Set.of(Statistics1, Statistics2, Regression).stream()
-				.noneMatch(item -> item.isSameItemAs(contextMenuItem)));
+		return Set.of(
+				contextMenuItem -> Set.of(Statistics1, Statistics2, Regression).stream()
+						.noneMatch(item -> item.isSameItemAs(contextMenuItem)),
+				contextMenuItem -> contextMenuItem != Product);
 	}
 
 	private static ToolCollectionFilter createToolsFilter() {

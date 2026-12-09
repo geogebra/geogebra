@@ -144,6 +144,7 @@ import java.util.Set;
 
 import org.geogebra.common.contextmenu.AlgebraContextMenuItem;
 import org.geogebra.common.contextmenu.ContextMenuItemFilter;
+import org.geogebra.common.contextmenu.MathTemplateContextMenuItem;
 import org.geogebra.common.exam.restrictions.mms.MmsAlgebraOutputFilter;
 import org.geogebra.common.exam.restrictions.visibility.HiddenInequalityVisibilityRestriction;
 import org.geogebra.common.exam.restrictions.visibility.HiddenVectorVisibilityRestriction;
@@ -361,8 +362,12 @@ public class MmsExamRestrictions extends Restrictions {
 	}
 
 	private static Set<ContextMenuItemFilter> createContextMenuItemFilters() {
-		return Set.of(contextMenuItem -> contextMenuItem != AlgebraContextMenuItem.Statistics
-				&& contextMenuItem != AlgebraContextMenuItem.SpecialPoints);
+		return Set.of(contextMenuItem -> !Set.of(
+						AlgebraContextMenuItem.Statistics,
+						AlgebraContextMenuItem.SpecialPoints,
+						MathTemplateContextMenuItem.Sum,
+						MathTemplateContextMenuItem.Product)
+				.contains(contextMenuItem));
 	}
 
 	private static SyntaxFilter createSyntaxFilter() {
