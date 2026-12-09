@@ -143,8 +143,9 @@ public final class TextDialog extends ComponentDialog implements TextInputDialog
 		setPosBtnDisabled(editPanel.getText().isEmpty());
 		// prevent topbar's actions from closing this dialog
 		Scheduler.get().scheduleDeferred(() -> {
-			showKeyboard();
-			appW.unregisterPopup(this);
+			if (!appW.getKeyboardManager().isKeyboardClosedByUser()) {
+				showKeyboard();
+			}
 		});
 	}
 
@@ -154,11 +155,16 @@ public final class TextDialog extends ComponentDialog implements TextInputDialog
 		super.hide();
 	}
 
+	@Override
+	public void hideAutomatically() {
+		// cannot hide
+	}
+
 	/**
 	 * Shows the keyboard.
 	 */
 	private void showKeyboard() {
-		appW.showKeyboard(editPanel.getTextArea(), true);
+		appW.showKeyboard(editPanel.getTextArea(), false);
 		appW.updateKeyboardField(editPanel.getTextArea());
 		KeyboardManagerInterface keyboardManager = appW.getKeyboardManager();
 		keyboardManager.setOnScreenKeyboardTextField(editPanel.getTextArea());

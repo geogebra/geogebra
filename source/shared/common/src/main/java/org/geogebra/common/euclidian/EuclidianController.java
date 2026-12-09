@@ -723,22 +723,6 @@ public abstract class EuclidianController implements SpecialPointsListener {
 	}
 
 	/**
-	 * @return whether current mode has a dialog with input
-	 */
-	public boolean modeNeedsKeyboard() {
-		return getMode() == EuclidianConstants.MODE_ANGLE_FIXED
-				|| getMode() == EuclidianConstants.MODE_SEGMENT_FIXED
-				|| getMode() == EuclidianConstants.MODE_REGULAR_POLYGON
-				|| getMode() == EuclidianConstants.MODE_CIRCLE_POINT_RADIUS
-				|| getMode() == EuclidianConstants.MODE_ROTATE_BY_ANGLE
-				|| getMode() == EuclidianConstants.MODE_SLIDER
-				|| getMode() == EuclidianConstants.MODE_TEXT
-				|| getMode() == EuclidianConstants.MODE_BUTTON_ACTION
-				|| getMode() == EuclidianConstants.MODE_SHOW_HIDE_CHECKBOX
-				|| getMode() == EuclidianConstants.MODE_TEXTFIELD_ACTION;
-	}
-
-	/**
 	 * @param newMode
 	 *            app mode
 	 * @param ms

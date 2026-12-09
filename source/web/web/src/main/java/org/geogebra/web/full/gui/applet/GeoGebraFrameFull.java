@@ -493,8 +493,7 @@ public final class GeoGebraFrameFull extends GeoGebraFrameW
 				|| isKeyboardShowing()
 				// showing, we don't have
 				// to handle the showKeyboardButton
-				|| (!getKeyboardManager().isKeyboardClosedByUser() && isKeyboardWantedFromStorage())
-				|| keyboardNeededForGraphicsTools()) {
+				|| (!getKeyboardManager().isKeyboardClosedByUser() && isKeyboardWantedFromStorage())) {
 			doShowKeyboard(show, textField);
 			refreshKeyboardButton(textField);
 			return true;
@@ -506,11 +505,6 @@ public final class GeoGebraFrameFull extends GeoGebraFrameW
 			refreshKeyboardButton(textField);
 		}
 		return false;
-	}
-
-	private boolean keyboardNeededForGraphicsTools() {
-		return app.isShowToolbar()
-				&& app.getActiveEuclidianView().getEuclidianController().modeNeedsKeyboard();
 	}
 
 	/**

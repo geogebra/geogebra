@@ -2188,7 +2188,7 @@ public abstract class AppW extends App implements SetLabels, HasLanguage {
 	 */
 	public void closePopupsNoTooltips() {
 		for (HasHide widget : popups) {
-			widget.hide();
+			widget.hideAutomatically();
 		}
 		popups.clear();
 	}

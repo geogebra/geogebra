@@ -101,7 +101,6 @@ class InputBoxToolTest extends BaseDialogToolTest {
 			setMode(MODE_TEXTFIELD_ACTION);
 			moveMouseRW(2, -2);
 			verifyNoWidgetCreationDialog(dialogs);
-			assertTrue(ec.modeNeedsKeyboard());
 			assertFalse(ec.isUndoableMode());
 		}
 	}

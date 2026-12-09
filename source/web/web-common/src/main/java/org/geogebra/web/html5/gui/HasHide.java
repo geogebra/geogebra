@@ -25,4 +25,11 @@ public interface HasHide {
 	 * Hide the popup.
 	 */
 	void hide();
+
+	/**
+	 * Hide the popup if possible. Triggered by clicks outside the popup.
+	 */
+	default void hideAutomatically() {
+		hide();
+	}
 }

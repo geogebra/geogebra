@@ -63,7 +63,6 @@ class ButtonToolTest extends BaseDialogToolTest {
 			moveMouseRW(4, -4);
 
 			verifyNoWidgetCreationDialog(dialogs);
-			assertTrue(ec.modeNeedsKeyboard());
 			assertEquals(MODE_BUTTON_ACTION, getApp().getMode());
 			assertEquals(Set.of(point), getConstructionSnapshot());
 		}
