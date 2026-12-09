@@ -189,9 +189,7 @@ public class ZoomPanel extends FlowPanel implements CoordSystemListener {
 		add(homeBtn);
 		registerFocusable(homeBtn, AccessibilityGroup.ViewControlId.ZOOM_PANEL_HOME);
 
-		if (!app.isApplet()) {
-			addZoomToFitButton();
-		}
+		addZoomToFitButton();
 
 		if (!NavigatorUtil.isMobile()) {
 			addZoomInButton();
