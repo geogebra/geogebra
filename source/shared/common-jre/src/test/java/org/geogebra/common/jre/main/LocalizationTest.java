@@ -39,6 +39,7 @@ import org.geogebra.common.factories.AwtFactoryCommon;
 import org.geogebra.common.jre.headless.AppCommon;
 import org.geogebra.common.plugin.script.GgbScript;
 import org.geogebra.common.util.lang.Language;
+import org.geogebra.editor.share.util.Unicode;
 import org.geogebra.test.LocalizationCommonUTF;
 import org.junit.jupiter.api.Test;
 
@@ -172,7 +173,10 @@ class LocalizationTest {
 				String translated = loc.getMenu(key);
 				Set<Character> placeholders = getPlaceholders(translated);
 				// these either don't contain % at all, contain it at the end or followed by space
-				assertTrue(placeholders.isEmpty() || placeholders.equals(Set.of(' ')));
+				// or LTR mark
+				placeholders.remove(' ');
+				placeholders.remove(Unicode.LEFT_TO_RIGHT_MARK);
+				assertEquals(Set.of(), placeholders);
 			}
 		}
 	}
@@ -191,7 +195,7 @@ class LocalizationTest {
 		}
 		for (Language lang : Language.values()) {
 			File trans = new File("src/main/resources/org/geogebra/common/jre/properties/"
-					+ "menu_" + lang.toLanguageTag().replace("-", "_").replace("he", "iw").replace("id", "in")
+					+ "menu_" + lang.toLanguageTag().replace("-", "_")
 					+ ".properties");
 			assertTrue(available.remove(trans.getAbsolutePath()), trans.getAbsolutePath());
 		}
