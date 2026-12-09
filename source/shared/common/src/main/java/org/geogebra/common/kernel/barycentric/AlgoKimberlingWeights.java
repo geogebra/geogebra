@@ -4743,7 +4743,7 @@ public class AlgoKimberlingWeights {
 			case 1284:
 				return a * (a + b - c) * (a - b + c) * (b + c) * (a2 - b * c);
 			case 1285:
-				return a * (9 * a4 - Q);
+				return 9 * a4 - Q;
 			case 1286:
 				return (a - b)
 						* (a + b)
