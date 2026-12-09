@@ -75,7 +75,7 @@ describe('Accessibility test', () => {
         cy.get(".avDummyLabel").click();
         cy.writeInAVInput("x+1{enter}");
         cy.get("[data-test='algebraItemMore1'").click()
-        cy.get("[data-test='menuCreateTableValues']").click()
+        cy.get("[data-test='menuTableOfValues']").click()
         cy.get("button").contains("OK").click();
         cy.get(".tvTable td").first().click();
         cy.wait(1000)

@@ -14,7 +14,7 @@ describe('Accessibility test', () => {
     	cy.writeInAVInput("x^2{enter}");
         selectors.algebraItemMore.at(1).eq(0).click();
         cy.wait(500);
-        cy.get("[data-test='menuCreateTableValues']").click();
+        cy.get("[data-test='menuTableOfValues']").click();
         cy.get("button").contains("OK").click();
 		cy.get("#hiddenCopyPasteLatexArea1").should("be.focused");
 		cy.press(Cypress.Keyboard.Keys.ENTER);
