@@ -16,12 +16,19 @@
 
 package org.geogebra.web.html5.util;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assume.assumeTrue;
+
+import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.lang.reflect.Type;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
@@ -65,6 +72,53 @@ public class TypescriptGenerator {
 						+ ";");
 			}
 		}
+	}
+
+	@Test
+	public void allMethodsShouldHaveReferenceEntry() throws IOException {
+		String pathname = "../../../../integration/reference/modules/ROOT/pages/GeoGebra_Apps_API.adoc";
+		// either not usable from JS or used for internal purposes only
+		List<String> internal = List.of(
+				"getExerciseFraction",
+				"getFrameRate",
+				"getGgbAPI",
+				"getPenColor",
+				"getPenSize",
+				"logout",
+				"setGgbAPI",
+				"setPenColor",
+				"doubleOrDefault",
+				"setPenSize",
+				"setScriptManager",
+				"testDraw",
+				"updateOrdering",
+				"disableFpsMeasurement",
+				"enableFpsMeasurement",
+				"endDrawRecordingAndLogResults",
+				"isExercise");
+		File reference = new File(pathname);
+		assumeTrue(reference.exists());
+		String content = Files.readString(reference.toPath());
+		Method[] methods = DefaultExportedApi.class.getDeclaredMethods();
+		Arrays.sort(methods, Comparator.comparing(Method::getName));
+		StringBuilder missing = new StringBuilder();
+		for (Method mtd : methods) {
+			if (!content.contains(mtd.getName())
+					&& !mtd.getName().contains("$")
+					&& !internal.contains(mtd.getName())) {
+				missing
+						.append("|")
+						.append(mtd.getReturnType().getSimpleName())
+						.append(" ")
+						.append(mtd.getName())
+						.append("(")
+						.append(Arrays.stream(mtd.getParameters())
+								.map(p -> p.getType().getSimpleName() + " " + p.getName())
+								.collect(Collectors.joining(", ")))
+						.append(")|6.0| ?\n");
+			}
+		}
+		assertEquals("", missing.toString());
 	}
 
 	private String mapTypes(Parameter[] parameters) {

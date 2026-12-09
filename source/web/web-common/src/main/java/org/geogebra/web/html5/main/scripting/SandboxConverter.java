@@ -20,6 +20,7 @@ import org.geogebra.common.util.debug.Log;
 import org.geogebra.gwtutil.JsObject;
 
 import elemental2.core.JsArray;
+import elemental2.promise.Promise;
 import jsinterop.base.Js;
 import jsinterop.base.JsPropertyMap;
 
@@ -51,6 +52,15 @@ final class SandboxConverter {
 		if (rawResult instanceof Integer) {
 			return vm.newNumber(rawResult);
 		}
+		if (rawResult instanceof Promise<?> promise) {
+			QuickJS.QuickJSPromise sandboxedPromise = vm.newPromise();
+			promise.then(result -> {
+				sandboxedPromise.resolve(toSandboxObject(result, vm, 5, topLevel));
+				vm.runtime.executePendingJobs();
+				return null;
+			});
+			return sandboxedPromise.handle;
+		}
 		switch (Js.typeof(rawResult)) {
 			case "undefined":
 				return vm.getUndefined();
@@ -64,7 +74,6 @@ final class SandboxConverter {
 				if (Js.isFalsy(rawResult)) {
 					return vm.getNull();
 				}
-
 				QuickJS.QuickJSHandle sandboxed =
 						JsArray.isArray(rawResult) ? vm.newArray() : vm.newObject();
 				JsPropertyMap<Object> props = JsObject.of(rawResult);

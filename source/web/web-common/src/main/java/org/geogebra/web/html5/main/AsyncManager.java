@@ -22,10 +22,13 @@ import java.util.List;
 import org.geogebra.common.kernel.commands.CommandDispatcher;
 import org.geogebra.common.kernel.commands.CommandNotLoadedError;
 import org.geogebra.common.main.AsyncManagerI;
+import org.geogebra.common.plugin.LineAwareErrorCollector;
 import org.geogebra.common.util.debug.Log;
 
+import elemental2.core.JsArray;
 import elemental2.promise.Promise.PromiseExecutorCallbackFn.RejectCallbackFn;
 import elemental2.promise.Promise.PromiseExecutorCallbackFn.ResolveCallbackFn;
+import jsinterop.base.JsPropertyMap;
 
 /**
  * Async modules manager
@@ -213,6 +216,27 @@ public class AsyncManager implements AsyncManagerI {
 				onSuccess.onInvoke(getGgbApi().evalCommandGetLabels(command));
 			} catch (Exception e) {
 				onFailure.onInvoke(e);
+			}
+		};
+
+		scheduleCallback(r);
+	}
+
+	/**
+	 * @param command expression or command
+	 * @param onResolve called when evaluation finishes, receives {labels:string[], error:string}
+	 */
+	public void evaluate(final String command, ResolveCallbackFn<Object> onResolve) {
+		Runnable r = () -> {
+			try {
+
+				LineAwareErrorCollector errorHandler = new LineAwareErrorCollector();
+				List<String> labels = getGgbApi().evalCommandGetLabelList(command, errorHandler);
+
+				onResolve.onInvoke(JsPropertyMap.of(
+						"labels", new JsArray<>(labels.toArray()), "error", errorHandler.getAllErrors()));
+			} catch (Exception e) {
+				onResolve.onInvoke(JsPropertyMap.of("labels", new JsArray<>(), "error", e.getMessage()));
 			}
 		};
 

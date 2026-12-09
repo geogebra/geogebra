@@ -52,6 +52,9 @@ public class QuickJS {
 
 		public Function callFunction;
 
+		@InjectJsInterop
+		public QuickJSRuntime runtime;
+
 		@JsProperty
 		public native QuickJSHandle getTrue();
 
@@ -92,6 +95,8 @@ public class QuickJS {
 		public native Object dump(Object sandboxArg);
 
 		public native QuickJSHandle getProp(QuickJSHandle global, String s);
+
+		public native QuickJSPromise newPromise();
 	}
 
 	@JsType(isNative = true, namespace = JsPackage.GLOBAL)
@@ -104,6 +109,23 @@ public class QuickJS {
 	public static class QuickJSHandle {
 
 		public native void dispose();
+	}
+
+	@JsType(isNative = true, namespace = JsPackage.GLOBAL)
+	public static class QuickJSPromise {
+
+		public QuickJSHandle handle;
+
+		public native void resolve(QuickJSHandle result);
+	}
+
+	@JsType(isNative = true, namespace = JsPackage.GLOBAL)
+	public interface QuickJSRuntime {
+		/**
+		 * Must be called after a promise is resolved.
+		 * <a href="https://github.com/justjake/quickjs-emscripten/blob/main/doc/quickjs-emscripten/classes/QuickJSRuntime.md#executependingjobs">QuickJS documentation</a>
+		 */
+		void executePendingJobs();
 	}
 
 	// this method would be a better fit for a non-native type, but it must be

@@ -18,6 +18,7 @@ package org.geogebra.common.plugin;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
 import java.util.function.Consumer;
@@ -77,6 +78,7 @@ import org.geogebra.common.kernel.matrix.Coords;
 import org.geogebra.common.kernel.scripting.CmdSetCoords;
 import org.geogebra.common.kernel.scripting.CmdSetValue;
 import org.geogebra.common.main.App;
+import org.geogebra.common.main.error.ErrorHandler;
 import org.geogebra.common.main.error.ErrorHelper;
 import org.geogebra.common.main.settings.AlgebraSettings;
 import org.geogebra.common.main.settings.EuclidianSettings;
@@ -85,6 +87,7 @@ import org.geogebra.common.util.AsyncOperation;
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.common.util.debug.Log;
 import org.geogebra.editor.share.util.Unicode;
+import org.jspecify.annotations.NonNull;
 
 import com.himamis.retex.renderer.share.TeXFormula;
 import com.himamis.retex.renderer.share.serialize.ListSerializationAdapter;
@@ -240,13 +243,28 @@ public abstract class GgbAPI implements JavaScriptAPI {
 
 	/**
 	 * Evaluates the given string as if it was entered into GeoGebra's input
-	 * text field.
+	 * text field. Errors are shown in the UI.
 	 *
 	 * @param cmdString
 	 *            command string
 	 * @return comma separated labels
 	 */
 	public synchronized String evalCommandGetLabels(String cmdString) {
+		List<String> labels = evalCommandGetLabelList(cmdString, app.getErrorHandler());
+		return labels.isEmpty() ? null : String.join(",", labels);
+	}
+
+	/**
+	 * Evaluates the given string as if it was entered into GeoGebra's input
+	 * text field.
+	 *
+	 * @param cmdString
+	 *            command string
+	 * @param errorHandler error handler
+	 * @return list of labels
+	 */
+	public synchronized @NonNull List<String> evalCommandGetLabelList(
+			String cmdString, ErrorHandler errorHandler) {
 		GeoElementND[] result;
 
 		// this is new in GeoGebra 4.2 and it will stop some files working
@@ -255,33 +273,35 @@ public abstract class GgbAPI implements JavaScriptAPI {
 		CommandLookupStrategy oldVal = kernel.getCommandLookupStrategy();
 		kernel.setCommandLookupStrategy(CommandLookupStrategy.XML);
 
-		StringBuilder ret = new StringBuilder();
+		List<String> ret = new ArrayList<>();
 
 		String[] cmdStrings =
 				cmdString.indexOf('\n') > -1 ? cmdString.split("[\\n]+") : new String[] {cmdString};
+
 		try {
 			for (String string : cmdStrings) {
-				result = kernel.getAlgebraProcessor().processAlgebraCommand(string, false);
+				if (errorHandler instanceof LineAwareErrorCollector lineAwareErrorCollector) {
+					lineAwareErrorCollector.increaseLineNumber();
+				}
+				try {
+					result = kernel
+							.getAlgebraProcessor()
+							.processAlgebraCommandNoExceptionHandling(string, false, errorHandler, false, null);
+				} catch (Exception e) {
+					ErrorHelper.handleException(e, app, errorHandler);
+					return List.of();
+				}
 
 				if (result != null) {
 					for (GeoElementND geoElementND : result) {
-						ret.append(geoElementND.getLabelSimple());
-						ret.append(",");
+						ret.add(geoElementND.getLabelSimple());
 					}
 				}
 			}
 		} finally {
 			kernel.setCommandLookupStrategy(oldVal);
 		}
-
-		if (ret.length() == 0) {
-			return null;
-		}
-
-		// remove last comma
-		ret.setLength(ret.length() - 1);
-
-		return ret.toString();
+		return ret;
 	}
 
 	@Override

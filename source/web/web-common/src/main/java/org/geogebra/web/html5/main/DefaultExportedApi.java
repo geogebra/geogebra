@@ -148,6 +148,12 @@ public class DefaultExportedApi implements ExportedApi {
 		});
 	}
 
+	public Promise<Object> evaluate(String cmdString) {
+		return new Promise<>((resolve, reject) -> {
+			getGgbAPI().evaluate(cmdString + "", resolve);
+		});
+	}
+
 	public String evalCommandCAS(String cmdString, String rounding) {
 		return getGgbAPI().evalCommandCAS(cmdString + "", Js.isTruthy(rounding) ? rounding : null);
 	}

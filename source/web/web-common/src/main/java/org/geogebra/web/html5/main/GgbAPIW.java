@@ -944,6 +944,14 @@ public class GgbAPIW extends GgbAPI {
 	}
 
 	/**
+	 * @param command expression or command
+	 * @param onResolve called when evaluation finishes, receives {labels:string[], error:string}
+	 */
+	public void evaluate(String command, ResolveCallbackFn<Object> onResolve) {
+		((AppW) app).getAsyncManager().evaluate(command, onResolve);
+	}
+
+	/**
 	 * Try to evaluate command only once, might fail if the command is not loaded
 	 * @param cmdString command to evaluate
 	 * @return whether the evaluation succeeded

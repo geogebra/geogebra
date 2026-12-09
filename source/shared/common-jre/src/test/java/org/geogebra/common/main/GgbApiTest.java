@@ -20,9 +20,11 @@ import static org.geogebra.test.TestStringUtil.unicode;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.startsWith;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.times;
 
@@ -40,6 +42,8 @@ import org.geogebra.common.euclidian.draw.DrawLocus;
 import org.geogebra.common.jre.headless.AppCommon;
 import org.geogebra.common.jre.headless.GgbAPIHeadless;
 import org.geogebra.common.jre.plugin.ScriptManagerJre;
+import org.geogebra.common.kernel.CommandLookupStrategy;
+import org.geogebra.common.kernel.Kernel;
 import org.geogebra.common.kernel.Path;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoInputBox;
@@ -52,6 +56,7 @@ import org.geogebra.common.plugin.Event;
 import org.geogebra.common.plugin.EventType;
 import org.geogebra.common.plugin.GgbAPI;
 import org.geogebra.common.plugin.JsObjectWrapper;
+import org.geogebra.common.plugin.LineAwareErrorCollector;
 import org.geogebra.common.plugin.ScriptManager;
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.common.util.debug.Log;
@@ -60,6 +65,7 @@ import org.geogebra.editor.share.util.Unicode;
 import org.geogebra.test.EventAccumulator;
 import org.geogebra.test.TestEvent;
 import org.geogebra.test.annotation.Issue;
+import org.geogebra.test.commands.ErrorAccumulator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -104,6 +110,101 @@ class GgbApiTest {
 		api.evalCommand("a: r=cos(3" + Unicode.theta + ")");
 		api.evalCommand("a: r=cos(2" + Unicode.theta + ")");
 		assertEquals(Arrays.asList("ADD a", "REMOVE a", "ADD a"), eventAccumulator.getEvents());
+	}
+
+	@Test
+	void evalCommandGetLabelsShouldReturnExplicitLabel() {
+		assertEquals("A", api.evalCommandGetLabels("A=(1,2)"));
+	}
+
+	@Test
+	void evalCommandGetLabelsShouldReturnAutomaticLabel() {
+		assertEquals("A", api.evalCommandGetLabels("(1,2)"));
+		assertEquals("B", api.evalCommandGetLabels("(3,4)"));
+	}
+
+	@Test
+	void evalCommandGetLabelsShouldReturnAllOutputs() {
+		assertEquals("A,B", api.evalCommandGetLabels("Intersect(x^2+y^2=4,y=0)"));
+	}
+
+	@Test
+	void evalCommandGetLabelsShouldHandleMultipleLines() {
+		assertEquals("a,b", api.evalCommandGetLabels("a=1\nb=2"));
+		assertEquals("c", api.evalCommandGetLabels("c=3\n\n"));
+	}
+
+	@Test
+	void evalCommandGetLabelsShouldReturnNullForNoOutput() {
+		api.evalCommand("a=1");
+		assertNull(api.evalCommandGetLabels("SetValue(a,2)"));
+		assertEquals(2, app.getKernel().lookupLabel("a").evaluateDouble(), 0);
+	}
+
+	@Test
+	void evalCommandGetLabelsShouldReturnNullForInvalidInput() {
+		assertNull(api.evalCommandGetLabels("Circle(1,2,3,4,5)"));
+		assertNull(api.evalCommandGetLabels("1+"));
+		assertArrayEquals(new String[0], api.getAllObjectNames());
+	}
+
+	@Test
+	void evalCommandGetLabelListShouldReturnLabels() {
+		ErrorAccumulator errors = new ErrorAccumulator();
+		assertEquals(
+				List.of("A", "B"), api.evalCommandGetLabelList("Intersect(x^2+y^2=4,y=0)", errors));
+		assertEquals(List.of("a", "b"), api.evalCommandGetLabelList("a=1\nb=2", errors));
+		assertEquals("", errors.getErrors());
+	}
+
+	@Test
+	void evalCommandGetLabelListShouldReturnEmptyListForNoOutput() {
+		ErrorAccumulator errors = new ErrorAccumulator();
+		api.evalCommand("a=1");
+		assertEquals(List.of(), api.evalCommandGetLabelList("SetValue(a,2)", errors));
+		assertEquals("", errors.getErrors());
+	}
+
+	@Test
+	void evalCommandGetLabelListShouldReportSyntaxError() {
+		ErrorAccumulator errors = new ErrorAccumulator();
+		assertEquals(List.of(), api.evalCommandGetLabelList("1+", errors));
+		assertEquals("Please check your input", errors.getErrors());
+		assertArrayEquals(new String[0], api.getAllObjectNames());
+	}
+
+	@Test
+	void evalCommandGetLabelListShouldReportCommandErrorWithoutSyntax() {
+		LineAwareErrorCollector errors = new LineAwareErrorCollector();
+		assertEquals(List.of(), api.evalCommandGetLabelList("Circle(1,2,3,4,5)", errors));
+		assertThat(errors.getAllErrors(), startsWith("Command Circle: Illegal number of arguments: 5"));
+		assertArrayEquals(new String[0], api.getAllObjectNames());
+	}
+
+	@Test
+	void evalCommandGetLabelListShouldIncludeLineNumberInError() {
+		LineAwareErrorCollector errors = new LineAwareErrorCollector();
+		assertEquals(List.of("a"), api.evalCommandGetLabelList("1+1\nCircle(1,2,3,4,5)", errors));
+		assertEquals("Line 2: Command Circle: Illegal number of arguments: 5", errors.getAllErrors());
+		assertArrayEquals(new String[] {"a"}, api.getAllObjectNames());
+	}
+
+	@Test
+	void evalCommandGetLabelListShouldContinueAfterInvalidLine() {
+		LineAwareErrorCollector errors = new LineAwareErrorCollector();
+		assertEquals(List.of("a", "b"), api.evalCommandGetLabelList("a=1\n1+\nb=2", errors));
+		assertEquals("Line 2: Please check your input", errors.getAllErrors());
+		assertArrayEquals(new String[] {"a", "b"}, api.getAllObjectNames());
+	}
+
+	@Test
+	void evalCommandGetLabelListShouldRestoreCommandLookupStrategy() {
+		Kernel kernel = app.getKernel();
+		CommandLookupStrategy strategy = kernel.getCommandLookupStrategy();
+		api.evalCommandGetLabelList("a=1", new ErrorAccumulator());
+		assertEquals(strategy, kernel.getCommandLookupStrategy());
+		api.evalCommandGetLabelList("1+", new ErrorAccumulator());
+		assertEquals(strategy, kernel.getCommandLookupStrategy());
 	}
 
 	@Test
