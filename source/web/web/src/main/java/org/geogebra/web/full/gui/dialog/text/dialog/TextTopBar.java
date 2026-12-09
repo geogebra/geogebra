@@ -44,7 +44,7 @@ public final class TextTopBar extends FlowPanel {
 	private final GeoElementPropertiesFactory propertiesFactory;
 	private final TextStyle textStyle;
 	private final Runnable previewUpdater;
-	private NamedEnumeratedPropertyListFacade<?, ?> fontSizeProperty;
+	private NamedEnumeratedPropertyListFacade<?, FontSize> fontSizeProperty;
 	private InsertPopup insertPopup;
 
 	/**
@@ -87,6 +87,10 @@ public final class TextTopBar extends FlowPanel {
 				geoList,
 				true,
 				fontSizeProperty);
+		fontSizeProperty.addValueObserver(val -> {
+			textStyle.setTextSize(fontSizeProperty.getValue());
+			previewUpdater.run();
+		});
 		fontSizeButton.addStyleName("small");
 		add(fontSizeButton);
 
@@ -166,10 +170,9 @@ public final class TextTopBar extends FlowPanel {
 	}
 
 	/**
-	 * @return {@link TextStyle}
+	 * @return the text style
 	 */
 	public TextStyle getTextStyle() {
-		textStyle.setTextSize((FontSize) fontSizeProperty.getValue());
 		return textStyle;
 	}
 }

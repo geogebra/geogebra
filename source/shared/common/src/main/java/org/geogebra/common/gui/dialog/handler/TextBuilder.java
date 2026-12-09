@@ -142,6 +142,7 @@ public class TextBuilder {
 					t.setSerifFont(textStyle.isSerif());
 					t.setBackgroundColor(textStyle.getBgColor());
 					t.setObjColor(textStyle.getFontColor());
+					t.setFontSizeMultiplier(textStyle.getTextSize().getMultiplier());
 					// make sure for new LaTeX texts we get nice "x"s
 					if (textStyle.isLatex()) {
 						t.setSerifFont(true);

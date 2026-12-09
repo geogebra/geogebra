@@ -26,7 +26,7 @@ public class TextStyle {
 	private boolean isLatex;
 	private GColor bgColor;
 	private GColor fontColor;
-	private FontSize textSize;
+	private FontSize textSize = FontSize.SMALL;
 
 	public boolean isItalic() {
 		return isItalic;

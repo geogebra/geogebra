@@ -57,7 +57,6 @@ public abstract class TextPreviewer {
 
 	private AlgoDependentText textAlgo;
 	private final Construction cons;
-	private boolean isIndependent;
 
 	/**
 	 * @param kernel Kernel
@@ -143,7 +142,7 @@ public abstract class TextPreviewer {
 		ExpressionValue eval = null;
 		boolean hasParseError = false;
 		boolean showErrorMessage = false;
-		isIndependent = false;
+		boolean isIndependent = false;
 
 		// create previewGeoIndependent
 		if (previewGeoIndependent == null) {
@@ -159,7 +158,7 @@ public abstract class TextPreviewer {
 		} catch (ParseException e) {
 			isIndependent = true;
 			hasParseError = true;
-			if (inputValue.length() > 0) {
+			if (!inputValue.isEmpty()) {
 				showErrorMessage = true;
 			}
 		} catch (MyError | TokenMgrException e) {

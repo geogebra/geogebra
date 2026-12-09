@@ -16,12 +16,13 @@
 
 package org.geogebra.common.gui.dialog.handler;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.equalTo;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.geogebra.common.BaseUnitTest;
 import org.geogebra.common.kernel.geos.GeoText;
 import org.geogebra.common.plugin.EventType;
+import org.geogebra.common.properties.impl.objects.FontSizeProperty;
 import org.geogebra.test.TestErrorHandler;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -34,12 +35,23 @@ class TextBuilderTest extends BaseUnitTest {
 	void shouldOnlyFireOneEvent() {
 		TextBuilder textBuilder = new TextBuilder(getApp(), add("(1,1)"), false, true);
 		getApp().getEventDispatcher().addEventListener(evt -> {
-			assertThat(evt.type, equalTo(EventType.ADD));
-			assertThat(evt.target.getLabelSimple(), equalTo("text1"));
-			assertThat(((GeoText) evt.target).isLaTeX(), equalTo(true));
+			assertEquals(EventType.ADD, evt.type);
+			assertEquals("text1", evt.target.getLabelSimple());
+			assertTrue(((GeoText) evt.target).isLaTeX(), "text should be LaTeX");
 			eventCounter++;
 		});
 		textBuilder.createText("\"\\sqrt{2}\"", TestErrorHandler.INSTANCE, Assertions::assertTrue);
-		assertThat(eventCounter, equalTo(1));
+		assertEquals(1, eventCounter);
+	}
+
+	@Test
+	void shouldCopyFontSize() {
+		TextStyle textStyle = new TextStyle();
+		TextBuilder textBuilder = new TextBuilder(getApp(), add("(1,1)"), false, textStyle);
+		textStyle.setTextSize(FontSizeProperty.FontSize.EXTRA_LARGE);
+		textBuilder.createText("\"foo\"", TestErrorHandler.INSTANCE, Assertions::assertTrue);
+		assertEquals(
+				FontSizeProperty.FontSize.EXTRA_LARGE.getMultiplier(),
+				((GeoText) lookup("text1")).getFontSizeMultiplier());
 	}
 }

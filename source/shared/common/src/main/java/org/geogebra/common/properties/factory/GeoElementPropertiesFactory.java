@@ -904,7 +904,7 @@ public final class GeoElementPropertiesFactory {
 	 * @param elements elements
 	 * @return property or null
 	 */
-	public NamedEnumeratedPropertyListFacade<?, ?> createFontSizeProperty(
+	public NamedEnumeratedPropertyListFacade<?, FontSizeProperty.FontSize> createFontSizeProperty(
 			Localization localization, List<GeoElement> elements) {
 		return createOptionalPropertyFacade(
 				elements,
