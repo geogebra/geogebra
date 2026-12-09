@@ -49,7 +49,7 @@ public class SliderTrackPropertyCollection extends AbstractPropertyCollection<Pr
 			Localization localization,
 			List<GeoElement> elements)
 			throws NotApplicablePropertyException {
-		super(localization, "Line");
+		super(localization, "Properties.Line");
 		Property[] properties = Stream.of(
 						propertiesFactory.createOptionalPropertyFacade(
 								elements,
