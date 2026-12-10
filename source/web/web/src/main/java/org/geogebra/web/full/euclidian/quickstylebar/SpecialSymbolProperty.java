@@ -87,7 +87,8 @@ public final class SpecialSymbolProperty extends AbstractProperty {
 		PUZZLE3("\ue003", "Teil 3"),
 		PUZZLE4("\ue004", "Teil 4"),
 
-		WURM("\ue031", "Kopf");
+		WURM1("\ue031", "Kopf"),
+		WURM2("\ue032", "K\u00F6rper");
 		public final String symbol;
 		public final String description;
 
