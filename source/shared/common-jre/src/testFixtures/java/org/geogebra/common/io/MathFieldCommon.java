@@ -36,6 +36,7 @@ public class MathFieldCommon implements MathField {
 	private final TemplateCatalog catalog;
 	private final MathFieldInternal internal;
 	private TeXIcon icon;
+	private boolean copyPasteButtonsVisible;
 
 	/**
 	 * @param adapter syntax adapter
@@ -67,7 +68,14 @@ public class MathFieldCommon implements MathField {
 
 	@Override
 	public void showCopyPasteButtons() {
-		// stub
+		copyPasteButtonsVisible = true;
+	}
+
+	/**
+	 * @return whether the copy and paste buttons are shown
+	 */
+	public boolean isCopyPasteButtonsVisible() {
+		return copyPasteButtonsVisible;
 	}
 
 	@Override
@@ -118,7 +126,7 @@ public class MathFieldCommon implements MathField {
 
 	@Override
 	public void hideCopyPasteButtons() {
-		// stub
+		copyPasteButtonsVisible = false;
 	}
 
 	@Override

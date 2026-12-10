@@ -475,8 +475,7 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 			}
 			Node cursor =
 					editorState.getCursorField(editorState.getSelectionEnd() != null && selectionLeft(x));
-
-			moveToSelection(x, y);
+			boolean tapOnCaret = moveToSelectionAndCheckTapOnCaret(x, y);
 
 			editorState.resetSelection();
 
@@ -485,16 +484,15 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 				editorState.extendSelection(cursor);
 			}
 
-			// TODO only hide copy button only when no selection
-			// (see commented below, MOB-567 and MOB-568)
-			mathField.hideCopyPasteButtons();
-			/*
-			 * if (!editorState.hasSelection()){ mathField.hideCopyButton(); }
-			 */
 			update(false);
 
 			mathField.showKeyboard();
 			mathField.requestViewFocus();
+			if (tapOnCaret) {
+				mathField.showCopyPasteButtons();
+			} else {
+				mathField.hideCopyPasteButtons();
+			}
 		}
 
 		mouseDownPos = null;
@@ -542,6 +540,17 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 	private boolean mousePositionChanged(int x, int y) {
 		return mouseDownPos != null
 				&& (Math.abs(x - mouseDownPos[0]) > 10 || Math.abs(y - mouseDownPos[1]) > 10);
+	}
+
+	private boolean moveToSelectionAndCheckTapOnCaret(int x, int y) {
+		boolean canTapOnCaret =
+				!selectionMode && mathField.hasFocus() && !readOnly && !editorState.hasSelection();
+		SequenceNode caretNode = editorState.getCurrentNode();
+		int caretOffset = editorState.getCurrentOffset();
+		moveToSelection(x, y);
+		return canTapOnCaret
+				&& caretNode == editorState.getCurrentNode()
+				&& caretOffset == editorState.getCurrentOffset();
 	}
 
 	private void moveToSelection(int x, int y) {
