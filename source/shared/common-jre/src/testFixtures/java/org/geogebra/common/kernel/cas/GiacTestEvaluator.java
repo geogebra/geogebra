@@ -19,7 +19,10 @@ package org.geogebra.common.kernel.cas;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.geogebra.common.kernel.StringTemplate;
+import org.geogebra.common.kernel.parser.ParseException;
 import org.geogebra.common.main.App;
+import org.geogebra.common.util.debug.Log;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -74,10 +77,24 @@ public final class GiacTestEvaluator {
 						.append(expected.get(0))
 						.append("\n out: ")
 						.append(actual)
+						.append("\n raw: ")
+						.append(toRaw(testCase.getCommand()))
 						.append('\n');
 			}
 		}
 		return failures.toString();
+	}
+
+	private String toRaw(String input) {
+		try {
+			return app.getKernel()
+					.getParser()
+					.parseGeoGebraCAS(input, null)
+					.toString(StringTemplate.giacTemplate);
+		} catch (ParseException e) {
+			Log.debug(e);
+		}
+		return "?";
 	}
 
 	private static String normalizeActual(String actual) {
