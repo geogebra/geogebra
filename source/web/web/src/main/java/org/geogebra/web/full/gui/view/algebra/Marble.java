@@ -24,22 +24,21 @@ import org.geogebra.gwtutil.NavigatorUtil;
 import org.geogebra.web.full.css.MaterialDesignResources;
 import org.geogebra.web.html5.gui.util.ClickStartHandler;
 import org.geogebra.web.html5.gui.util.NoDragImage;
+import org.gwtproject.event.dom.client.ClickEvent;
 import org.gwtproject.user.client.ui.Image;
 import org.gwtproject.user.client.ui.SimplePanel;
 
 /**
- * Algebra view marble to show or hide geos
- *
+ * Algebra view marble to show or hide geos.
  */
 public final class Marble extends SimplePanel {
-	private RadioTreeItem gc;
-	private Image imgText = null;
+	private final RadioTreeItem item;
 
 	/**
 	 * Toggle visibility of corresponding geo
 	 */
 	void toggleVisibility() {
-		GeoElement geo = gc.getGeo();
+		GeoElement geo = item.getGeo();
 
 		geo.setEuclidianVisible(!geo.isSetEuclidianVisible());
 		geo.updateVisualStyle(GProperty.VISIBLE);
@@ -49,15 +48,15 @@ public final class Marble extends SimplePanel {
 	}
 
 	/**
-	 * @param gc object providing the GeoElement
+	 * @param item object providing the GeoElement
 	 */
-	public Marble(final RadioTreeItem gc) {
-		this.gc = gc;
-		if (gc.getApplication().isUnbundledOrWhiteboard() && !NavigatorUtil.isMobile()) {
+	public Marble(final RadioTreeItem item) {
+		this.item = item;
+		if (item.getApplication().isUnbundledOrWhiteboard() && !NavigatorUtil.isMobile()) {
 			this.getElement().removeAttribute("title");
 		}
-		if (gc.isTextItem()) {
-			imgText = new NoDragImage(MaterialDesignResources.INSTANCE.icon_quote_black(), 20);
+		if (item.isTextItem()) {
+			Image imgText = new NoDragImage(MaterialDesignResources.INSTANCE.icon_quote_black(), 20);
 			imgText.addStyleName("textOverMarble");
 			add(imgText);
 		}
@@ -83,19 +82,22 @@ public final class Marble extends SimplePanel {
 				}
 			}
 		});
+		// mousedown is stopped by ClickStartHandler, also stop the resulting click
+		// so that the AV item does not pass the geo to the active tool (e.g. Line)
+		addDomHandler(ClickEvent::stopPropagation, ClickEvent.getType());
 	}
 
 	/**
 	 * @param value
-	 *            true tfor visible, false for invisible geo
+	 *            true for visible, false for invisible geo
 	 */
 	public void setChecked(boolean value) {
 		updateMarble(value);
 	}
 
 	/**
-	 * Steffi, 17/8/2015 Function to set the marble style for visible and
-	 * unvisible geo (Background color changes, depending on visibility)
+	 * Function to set the marble style for visible and
+	 * invisible geo (Background color changes, depending on visibility)
 	 *
 	 * @param value
 	 *            true for visible, false for invisible geo
@@ -103,8 +105,8 @@ public final class Marble extends SimplePanel {
 	private void updateMarble(boolean value) {
 		if (value) {
 			// Filling color should be the same color but 40% opacity (102)
-			GColor c = gc.getGeo().getAlgebraColor();
-			GColor fillColor = this.gc.getGeo().getObjectColor().deriveWithAlpha(102);
+			GColor c = item.getGeo().getAlgebraColor();
+			GColor fillColor = this.item.getGeo().getObjectColor().deriveWithAlpha(102);
 			this.getElement().getStyle().setBorderColor(GColor.getColorString(c));
 			this.getElement().getStyle().setBackgroundColor(GColor.getColorString(fillColor));
 		} else {
@@ -129,7 +131,7 @@ public final class Marble extends SimplePanel {
 
 	/**
 	 * @param alt
-	 *            alternativve text for assistive technology
+	 *            alternative text for assistive technology
 	 */
 	public void setAltText(String alt) {
 		getElement().setAttribute("alt", alt);

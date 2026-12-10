@@ -163,8 +163,9 @@ public class DefaultPropertiesIconProvider implements PropertiesIconProvider {
 			case ICON_ANGLE_DECO_ARROW_ANTICLOCKWISE -> GuiResources.INSTANCE.deco_angle_arrow_up();
 			case ICON_ANGLE_DECO_ARROW_CLOCKWISE -> GuiResources.INSTANCE.deco_angle_arrow_down();
 			case ICON_ANGLE_DECO_NONE -> GuiResources.INSTANCE.deco_angle_1line();
-			case ICON_VECTOR_DECO_ARROW -> MaterialDesignResources.INSTANCE.stylingbar_end_arrow_filled();
-			case ICON_VECTOR_DECO_DEFAULT -> MaterialDesignResources.INSTANCE.stylingbar_end_arrow();
+			case ICON_VECTOR_DECO_ARROW -> MaterialDesignResources.INSTANCE.stylingbar_end_arrow();
+			case ICON_VECTOR_DECO_DEFAULT ->
+				MaterialDesignResources.INSTANCE.stylingbar_end_arrow_filled();
 			case ICON_BUTTON_PLAY -> GuiResourcesSimple.INSTANCE.play();
 			case ICON_BUTTON_PAUSE -> GuiResourcesSimple.INSTANCE.pause();
 			case ICON_BUTTON_STOP -> GuiResourcesSimple.INSTANCE.stop();
