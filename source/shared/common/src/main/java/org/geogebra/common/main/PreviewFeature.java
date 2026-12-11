@@ -40,10 +40,6 @@ public enum PreviewFeature {
 	GEOMETRIC_DISCOVERY,
 	/** APPS-5641 */
 	IB_EXAM,
-	/**
-	 * MOW-1935
-	 */
-	STICKY_NOTES,
 	/** APPS-8121 */
 	MATH_TEMPLATES,
 	/** APPS-8112 two fingers navigate the Graphics View while a tool is active */

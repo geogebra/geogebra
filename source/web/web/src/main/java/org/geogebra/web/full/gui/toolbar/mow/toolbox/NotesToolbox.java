@@ -34,7 +34,6 @@ import org.geogebra.common.euclidian.ModeChangeListener;
 import org.geogebra.common.exam.ExamListener;
 import org.geogebra.common.exam.ExamState;
 import org.geogebra.common.gui.SetLabels;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.util.debug.Log;
 import org.geogebra.web.full.gui.toolbar.mow.toolbox.components.IconButton;
 import org.geogebra.web.full.gui.toolbar.mow.toolbox.components.IconButtonWithMenu;
@@ -90,9 +89,7 @@ public final class NotesToolbox extends FlowPanel
 		addPenModeButton();
 		addShapeButton();
 		addTextButton();
-		if (PreviewFeature.isAvailable(PreviewFeature.STICKY_NOTES)) {
-			addStickyNoteButton();
-		}
+		addStickyNoteButton();
 		addUploadButton();
 		addLinkButton();
 		addAppsButton();
