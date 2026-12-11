@@ -1002,7 +1002,7 @@ public final class GeoGebraFrameFull extends GeoGebraFrameW
 			examHeaderListenerAdded = true;
 			getApp().getExamEventBus().add(state -> updateExamHeader());
 		}
-		boolean show = app.getAppletParameters().getParamShowExamHeader();
+		boolean show = app.getAppletParameters().getParamShowExamHeader() && app.isLockedExam();
 		if (show && examHeader != null) {
 			examHeader.setLabels();
 			return;
