@@ -120,7 +120,7 @@ public class FontProperty extends AbstractNamedEnumeratedProperty<FontProperty.F
 				"ByDSSchreiben-3greenFarbband, sans-serif",
 				DropdownGroup.BY_DS_SCHREIBEN_3),
 		BY_DS_SCHREIBEN_3_4_OHNE_LINEATUR(
-				"ByDS Schreiben 3+4 (ohne Lineatur)", "ByDSSchreiben-3-4ohneLineatur, sans-serif"),
+				"ByDS Schreiben 3+4 (ohne Lineatur)", "ByDSSchreiben-1-2ohneLineatur, sans-serif"),
 		BY_DS_SCHREIBEN_4_GRAY(
 				"ByDS Schreiben 4", "ByDSSchreiben-4gray, sans-serif", DropdownGroup.BY_DS_SCHREIBEN_4),
 		BY_DS_SCHREIBEN_4_GRAY_FARBBAND(
