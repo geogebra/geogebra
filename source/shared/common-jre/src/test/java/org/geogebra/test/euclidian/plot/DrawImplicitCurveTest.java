@@ -16,6 +16,7 @@
 
 package org.geogebra.test.euclidian.plot;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -65,12 +66,8 @@ class DrawImplicitCurveTest extends BaseUnitTest {
 			return;
 		}
 
-		try {
-			String expected = load().trim().replaceAll("\r", "");
-			assertEquals(expected, plotterMock.result());
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
+		String expected = load().trim().replace("\r", "");
+		assertEquals(expected, plotterMock.result());
 	}
 
 	private static void saveLog(PathPlotterMock plotterMock) {
@@ -81,9 +78,9 @@ class DrawImplicitCurveTest extends BaseUnitTest {
 		}
 	}
 
-	private String load() throws IOException {
+	private String load() {
 		Path filePath = Paths.get(REFERENCE_FILE);
-		return Files.readString(filePath);
+		return assertDoesNotThrow(() -> Files.readString(filePath));
 	}
 
 	@Disabled
