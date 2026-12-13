@@ -462,7 +462,7 @@ public class DataPanelD extends JPanel implements ActionListener, StatPanelInter
 			this.addMouseListener(this);
 		}
 
-		class RowHeaderRenderer extends JLabel implements ListCellRenderer {
+		static class RowHeaderRenderer extends JLabel implements ListCellRenderer {
 			private static final long serialVersionUID = 1L;
 			private final JPanel panel = new JPanel();
 

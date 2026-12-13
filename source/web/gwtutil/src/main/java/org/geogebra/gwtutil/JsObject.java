@@ -43,7 +43,7 @@ public final class JsObject {
 	 */
 	public static <T> @NonNull T getAt(JsArrayLike<T> array, int index) {
 		T at = array.getAt(index);
-		assert at != null;
+		assert at != null : "Object should not be null";
 		return at;
 	}
 }

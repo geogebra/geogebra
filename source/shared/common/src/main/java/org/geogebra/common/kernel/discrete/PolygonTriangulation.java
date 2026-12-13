@@ -1138,10 +1138,10 @@ public class PolygonTriangulation {
 		CrossPlatformTreeSet<Point> pointSet = new CrossPlatformTreeSet<>();
 
 		for (point = firstPoint; point.next != firstPoint; point = point.next) {
-			debug("" + point.name + "(" + point.id + ")");
+			debug(point.name + "(" + point.id + ")");
 			pointSet.add(point);
 		}
-		debug("" + point.name + "(" + point.id + ")");
+		debug(point.name + "(" + point.id + ")");
 		pointSet.add(point);
 
 		// at this time, pointSet only contains different points, each points

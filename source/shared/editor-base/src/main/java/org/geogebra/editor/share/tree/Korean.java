@@ -1085,7 +1085,7 @@ public class Korean {
 
 			String unmerged = unmergeDoubleCharacterToLeadTail(lastCharFlat.charAt(2));
 
-			newLastChar = Korean.unflattenKorean(lastCharFlat.substring(0, 2) + "" + unmerged.charAt(0))
+			newLastChar = Korean.unflattenKorean(lastCharFlat.substring(0, 2) + unmerged.charAt(0))
 					.charAt(0);
 
 			newNewChar = Korean.unflattenKorean(Korean.tailToLead(unmerged.charAt(1)) + "" + newChar)
@@ -1111,8 +1111,8 @@ public class Korean {
 			String doubleCheck = Korean.mergeDoubleCharacters(lastChar2 + "" + newChar1);
 
 			if (doubleCheck.length() == 1) {
-				newChar1 = Korean.unflattenKorean(lastCharFlat.substring(0, 2) + "" + doubleCheck)
-						.charAt(0);
+				newChar1 =
+						Korean.unflattenKorean(lastCharFlat.substring(0, 2) + doubleCheck).charAt(0);
 
 				ret[0] = newChar1;
 				ret[1] = 0;
@@ -1135,7 +1135,7 @@ public class Korean {
 
 			if (doubleCheck.length() == 1) {
 				char newChar1 =
-						Korean.unflattenKorean(lastCharFlat.charAt(0) + "" + doubleCheck).charAt(0);
+						Korean.unflattenKorean(lastCharFlat.charAt(0) + doubleCheck).charAt(0);
 
 				ret[0] = newChar1;
 				ret[1] = 0;

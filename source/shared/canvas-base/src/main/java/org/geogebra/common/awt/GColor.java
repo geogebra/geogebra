@@ -493,10 +493,9 @@ public final class GColor implements GPaint {
 
 	@Override
 	public boolean equals(Object object) {
-		if (!(object instanceof GColor)) {
+		if (!(object instanceof GColor other)) {
 			return false;
 		}
-		GColor other = (GColor) object;
 		return other.valueARGB == this.valueARGB;
 	}
 

@@ -159,7 +159,7 @@ public class PropertyViewFactory {
 				elements.size() > 1 ? "Selection" : getObjectSettingsTitleKey(elements.get(0));
 		String title = app.getLocalization().getMenu(titleKey);
 		SuiteScope suiteScope = GlobalScope.getSuiteScope(app);
-		assert suiteScope != null;
+		assert suiteScope != null : "scope cannot be null";
 		boolean jsEnabled = !app.getPlatform().isMobile()
 				&& app.getEventDispatcher().availableTypes().contains(ScriptType.JAVASCRIPT);
 		List<PropertiesArray> properties = suiteScope.geoElementPropertiesFactory.createProperties(

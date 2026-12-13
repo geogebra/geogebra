@@ -1476,7 +1476,7 @@ public class GeoFunctionNVar extends GeoElement
 		if (!styleInitialized) {
 			getIneqs();
 			setConstructionDefaults();
-			assert styleInitialized;
+			assert styleInitialized : "style must be initialized";
 		}
 	}
 }

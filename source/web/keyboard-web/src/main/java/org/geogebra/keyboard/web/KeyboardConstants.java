@@ -34,9 +34,9 @@ public final class KeyboardConstants {
 	public static final String SWITCH_TO_GREEK_CHARACTERS =
 			"" + Characters.ALPHA + Characters.BETA + Characters.GAMMA;
 	/** left floor x right floor */
-	public static final String FLOOR = "" + Unicode.LFLOOR + "x" + Unicode.RFLOOR;
+	public static final String FLOOR = Unicode.LFLOOR + "x" + Unicode.RFLOOR;
 	/** left ceil x right ceil */
-	public static final String CEIL = "" + Unicode.LCEIL + "x" + Unicode.RCEIL;
+	public static final String CEIL = Unicode.LCEIL + "x" + Unicode.RCEIL;
 
 	private KeyboardConstants() {}
 }

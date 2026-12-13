@@ -21,6 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Objects;
+
 import org.geogebra.common.kernel.StringTemplate;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoElementSpreadsheet;
@@ -358,8 +360,7 @@ class CopyPasteCutTabularDataImplTest extends BaseAppTestSetup {
 	}
 
 	private void assertLabelIsEqualTo(String expected, int row, int column) {
-		GeoElement geo = tabularData.contentAt(row, column);
-		assert geo != null;
+		GeoElement geo = Objects.requireNonNull(tabularData.contentAt(row, column));
 		assertEquals(expected, geo.getLabelSimple(), "The label does not match!");
 	}
 

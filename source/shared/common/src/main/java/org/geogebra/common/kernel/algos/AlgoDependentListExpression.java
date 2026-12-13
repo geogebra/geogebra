@@ -357,7 +357,7 @@ public class AlgoDependentListExpression extends AlgoElement implements Dependen
 			return geo;
 
 		} else {
-			Log.debug("unsupported list operation: " + element.getClass() + "");
+			Log.debug("unsupported list operation: " + element.getClass());
 			return null;
 		}
 	}

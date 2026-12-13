@@ -340,7 +340,7 @@ public class GeoGebraMenuBar extends JMenuBar {
 		sb.append(" (");
 		sb.append(GeoGebraConstants.BUILD_DATE);
 		sb.append(")\nJava: ");
-		sb.append(System.getProperty("java.version"));
+		sb.append(Runtime.version().toString());
 		sb.append("\nCodebase: ");
 		sb.append(AppD.getCodeBase());
 		sb.append("\nOS: ");

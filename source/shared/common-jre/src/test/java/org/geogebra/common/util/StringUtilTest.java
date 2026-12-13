@@ -28,7 +28,7 @@ import org.junit.jupiter.api.Test;
 
 @SuppressWarnings("javadoc")
 class StringUtilTest {
-	private static final boolean IS_JAVA_8 = System.getProperty("java.version").startsWith("1.8.");
+	private static final boolean IS_JAVA_8 = Runtime.version().feature() < 11;
 
 	@Test
 	void isLetterShouldComplyWithJava() {

@@ -350,7 +350,7 @@ class GeoLocusStrokeTest extends BaseUnitTest {
 		ScientificFormatAdapter format = FormatFactory.getPrototype().getFastScientificFormat(5);
 		boolean skip = false;
 		for (MyPoint pt : pts) {
-			assert !skip || pt.getSegmentType() == SegmentType.MOVE_TO;
+			assert !skip || pt.getSegmentType() == SegmentType.MOVE_TO : "only move-to can be skipped";
 			skip = false;
 			if (!pt.isDefined()) {
 				skip = true;

@@ -336,7 +336,7 @@ public final class ColorChooserW extends FlowPanel implements ICustomColor {
 	private final class RecentTable extends ColorTable {
 		private final List<Entry> entries;
 
-		private class Entry {
+		private static class Entry {
 			ColorTable table;
 			int col;
 			int row;

@@ -47,10 +47,6 @@ class DefaultSpreadsheetCellProcessorTest extends BaseUnitTest {
 	void setAppConfig() {
 		getApp().setConfig(new AppConfigGraphing());
 		serializer = new DefaultSpreadsheetCellDataSerializer();
-	}
-
-	@BeforeEach
-	void setUp() {
 		processor = new DefaultSpreadsheetCellProcessor(getKernel().getAlgebraProcessor());
 		getKernel().attach(new KernelTabularDataAdapter(getApp()));
 	}

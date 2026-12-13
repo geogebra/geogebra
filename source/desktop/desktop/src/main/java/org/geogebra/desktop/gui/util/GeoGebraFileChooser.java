@@ -382,14 +382,14 @@ public class GeoGebraFileChooser extends JFileChooser implements ComponentListen
 					int lineCount = 0;
 					// read at most 20 lines
 					while ((text = reader.readLine()) != null && lineCount < 20) {
-						contents.append(text).append(System.getProperty("line.separator"));
+						contents.append(text).append(System.lineSeparator());
 						lineCount++;
 					}
 
 					StringBuilder fileInfo = new StringBuilder();
 
 					if (fileName.length() > 20) {
-						fileInfo.append(fileName.substring(0, 20));
+						fileInfo.append(fileName, 0, 20);
 						fileInfo.append("..");
 					} else {
 						fileInfo.append(fileName);
@@ -397,7 +397,7 @@ public class GeoGebraFileChooser extends JFileChooser implements ComponentListen
 
 					fileLabel.setText(fileInfo.toString());
 
-					if (contents.length() == 0) {
+					if (contents.isEmpty()) {
 						contents.append(app.getLocalization().getMenu("PreviewUnavailable"));
 					}
 

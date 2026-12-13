@@ -60,8 +60,8 @@ public final class ExamControllerIntegrationW {
 	 * @param app The current app.
 	 */
 	public static void activate(AppWFull app) {
-		assert examControllerIntegration != null;
-		assert geoElementPropertiesFactory != null;
+		assert examControllerIntegration != null : "integration cannot be null";
+		assert geoElementPropertiesFactory != null : "factory cannot be null";
 		List<Restrictable> restrictables = List.of(app, app.getEuclidianView1(), app.getConfig());
 		examControllerIntegration.activate(
 				app,

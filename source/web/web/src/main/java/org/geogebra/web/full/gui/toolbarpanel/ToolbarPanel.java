@@ -199,7 +199,7 @@ public final class ToolbarPanel extends FlowPanel
 	}
 
 	private void setUndoPosition(double top, double left) {
-		assert undoRedoPanel != null;
+		assert undoRedoPanel != null : "undo panel should not be null";
 		undoRedoPanel.setVisible(!heading.isVisible());
 		undoRedoPanel.getElement().getStyle().setTop(top, Unit.PX);
 		undoRedoPanel.getElement().getStyle().setLeft(left, Unit.PX);

@@ -45,7 +45,7 @@ import jsinterop.base.Js;
  */
 public abstract class StickyTable<T> extends FlowPanel {
 	private final SimplePanel buttonHolder;
-	private final CellTableWithBody cellTable;
+	private final CellTableWithBody<T> cellTable;
 	private ListDataProvider<T> dataProvider;
 	private final ScrollPanel scroller;
 
@@ -53,7 +53,7 @@ public abstract class StickyTable<T> extends FlowPanel {
 	 * Create a sticky table.
 	 */
 	public StickyTable() {
-		cellTable = new CellTableWithBody();
+		cellTable = new CellTableWithBody<>();
 
 		cellTable.addStyleName("values");
 
@@ -301,7 +301,7 @@ public abstract class StickyTable<T> extends FlowPanel {
 				&& row < cellTable.getRowCount() - 1;
 	}
 
-	private final class CellTableWithBody extends CellTable<T> {
+	private static final class CellTableWithBody<U> extends CellTable<U> {
 
 		@Override
 		protected TableSectionElement getTableBodyElement() {

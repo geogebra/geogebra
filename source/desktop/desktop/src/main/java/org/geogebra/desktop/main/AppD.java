@@ -3949,10 +3949,10 @@ public class AppD extends App implements KeyEventDispatcher, AppDI {
 	 * @return StringBuilder with eg "Java 1.7.0_03-64bit" added
 	 */
 	public static StringBuilder appendJavaVersion(StringBuilder sb) {
-		sb.append(System.getProperty("java.version"));
+		sb.append(Runtime.version().toString());
 
 		String arch = System.getProperty("os.arch");
-		if (arch == null || "".equals(arch)) {
+		if (StringUtil.empty(arch)) {
 			return sb;
 		}
 

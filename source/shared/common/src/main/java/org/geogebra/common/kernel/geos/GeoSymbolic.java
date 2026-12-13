@@ -300,7 +300,7 @@ public class GeoSymbolic extends GeoElement
 		} else if (numericValue != null) {
 			return numericValue;
 		} else {
-			assert twin != null;
+			assert twin != null : "twin cannot be null";
 			return twin;
 		}
 	}
@@ -313,7 +313,7 @@ public class GeoSymbolic extends GeoElement
 		} else if (numericValue != null) {
 			return numericValue.toValueString(tpl);
 		} else {
-			assert twin != null;
+			assert twin != null : "twin cannot be null";
 			return twin.toValueString(tpl.isLatex() ? tpl.deriveWithDisplayStyle() : tpl);
 		}
 	}

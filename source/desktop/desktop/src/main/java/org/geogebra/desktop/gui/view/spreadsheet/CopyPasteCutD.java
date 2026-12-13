@@ -166,7 +166,7 @@ public class CopyPasteCutD extends CopyPasteCut {
 				String line;
 				while ((line = input.readLine()) != null) {
 					contents.append(line);
-					contents.append(System.getProperty("line.separator"));
+					contents.append(System.lineSeparator());
 				}
 			}
 		} catch (IOException ex) {

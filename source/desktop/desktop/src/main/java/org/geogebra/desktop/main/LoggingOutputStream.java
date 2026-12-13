@@ -46,7 +46,7 @@ class LoggingOutputStream extends ByteArrayOutputStream {
 		super();
 		this.logger = logger;
 		this.level = level;
-		lineSeparator = System.getProperty("line.separator");
+		lineSeparator = System.lineSeparator();
 	}
 
 	/**
@@ -65,7 +65,7 @@ class LoggingOutputStream extends ByteArrayOutputStream {
 			record = this.toString(StandardCharsets.UTF_8);
 			super.reset();
 
-			if (record.length() == 0 || record.equals(lineSeparator)) {
+			if (record.isEmpty() || record.equals(lineSeparator)) {
 				// avoid empty records
 				return;
 			}

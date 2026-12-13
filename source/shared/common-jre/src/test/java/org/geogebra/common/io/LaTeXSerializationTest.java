@@ -292,7 +292,7 @@ class LaTeXSerializationTest {
 			for (char vowel = '\u1161'; vowel <= '\u1175'; vowel++) {
 				for (char tail = '\u11a8'; tail <= '\u11c2'; tail++) {
 					// System.err.println(lead + " " + vowel + " " + tail);
-					testKorean2(lead + "" + vowel + "" + tail);
+					testKorean2(lead + "" + vowel + tail);
 				}
 			}
 		}
