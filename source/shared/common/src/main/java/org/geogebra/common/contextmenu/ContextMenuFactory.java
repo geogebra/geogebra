@@ -66,7 +66,6 @@ import org.geogebra.common.kernel.geos.GeoFunctionable;
 import org.geogebra.common.kernel.geos.GeoList;
 import org.geogebra.common.kernel.geos.GeoNumeric;
 import org.geogebra.common.kernel.kernelND.GeoEvaluatable;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.main.settings.AlgebraSettings;
 import org.geogebra.common.plugin.EventType;
 import org.geogebra.common.scientific.LabelController;
@@ -241,9 +240,7 @@ public final class ContextMenuFactory {
 			@NonNull Set<ContextMenuItemFilter> filters) {
 		List<InputContextMenuItem> items = new ArrayList<>();
 		items.add(Expression);
-		if (PreviewFeature.isAvailable(PreviewFeature.MATH_TEMPLATES)) {
-			items.add(MathTemplates);
-		}
+		items.add(MathTemplates);
 		items.add(Text);
 		if (includeImageItem) {
 			items.add(Image);

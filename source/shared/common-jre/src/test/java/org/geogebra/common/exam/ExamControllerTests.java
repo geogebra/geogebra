@@ -17,6 +17,7 @@
 package org.geogebra.common.exam;
 
 import static org.geogebra.common.contextmenu.InputContextMenuItem.Help;
+import static org.geogebra.common.contextmenu.InputContextMenuItem.MathTemplates;
 import static org.geogebra.common.contextmenu.InputContextMenuItem.Text;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -199,7 +200,7 @@ final class ExamControllerTests extends BaseExamTestSetup implements ExamControl
 				() -> assertNull(evaluate("true || false")),
 				// context menu restrictions
 				() -> assertEquals(
-						List.of(Text, Help),
+						List.of(MathTemplates, Text, Help),
 						ContextMenuFactory.makeInputContextMenu(
 								true, restrictionsController.getContextMenuItemFilters())));
 

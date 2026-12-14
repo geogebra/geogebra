@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Set;
 
 import org.geogebra.common.BaseUnitTest;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.Test;
 
@@ -35,23 +34,15 @@ class InputContextMenuTests extends BaseUnitTest {
 	@Test
 	void testWithHelpDisabled() {
 		assertEquals(
-				List.of(Expression, Text), ContextMenuFactory.makeInputContextMenu(false, Set.of()));
+				List.of(Expression, MathTemplates, Text),
+				ContextMenuFactory.makeInputContextMenu(false, Set.of()));
 	}
 
 	@Test
 	void testWithHelpEnabled() {
 		assertEquals(
-				List.of(Expression, Text, Help), ContextMenuFactory.makeInputContextMenu(true, Set.of()));
-	}
-
-	@Test
-	@Issue("APPS-8121")
-	void testWithMathTemplates() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
-		assertEquals(
 				List.of(Expression, MathTemplates, Text, Help),
 				ContextMenuFactory.makeInputContextMenu(true, Set.of()));
-		PreviewFeature.setPreviewFeaturesEnabled(false);
 	}
 
 	@Test

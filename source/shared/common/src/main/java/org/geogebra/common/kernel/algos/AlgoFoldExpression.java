@@ -25,7 +25,6 @@ import org.geogebra.common.kernel.commands.Commands;
 import org.geogebra.common.kernel.geos.CasEvaluableFunction;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoNumeric;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.plugin.Operation;
 
 /**
@@ -167,16 +166,11 @@ public class AlgoFoldExpression extends AlgoElement {
 
 	@Override
 	public String getDefinition(StringTemplate tpl) {
-		if (!tpl.isLatex() || !usesLaTeXTemplate()) {
+		if (!tpl.isLatex()) {
 			return super.getDefinition(tpl);
 		}
 		String symbol = op == Operation.PLUS ? "\\sum" : "\\prod";
 		return Command.getSumOrProductLaTeX(tpl, getLoc(), symbol, expression, var, from, to);
-	}
-
-	@Override
-	public boolean usesLaTeXTemplate() {
-		return PreviewFeature.isAvailable(PreviewFeature.MATH_TEMPLATES);
 	}
 
 	@Override

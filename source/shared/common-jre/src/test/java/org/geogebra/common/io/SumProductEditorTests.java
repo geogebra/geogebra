@@ -27,10 +27,8 @@ import java.util.Locale;
 
 import org.geogebra.common.AppCommonFactory;
 import org.geogebra.common.jre.headless.AppCommon;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.util.CommandSyntaxLookupImpl;
 import org.geogebra.editor.share.input.KeyboardInputAdapter;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -60,7 +58,6 @@ class SumProductEditorTests {
 
 	@BeforeEach
 	void setUp() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		AppCommon app = AppCommonFactory.create();
 		checker = new EditorChecker(app);
 		checker
@@ -68,11 +65,6 @@ class SumProductEditorTests {
 				.getInternal()
 				.getInputController()
 				.setCommandSyntaxLookup(new CommandSyntaxLookupImpl(app));
-	}
-
-	@AfterEach
-	void tearDown() {
-		PreviewFeature.setPreviewFeaturesEnabled(false);
 	}
 
 	@ParameterizedTest

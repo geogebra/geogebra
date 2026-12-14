@@ -36,13 +36,11 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 import org.geogebra.common.kernel.geos.GeoPoint;
 import org.geogebra.common.kernel.geos.MoveGeos;
 import org.geogebra.common.kernel.matrix.Coords;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.plugin.script.GgbScript;
 import org.geogebra.common.util.MockedCasValues;
 import org.geogebra.common.util.MockedCasValuesExtension;
 import org.geogebra.test.BaseAppTestSetup;
 import org.geogebra.test.annotation.Issue;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -55,11 +53,6 @@ class AlgoElementTest extends BaseAppTestSetup {
 	@BeforeEach
 	void setupApp() {
 		setupApp(SuiteSubApp.G3D);
-	}
-
-	@AfterEach
-	void tearDown() {
-		PreviewFeature.setPreviewFeaturesEnabled(false);
 	}
 
 	@ParameterizedTest
@@ -179,7 +172,6 @@ class AlgoElementTest extends BaseAppTestSetup {
 				"Product(n,n,1,3)!			-> \\left(\\prod_{n=1}^{3}n \\right)!",
 			})
 	void latexSumAndProductInGraphing(String cmd, String latex) {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		setupApp(SuiteSubApp.GRAPHING);
 		assertEquals(latex, evaluateGeoElement(cmd).getDefinition(StringTemplate.latexTemplate));
 	}

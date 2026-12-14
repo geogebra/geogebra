@@ -26,9 +26,7 @@ import org.geogebra.common.kernel.StringTemplate;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoFunction;
 import org.geogebra.common.kernel.kernelND.GeoElementND;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.test.BaseAppTestSetup;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -39,13 +37,7 @@ class PiecewiseEditorTemplateTest extends BaseAppTestSetup {
 
 	@BeforeEach
 	void setup() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		setupApp(SuiteSubApp.GRAPHING);
-	}
-
-	@AfterEach
-	void teardown() {
-		PreviewFeature.setPreviewFeaturesEnabled(false);
 	}
 
 	@ParameterizedTest
@@ -107,13 +99,6 @@ class PiecewiseEditorTemplateTest extends BaseAppTestSetup {
 				"If(x<1, x, 4)",
 				function.getDefinitionNoLabel(
 						StringTemplate.editorTemplate.deriveWithoutPiecewiseTemplate()));
-	}
-
-	@Test
-	void piecewiseSyntaxShouldNotBeUsedWithoutPreviewFeature() {
-		PreviewFeature.setPreviewFeaturesEnabled(false);
-		GeoElement function = evaluateGeoElement("f(x)=If(x<1, x, 4)");
-		assertEquals("f(x)=If(x<1, x, 4)", function.getDefinitionForEditor());
 	}
 
 	@ParameterizedTest

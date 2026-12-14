@@ -18,7 +18,6 @@ package org.geogebra.common.io;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.editor.share.catalog.TemplateCatalog;
 import org.geogebra.editor.share.io.latex.ParseException;
 import org.geogebra.editor.share.io.latex.Parser;
@@ -26,7 +25,6 @@ import org.geogebra.editor.share.serializer.SolverSerializer;
 import org.geogebra.editor.share.tree.Formula;
 import org.geogebra.editor.share.util.Unicode;
 import org.geogebra.test.annotation.Issue;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -326,21 +324,14 @@ class SolverSerializationTest {
 		parsesToSolverInput("Derivative(sin(t),t)", "diff[sin[t]/t]");
 	}
 
-	@AfterEach
-	void tearDown() {
-		PreviewFeature.setPreviewFeaturesEnabled(false);
-	}
-
 	@Test
 	void testSum() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		parsesToSolverInput("Sum(k+1,k,1,5)", "Sum(k+1,k,1,5)");
 		parsesToSolverInput("Sum(,k,,)", "Sum(,k,,)");
 	}
 
 	@Test
 	void testProduct() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		parsesToSolverInput("Product(k+1,k,1,5)", "Product(k+1,k,1,5)");
 		parsesToSolverInput("Product(,k,,)", "Product(,k,,)");
 	}

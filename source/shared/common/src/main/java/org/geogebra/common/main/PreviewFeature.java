@@ -16,8 +16,6 @@
 
 package org.geogebra.common.main;
 
-import org.geogebra.editor.share.util.SumProductHelper;
-
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 /**
@@ -40,15 +38,8 @@ public enum PreviewFeature {
 	GEOMETRIC_DISCOVERY,
 	/** APPS-5641 */
 	IB_EXAM,
-	/** APPS-8121 */
-	MATH_TEMPLATES,
 	/** APPS-8112 two fingers navigate the Graphics View while a tool is active */
 	TWO_FINGER_NAVIGATION_WITH_TOOLS;
-
-	// The editor can't access preview features; remove this with MATH_TEMPLATES (APPS-8194)
-	static {
-		SumProductHelper.setTemplatesEnabled(MATH_TEMPLATES::isAvailable);
-	}
 
 	/**
 	 * Global flag to activate preview features.

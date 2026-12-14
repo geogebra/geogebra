@@ -37,7 +37,6 @@ import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoFunction;
 import org.geogebra.common.kernel.kernelND.GeoElementND;
 import org.geogebra.common.keyboard.LocalizedTemplateKeyProvider;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.main.ScreenReader;
 import org.geogebra.editor.share.catalog.Tag;
 import org.geogebra.editor.share.controller.CursorController;
@@ -47,7 +46,6 @@ import org.geogebra.editor.share.tree.FunctionNode;
 import org.geogebra.editor.share.tree.SequenceNode;
 import org.geogebra.editor.share.util.PiecewiseControl;
 import org.geogebra.editor.share.util.PiecewiseHelper;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -80,11 +78,6 @@ class PiecewiseEditorTests {
 	void setUp() {
 		app = AppCommonFactory.create();
 		checker = new EditorChecker(app);
-	}
-
-	@AfterEach
-	void tearDown() {
-		PreviewFeature.setPreviewFeaturesEnabled(false);
 	}
 
 	private static Integer[] expression(int caseIndex, int offset) {
@@ -799,7 +792,6 @@ class PiecewiseEditorTests {
 
 	@Test
 	void existingFunctionShouldOpenAsPiecewise() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		edit(evaluate("f(x)=If(x<0, 2x+5, If(x<3, 3, -x))"));
 		assertEquals(3, PiecewiseHelper.getCaseCount(getPiecewise()));
 		assertTrue(PiecewiseHelper.isOtherwise(PiecewiseHelper.getCondition(getPiecewise(), 2)));
@@ -808,7 +800,6 @@ class PiecewiseEditorTests {
 
 	@Test
 	void existingSingleConditionFunctionShouldOpenWithOneCase() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		edit(evaluate("f(x)=x, x<1"));
 		assertEquals(1, PiecewiseHelper.getCaseCount(getPiecewise()));
 		checker.left(1).checkCaret(3, 1, 2);
@@ -817,7 +808,6 @@ class PiecewiseEditorTests {
 
 	@Test
 	void existingFunctionShouldBeEditable() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		edit(evaluate("f(x)=If(x<1, x, 4)"));
 		checker.left(1).type("x<3");
 		press(addCaseButton());
@@ -834,7 +824,6 @@ class PiecewiseEditorTests {
 
 	@Test
 	void removingConditionOfSingleCaseShouldGiveUnrestrictedFunction() {
-		PreviewFeature.setPreviewFeaturesEnabled(true);
 		edit(evaluate("f(x)=x, x<1"));
 		checker.left(1).repeatKey(VK_BACK_SPACE, 3);
 		assertEquals("f(x) = x", submit().getDefinitionForInputBar());

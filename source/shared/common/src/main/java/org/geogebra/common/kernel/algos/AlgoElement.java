@@ -1167,13 +1167,6 @@ public abstract class AlgoElement extends ConstructionElement implements Euclidi
 		return toString(tpl);
 	}
 
-	/**
-	 * @return whether the LaTeX definition is a template (e.g. ∫ or ∑) instead of command syntax
-	 */
-	public boolean usesLaTeXTemplate() {
-		return getClassName() == Commands.Integral || getClassName() == Commands.NIntegral;
-	}
-
 	@Override
 	public String getDefinition(StringTemplate tpl) {
 		String def = getDefinitionName(tpl);
@@ -1186,7 +1179,8 @@ public abstract class AlgoElement extends ConstructionElement implements Euclidi
 		if (input == null) {
 			return null;
 		}
-		if (tpl.isLatex() && usesLaTeXTemplate()) {
+		if (tpl.isLatex()
+				&& (getClassName() == Commands.Integral || getClassName() == Commands.NIntegral)) {
 			return getIntegralLaTeXDefinition(tpl);
 		}
 		// input length is 0 for ConstructionStep[]

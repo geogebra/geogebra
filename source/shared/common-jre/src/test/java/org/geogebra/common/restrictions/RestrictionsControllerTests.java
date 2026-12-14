@@ -18,6 +18,7 @@ package org.geogebra.common.restrictions;
 
 import static org.geogebra.common.contextmenu.InputContextMenuItem.Expression;
 import static org.geogebra.common.contextmenu.InputContextMenuItem.Help;
+import static org.geogebra.common.contextmenu.InputContextMenuItem.MathTemplates;
 import static org.geogebra.common.contextmenu.InputContextMenuItem.Text;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -66,7 +67,7 @@ class RestrictionsControllerTests extends BaseExamTestSetup {
 				() -> assertNull(evaluate("{{1,2},{3,4}}")),
 				// context menu restrictions
 				() -> assertEquals(
-						List.of(Expression, Text, Help),
+						List.of(Expression, MathTemplates, Text, Help),
 						ContextMenuFactory.makeInputContextMenu(
 								true, restrictionsController.getContextMenuItemFilters())));
 

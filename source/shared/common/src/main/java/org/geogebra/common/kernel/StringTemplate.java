@@ -23,6 +23,7 @@ import org.geogebra.common.cas.GeoGebraCAS;
 import org.geogebra.common.export.MathmlTemplate;
 import org.geogebra.common.factories.FormatFactory;
 import org.geogebra.common.kernel.algos.AlgoElement;
+import org.geogebra.common.kernel.algos.GetCommand;
 import org.geogebra.common.kernel.arithmetic.Command;
 import org.geogebra.common.kernel.arithmetic.Equation;
 import org.geogebra.common.kernel.arithmetic.ExpressionNode;
@@ -38,7 +39,6 @@ import org.geogebra.common.kernel.geos.GeoDummyVariable;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoNumeric;
 import org.geogebra.common.main.Localization;
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.common.main.ScreenReader;
 import org.geogebra.common.main.settings.GeneralSettings;
 import org.geogebra.common.plugin.Operation;
@@ -3137,9 +3137,8 @@ public class StringTemplate implements ExpressionNodeConstants {
 			return false;
 		}
 		AlgoElement algo = geo.getParentAlgorithm();
-		return algo != null
-				&& algo.usesLaTeXTemplate()
-				&& condition.test(algo.getClassName().getCommand(), algo.getInputLength());
+		GetCommand algoCommand = algo == null ? null : algo.getClassName();
+		return algoCommand != null && condition.test(algoCommand.getCommand(), algo.getInputLength());
 	}
 
 	private boolean endsWithSumOrProduct(ExpressionValue value, boolean valueForm) {
@@ -3963,11 +3962,7 @@ public class StringTemplate implements ExpressionNodeConstants {
 	 * piecewise functions
 	 */
 	public boolean usePiecewiseTemplate() {
-		// feature flag applied in getter rather than initializer
-		// because of static references (tests)
-		return usePiecewiseTemplate
-				&& forEditorParser
-				&& PreviewFeature.isAvailable(PreviewFeature.MATH_TEMPLATES);
+		return usePiecewiseTemplate && forEditorParser;
 	}
 
 	/**

@@ -16,8 +16,6 @@
 
 package org.geogebra.editor.share.util;
 
-import java.util.function.BooleanSupplier;
-
 import org.geogebra.editor.share.catalog.Tag;
 import org.geogebra.editor.share.catalog.TemplateCatalog;
 import org.geogebra.editor.share.tree.FunctionNode;
@@ -32,18 +30,8 @@ public final class SumProductHelper {
 	public static final int END_VALUE = 1;
 	public static final int EXPRESSION = 2;
 
-	// MATH_TEMPLATES preview feature, set by PreviewFeature; remove with the flag (APPS-8194)
-	private static BooleanSupplier templatesEnabled = () -> false;
-
 	private SumProductHelper() {
 		// utility class
-	}
-
-	/**
-	 * @param enabled tells whether sums and products are shown as templates, checked on each use
-	 */
-	public static void setTemplatesEnabled(@NonNull BooleanSupplier enabled) {
-		templatesEnabled = enabled;
 	}
 
 	/**
@@ -60,9 +48,6 @@ public final class SumProductHelper {
 	 * @return sum or product tag for the command, null for other commands
 	 */
 	public static @Nullable Tag getTag(@Nullable String commandName) {
-		if (!templatesEnabled.getAsBoolean()) {
-			return null;
-		}
 		return "Sum".equals(commandName) ? Tag.SUM : "Product".equals(commandName) ? Tag.PRODUCT : null;
 	}
 
