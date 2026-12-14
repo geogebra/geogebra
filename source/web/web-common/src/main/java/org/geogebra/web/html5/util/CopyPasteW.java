@@ -571,7 +571,7 @@ public class CopyPasteW extends CopyPaste {
 
 	/**
 	 * @param tgt the target element of the event
-	 * @return true if the event targets an input element,
+	 * @return true if the event targets an input element or the consent dialog,
 	 * in which case it should be handled by the browser
 	 */
 	public static boolean incorrectTarget(EventTarget tgt) {
@@ -579,7 +579,7 @@ public class CopyPasteW extends CopyPaste {
 		return "INPUT".equalsIgnoreCase(target.tagName)
 				|| "TEXTAREA".equalsIgnoreCase(target.tagName)
 				|| "BR".equalsIgnoreCase(target.tagName)
-				|| target.closest("[contenteditable=true]") != null;
+				|| target.closest("[contenteditable=true],.qc-cmp2-container") != null;
 	}
 
 	private static void readBlob(Blob blob, Consumer<String> callback) {
