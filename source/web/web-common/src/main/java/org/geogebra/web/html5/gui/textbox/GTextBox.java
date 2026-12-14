@@ -17,6 +17,7 @@
 package org.geogebra.web.html5.gui.textbox;
 
 import org.geogebra.common.util.TextObject;
+import org.geogebra.gwtutil.JsObject;
 import org.geogebra.web.html5.main.GlobalKeyDispatcherW;
 import org.geogebra.web.html5.util.GlobalHandlerRegistry;
 import org.gwtproject.dom.client.BrowserEvents;
@@ -30,7 +31,6 @@ import org.gwtproject.user.client.ui.TextBox;
 
 import elemental2.dom.KeyboardEvent;
 import elemental2.dom.KeyboardEventInit;
-import jsinterop.base.Js;
 
 /**
  * This class is created so that the bluetooth keyboard works in Safari iOS.
@@ -83,7 +83,7 @@ public class GTextBox extends TextBox implements NativePreviewHandler, TextObjec
 				init.setShiftKey(isShiftKeyDown);
 				init.setMetaKey(isMetaKeyDown);
 				init.setBubbles(true);
-				Js.asPropertyMap(init).set("keyCode", keyCode);
+				JsObject.of(init).set("keyCode", keyCode);
 				event.setNativeEvent(new KeyboardEvent(BrowserEvents.KEYUP, init));
 			}
 			finalHandler.onKeyUp(event);

@@ -18,6 +18,7 @@ package org.geogebra.web.html5.main;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import org.geogebra.common.move.ggtapi.models.AjaxCallback;
 import org.geogebra.common.util.AsyncOperation;
@@ -29,6 +30,7 @@ import com.google.gwt.core.client.GWT;
 import elemental2.core.Global;
 import elemental2.core.JsArray;
 import elemental2.dom.DomGlobal;
+import elemental2.dom.ServiceWorker;
 import elemental2.dom.ServiceWorkerContainer;
 import jsinterop.base.JsPropertyMap;
 
@@ -86,7 +88,10 @@ public final class FragmentPrefetcher implements AjaxCallback {
 		message.set("cache", files);
 		ServiceWorkerContainer serviceWorker = DomGlobal.navigator.serviceWorker;
 		serviceWorker.getReady().then(registration -> {
-			registration.getActive().postMessage(Global.JSON.stringify(message));
+			ServiceWorker active = Objects.requireNonNull(registration).getActive();
+			if (active != null) {
+				active.postMessage(Global.JSON.stringify(message));
+			}
 			return null;
 		});
 	}

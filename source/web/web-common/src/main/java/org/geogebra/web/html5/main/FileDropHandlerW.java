@@ -16,6 +16,8 @@
 
 package org.geogebra.web.html5.main;
 
+import static org.geogebra.gwtutil.JsObject.getAt;
+
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.web.html5.util.CopyPasteW;
 import org.geogebra.web.html5.util.GlobalHandlerRegistry;
@@ -65,9 +67,11 @@ public class FileDropHandlerW {
 			e.stopPropagation();
 			frameElement.style.borderColor = "#000000";
 			DataTransfer dt = e.dataTransfer;
-			if (dt.files.length > 0) {
-				File fileToHandle = dt.files.getAt(0);
-
+			if (dt == null) {
+				return;
+			}
+			File fileToHandle = dt.files.getAt(0);
+			if (fileToHandle != null) {
 				// at first this tries to open the fileToHandle as image,
 				// if not possible, try to open as ggb or ggt.
 				if (!app.openFileAsImage(fileToHandle)) {
@@ -75,7 +79,7 @@ public class FileDropHandlerW {
 				}
 			} else if (dt.items.length > 0) {
 				for (int i = 0; i < dt.items.length; i++) {
-					insertText(dt.items.getAt(i), app);
+					insertText(getAt(dt.items, i), app);
 				}
 			}
 		});

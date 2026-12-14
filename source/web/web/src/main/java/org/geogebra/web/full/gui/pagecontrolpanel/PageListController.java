@@ -648,7 +648,7 @@ public final class PageListController
 			case "movePage":
 				findById(pageId).ifPresent(removeCard -> {
 					int index = slides.indexOf(removeCard);
-					Any to = args.getAsAny("to");
+					Any to = Objects.requireNonNull(args.getAsAny("to"));
 					doReorder(index, Math.max(0, to.asInt()));
 				});
 				break;

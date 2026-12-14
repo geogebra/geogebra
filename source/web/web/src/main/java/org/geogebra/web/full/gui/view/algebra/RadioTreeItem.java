@@ -65,6 +65,7 @@ import org.geogebra.web.full.gui.inputbar.InputBarHelpPopup;
 import org.geogebra.web.full.gui.inputbar.WarningErrorHandler;
 import org.geogebra.web.full.gui.inputfield.AutoCompletePopup;
 import org.geogebra.web.full.gui.layout.panels.AlgebraPanelInterface;
+import org.geogebra.web.full.gui.view.FocusablePartW;
 import org.geogebra.web.full.gui.view.algebra.compositefocus.AVCompositeFocusAssembler;
 import org.geogebra.web.full.gui.view.algebra.compositefocus.AVFocusContributorFactory;
 import org.geogebra.web.full.main.AppWFull;
@@ -239,10 +240,10 @@ public abstract class RadioTreeItem extends AVTreeItem
 		setDraggable();
 		Dom.addEventListener(getElement(), BrowserEvents.KEYUP, event -> {
 			KeyboardEvent e = (KeyboardEvent) event;
-			if ("c".equals(e.key) && (e.metaKey || e.ctrlKey)) {
-				if (compositeFocus != null && compositeFocus.getSelectedPart() != null) {
-					CopyPasteW.writeToExternalClipboardWithFallback(
-							compositeFocus.getSelectedPart().getAccessibleLabel(), null);
+			if ("c".equals(e.key) && (e.metaKey || e.ctrlKey) && compositeFocus != null) {
+				FocusablePartW part = compositeFocus.getSelectedPart();
+				if (part != null) {
+					CopyPasteW.writeToExternalClipboardWithFallback(part.getAccessibleLabel(), null);
 				}
 			}
 		});

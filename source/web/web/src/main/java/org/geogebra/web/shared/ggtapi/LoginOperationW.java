@@ -16,6 +16,8 @@
 
 package org.geogebra.web.shared.ggtapi;
 
+import java.util.Objects;
+
 import org.geogebra.common.GeoGebraConstants;
 import org.geogebra.common.move.events.BaseEvent;
 import org.geogebra.common.move.ggtapi.models.GeoGebraTubeUser;
@@ -90,7 +92,8 @@ public final class LoginOperationW extends LogInOperation {
 			// later if event.origin....
 			if ("string".equals(Js.typeof(data))) {
 				try {
-					JsPropertyMap<Object> dataObject = JsObject.of(Global.JSON.parse((String) data));
+					JsPropertyMap<Object> dataObject =
+							JsObject.of(Objects.requireNonNull(Global.JSON.parse((String) data)));
 
 					Object action = dataObject.get("action");
 					if ("logintoken".equals(action)) {

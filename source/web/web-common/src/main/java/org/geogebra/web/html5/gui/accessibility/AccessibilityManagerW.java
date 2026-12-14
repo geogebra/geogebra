@@ -24,6 +24,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
+import org.geogebra.common.gui.AccessibilityGroup;
 import org.geogebra.common.gui.AccessibilityManagerInterface;
 import org.geogebra.common.gui.AltTextTimer;
 import org.geogebra.common.gui.FocusableComponent;
@@ -57,8 +58,10 @@ public class AccessibilityManagerW implements AccessibilityManagerInterface {
 		if (viewDiff != 0) {
 			return viewDiff;
 		}
-		if (o1.getViewControlId() != null && o2.getViewControlId() != null) {
-			return o1.getViewControlId().ordinal() - o2.getViewControlId().ordinal();
+		AccessibilityGroup.ViewControlId firstId = o1.getViewControlId();
+		AccessibilityGroup.ViewControlId secondId = o2.getViewControlId();
+		if (firstId != null && secondId != null) {
+			return firstId.ordinal() - secondId.ordinal();
 		}
 		return 0;
 	};

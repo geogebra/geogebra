@@ -16,6 +16,10 @@
 
 package org.geogebra.web.full.gui.dialog.image;
 
+import static org.geogebra.gwtutil.JsObject.getAt;
+
+import java.util.Objects;
+
 import org.geogebra.common.util.debug.Log;
 import org.geogebra.web.html5.gui.laf.LoadSpinner;
 import org.geogebra.web.html5.main.AppW;
@@ -51,10 +55,10 @@ public final class UploadImagePanel {
 			LoadSpinner spinner = new LoadSpinner();
 			app.getAppletFrame().add(spinner);
 			File fileToHandle = null;
-			FileList files = input.files;
+			FileList files = Objects.requireNonNull(input.files);
 			if (files.length > 0) {
 				for (int i = 0, j = files.length; i < j; ++i) {
-					if (files.item(i).type.startsWith("image")) {
+					if (getAt(files, i).type.startsWith("image")) {
 						fileToHandle = files.item(i);
 						break;
 					}

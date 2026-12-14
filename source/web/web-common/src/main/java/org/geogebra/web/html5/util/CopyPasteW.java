@@ -17,10 +17,12 @@
 package org.geogebra.web.html5.util;
 
 import static elemental2.dom.DomGlobal.navigator;
+import static org.geogebra.gwtutil.JsObject.getAt;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
@@ -303,15 +305,16 @@ public class CopyPasteW extends CopyPaste {
 					.then(
 							(data) -> {
 								for (int i = 0; i < data.length; i++) {
-									ClipboardItem clipboardItem = data.getAt(i);
+									ClipboardItem clipboardItem = getAt(data, i);
 									for (int j = 0; j < clipboardItem.types.length; j++) {
-										String type = clipboardItem.types.getAt(j);
+										String type = getAt(clipboardItem.types, j);
 										if (type.equals("image/png")) {
 											FileReader reader = new FileReader();
 
 											reader.addEventListener(
 													"load",
-													(ignore) -> imageCallback.accept(reader.result.asString()),
+													(ignore) -> imageCallback.accept(
+															Objects.requireNonNull(reader.result).asString()),
 													false);
 
 											clipboardItem.getType("image/png").then((item) -> {
@@ -508,10 +511,13 @@ public class CopyPasteW extends CopyPaste {
 						.read()
 						.then(
 								(data) -> {
+									if (data == null) {
+										return null;
+									}
 									for (int i = 0; i < data.length; i++) {
-										ClipboardItem clipboardItem = data.getAt(i);
+										ClipboardItem clipboardItem = getAt(data, i);
 										for (int j = 0; j < clipboardItem.types.length; j++) {
-											String type = clipboardItem.types.getAt(j);
+											String type = getAt(clipboardItem.types, j);
 											if (type.equals(CUSTOM_MIME)) {
 												clipboardItem.getType(type).then((item) -> {
 													readBlob(item, text -> pasteText(app, text));
@@ -600,17 +606,17 @@ public class CopyPasteW extends CopyPaste {
 				.read()
 				.then(
 						(data) -> {
-							if (data.length == 0 || data.getAt(0).types.length == 0) {
+							if (data == null || data.length == 0 || getAt(data, 0).types.length == 0) {
 								callback.callback(false);
 								return null;
 							}
 
-							String type = data.getAt(0).types.getAt(0);
+							String type = getAt(data, 0).types.getAt(0);
 							if ("image/png".equals(type)) {
 								callback.callback(true);
 							} else if (PLAIN_TEXT_MIME.equals(type) || CUSTOM_MIME.equals(type)) {
-								data.getAt(0).getType(type).then((item) -> {
-									callback.callback(item.size > 0);
+								getAt(data, 0).getType(type).then((item) -> {
+									callback.callback(Objects.requireNonNull(item).size > 0);
 									return null;
 								});
 							}

@@ -17,6 +17,7 @@
 package org.geogebra.web.html5.euclidian;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 import elemental2.core.JsIIterableResult;
@@ -65,7 +66,8 @@ public class BlobResolver {
 		FileReader fr = new FileReader();
 		fr.addEventListener("load", (evt) -> {
 			pending.remove(blobUrl);
-			serializedSvg = serializedSvg.replace(blobUrl, fr.result.asString());
+			serializedSvg = serializedSvg.replace(
+					blobUrl, Objects.requireNonNull(Objects.requireNonNull(fr.result).asString()));
 			if (pending.isEmpty()) {
 				callback.accept(serializedSvg);
 			}

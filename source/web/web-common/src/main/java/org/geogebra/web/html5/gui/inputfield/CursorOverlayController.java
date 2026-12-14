@@ -101,8 +101,8 @@ public class CursorOverlayController
 				return;
 			}
 			TouchEvent touchEvent = Js.uncheckedCast(e);
-			if (touchEvent.touches.length > 0) {
-				Touch touch = touchEvent.touches.item(0);
+			Touch touch = touchEvent.touches.item(0);
+			if (touch != null) {
 				double x = touch.clientX;
 				double y = touch.clientY;
 				LongTouchManager.getInstance().scheduleTimer(this, (int) x, (int) y, 200);

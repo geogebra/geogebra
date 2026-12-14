@@ -16,6 +16,10 @@
 
 package org.geogebra.web.full.move.googledrive.operations;
 
+import static org.geogebra.gwtutil.JsObject.getAt;
+
+import java.util.Objects;
+
 import org.geogebra.common.GeoGebraConstants;
 import org.geogebra.common.main.save.SaveState;
 import org.geogebra.common.util.StringUtil;
@@ -168,7 +172,7 @@ public final class GoogleDriveOperationW implements GoogleDriveOperation {
 						return;
 					}
 
-					GoogleDriveDocument file = data.docs.getAt(0);
+					GoogleDriveDocument file = getAt(data.docs, 0);
 					loadFromGoogleFile(file.name, file.id);
 				})
 				.build();
@@ -215,8 +219,9 @@ public final class GoogleDriveOperationW implements GoogleDriveOperation {
 			Blob content = Js.uncheckedCast(xhr.response.asJsObject());
 			FileReader reader = new FileReader();
 			reader.onloadend = (e2) -> {
-				if (e2.target.result.asString().startsWith("UEsDBBQ")) {
-					processGoogleDriveFileContentAsBase64(e2.target.result.asString(), name, id);
+				String text = Objects.requireNonNull(e2.target.result).asString();
+				if (text != null && text.startsWith("UEsDBBQ")) {
+					processGoogleDriveFileContentAsBase64(text, name, id);
 				} else {
 					content.arrayBuffer().then(arrayBuffer -> {
 						processGoogleDriveFileContentAsBinary(arrayBuffer, name, id);

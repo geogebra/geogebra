@@ -1226,8 +1226,9 @@ public class EuclidianViewW extends EuclidianView implements EuclidianViewWInter
 
 			// PrintPreviewW.removePrintPanelFromDOM();
 			HTMLCollection<elemental2.dom.Element> pp = Dom.getElementsByClassName("printPanel");
-			if (pp.getLength() != 0) {
-				pp.getAt(0).remove();
+			elemental2.dom.Element firstElement = pp.getAt(0);
+			if (firstElement != null) {
+				firstElement.remove();
 			}
 		});
 	}

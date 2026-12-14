@@ -27,6 +27,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 import org.geogebra.common.awt.GColor;
+import org.geogebra.common.euclidian.EmbedManager;
 import org.geogebra.common.euclidian.draw.HasTextFormat;
 import org.geogebra.common.euclidian.inline.InlineTableController;
 import org.geogebra.common.euclidian.inline.InlineTextController;
@@ -225,9 +226,10 @@ public final class InlineFormattingItems {
 		Consumer<AlgoTableToChart.ChartType> chartCreator = (chartType) -> {
 			int column = ((InlineTableController) inlines.get(0)).getSelectedColumn();
 
+			EmbedManager embedManager = Objects.requireNonNull(app.getEmbedManager());
 			String command = "TableToChart(" + table.getLabelSimple()
 					+ ", \"" + chartType.toString()
-					+ "\", " + column + ", " + app.getEmbedManager().nextID() + ")";
+					+ "\", " + column + ", " + embedManager.nextID() + ")";
 
 			((GgbAPIW) app.getGgbApi())
 					.asyncEvalCommandGetLabels(
@@ -235,7 +237,7 @@ public final class InlineFormattingItems {
 							(label) -> {
 								GeoEmbed embed = (GeoEmbed) app.getKernel().lookupLabel(label.asT());
 
-								((EmbedManagerW) app.getEmbedManager()).doIfCalcEmbed(embed, calcEmbedElement -> {
+								((EmbedManagerW) embedManager).doIfCalcEmbed(embed, calcEmbedElement -> {
 									calcEmbedElement.initChart(app.isByCS(), chartType);
 								});
 
