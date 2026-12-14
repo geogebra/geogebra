@@ -52,7 +52,7 @@ public class ClassicPropertiesFactory extends DefaultPropertiesFactory {
 	@Override
 	protected PropertiesArray createGraphicsProperties(
 			App app, Localization localization, PropertiesRegistry propertiesRegistry) {
-		if (!app.getGuiManager().showView(App.VIEW_EUCLIDIAN)) {
+		if (!app.showView(App.VIEW_EUCLIDIAN)) {
 			return null;
 		}
 
@@ -75,7 +75,7 @@ public class ClassicPropertiesFactory extends DefaultPropertiesFactory {
 	@Override
 	protected PropertiesArray createGraphics2Properties(
 			App app, Localization localization, PropertiesRegistry propertiesRegistry) {
-		if (!app.getGuiManager().showView(App.VIEW_EUCLIDIAN2)) {
+		if (!app.showView(App.VIEW_EUCLIDIAN2)) {
 			return null;
 		}
 
@@ -85,14 +85,14 @@ public class ClassicPropertiesFactory extends DefaultPropertiesFactory {
 	@Override
 	protected PropertiesArray createGraphics3DProperties(
 			App app, Localization localization, PropertiesRegistry propertiesRegistry) {
-		if (!app.getGuiManager().showView(App.VIEW_EUCLIDIAN3D)) {
+		if (!app.showView(App.VIEW_EUCLIDIAN3D)) {
 			return null;
 		}
 		return super.createGraphics3DProperties(app, localization, propertiesRegistry);
 	}
 
 	private PropertiesArray createSpreadsheetProperties(Localization localization, App app) {
-		if (!app.getGuiManager().showView(App.VIEW_SPREADSHEET)) {
+		if (!app.showView(App.VIEW_SPREADSHEET)) {
 			return null;
 		}
 
@@ -153,7 +153,7 @@ public class ClassicPropertiesFactory extends DefaultPropertiesFactory {
 	}
 
 	private PropertiesArray createCASProperties(Localization localization, App app) {
-		if (!app.getGuiManager().showView(App.VIEW_CAS)) {
+		if (!app.showView(App.VIEW_CAS)) {
 			return null;
 		}
 

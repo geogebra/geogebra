@@ -28,8 +28,8 @@ import org.geogebra.common.properties.impl.AbstractNamedEnumeratedProperty;
 
 public class TooltipProperty extends AbstractNamedEnumeratedProperty<Integer> {
 
-	private EuclidianSettings settings;
-	private EuclidianView view;
+	private final EuclidianSettings settings;
+	private final EuclidianView view;
 
 	/**
 	 * tooltip property
@@ -39,7 +39,7 @@ public class TooltipProperty extends AbstractNamedEnumeratedProperty<Integer> {
 	 */
 	public TooltipProperty(
 			Localization localization, EuclidianSettings settings, EuclidianView view) {
-		super(localization, "Labeling");
+		super(localization, "Tooltips");
 		this.settings = settings;
 		this.view = view;
 		setNamedValues(List.of(
