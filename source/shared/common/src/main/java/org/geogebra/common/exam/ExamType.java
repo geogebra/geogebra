@@ -73,7 +73,7 @@ public enum ExamType {
 	BAYERN_GR() {
 		@Override
 		public String getDisplayName(Localization loc, AppConfig config) {
-			return "Bayern Grafikrechner";
+			return "Grafikrechner (Bayern)";
 		}
 
 		@Override
