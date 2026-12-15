@@ -37,9 +37,21 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.mozilla.javascript.Context;
+import org.mozilla.javascript.ContextFactory;
 import org.mozilla.javascript.NativeObject;
 
 class GeoGebraSerialFilterTest {
+
+	private static final class SerializationEnabledFactory extends ContextFactory {
+		@Override
+		protected boolean hasFeature(Context cx, int featureIndex) {
+			if (featureIndex == Context.FEATURE_JAVA_SERIALIZATION) {
+				return true;
+			}
+			return super.hasFeature(cx, featureIndex);
+		}
+	}
 
 	private static final class SideEffectProbe implements Serializable {
 		@Serial
@@ -83,8 +95,10 @@ class GeoGebraSerialFilterTest {
 
 	@Test
 	void rhinoClassDeserializationIsRejected() throws Exception {
-		byte[] bytes = serialize(new NativeObject());
-		assertThrows(InvalidClassException.class, () -> deserialize(bytes));
+		try (Context ignored = new SerializationEnabledFactory().enterContext()) {
+			byte[] bytes = serialize(new NativeObject());
+			assertThrows(InvalidClassException.class, () -> deserialize(bytes));
+		}
 	}
 
 	@Test
