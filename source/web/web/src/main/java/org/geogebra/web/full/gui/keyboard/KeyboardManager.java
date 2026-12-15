@@ -41,7 +41,7 @@ import org.geogebra.web.full.gui.dialog.text.TextEditPanelProcessing;
 import org.geogebra.web.full.gui.openfileview.HeaderFileView;
 import org.geogebra.web.full.gui.util.ScriptArea;
 import org.geogebra.web.full.gui.util.VirtualKeyboardGUI;
-import org.geogebra.web.full.gui.view.algebra.RadioTreeItem;
+import org.geogebra.web.full.gui.view.algebra.LaTeXTreeItem;
 import org.geogebra.web.full.gui.view.algebra.RetexKeyboardListener;
 import org.geogebra.web.full.util.keyboard.AutocompleteProcessing;
 import org.geogebra.web.full.util.keyboard.ScriptAreaProcessing;
@@ -343,8 +343,8 @@ public final class KeyboardManager
 		if (textField instanceof RetexKeyboardListener) {
 			return new MathFieldProcessing(((RetexKeyboardListener) textField).getMathField());
 		}
-		if (textField instanceof RadioTreeItem) {
-			return new AlgebraMathFieldProcessing((RadioTreeItem) textField, lastItemProvider);
+		if (textField instanceof LaTeXTreeItem treeItem) {
+			return new AlgebraMathFieldProcessing(treeItem, lastItemProvider);
 		}
 		if (textField instanceof KeyboardListener) {
 			return (KeyboardListener) textField;

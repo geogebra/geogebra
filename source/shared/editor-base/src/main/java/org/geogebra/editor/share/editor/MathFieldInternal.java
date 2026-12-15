@@ -258,7 +258,7 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 	 * @param path
 	 *            caret path
 	 */
-	public void setCaretPath(ArrayList<Integer> path) {
+	public void setCaretPath(List<Integer> path) {
 		CursorController.setPath(path, getEditorState());
 		mathFieldController.updateWithCursor(formula, editorState);
 	}
@@ -479,7 +479,7 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 
 			editorState.resetSelection();
 
-			if (selectionMode && mousePositionChanged(x, y)) {
+			if (selectionMode && mousePositionChanged(x, y) && cursor != null) {
 				editorState.extendSelection(selectionLeft(x));
 				editorState.extendSelection(cursor);
 			}
@@ -528,7 +528,7 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 	}
 
 	/**
-	 * says if dragging over should select or swype
+	 * says if dragging over should select or swipe
 	 *
 	 * @param flag
 	 *            flag
@@ -612,7 +612,9 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 		editorState.extendSelection(selectionLeft(x));
 		editorState.setCurrentNode(current);
 		editorState.setCurrentOffset(offset);
-		editorState.extendSelection(cursor);
+		if (cursor != null) {
+			editorState.extendSelection(cursor);
+		}
 
 		mathFieldController.update(formula, editorState, false);
 	}

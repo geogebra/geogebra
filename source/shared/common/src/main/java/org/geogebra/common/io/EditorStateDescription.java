@@ -17,6 +17,7 @@
 package org.geogebra.common.io;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.geogebra.common.move.ggtapi.models.json.JSONArray;
 import org.geogebra.common.move.ggtapi.models.json.JSONException;
@@ -29,8 +30,8 @@ import org.geogebra.common.util.debug.Log;
  */
 public class EditorStateDescription {
 
-	private String text;
-	private ArrayList<Integer> caretPath;
+	private final String text;
+	private final List<Integer> caretPath;
 
 	/**
 	 * @param text
@@ -38,7 +39,7 @@ public class EditorStateDescription {
 	 * @param caretPath
 	 *            caret path as indices in tree
 	 */
-	public EditorStateDescription(String text, ArrayList<Integer> caretPath) {
+	public EditorStateDescription(String text, List<Integer> caretPath) {
 		this.text = text;
 		this.caretPath = caretPath;
 	}
@@ -94,7 +95,7 @@ public class EditorStateDescription {
 	/**
 	 * @return caret path as list of indices in formula tree
 	 */
-	public ArrayList<Integer> getCaretPath() {
+	public List<Integer> getCaretPath() {
 		return caretPath;
 	}
 }

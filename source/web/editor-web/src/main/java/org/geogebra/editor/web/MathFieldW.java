@@ -1281,7 +1281,7 @@ public class MathFieldW implements MathField, IsWidget, MathFieldAsync, BlurHand
 	 * @param path
 	 *            caret path
 	 */
-	public void setCaretPath(ArrayList<Integer> path) {
+	public void setCaretPath(List<Integer> path) {
 		mathFieldInternal.setCaretPath(path);
 	}
 

@@ -22,6 +22,7 @@ import static org.geogebra.editor.share.util.IntegralHelper.UPPER_LIMIT;
 import static org.geogebra.editor.share.util.IntegralHelper.VARIABLE;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.geogebra.editor.share.catalog.Tag;
 import org.geogebra.editor.share.tree.ArrayNode;
@@ -694,7 +695,7 @@ public class CursorController {
 	 * @param ct starting container
 	 * @param editorState editor state
 	 */
-	public static void setPath(ArrayList<Integer> list, InternalNode ct, EditorState editorState) {
+	public static void setPath(List<Integer> list, InternalNode ct, EditorState editorState) {
 		InternalNode current = ct;
 		int i = list.size() - 1;
 		while (i >= 0) {
@@ -733,7 +734,7 @@ public class CursorController {
 	 * @param list tree path
 	 * @param editorState editor state
 	 */
-	public static void setPath(ArrayList<Integer> list, EditorState editorState) {
+	public static void setPath(List<Integer> list, EditorState editorState) {
 		editorState.setCurrentOffset(0);
 		setPath(list, editorState.getRootNode(), editorState);
 	}

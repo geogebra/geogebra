@@ -223,7 +223,7 @@ public class EditorState {
 	 * Extends selection to include a field
 	 * @param cursorField newly selected field
 	 */
-	public void extendSelection(Node cursorField) {
+	public void extendSelection(@NonNull Node cursorField) {
 		currentNode = cursorField.getParentSequence();
 		currentOffset = cursorField.getParentIndex();
 		extendSelection();
@@ -389,7 +389,7 @@ public class EditorState {
 	 * @param left whether to search left
 	 * @return field directly left or right to the caret
 	 */
-	public Node getCursorField(boolean left) {
+	public @Nullable Node getCursorField(boolean left) {
 		return getCurrentNode()
 				.getChild(Math.max(
 						0, Math.min(getCurrentOffset() + (left ? 0 : -1), getCurrentNode().size() - 1)));

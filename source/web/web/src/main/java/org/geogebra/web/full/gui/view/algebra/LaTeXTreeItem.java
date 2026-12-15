@@ -267,4 +267,12 @@ public class LaTeXTreeItem extends RadioTreeItem {
 			mf.repaint();
 		}
 	}
+
+	/**
+	 * @return associated math input; initialize if needed
+	 */
+	public MathFieldW getMathFieldSafe() {
+		ensureCanvas();
+		return getMathField();
+	}
 }

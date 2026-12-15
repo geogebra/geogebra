@@ -17,17 +17,21 @@
 package org.geogebra.common.io;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import org.geogebra.common.awt.AwtFactory;
 import org.geogebra.common.factories.AwtFactoryCommon;
 import org.geogebra.common.util.StringUtil;
 import org.geogebra.editor.share.catalog.TemplateCatalog;
 import org.geogebra.editor.share.controller.CursorController;
+import org.geogebra.editor.share.editor.MathFieldInternal;
 import org.geogebra.editor.share.event.KeyEvent;
 import org.geogebra.editor.share.util.JavaKeyCodes;
+import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -35,7 +39,7 @@ import com.himamis.retex.renderer.share.platform.FactoryProvider;
 
 class EditorStateAPITest {
 
-	private static Integer[][] expectedPaths =
+	private static final Integer[][] expectedPaths =
 			new Integer[][] {{5}, {3, 0, 4}, {2, 0, 4}, {1, 0, 4}, {0, 0, 4}, {4}, {3}, {2}, {1}, {0}};
 
 	@BeforeAll
@@ -46,7 +50,7 @@ class EditorStateAPITest {
 
 	@Test
 	void parseAndSerializeShouldKeepProperties() {
-		ArrayList<Integer> oldCaretPath = new ArrayList<>();
+		List<Integer> oldCaretPath = new ArrayList<>();
 		oldCaretPath.add(2);
 		EditorStateDescription jsonHandler = new EditorStateDescription("x+1", oldCaretPath);
 		String json = jsonHandler.asJSON();
@@ -79,13 +83,38 @@ class EditorStateAPITest {
 		mathField.insertString("x+x*(x+1)");
 
 		for (int i = 0; i < expectedPaths.length; i++) {
-			ArrayList<Integer> caretPath = new ArrayList<>();
-			caretPath.addAll(Arrays.asList(expectedPaths[i]));
+			List<Integer> caretPath = Arrays.asList(expectedPaths[i]);
 			CursorController.setPath(caretPath, mathField.getInternal().getEditorState());
-			ArrayList<Integer> oldCaretPath = mathField.getCaretPath();
+			List<Integer> oldCaretPath = mathField.getCaretPath();
 			String expected = StringUtil.join(",", expectedPaths[i]);
 			assertEquals(
 					expected, StringUtil.join(",", oldCaretPath), i + "-th paths should be " + expected);
 		}
+	}
+
+	@Test
+	void selectionByDrag() {
+		MathFieldCommon mathField = new MathFieldCommon(new TemplateCatalog(), null);
+		mathField.insertString("1+2+3+4");
+		MathFieldInternal internal = mathField.getInternal();
+		internal.setSelectionMode(true);
+		internal.onPointerDown(0, 10);
+		internal.onPointerMove(40, 10);
+		internal.onPointerUp(40, 10);
+		assertEquals("1", internal.getEditorState().getSelectionStart().toString());
+		assertEquals("2", internal.getEditorState().getSelectionEnd().toString());
+	}
+
+	@Test
+	@Issue("APPS-8201")
+	void selectionByDragEmpty() {
+		MathFieldCommon mathField = new MathFieldCommon(new TemplateCatalog(), null);
+		MathFieldInternal internal = mathField.getInternal();
+		internal.setSelectionMode(true);
+		internal.onPointerDown(0, 10);
+		internal.onPointerMove(40, 10);
+		internal.onPointerUp(40, 10);
+		assertNull(internal.getEditorState().getSelectionStart(), "There should be nothing to select");
+		assertEquals(0, internal.getEditorState().getCurrentOffset());
 	}
 }

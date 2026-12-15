@@ -19,6 +19,7 @@ package org.geogebra.web.full.gui;
 import org.geogebra.common.gui.inputfield.AnsProvider;
 import org.geogebra.common.gui.inputfield.HasLastItem;
 import org.geogebra.web.editor.MathFieldProcessing;
+import org.geogebra.web.full.gui.view.algebra.LaTeXTreeItem;
 import org.geogebra.web.full.gui.view.algebra.RadioTreeItem;
 
 public final class AlgebraMathFieldProcessing extends MathFieldProcessing {
@@ -31,8 +32,8 @@ public final class AlgebraMathFieldProcessing extends MathFieldProcessing {
 	 * @param textField AV input
 	 * @param lastItemProvider last element provider
 	 */
-	public AlgebraMathFieldProcessing(RadioTreeItem textField, HasLastItem lastItemProvider) {
-		super(textField.getMathField());
+	public AlgebraMathFieldProcessing(LaTeXTreeItem textField, HasLastItem lastItemProvider) {
+		super(textField.getMathFieldSafe());
 		this.treeItem = textField;
 		ansProvider = lastItemProvider != null ? new AnsProvider(lastItemProvider) : null;
 		avInput = textField;
