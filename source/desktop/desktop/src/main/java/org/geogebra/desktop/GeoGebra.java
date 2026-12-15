@@ -18,6 +18,7 @@ package org.geogebra.desktop;
 
 import java.awt.Frame;
 import java.awt.Toolkit;
+import java.io.ObjectInputFilter;
 import java.net.URL;
 import java.util.function.Supplier;
 
@@ -30,9 +31,23 @@ import org.geogebra.desktop.util.GuiResourcesD;
 
 public final class GeoGebra {
 
+	static final String SERIAL_FILTER_PATTERN = "maxarray=0;maxdepth=2;java.lang.String;!*";
+
 	private static Frame splashFrame = null;
 
 	private GeoGebra() {}
+
+	/**
+	 * Installs a JVM-wide deserialization filter if none is already configured
+	 * (for example via {@code -Djdk.serialFilter}), restricting object
+	 * deserialization to {@code java.lang.String} for clipboard text transfers.
+	 */
+	public static synchronized void installSerialFilter() {
+		if (ObjectInputFilter.Config.getSerialFilter() == null) {
+			ObjectInputFilter.Config.setSerialFilter(
+					ObjectInputFilter.Config.createFilter(SERIAL_FILTER_PATTERN));
+		}
+	}
 
 	/**
 	 * Run the app.
@@ -47,6 +62,7 @@ public final class GeoGebra {
 	 * @param frameFactory frame constructor
 	 */
 	public static void doMain(String[] cmdArgs, Supplier<GeoGebraFrame> frameFactory) {
+		installSerialFilter();
 
 		CommandLineArguments args = new CommandLineArguments(cmdArgs);
 
