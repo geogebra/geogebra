@@ -36,6 +36,8 @@ import org.geogebra.common.move.ggtapi.models.json.JSONObject;
 import org.geogebra.common.move.ggtapi.models.json.JSONTokener;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class NumberFormatTest {
 
@@ -62,11 +64,11 @@ class NumberFormatTest {
 		assertAll(checks);
 	}
 
-	@Test
-	void bigDecimalRounding() {
+	@ParameterizedTest
+	@CsvSource({"123456,123000", "99999,100000"})
+	void bigDecimalRounding(String in, String out) {
 		AppCommon app = AppCommonFactory.create();
 		app.setRounding("3s");
-		assertEquals(
-				"123000", app.getKernel().format(new BigDecimal("123456"), StringTemplate.defaultTemplate));
+		assertEquals(out, app.getKernel().format(new BigDecimal(in), StringTemplate.defaultTemplate));
 	}
 }

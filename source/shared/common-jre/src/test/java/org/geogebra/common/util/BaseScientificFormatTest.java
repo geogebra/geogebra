@@ -18,33 +18,41 @@ package org.geogebra.common.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class BaseScientificFormatTest {
 
-	DummyFormat sciFormat = new DummyFormat();
+	DummyFormat sciFormat(int digits) {
+		return new DummyFormat(digits);
+	}
 
-	@Test
-	void testPrettyPrint() {
-		assertEquals("1.0000", sciFormat.prettyPrint("1.0000E0"));
-		assertEquals("10.000", sciFormat.prettyPrint("1.0000E1"));
-		assertEquals("0.10000", sciFormat.prettyPrint("1.0000E-1"));
-		assertEquals("0.010000", sciFormat.prettyPrint("1.0000E-2"));
-		assertEquals("-1.0000", sciFormat.prettyPrint("-1.0000E0"));
-		assertEquals("-10.000", sciFormat.prettyPrint("-1.0000E1"));
-		assertEquals("-0.10000", sciFormat.prettyPrint("-1.0000E-1"));
-		assertEquals("1.2345", sciFormat.prettyPrint("1.2345E0"));
-		assertEquals("1.0000E30", sciFormat.prettyPrint("1.0000E30"));
-		assertEquals("1.0000E-30", sciFormat.prettyPrint("1.0000E-30"));
-		assertEquals("-1.0000E30", sciFormat.prettyPrint("-1.0000E30"));
-		assertEquals("-1.0000E-30", sciFormat.prettyPrint("-1.0000E-30"));
-		assertEquals("0.0000", sciFormat.prettyPrint("0.0000E0"));
+	@ParameterizedTest
+	@CsvSource({
+		"5, 1.0000E0, 1.0000",
+		"5, 1.0000E1, 10.000",
+		"5, 1.0000E-1, 0.10000",
+		"5, 1.0000E-2, 0.010000",
+		"5, -1.0000E0, -1.0000",
+		"5, -1.0000E1, -10.000",
+		"5, -1.0000E-1, -0.10000",
+		"5, 1.2345E0, 1.2345",
+		"5, 1.0000E30, 1.0000E30",
+		"5, 1.0000E-30, 1.0000E-30",
+		"5, -1.0000E30, -1.0000E30",
+		"5, -1.0000E-30, -1.0000E-30",
+		"5, 0.0000E0, 0.0000",
+		"3, 1.0E5, 100000",
+		"3, 2.0E5, 200000"
+	})
+	void testPrettyPrint(int digits, String input, String expected) {
+		assertEquals(expected, sciFormat(digits).prettyPrint(input));
 	}
 
 	private static final class DummyFormat extends ScientificFormatAdapter {
-		private DummyFormat() {
+		private DummyFormat(int digits) {
 			super(false, 10);
-			setSigDigits(5);
+			setSigDigits(digits);
 		}
 
 		@Override

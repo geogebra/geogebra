@@ -107,8 +107,9 @@ public abstract class ScientificFormatAdapter {
 				.append(preliminaryResult.charAt(sign))
 				.append(preliminaryResult, sign + 2, ePos);
 
-		if (exponent >= sigDigits) {
-			result.append("0".repeat(exponent - sigDigits));
+		int mantissaLength = result.length();
+		if (exponent >= mantissaLength) {
+			result.append("0".repeat(exponent - mantissaLength));
 		} else if (exponent <= 0) {
 			result.insert(0, "0.");
 			result.insert(2, "0".repeat(-exponent));
