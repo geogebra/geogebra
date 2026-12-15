@@ -58,4 +58,14 @@ class ExamDrawerMenuFactoryTest extends BaseAppTestSetup {
 		MenuItemGroup group = menu.getMenuItemGroups().get(0);
 		assertEquals(6, group.getMenuItems().size());
 	}
+
+	@Test
+	void testTitle() {
+		setupApp(SuiteSubApp.GRAPHING);
+		ExamDrawerMenuFactory factory =
+				new ExamDrawerMenuFactory(GeoGebraConstants.Version.SUITE, false);
+		assertEquals("GeoGebraCalculatorSuite", factory.createDrawerMenu(getApp()).getTitle());
+		factory.setTitle("Grafikrechner (Bayern)");
+		assertEquals("Grafikrechner (Bayern)", factory.createDrawerMenu(getApp()).getTitle());
+	}
 }

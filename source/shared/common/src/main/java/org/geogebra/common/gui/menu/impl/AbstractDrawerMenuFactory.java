@@ -29,10 +29,14 @@ import org.geogebra.common.ownership.GlobalScope;
 import org.geogebra.common.ownership.SuiteScope;
 import org.jspecify.annotations.Nullable;
 
-abstract class AbstractDrawerMenuFactory implements DrawerMenuFactory {
+/**
+ * Base class of the drawer menu factories.
+ */
+public abstract class AbstractDrawerMenuFactory implements DrawerMenuFactory {
 
 	protected final GeoGebraConstants.Version version;
 	private final boolean isSuiteApp;
+	private @Nullable String title;
 
 	/**
 	 * Default constructor.
@@ -44,7 +48,18 @@ abstract class AbstractDrawerMenuFactory implements DrawerMenuFactory {
 		this.isSuiteApp = isSuiteApp;
 	}
 
+	/**
+	 * Sets the menu title, for apps whose name is not the name of their version.
+	 * @param title The menu title (translation key or plain text); null for the name of the version.
+	 */
+	public void setTitle(@Nullable String title) {
+		this.title = title;
+	}
+
 	String getMenuTitle() {
+		if (title != null) {
+			return title;
+		}
 		if (isSuiteApp) {
 			return "GeoGebraCalculatorSuite";
 		}
