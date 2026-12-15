@@ -24,6 +24,7 @@ import org.geogebra.common.awt.GPoint;
 import org.geogebra.common.euclidian.EuclidianConstants;
 import org.geogebra.common.euclidian.EuclidianStyleBar;
 import org.geogebra.common.euclidian.EuclidianView;
+import org.geogebra.common.euclidian.measurement.MeasurementController;
 import org.geogebra.common.gui.SetLabels;
 import org.geogebra.common.gui.stylebar.StylebarPositioner;
 import org.geogebra.common.kernel.geos.GeoElement;
@@ -82,6 +83,7 @@ public class QuickStyleBar extends FlowPanel implements EuclidianStyleBar {
 	private final PropertiesIconResource propertiesIconResource;
 	private boolean focusFontSizeBoxAfterUpdateRequested;
 	private int comboBoxCaretPositionAfterUpdate = -1;
+	private @Nullable MeasurementToolStyleBarButtons measurementToolButtons;
 
 	/**
 	 * @param ev - parent view
@@ -101,8 +103,16 @@ public class QuickStyleBar extends FlowPanel implements EuclidianStyleBar {
 	}
 
 	private void buildGUI() {
+		measurementToolButtons = null;
 		List<GeoElement> activeGeoList = stylebarPositioner.createActiveGeoList();
 		if (activeGeoList.isEmpty()) {
+			return;
+		}
+		MeasurementController measurementController =
+				ev.getEuclidianController().getMeasurementController();
+		if (activeGeoList.size() == 1
+				&& measurementController.isToolImageWithSizeModes(activeGeoList.get(0))) {
+			addMeasurementToolButtons(measurementController);
 			return;
 		}
 		Localization localization = getApp().getLocalization();
@@ -273,6 +283,13 @@ public class QuickStyleBar extends FlowPanel implements EuclidianStyleBar {
 		addContextMenuButton();
 	}
 
+	private void addMeasurementToolButtons(MeasurementController measurementController) {
+		MeasurementToolStyleBarButtons buttons = new MeasurementToolStyleBarButtons(
+				getApp(), measurementController, this, this::updateStyleBar);
+		buttons.createButtons().forEach(this::styleAndRegisterButton);
+		measurementToolButtons = buttons;
+	}
+
 	private void addFontPropertyButton(List<GeoElement> geos, Property fontProperty) {
 		if (fontProperty == null) {
 			return;
@@ -281,7 +298,7 @@ public class QuickStyleBar extends FlowPanel implements EuclidianStyleBar {
 				new PropertySupplier[] {fontProperty}, geos, UndoActionType.STYLE_OR_CONTENT);
 		IconButton button = new IconButtonWithProperty(
 				getApp(),
-				"gwt-PopupPanel contextSubMenu fontPopup",
+				"gwt-PopupPanel contextSubMenu",
 				propertiesIconResource.getImageResource(fontProperty),
 				fontProperty.getName(),
 				geos,
@@ -637,6 +654,9 @@ public class QuickStyleBar extends FlowPanel implements EuclidianStyleBar {
 			}
 		}
 		fontSizeBoxes.forEach(InlineComboBox::closePopup);
+		if (measurementToolButtons != null) {
+			measurementToolButtons.closePopup();
+		}
 	}
 
 	private void requestFontSizeBoxFocusAfterUpdate(int caretPos) {

@@ -144,4 +144,22 @@ public interface DefaultGeneralIconResources extends ClientBundle {
 
 	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/fontawesome/arrow-rotate-right.svg")
 	SVGResource rotate_arrow_fontawesome();
+
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/dynStylebar/pin.svg")
+	SVGResource measurement_pin();
+
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/dynStylebar/size-and-scale.svg")
+	SVGResource measurement_size();
+
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/dynStylebar/fit-screen.svg")
+	SVGResource flexible_size();
+
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/fontawesome/fit-to-screen.svg")
+	SVGResource flexible_size_fontawesome();
+
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/dynStylebar/match-scale.svg")
+	SVGResource match_scale();
+
+	@Source("org/geogebra/common/icons/svg/web/matDesignIcons/fontawesome/match-scale.svg")
+	SVGResource match_scale_fontawesome();
 }

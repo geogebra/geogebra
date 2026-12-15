@@ -18,6 +18,7 @@ package org.geogebra.web.html5.main;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import org.geogebra.common.kernel.Construction;
 import org.geogebra.common.kernel.commands.AlgebraProcessor;
@@ -57,6 +58,7 @@ public class SafeGeoImageFactory implements SafeImageProvider {
 	private GeoPointND corner1 = null;
 	private GeoPointND corner2 = null;
 	private GeoPointND corner4 = null;
+	private @Nullable Consumer<GeoImage> onImageLoaded;
 
 	/**
 	 * Constructor
@@ -175,7 +177,9 @@ public class SafeGeoImageFactory implements SafeImageProvider {
 		if (!isInternalFile) {
 			addImageSafelyToUndoManager();
 		}
-		geoImage.setImagePropertiesIfNecessary();
+		if (onImageLoaded != null) {
+			onImageLoaded.accept(geoImage);
+		}
 	}
 
 	private void setManualCorners() {
@@ -219,6 +223,15 @@ public class SafeGeoImageFactory implements SafeImageProvider {
 	 */
 	public SafeGeoImageFactory withAutoCorners(boolean autoCorners) {
 		this.autoCorners = autoCorners;
+		return this;
+	}
+
+	/**
+	 * @param onImageLoaded Called with the image once it is loaded and set up (corners, selection).
+	 * @return Factory object with the load callback set.
+	 */
+	public SafeGeoImageFactory withOnImageLoaded(Consumer<GeoImage> onImageLoaded) {
+		this.onImageLoaded = onImageLoaded;
 		return this;
 	}
 

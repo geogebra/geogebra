@@ -35,6 +35,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
+import java.util.function.Consumer;
 
 import org.geogebra.common.GeoGebraConstants;
 import org.geogebra.common.annotation.VisibleForTesting;
@@ -535,11 +536,13 @@ public abstract class EuclidianController implements SpecialPointsListener {
 		spotlightController = new SpotlightController(app);
 		storeUndo = new UpdateActionStore(selection, app.getUndoManager());
 		createCompanions();
-		measurementController = new MeasurementController(this::createMeasurementToolImage);
+		measurementController = new MeasurementController(this::createMeasurementToolImage, () -> view);
+		addZoomerListener(measurementController::onCoordSystemChanged);
 		pathTracker = new PathTracker(this);
 	}
 
-	protected GeoImage createMeasurementToolImage(int mode, String fileName) {
+	protected GeoImage createMeasurementToolImage(
+			int mode, String fileName, Consumer<GeoImage> onImageLoaded) {
 		return null;
 	}
 
@@ -7505,6 +7508,7 @@ public abstract class EuclidianController implements SpecialPointsListener {
 				GPoint2D p = new GPoint2D(event.getX(), event.getY());
 				if (hitHandler instanceof EuclidianBoundingBoxHandler) {
 					getResizedShape().updateByBoundingBoxResize(p, (EuclidianBoundingBoxHandler) hitHandler);
+					measurementController.onToolResized(getResizedShape().getGeoElement());
 				} else if (hitHandler instanceof ControlPointHandler) {
 					storeUndo.addIfNotPresent(getResizedShape().getGeoElement(), moveMode);
 					getResizedShape().updateByControlPointMovement(p, (ControlPointHandler) hitHandler);
@@ -12641,6 +12645,13 @@ public abstract class EuclidianController implements SpecialPointsListener {
 	 */
 	public void addMeasurementToolListener(MulticastEvent.Listener<@NonNull Integer> listener) {
 		measurementController.addListener(listener);
+	}
+
+	/**
+	 * @return Controller of the measurement tools (ruler, protractors)
+	 */
+	public MeasurementController getMeasurementController() {
+		return measurementController;
 	}
 
 	/**

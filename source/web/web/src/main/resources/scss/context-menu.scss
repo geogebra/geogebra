@@ -24,6 +24,10 @@
 				outline-offset: -2px;
 			}
 
+			&.selectedValue {
+				background-color: neutral(300);
+			}
+
 			&.no-image {
 				padding-left: 16px;
 				min-width: 208px;

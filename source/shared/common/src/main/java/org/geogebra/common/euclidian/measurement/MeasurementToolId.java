@@ -30,17 +30,17 @@ public enum MeasurementToolId {
 	/**
 	 * No tool
 	 */
-	NONE(-1, Collections.emptyList()),
+	NONE(-1, false, false, Collections.emptyList()),
 
 	/**
 	 * Ordinal ruler with two edges
 	 */
-	RULER(MODE_RULER, List.of(new RectangleEdge(1, 2), new RectangleEdge(3, 4))),
+	RULER(MODE_RULER, false, true, List.of(new RectangleEdge(1, 2), new RectangleEdge(3, 4))),
 
 	/**
 	 * Ordinal protractor
 	 */
-	PROTRACTOR(MODE_PROTRACTOR, true, List.of(new RectangleEdge(1, 2))),
+	PROTRACTOR(MODE_PROTRACTOR, true, false, List.of(new RectangleEdge(1, 2))),
 
 	/**
 	 * Right triangle shaped protractor with three edges: hypo and two legs.
@@ -48,19 +48,19 @@ public enum MeasurementToolId {
 	TRIANGLE_PROTRACTOR(
 			MODE_TRIANGLE_PROTRACTOR,
 			true,
+			true,
 			List.of(new RectangleEdge(1, 2), new LegEdge(1), new LegEdge(2)));
 
 	private final int mode;
 	private final boolean protractor;
+	private final boolean sizeModes;
 	private final List<MeasurementToolEdge> edges;
 
-	MeasurementToolId(int mode, List<MeasurementToolEdge> edges) {
-		this(mode, false, edges);
-	}
-
-	MeasurementToolId(int mode, boolean protractor, List<MeasurementToolEdge> edges) {
+	MeasurementToolId(
+			int mode, boolean protractor, boolean sizeModes, List<MeasurementToolEdge> edges) {
 		this.mode = mode;
 		this.protractor = protractor;
+		this.sizeModes = sizeModes;
 		this.edges = edges;
 	}
 
@@ -70,6 +70,13 @@ public enum MeasurementToolId {
 
 	public boolean isProtractor() {
 		return protractor;
+	}
+
+	/**
+	 * @return Whether the tool supports pinning and size modes
+	 */
+	public boolean hasSizeModes() {
+		return sizeModes;
 	}
 
 	public List<MeasurementToolEdge> getEdges() {

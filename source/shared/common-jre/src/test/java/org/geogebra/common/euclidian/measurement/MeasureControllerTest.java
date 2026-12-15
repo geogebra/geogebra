@@ -43,7 +43,9 @@ class MeasureControllerTest extends BaseUnitTest {
 		getApp().setConfig(new AppConfigNotes());
 		Kernel kernel = getKernel();
 		cons = kernel.getConstruction();
-		controller = new MeasurementController(this::createToolImage);
+		controller = new MeasurementController(
+				(mode, fileName, onImageLoaded) -> createToolImage(mode, fileName),
+				() -> getApp().getActiveEuclidianView());
 		ruler = controller.getTool(MeasurementToolId.RULER);
 	}
 
@@ -68,7 +70,7 @@ class MeasureControllerTest extends BaseUnitTest {
 		controller.toggleActiveTool(MODE_RULER);
 		GPoint2D rotationCenter = controller.getActiveToolCenter(
 				controller.getActiveToolImage(), getApp().getActiveEuclidianView());
-		assertEquals(109.51, rotationCenter.getX(), .1);
+		assertEquals(100 + 400 * 25.5 / 1051, rotationCenter.getX(), .1);
 		assertEquals(260, rotationCenter.getY(), .1);
 	}
 

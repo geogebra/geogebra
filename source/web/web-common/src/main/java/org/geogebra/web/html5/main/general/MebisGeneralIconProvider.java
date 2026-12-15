@@ -47,6 +47,8 @@ public class MebisGeneralIconProvider extends DefaultGeneralIconProvider {
 			case ARROW_LEFT -> new FaIconSpec("fa-caret-left");
 			case PLUS -> new FaIconSpec("fa-plus");
 			case ARROW_BACK -> new FaIconSpec("fa-arrow-left");
+			case MEASUREMENT_PIN -> new FaIconSpec("fa-thumbtack");
+			case MEASUREMENT_SIZE -> new FaIconSpec("fa-arrows-left-right-to-line");
 			case RENAME,
 					CUT,
 					DUPLICATE,
@@ -54,7 +56,9 @@ public class MebisGeneralIconProvider extends DefaultGeneralIconProvider {
 					TABLE_HEADING_COLUMN,
 					TABLE_HEADING_ROW,
 					X_SQUARE,
-					X_2 -> new ImageIconSpec(getFallbackSVG(icon));
+					X_2,
+					FLEXIBLE_SIZE,
+					MATCH_SCALE -> new ImageIconSpec(getFallbackSVG(icon));
 			default -> super.matchIconWithResource(icon);
 		};
 	}
@@ -69,6 +73,8 @@ public class MebisGeneralIconProvider extends DefaultGeneralIconProvider {
 			case TABLE_HEADING_ROW -> res.table_heading_row_fontawesome();
 			case X_SQUARE -> res.x_square_fontawesome();
 			case X_2 -> res.x_2_fontawesome();
+			case FLEXIBLE_SIZE -> res.flexible_size_fontawesome();
+			case MATCH_SCALE -> res.match_scale_fontawesome();
 			default -> null;
 		};
 	}

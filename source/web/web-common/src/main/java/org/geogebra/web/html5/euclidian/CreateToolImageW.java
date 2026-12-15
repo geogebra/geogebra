@@ -16,6 +16,8 @@
 
 package org.geogebra.web.html5.euclidian;
 
+import java.util.function.Consumer;
+
 import org.geogebra.common.euclidian.EuclidianConstants;
 import org.geogebra.common.euclidian.measurement.CreateToolImage;
 import org.geogebra.common.kernel.Construction;
@@ -40,11 +42,12 @@ public class CreateToolImageW implements CreateToolImage {
 	}
 
 	@Override
-	public GeoImage create(int mode, String internalName) {
+	public GeoImage create(int mode, String internalName, Consumer<GeoImage> onImageLoaded) {
 		GeoImage toolImage = new GeoImage(cons);
 		toolImage.setMeasurementTool(true);
 		SVGResource toolSVG = getMeasurementToolSVG(mode);
-		SafeGeoImageFactory factory = new SafeGeoImageFactory(app, toolImage);
+		SafeGeoImageFactory factory =
+				new SafeGeoImageFactory(app, toolImage).withOnImageLoaded(onImageLoaded);
 		String path =
 				ImageManagerW.getMD5FileName(internalName, toolSVG.getSafeUri().asString());
 		factory.createInternalFile(path, toolSVG.getSafeUri().asString());

@@ -59,6 +59,10 @@ public class DefaultGeneralIconProvider implements GeneralIconProvider {
 			case BAR_CHART -> res.bar_chart();
 			case PIE_CHART -> res.pie_chart();
 			case ARROW_BACK -> GuiResourcesSimple.INSTANCE.arrow_back();
+			case MEASUREMENT_PIN -> res.measurement_pin();
+			case MEASUREMENT_SIZE -> res.measurement_size();
+			case FLEXIBLE_SIZE -> res.flexible_size();
+			case MATCH_SCALE -> res.match_scale();
 			default -> null;
 		};
 	}

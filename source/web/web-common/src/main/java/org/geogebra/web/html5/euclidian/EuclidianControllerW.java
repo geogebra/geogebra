@@ -18,6 +18,7 @@ package org.geogebra.web.html5.euclidian;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import org.geogebra.common.awt.MyImage;
 import org.geogebra.common.euclidian.EuclidianConstants;
@@ -295,12 +296,17 @@ public class EuclidianControllerW extends EuclidianController
 	}
 
 	/**
-	 * Measurement tools, spotlight and input-box has no style bar.
+	 * Spotlight, input-box and measurement tools without size options have no style bar.
 	 * @return whether selected geos should have quick style bar
 	 */
 	private boolean selectedGeoShouldHaveQuickStyleBar() {
-		return !getAppSelectedGeos().isEmpty()
-				&& getAppSelectedGeos().stream()
+		List<GeoElement> selectedGeos = getAppSelectedGeos();
+		if (selectedGeos.size() == 1
+				&& getMeasurementController().isToolImageWithSizeModes(selectedGeos.get(0))) {
+			return true;
+		}
+		return !selectedGeos.isEmpty()
+				&& selectedGeos.stream()
 						.noneMatch(f -> f.isMeasurementTool() || f.isSpotlight() || f.isGeoInputBox());
 	}
 
@@ -347,11 +353,12 @@ public class EuclidianControllerW extends EuclidianController
 	}
 
 	@Override
-	protected GeoImage createMeasurementToolImage(int mode, String fileName) {
+	protected GeoImage createMeasurementToolImage(
+			int mode, String fileName, Consumer<GeoImage> onImageLoaded) {
 		if (toolImageW == null) {
 			toolImageW = new CreateToolImageW((AppW) app);
 		}
-		return toolImageW.create(mode, fileName);
+		return toolImageW.create(mode, fileName, onImageLoaded);
 	}
 
 	@Override

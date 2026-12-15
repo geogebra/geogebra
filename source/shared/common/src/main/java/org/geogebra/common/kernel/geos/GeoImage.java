@@ -26,7 +26,6 @@ import org.geogebra.common.awt.GPoint2D;
 import org.geogebra.common.awt.GRectangle2D;
 import org.geogebra.common.awt.MyImage;
 import org.geogebra.common.euclidian.EuclidianConstants;
-import org.geogebra.common.euclidian.EuclidianView;
 import org.geogebra.common.euclidian.EuclidianViewInterfaceCommon;
 import org.geogebra.common.euclidian.EuclidianViewInterfaceSlim;
 import org.geogebra.common.io.XMLStringBuilder;
@@ -63,13 +62,6 @@ public class GeoImage extends GeoElement
 	public static final int IMG_SIZE_THRESHOLD = 50;
 	/** name of the folder containing the image == md5 hash of the image */
 	public static final int MD5_FOLDER_LENGTH = 32;
-
-	public static final int PROTRACTOR_WIDTH = 558;
-	public static final int PROTRACTOR_HEIGHT = 296;
-	public static final int RULER_LEFT = 112;
-	private static final int RULER_HEIGHT = 71;
-	private static final int TRIANGLE_PROTRACTOR_WIDTH = 879;
-	private static final int TRIANGLE_PROTRACTOR_HEIGHT = 440;
 
 	private final GeoPoint[] corners; // corners of the image
 
@@ -1443,31 +1435,6 @@ public class GeoImage extends GeoElement
 	 */
 	public void setMeasurementTool(boolean measurementTool) {
 		isMeasurementTool = measurementTool;
-	}
-
-	/**
-	 * set properties of image if it's a ruler or protractor
-	 */
-	public void setImagePropertiesIfNecessary() {
-		if (isMeasurementTool) {
-			String fileName = getImageFileName();
-			if (fileName.contains("Ruler.svg")) {
-				initPosition(0, RULER_HEIGHT, false);
-			} else if (fileName.contains("TriangleProtractor.svg")) {
-				initPosition(TRIANGLE_PROTRACTOR_WIDTH, TRIANGLE_PROTRACTOR_HEIGHT, true);
-			} else if (fileName.contains("Protractor.svg")) {
-				initPosition(PROTRACTOR_WIDTH, PROTRACTOR_HEIGHT, true);
-			}
-		}
-	}
-
-	private void initPosition(double width, double height, boolean center) {
-		EuclidianView view = app.getActiveEuclidianView();
-		double top = (view.getHeight() - height) / 2;
-		double left = center ? (view.getWidth() - width) / 2.0 : RULER_LEFT;
-		kernel.getConstruction().removeFromConstructionList(this);
-		setLocation(view.toRealWorldCoordX(left), view.toRealWorldCoordY(top));
-		update();
 	}
 
 	@Override

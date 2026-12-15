@@ -16,6 +16,8 @@
 
 package org.geogebra.common.euclidian.measurement;
 
+import java.util.function.Consumer;
+
 import org.geogebra.common.kernel.geos.GeoImage;
 
 /**
@@ -27,7 +29,9 @@ public interface CreateToolImage {
 	 * Create image belongs to mode and stored on internal name.
 	 * @param mode of the tool
 	 * @param internalName of the tool
+	 * @param onImageLoaded called with the image once its file is loaded;
+	 * only then can the tool be sized and placed
 	 * @return the image of the tool
 	 */
-	GeoImage create(int mode, String internalName);
+	GeoImage create(int mode, String internalName, Consumer<GeoImage> onImageLoaded);
 }

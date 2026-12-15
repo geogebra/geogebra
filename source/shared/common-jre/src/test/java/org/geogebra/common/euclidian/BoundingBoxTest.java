@@ -71,8 +71,8 @@ class BoundingBoxTest extends BaseEuclidianControllerTest {
 		GeoCurveCartesian curve = add("BezierCurve((0,0),(2,0),(1,2),(3,2))");
 		EuclidianView view = getApp().getActiveEuclidianView();
 		view.getEuclidianController().selectAndShowSelectionUI(curve);
-		RotateBoundingBox rotateBoundingBox =
-				new RotateBoundingBox(view.getEuclidianController(), new MeasurementController(null));
+		RotateBoundingBox rotateBoundingBox = new RotateBoundingBox(
+				view.getEuclidianController(), new MeasurementController(null, () -> null));
 		view.getEuclidianController().lastMouseLoc = new GPoint(0, 100);
 		view.getEuclidianController().isMultiResize = true;
 		rotateBoundingBox.rotate(view.getBoundingBox().getRectangle(), 100, 100);

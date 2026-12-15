@@ -55,8 +55,10 @@ class MeasurementToolTransformerTest extends BaseUnitTest {
 	@BeforeEach
 	void setUp() {
 		view = getApp().getActiveEuclidianView();
-		measurementController = new MeasurementController((mode, file) ->
-				image = createToolImage(mode, file, getConstruction(), getApp().getActiveEuclidianView()));
+		measurementController = new MeasurementController(
+				(mode, file, onImageLoaded) -> image =
+						createToolImage(mode, file, getConstruction(), getApp().getActiveEuclidianView()),
+				() -> view);
 	}
 
 	/**

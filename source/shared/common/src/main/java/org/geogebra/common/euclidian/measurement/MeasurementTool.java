@@ -34,6 +34,10 @@ public final class MeasurementTool {
 	private final String fileName;
 
 	private final CreateToolImage toolImageFactory;
+	private boolean imageReady;
+	private int refreshCount;
+	private boolean pinned = true;
+	private MeasurementToolSizeMode sizeMode = MeasurementToolSizeMode.FLEXIBLE;
 
 	/**
 	 *
@@ -84,8 +88,56 @@ public final class MeasurementTool {
 		return id;
 	}
 
-	void refresh() {
-		image = toolImageFactory.create(id.getMode(), fileName);
+	/**
+	 * Creates a new image for the tool.
+	 * @param onImageLoaded called once the new image is loaded
+	 */
+	void refresh(Runnable onImageLoaded) {
+		imageReady = false;
+		int request = ++refreshCount;
+		image = toolImageFactory.create(id.getMode(), fileName, loadedImage -> {
+			// ignore images of earlier refreshes that finished loading late
+			if (request == refreshCount) {
+				image = loadedImage;
+				imageReady = true;
+				onImageLoaded.run();
+			}
+		});
+	}
+
+	/**
+	 * @return Whether the current image is loaded and placed
+	 */
+	boolean isImageReady() {
+		return imageReady;
+	}
+
+	/**
+	 * @return Whether the tool is anchored to the canvas
+	 */
+	public boolean isPinned() {
+		return pinned;
+	}
+
+	/**
+	 * @param pinned Whether the tool is pinned
+	 */
+	void setPinned(boolean pinned) {
+		this.pinned = pinned;
+	}
+
+	/**
+	 * @return The size mode of the tool
+	 */
+	public MeasurementToolSizeMode getSizeMode() {
+		return sizeMode;
+	}
+
+	/**
+	 * @param sizeMode The {@link MeasurementToolSizeMode} to apply
+	 */
+	void setSizeMode(MeasurementToolSizeMode sizeMode) {
+		this.sizeMode = sizeMode;
 	}
 
 	/**

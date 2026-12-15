@@ -183,16 +183,6 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 		}
 	}
 
-	.gwt-PopupPanel.contextSubMenu.fontPopup {
-		.listMenuItem.selectedItem {
-			background-color: neutral(200);
-		}
-
-		.listMenuItem.selectedValue {
-			background-color: neutral(300);
-		}
-	}
-
 	/* text size popup */
 	.textSizePopupPanel {
 		border-radius: 2px;
