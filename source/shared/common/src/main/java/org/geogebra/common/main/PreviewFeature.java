@@ -30,8 +30,6 @@ public enum PreviewFeature {
 	IMPLICIT_SURFACES,
 	/** APPS-5763 */
 	IMPLICIT_PLOTTER,
-	/** SolveQuartic in CAS GGB-1635 */
-	SOLVE_QUARTIC,
 	/** TRAC-4845 */
 	LOG_AXES,
 	/** GGB-2255 */

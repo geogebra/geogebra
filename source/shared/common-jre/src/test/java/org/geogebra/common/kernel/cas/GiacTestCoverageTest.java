@@ -32,7 +32,6 @@ class GiacTestCoverageTest {
 			"Binomial.2",
 			"ExpSimplify.1",
 			"SolveODEPoint.2",
-			"SolveQuartic.1",
 			// not supported in CAS
 			"Cell.2",
 			"CellRange.2",

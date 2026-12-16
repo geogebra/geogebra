@@ -19,7 +19,6 @@ package org.geogebra.common.cas.giac;
 import java.util.Map;
 import java.util.TreeMap;
 
-import org.geogebra.common.main.PreviewFeature;
 import org.geogebra.editor.share.util.Unicode;
 
 /***
@@ -1561,80 +1560,28 @@ public class Ggb2giac {
 						+ ",x2s,x3s])"
 						+ "]" + "[19]");
 
-		// SolveQuartic[2x^4+3x^3+x^2+1]
-		// SolveQuartic[x^4+6x^2-60x+36] approx = {(-1.872136644123) -
-		// (3.810135336798 * <complexi>),(-1.872136644123)+(3.810135336798 *
-		// <complexi>),
-		// 0.6443988642267,3.099874424019}
-		// SolveQuartic[3x^4+6x^3-123x^2-126x+1080] = {(-6),(-4),3,5}
-		// SolveQuartic[x^(4)-(10 * x^(3))+(35 * x^(2))-(50 * x)+24] =
-		// {1,3,2,4}
-		// SolveQuartic[x^4+2x^3-41x^2-42x+360] = {(-6),(-4),3,5}
-		// SolveQuartic[x^4+2x^2+6sqrt(10) x+1] approx
-		// {(-2.396488591753),(-0.05300115102973),1.224744871392 -
-		// (2.524476846043 * <complexi>),1.224744871392+(2.524476846043 *
-		// <complexi>)}
-		// SolveQuartic[x^4+x^3+x+1] = {(-1),(-1),(((-<complexi>) *
-		// sqrt(3))+1)
-		// 2,((<complexi> * sqrt(3))+1)/2}
-		// SolveQuartic[x^(4)-(4 * x^(3))+(6 * x^(2))-(4 * x)+1] = {1}
-		// 3 repeated roots,S=0,SolveQuartic[x^4-5x^3+9x^2-7x+2] =
-		// {2,1}
-		// SolveQuartic[x^(4)-(2 * x^(3))-(7 * x^(2))+(16 * x)-5] =
-		// ((x^(2)-(3 * x)+1) * (x^(2)+x-5))
-		// http://en.wikipedia.org/wiki/Quartic_function
-
 		// GGB-1635
-		if (PreviewFeature.isAvailable(PreviewFeature.SOLVE_QUARTIC)) {
-			p(
-					"SolveQuartic.1",
-					"[" + "[ggbsqans:={}]," + "[ggbfun:=%0],"
-							+ "[ggbcoeffs:=coeffs(ggbfun)]," + "[a:=ggbcoeffs[0]],"
-							+ "[b:=ggbcoeffs[1]]," + "[c:=ggbcoeffs[2]],"
-
-							// for checking,but unnecessary
-							+ "[d:=ggbcoeffs[3]]," + "[ee:=ggbcoeffs[4]],"
-							+ "[delta:=256*a^3*ee^3-192*a^2*b*d*ee^2-128*a^2*c^2*ee^2+144*a^2*c*d^2*ee-27*a^2*d^4+144*a*b^2*c*ee^2-6*a*b^2*d^2*ee-80*a*b*c^2*d*ee+18*a*b*c*d^3+16*a*c^4*ee-4*a*c^3*d^2-27*b^4*ee^2+18*b^3*c*d*ee-4*b^3*d^3-4*b^2*c^3*ee+b^2*c^2*d^2],"
-							+ "[p:=(8*a*c-3*b*b)/(8*a*a)],"
-							+ "[q:=(b^3-4*a*b*c+8*a^2*d)/(8*a^3)],"
-							+ "[delta0:=c^2-3*b*d+12*a*ee]," + // OK
-							"[delta1:=2*c^3-9*b*c*d+27*b^2*ee+27*a*d^2-72*a*c*ee],"
-							+ // OK
-
-							// giac's solve should give exact in this case
-							"if (delta0==0&&delta1==0) then"
-							+ " ggbsqans:=zeros(ggbfun) else " + " ["
-							+ "[minusdelta27:=delta1^2-4*delta0^3]," +
-
-							// use surd rather than cbrt so that simplify cbrt(27) works
-							"[Q:=simplify(surd((delta1+when(delta0==0,delta1,sqrt(minusdelta27)))/2,3))],"
-							+ // find all 3 cube-roots
-							"[Qzeros:=czeros(x^3=(delta1+when(delta0==0,delta1,sqrt(minusdelta27)))/2)],"
-							+ // czeros can return an empty list eg czeros(x^(3) = (1150
-							// +
-							// ((180 * i) * sqrt(35)))/2) // from
-							// SolveQuartic[x^(4) -
-							// (2 * x^(3))-(7 * x^(2))+(16 * x)-5]
-							"[Qzeros:=when(length(Qzeros)==0,{cbrt((delta1+when(delta0==0,delta1,sqrt(minusdelta27)))/2)},Qzeros)],"
-							+ "[Q:=Qzeros[0]],"
-							+ "[Q1:=when(length(Qzeros)>1,Qzeros[1],Qzeros[0])],"
-							+ "[Q2:=when(length(Qzeros)>2,Qzeros[2],Qzeros[0])]," +
-							// pick a cube-root to make S non-zero always possible
-							// unless
-							// quartic is in form (x+a)^4
-							"[S:=sqrt(-2*p/3+(Q+delta0/Q)/(3*a))/2],"
-							+ "[S:=when(S!=0,S,sqrt(-2*p/3+(Q1+delta0/Q1)/(3*a))/2)],"
-							+ "[S:=when(S!=0,S,sqrt(-2*p/3+(Q2+delta0/Q2)/(3*a))/2)]," +
-
-							// could use these for delta>0 ie minusdelta27<0
-							// "[phi:=acos(delta1/2/sqrt(delta0^3))],"+
-							// "[Salt:=sqrt(-2*p/3+2/(3*a)*sqrt(delta0)*cos(phi/3))/2],"+
-
-							"[ggbsqans:={simplify(-b/(4*a)-S-sqrt(-4*S^2-2*p+q/S)/2),simplify(-b/(4*a)-S+sqrt(-4*S^2-2*p+q/S)/2),simplify(-b/(4*a)+S-sqrt(-4*S^2-2*p-q/S)/2),simplify(-b/(4*a)+S+sqrt(-4*S^2-2*p-q/S)/2)}]"
-							+ "]" + "fi" +
-							// ")]" +
-							",ggbsqans][13][10][0]");
-		}
+		p(
+				"SolveQuartic.1",
+				"[[ggbsqans:=?],[ggbsq0:=(%0)],[ggbsqf:=when(ggbsq0[0]==equal,left(ggbsq0)-right(ggbsq0),ggbsq0)],"
+						+ "[ggbsqvars:=when(type(ggbsqf)==DOM_SYMBOLIC,lname(ggbsqf),{})],[ggbsqv:=when(size(ggbsqvars intersect [x])>0,x,when(size(ggbsqvars intersect [ggbtmpvarx])>0,ggbtmpvarx,when(size(ggbsqvars)==1,ggbsqvars[0],x)))],"
+						+ "if type(ggbsqf)==DOM_SYMBOLIC && size(ggbsqvars)>0 && is_polynomial(ggbsqf,ggbsqv) then ggbsqV:=normal(symb2poly(ggbsqf,ggbsqv)); if type(ggbsqV)==DOM_LIST && size(ggbsqV)==5 && ggbsqV[0]!=0 then ggbsqflt:=count_eq(true,map(ggbsqV,ggbsqc->(type(ggbsqc)==DOM_FLOAT||type(re(ggbsqc))==DOM_FLOAT||type(im(ggbsqc))==DOM_FLOAT)))>0; "
+						+ "ggbsqcz:=when(size(ggbsqvars)==1,czeros(ggbsqf,ggbsqv),{}); "
+						+ "ggbsqbad:=count_eq(true,map(ggbsqcz,ggbsqt->(ggbsqt==undef||inString(string(ggbsqt),\"rootof\")>=0||inString(string(ggbsqt),\"czeros\")>=0))); "
+						+ "ggbsqczflt:=count_eq(true,map(ggbsqcz,ggbsqt->(type(ggbsqt)==DOM_FLOAT||type(re(ggbsqt))==DOM_FLOAT||type(im(ggbsqt))==DOM_FLOAT||inString(string(ggbsqt),\".\")>=0))); if size(ggbsqcz)>0 && ggbsqbad==0 && (ggbsqflt || ggbsqczflt==0) then ggbsqans:=ggbsqcz; "
+						+ "else ggbsqsh:=normal(-ggbsqV[1]/(4*ggbsqV[0])); ggbsqD:=normal(ptayl(ggbsqV/ggbsqV[0],ggbsqsh)); ggbsqp:=ggbsqD[2]; ggbsqq:=ggbsqD[3]; ggbsqr:=ggbsqD[4]; if ggbsqq==0 then ggbsqdisc:=normal(ggbsqp^2-4*ggbsqr); ggbsqu1:=regroup((-ggbsqp+(ggbsqdisc)^(1/2))/2); "
+						+ "ggbsqu2:=regroup((-ggbsqp-(ggbsqdisc)^(1/2))/2); ggbsqans:=[op(set[op(map({ggbsqsh-(ggbsqu1)^(1/2),ggbsqsh+(ggbsqu1)^(1/2),ggbsqsh-(ggbsqu2)^(1/2),ggbsqsh+(ggbsqu2)^(1/2)},ggbsqt->regroup(ggbsqt)))])]; else ggbsqd0:=normal(ggbsqp^2+12*ggbsqr); "
+						+ "ggbsqd1:=normal(2*ggbsqp^3-72*ggbsqp*ggbsqr+27*ggbsqq^2); if ggbsqd0==0 && ggbsqd1==0 then ggbsqans:={normal(ggbsqsh-3*ggbsqq/(4*ggbsqp)),normal(ggbsqsh+9*ggbsqq/(4*ggbsqp))}; else ggbsqM:=normal(ggbsqd1^2-4*ggbsqd0^3); "
+						+ "ggbsqreal:=type(evalf(ggbsqp)+0.0)==DOM_FLOAT && type(evalf(ggbsqq)+0.0)==DOM_FLOAT && type(evalf(ggbsqr)+0.0)==DOM_FLOAT && type(evalf(ggbsqM)+0.0)==DOM_FLOAT; "
+						+ "if ggbsqreal && evalf(ggbsqM)<0 && evalf(ggbsqd0)>0 && abs(evalf(ggbsqd1/(2*sqrt(ggbsqd0^3))))<1 then ggbsqZ:=regroup(normal(-2*ggbsqp/3+2*sqrt(ggbsqd0)*cos(acos(normal(ggbsqd1/(2*sqrt(ggbsqd0^3))))/3)/3)); "
+						+ "else ggbsqR:=when(ggbsqd0==0,ggbsqd1,when(type(evalf(ggbsqd1)+0.0)==DOM_FLOAT && type(evalf(ggbsqM)+0.0)==DOM_FLOAT && evalf(ggbsqd1)<0,(ggbsqd1-(ggbsqM)^(1/2))/2,(ggbsqd1+(ggbsqM)^(1/2))/2)); ggbsqQ:=when(ggbsqreal,regroup(surd(regroup(ggbsqR),3)),surd(ggbsqR,3)); "
+						+ "ggbsqZ:=when(ggbsqreal,regroup(-2*ggbsqp/3+(ggbsqQ+when(ggbsqd0==0,0,ggbsqd0/ggbsqQ))/3),-2*ggbsqp/3+(ggbsqQ+when(ggbsqd0==0,0,ggbsqd0/ggbsqQ))/3); fi; ggbsqT:=when(ggbsqreal,regroup((ggbsqZ)^(1/2)),(ggbsqZ)^(1/2)); "
+						+ "ggbsqA:=when(ggbsqreal,regroup((regroup(-ggbsqZ-2*ggbsqp+2*ggbsqq/ggbsqT))^(1/2)),(-ggbsqZ-2*ggbsqp+2*ggbsqq/ggbsqT)^(1/2)); "
+						+ "ggbsqB:=when(ggbsqreal,regroup((regroup(-ggbsqZ-2*ggbsqp-2*ggbsqq/ggbsqT))^(1/2)),(-ggbsqZ-2*ggbsqp-2*ggbsqq/ggbsqT)^(1/2)); ggbsqans:=[op(set[op(when(ggbsqreal,"
+						+ "map({ggbsqsh+(-ggbsqT-ggbsqA)/2,ggbsqsh+(-ggbsqT+ggbsqA)/2,ggbsqsh+(ggbsqT-ggbsqB)/2,ggbsqsh+(ggbsqT+ggbsqB)/2},ggbsqt->regroup(ggbsqt)),{ggbsqsh+(-ggbsqT-ggbsqA)/2,ggbsqsh+(-ggbsqT+ggbsqA)/2,ggbsqsh+(ggbsqT-ggbsqB)/2,ggbsqsh+(ggbsqT+ggbsqB)/2}))])]; fi; fi; fi; fi; fi,"
+						+ "when(type(ggbsqans)==DOM_LIST && count_eq(true,map(ggbsqans,"
+						+ "ggbsqt->(type(ggbsqt)==DOM_FLOAT||type(ggbsqt)==DOM_INT||type(ggbsqt)==DOM_RAT||type(ggbsqt)==DOM_COMPLEX)))"
+						+ "==size(ggbsqans),sort(ggbsqans),ggbsqans)][-1]");
 
 		p("Radius.1", "normal(regroup(radius(%0)))");
 

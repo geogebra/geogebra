@@ -19,7 +19,6 @@ package org.geogebra.common.kernel.commands;
 import static org.geogebra.common.kernel.commands.Commands.Evaluate;
 import static org.geogebra.common.kernel.commands.Commands.ImplicitSurface;
 import static org.geogebra.common.kernel.commands.Commands.Polyhedron;
-import static org.geogebra.common.kernel.commands.Commands.SolveQuartic;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Arrays;
@@ -46,6 +45,6 @@ class CommandDispatcherTest extends BaseAppTestSetup {
 						dispatcher.commandTableSwitch(new Command(getKernel(), cmd.name(), false)) == null)
 				.toList();
 		// Evaluate is an internal CAS command, the others are unreleased
-		assertEquals(List.of(ImplicitSurface, Polyhedron, Evaluate, SolveQuartic), undef);
+		assertEquals(List.of(ImplicitSurface, Polyhedron, Evaluate), undef);
 	}
 }

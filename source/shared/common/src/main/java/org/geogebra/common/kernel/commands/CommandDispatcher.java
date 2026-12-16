@@ -713,6 +713,7 @@ public abstract class CommandDispatcher {
 				case InverseLaplace:
 				case Assume:
 				case SolveCubic:
+				case SolveQuartic:
 				case JordanDiagonalization:
 				case Eigenvalues:
 				case Eigenvectors:
