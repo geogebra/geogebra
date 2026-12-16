@@ -138,8 +138,8 @@ class GeoGebraSerialFilterTest {
 	}
 
 	private static Object deserialize(byte[] bytes) throws IOException, ClassNotFoundException {
-		try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
-			return ois.readObject();
+		try (ObjectInputStream is = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+			return is.readObject();
 		}
 	}
 }
