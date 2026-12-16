@@ -71,7 +71,7 @@ public interface SavePlatform {
 	void notifySavingStarted();
 
 	/**
-	 * Adds what only the platform knows (thumbnail, local file link) to the uploaded
+	 * Adds what only the platform knows (e.g. thumbnail) to the uploaded
 	 * material and updates whatever refers to the open material (e.g. the address bar).
 	 * Called before the uploaded material becomes the active one.
 	 * @param uploaded material as returned by the server

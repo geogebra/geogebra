@@ -28,7 +28,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Opens materials from temporary exam storage, a copy on the device or online.
+ * Opens materials from temporary exam storage or online.
  * Loading the content into the app is up to the {@link OpenHandler}.
  */
 public final class MaterialOpener {
@@ -43,8 +43,7 @@ public final class MaterialOpener {
 	}
 
 	/**
-	 * Opens the material from its own content during an exam, otherwise from a local copy
-	 * if there is one, or online.
+	 * Opens the material from its own content during an exam, otherwise online.
 	 * @param material material to open
 	 * @param handler content loader
 	 */
@@ -55,7 +54,7 @@ public final class MaterialOpener {
 			} else {
 				handler.loadContent(material);
 			}
-		} else if (!handler.loadLocalCopy(material)) {
+		} else {
 			openOnline(material.getSharingKeySafe(), handler);
 		}
 	}

@@ -42,16 +42,6 @@ public interface OpenHandler {
 	void onOpenFailed(@NonNull OpenError error);
 
 	/**
-	 * Gives the platform a chance to open a copy of the material stored on the device instead
-	 * of fetching it, e.g. when there is no network connection. Never called during an exam.
-	 * @param material material to open
-	 * @return whether the platform opens a local copy
-	 */
-	default boolean loadLocalCopy(@NonNull Material material) {
-		return false;
-	}
-
-	/**
 	 * A fetched material may consist of several items (multi-applet activity).
 	 * @return whether the first item should be opened in that case; if not, opening fails
 	 */

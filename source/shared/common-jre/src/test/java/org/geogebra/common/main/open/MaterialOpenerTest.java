@@ -140,26 +140,14 @@ class MaterialOpenerTest extends BaseExamTestSetup {
 	}
 
 	@Test
-	void localCopyIsPreferredIfPlatformHasOne() {
-		handler.hasLocalCopy = true;
-		opener.open(material("abcd1234", 900), handler);
-
-		verify(resourcesApi, never()).getItem(anyString(), any());
-		assertTrue(handler.loaded.isEmpty());
-		assertTrue(handler.errors.isEmpty());
-	}
-
-	@Test
 	void examOpensStoredMaterialWithoutNetwork() {
 		startExam();
 		Material stored = material("abcd1234", 900);
 		stored.setBase64("UEsDBBQ=");
-		handler.hasLocalCopy = true;
 		opener.open(stored, handler);
 
 		verify(resourcesApi, never()).getItem(anyString(), any());
 		assertEquals(List.of(stored), handler.loaded);
-		assertEquals(0, handler.localCopyRequests, "no local files during an exam");
 	}
 
 	@Test
@@ -187,9 +175,7 @@ class MaterialOpenerTest extends BaseExamTestSetup {
 	private static final class RecordingOpenHandler implements OpenHandler {
 		private final List<Material> loaded = new ArrayList<>();
 		private final List<OpenError> errors = new ArrayList<>();
-		private boolean hasLocalCopy;
 		private boolean opensFirstOfSeveral = true;
-		private int localCopyRequests;
 
 		@Override
 		public void loadContent(@NonNull Material material) {
@@ -199,12 +185,6 @@ class MaterialOpenerTest extends BaseExamTestSetup {
 		@Override
 		public void onOpenFailed(@NonNull OpenError error) {
 			errors.add(error);
-		}
-
-		@Override
-		public boolean loadLocalCopy(@NonNull Material material) {
-			localCopyRequests++;
-			return hasLocalCopy;
 		}
 
 		@Override
