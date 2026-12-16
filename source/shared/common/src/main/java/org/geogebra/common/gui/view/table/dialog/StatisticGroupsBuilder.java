@@ -63,8 +63,8 @@ public class StatisticGroupsBuilder {
 
 	private static final List<Statistic> ONE_VAR_STATISTICS =
 			Arrays.asList(MEAN, SUM, SIGMAXX, SAMPLE_SD, SD);
-	private static final List<Statistic> ONE_VAR_STATISTICS2 =
-			Arrays.asList(LENGTH, MIN, Q1, MEDIAN, Q3, MAX);
+	private static final List<Statistic> FIVE_NUMBER_SUMMARY =
+			Arrays.asList(MIN, Q1, MEDIAN, Q3, MAX);
 	private static final List<Statistic> MIN_MAX = Arrays.asList(MIN, MAX);
 	private static final List<Statistic> TWO_VAR_STATISTICS =
 			Arrays.asList(SIGMAXY, PMCC, COVARIANCE);
@@ -90,7 +90,28 @@ public class StatisticGroupsBuilder {
 		List<StatisticGroup.Row> rows = new ArrayList<>();
 		// use command strings, not algos, to make sure code splitting works in Web
 		addRows(rows, ONE_VAR_STATISTICS, variableName, cleanVariable);
-		addRows(rows, ONE_VAR_STATISTICS2, variableName, cleanVariable);
+		addRows(rows, List.of(LENGTH), variableName, cleanVariable);
+		addRows(rows, FIVE_NUMBER_SUMMARY, variableName, cleanVariable);
+		return rows.isEmpty() ? List.of() : List.of(new StatisticGroup(null, rows));
+	}
+
+	/**
+	 * Builds one variable statistics from data values and their frequencies.
+	 * @param values data values without undefined or non-numeric elements
+	 * @param frequencies frequencies of the data values, with the same length as {@code values}
+	 * @param variableName name of the variable
+	 * @return one variable statistics, in the same order as for raw data
+	 */
+	public List<StatisticGroup> buildOneVariableStatistics(
+			GeoList values, GeoList frequencies, String variableName) {
+		if (values.size() < 2) {
+			return List.of();
+		}
+		List<StatisticGroup.Row> rows = new ArrayList<>();
+		addRows(rows, ONE_VAR_STATISTICS, variableName, values, frequencies);
+		// like in Classic, the number of observations is the sum of the frequencies
+		addRow(rows, LENGTH, Commands.Sum.name(), variableName, frequencies);
+		addRows(rows, FIVE_NUMBER_SUMMARY, variableName, values, frequencies);
 		return rows.isEmpty() ? List.of() : List.of(new StatisticGroup(null, rows));
 	}
 
@@ -200,31 +221,40 @@ public class StatisticGroupsBuilder {
 		if (variables.length == 0 || variables[0].size() < 2) {
 			return;
 		}
-		Kernel kernel = variables[0].getKernel();
 		for (Statistic statistic : statistics) {
-			if (statisticsFilter != null && !statisticsFilter.isAllowed(statistic)) {
-				continue;
-			}
-			Command command = new Command(kernel, statistic.getCommandName(), false);
-			for (GeoElementND list : variables) {
-				command.addArgument(list.wrap());
-			}
+			addRow(rows, statistic, statistic.getCommandName(), variableName, variables);
+		}
+	}
 
-			try {
-				AlgebraProcessor algebraProcessor = kernel.getAlgebraProcessor();
-				GeoElementND result = algebraProcessor.processValidExpressionSilent(command)[0];
-				String label = kernel.getLocalization().getMenu(statistic.getMenuLocalizationKey());
-				String value = result.toValueString(StringTemplate.defaultTemplate);
-				String clipboardValue = result.toValueString(StringTemplate.maxDecimals);
-				String lhs = statistic.getLHS(kernel.getLocalization(), variableName);
-				rows.add(new StatisticGroup.Row(label, lhs + " = " + value, true, clipboardValue));
-			} catch (CommandNotLoadedError err) {
-				throw err;
-			} catch (CommandNotFoundError err) {
-				Log.debug(err.getMessage());
-			} catch (Throwable e) {
-				Log.debug(e);
-			}
+	private void addRow(
+			List<StatisticGroup.Row> rows,
+			Statistic statistic,
+			String commandName,
+			String variableName,
+			GeoList... arguments) {
+		if (statisticsFilter != null && !statisticsFilter.isAllowed(statistic)) {
+			return;
+		}
+		Kernel kernel = arguments[0].getKernel();
+		Command command = new Command(kernel, commandName, false);
+		for (GeoElementND list : arguments) {
+			command.addArgument(list.wrap());
+		}
+
+		try {
+			AlgebraProcessor algebraProcessor = kernel.getAlgebraProcessor();
+			GeoElementND result = algebraProcessor.processValidExpressionSilent(command)[0];
+			String label = kernel.getLocalization().getMenu(statistic.getMenuLocalizationKey());
+			String value = result.toValueString(StringTemplate.defaultTemplate);
+			String clipboardValue = result.toValueString(StringTemplate.maxDecimals);
+			String lhs = statistic.getLHS(kernel.getLocalization(), variableName);
+			rows.add(new StatisticGroup.Row(label, lhs + " = " + value, true, clipboardValue));
+		} catch (CommandNotLoadedError err) {
+			throw err;
+		} catch (CommandNotFoundError err) {
+			Log.debug(err.getMessage());
+		} catch (Throwable e) {
+			Log.debug(e);
 		}
 	}
 }

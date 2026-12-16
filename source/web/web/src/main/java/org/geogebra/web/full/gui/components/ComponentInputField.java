@@ -604,7 +604,9 @@ public class ComponentInputField extends FlowPanel
 	public void updateLabel(String labelTextKey) {
 		this.labelTextKey = labelTextKey;
 		if (labelText != null) {
-			labelText.setText(loc.getMenu(labelTextKey));
+			String localizedLabel = loc.getMenu(labelTextKey);
+			labelText.setText(localizedLabel);
+			adapter.setAriaLabel(localizedLabel);
 		}
 	}
 

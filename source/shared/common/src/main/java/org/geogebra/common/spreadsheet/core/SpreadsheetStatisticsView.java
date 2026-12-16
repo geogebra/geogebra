@@ -53,7 +53,13 @@ public interface SpreadsheetStatisticsView<I extends SpreadsheetStatistics.Input
 	/**
 	 * One variable statistics view.
 	 */
-	interface OneVar extends SpreadsheetStatisticsView<SpreadsheetStatistics.Input.OneVarInput> {}
+	interface OneVar extends SpreadsheetStatisticsView<SpreadsheetStatistics.Input.OneVarInput> {
+		/**
+		 * Changes the input type, converts the current ranges to it and recalculates.
+		 * @param inputType the new input type
+		 */
+		void setInputType(SpreadsheetStatistics.@NonNull OneVarInputType inputType);
+	}
 
 	/**
 	 * Two variable statistics view.

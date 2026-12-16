@@ -33,7 +33,6 @@ import org.geogebra.common.spreadsheet.core.SpreadsheetReference;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.StatisticsReferenceDelegate;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatisticsView;
-import org.geogebra.common.spreadsheet.core.TabularRange;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -92,27 +91,14 @@ public abstract class KernelSpreadsheetStatisticsView<I extends SpreadsheetStati
 			return new AlgoCellRange(
 					kernel.getConstruction(), fromCell.toString(), toCell.toString(), false);
 		}
-		algo.setRange(new TabularRange(
-				fromCell.rowIndex, fromCell.columnIndex, toCell.rowIndex, toCell.columnIndex));
+		algo.setRange(cellRange.toTabularRange());
 		return algo;
 	}
 
 	protected final boolean isElementInRange(
 			@NonNull GeoElement element, @NonNull SpreadsheetReference cellRange) {
 		SpreadsheetCoords coords = element.getSpreadsheetCoords();
-		if (coords == null) {
-			return false;
-		}
-		SpreadsheetCellReference fromCell = cellRange.fromCell;
-		SpreadsheetCellReference toCell = cellRange.toCell == null ? fromCell : cellRange.toCell;
-		int minCol = Math.min(fromCell.columnIndex, toCell.columnIndex);
-		int maxCol = Math.max(fromCell.columnIndex, toCell.columnIndex);
-		int minRow = Math.min(fromCell.rowIndex, toCell.rowIndex);
-		int maxRow = Math.max(fromCell.rowIndex, toCell.rowIndex);
-		return coords.row >= minRow
-				&& coords.row <= maxRow
-				&& coords.column >= minCol
-				&& coords.column <= maxCol;
+		return coords != null && cellRange.toTabularRange().contains(coords.row, coords.column);
 	}
 
 	protected final void recalculate() {
@@ -127,7 +113,11 @@ public abstract class KernelSpreadsheetStatisticsView<I extends SpreadsheetStati
 			return;
 		}
 		if (input instanceof SpreadsheetStatistics.Input.OneVarInput oneVarInput) {
-			publishStatisticsReferences(oneVarInput.cellRange(), null);
+			publishStatisticsReferences(
+					oneVarInput.cellRange(),
+					oneVarInput.inputType() == SpreadsheetStatistics.OneVarInputType.DATA_AND_FREQUENCIES
+							? oneVarInput.frequencyRange()
+							: null);
 		} else if (input instanceof SpreadsheetStatistics.Input.TwoVarInput twoVarInput) {
 			publishStatisticsReferences(twoVarInput.cellRangeX(), twoVarInput.cellRangeY());
 		} else if (input instanceof SpreadsheetStatistics.Input.RegressionInput regressionInput) {

@@ -64,6 +64,15 @@ public final class SpreadsheetReference {
 		return toCell != null;
 	}
 
+	/**
+	 * @return the cells of this reference as a range, without the absolute ($) flags
+	 */
+	public @NonNull TabularRange toTabularRange() {
+		SpreadsheetCellReference lastCell = toCell == null ? fromCell : toCell;
+		return new TabularRange(
+				fromCell.rowIndex, fromCell.columnIndex, lastCell.rowIndex, lastCell.columnIndex);
+	}
+
 	boolean equalsIgnoringAbsolute(@Nullable SpreadsheetReference other) {
 		if (other == null) {
 			return false;

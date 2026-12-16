@@ -64,7 +64,8 @@ public interface SpreadsheetStatistics {
 
 	/**
 	 * Identifies one of an {@link Input}'s data ranges.
-	 * For {@link Input.OneVarInput}, the sole {@code cellRange} maps to {@link #X}.
+	 * For {@link Input.OneVarInput}, the {@code cellRange} maps to {@link #X} and the
+	 * {@code frequencyRange} maps to {@link #Y}.
 	 */
 	enum DataRange {
 		X,
@@ -80,22 +81,49 @@ public interface SpreadsheetStatistics {
 	}
 
 	/**
+	 * Input types for one-variable statistics.
+	 */
+	enum OneVarInputType {
+		RAW_DATA("ListOfRawData", "ListOfRawData"),
+		DATA_AND_FREQUENCIES("ListOfDataAndFrequencies", "ListOfData");
+
+		/** The translation key for this input type. */
+		@Property("readonly")
+		public final @NonNull String localizationKey;
+
+		/** The translation key for the label of the data range ({@link DataRange#X}). */
+		@Property("readonly")
+		public final @NonNull String dataRangeLocalizationKey;
+
+		OneVarInputType(@NonNull String localizationKey, @NonNull String dataRangeLocalizationKey) {
+			this.localizationKey = localizationKey;
+			this.dataRangeLocalizationKey = dataRangeLocalizationKey;
+		}
+	}
+
+	/**
 	 * The input type for statistics calculations.
 	 */
 	sealed interface Input {
 		/**
 		 * One-variable statistics input.
-		 * @param cellRange A spreadsheet cell range.
+		 * @param inputType How to read the ranges.
+		 * @param cellRange A spreadsheet cell range with the raw data, or with the data values
+		 * for {@link OneVarInputType#DATA_AND_FREQUENCIES}.
+		 * @param frequencyRange A spreadsheet cell range with the frequencies; only used when
+		 * {@code inputType} is {@link OneVarInputType#DATA_AND_FREQUENCIES}.
 		 */
-		record OneVarInput(@Nullable SpreadsheetReference cellRange) implements Input {
+		record OneVarInput(
+				@NonNull OneVarInputType inputType,
+				@Nullable SpreadsheetReference cellRange,
+				@Nullable SpreadsheetReference frequencyRange)
+				implements Input {
 			/**
-			 * Converting constructor, accepting a {@link TabularRange}.
-			 * @param range If finite (bounded in both directions), the result will be a
-			 * {@link SpreadsheetReference}, that can contain multiple columns.
-			 * An unbounded {@code range} will give {@code null}.
+			 * Raw data input.
+			 * @param cellRange A spreadsheet cell range with the raw data.
 			 */
-			public OneVarInput(@NonNull TabularRange range) {
-				this(SpreadsheetReference.fromRange(range));
+			public OneVarInput(@Nullable SpreadsheetReference cellRange) {
+				this(OneVarInputType.RAW_DATA, cellRange, null);
 			}
 		}
 

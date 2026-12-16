@@ -31,6 +31,7 @@ import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.geogebra.common.AppCommonFactory;
+import org.geogebra.common.gui.view.table.dialog.StatisticGroup;
 import org.geogebra.common.gui.view.table.regression.RegressionSpecificationBuilder;
 import org.geogebra.common.jre.headless.AppCommon;
 import org.geogebra.common.kernel.Construction;
@@ -44,6 +45,7 @@ import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Input.Frequenc
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Input.OneVarInput;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Input.RegressionInput;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Input.TwoVarInput;
+import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.OneVarInputType;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Result;
 import org.geogebra.common.spreadsheet.kernel.KernelSpreadsheetStatistics;
 import org.geogebra.common.spreadsheet.kernel.KernelTabularDataAdapter;
@@ -54,6 +56,8 @@ import org.geogebra.test.annotation.Issue;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class SpreadsheetStatisticsTest {
 
@@ -131,20 +135,21 @@ class SpreadsheetStatisticsTest {
 	void testOneVarStatisticsUsesAllSelectedColumns() {
 		setupColumn(0, 1, 2, 3, 4);
 		setupColumn(1, 5, 6, 7, 8);
-		kernelBackedController.select(new TabularRange(0, 0, 3, 1), false, false);
+		setupColumn(2, 9, 10, 11, 12);
+		kernelBackedController.select(new TabularRange(0, 0, 3, 2), false, false);
 		kernelBackedController.showOneVarStatistics();
 
 		assertEquals(
-				new OneVarInput(parseReference("A1:B4")), oneVarStatisticsView().getInput());
+				new OneVarInput(parseReference("A1:C4")), oneVarStatisticsView().getInput());
 		Result.GroupList result =
 				assertInstanceOf(Result.GroupList.class, oneVarStatisticsView().getResult());
-		assertEquals("4.5", result.statisticGroups().get(0).rows().get(0).clipboardValue());
-		assertEquals("36", result.statisticGroups().get(0).rows().get(1).clipboardValue());
-		assertEquals("8", result.statisticGroups().get(0).rows().get(5).clipboardValue());
+		assertEquals("6.5", result.statisticGroups().get(0).rows().get(0).clipboardValue());
+		assertEquals("78", result.statisticGroups().get(0).rows().get(1).clipboardValue());
+		assertEquals("12", result.statisticGroups().get(0).rows().get(5).clipboardValue());
 
 		oneVarStatisticsView().setFocusedDataRange(SpreadsheetStatistics.DataRange.X);
 		assertEquals(
-				new SpreadsheetReferences(List.of(), parseReference("A1:B4")),
+				new SpreadsheetReferences(List.of(), parseReference("A1:C4")),
 				kernelBackedController.getStatisticsReferences());
 	}
 
@@ -170,18 +175,210 @@ class SpreadsheetStatisticsTest {
 	void testOneVarStatisticsRecalculatesWhenSecondColumnChanges() {
 		setupColumn(0, 1, 2, 3, 4);
 		setupColumn(1, 5, 6, 7, 8);
-		kernelBackedController.select(new TabularRange(0, 0, 3, 1), false, false);
+		setupColumn(2, 9, 10, 11, 12);
+		kernelBackedController.select(new TabularRange(0, 0, 3, 2), false, false);
 		kernelBackedController.showOneVarStatistics();
 
 		GeoNumeric cell = (GeoNumeric) kernelTabularData.contentAt(3, 1);
-		cell.setValue(16);
+		cell.setValue(20);
 		cell.updateRepaint();
 
 		Result.GroupList result =
 				assertInstanceOf(Result.GroupList.class, oneVarStatisticsView().getResult());
-		assertEquals("5.5", result.statisticGroups().get(0).rows().get(0).clipboardValue());
-		assertEquals("44", result.statisticGroups().get(0).rows().get(1).clipboardValue());
-		assertEquals("8", result.statisticGroups().get(0).rows().get(5).clipboardValue());
+		assertEquals("7.5", result.statisticGroups().get(0).rows().get(0).clipboardValue());
+		assertEquals("90", result.statisticGroups().get(0).rows().get(1).clipboardValue());
+		assertEquals("12", result.statisticGroups().get(0).rows().get(5).clipboardValue());
+	}
+
+	@Test
+	void testOneVarStatisticsWithTwoColumnsUsesDataAndFrequencies() {
+		setupColumn(0, 1, 2, 3);
+		setupColumn(1, 1, 1, 2);
+		kernelBackedController.select(new TabularRange(0, 0, 2, 1), false, false);
+		kernelBackedController.showOneVarStatistics();
+
+		assertEquals(
+				new OneVarInput(
+						OneVarInputType.DATA_AND_FREQUENCIES, parseReference("A1:A3"), parseReference("B1:B3")),
+				oneVarStatisticsView().getInput());
+		List<StatisticGroup.Row> rows = oneVarStatisticsRows();
+		assertEquals(11, rows.size());
+		assertEquals("2.25", rows.get(0).clipboardValue()); // mean
+		assertEquals("9", rows.get(1).clipboardValue()); // sum
+		assertEquals("4", rows.get(5).clipboardValue()); // number of observations
+		assertEquals("2.5", rows.get(8).clipboardValue()); // median
+
+		oneVarStatisticsView().setFocusedDataRange(SpreadsheetStatistics.DataRange.Y);
+		assertEquals(
+				new SpreadsheetReferences(List.of(parseReference("A1:A3")), parseReference("B1:B3")),
+				kernelBackedController.getStatisticsReferences());
+	}
+
+	@Test
+	void testOneVarStatisticsRecalculatesWhenFrequencyChanges() {
+		setupColumn(0, 1, 2, 3);
+		setupColumn(1, 1, 1, 2);
+		kernelBackedController.select(new TabularRange(0, 0, 2, 1), false, false);
+		kernelBackedController.showOneVarStatistics();
+
+		GeoNumeric cell = (GeoNumeric) kernelTabularData.contentAt(2, 1);
+		cell.setValue(5);
+		cell.updateRepaint();
+
+		assertEquals("7", oneVarStatisticsRows().get(5).clipboardValue());
+	}
+
+	@Test
+	void testOneVarStatisticsFrequenciesOfDifferentLengthAreInvalid() {
+		setupColumn(0, 1, 2, 3);
+		setupColumn(1, 1, 1, 2);
+		kernelBackedController.select(new TabularRange(0, 0, 2, 1), false, false);
+		kernelBackedController.showOneVarStatistics();
+
+		kernelTabularData.removeContentAt(1, 1);
+		assertEquals(
+				new Result.Invalid(Error.TWO_NUMERIC_DATA_RANGES_OF_EQUAL_LENGTH_REQUIRED, null),
+				oneVarStatisticsView().getResult());
+
+		oneVarStatisticsView()
+				.setInput(new OneVarInput(
+						OneVarInputType.DATA_AND_FREQUENCIES,
+						parseReference("A1:A3"),
+						parseReference("B1:B2")));
+		oneVarStatisticsView().commitInput();
+		assertEquals(
+				new Result.Invalid(Error.TWO_NUMERIC_DATA_RANGES_OF_EQUAL_LENGTH_REQUIRED, null),
+				oneVarStatisticsView().getResult());
+	}
+
+	@Test
+	void testSwitchingInputTypeFocusesMissingFrequencies() {
+		setupColumn(0, 1, 2, 3);
+		kernelBackedController.select(new TabularRange(0, 0, 2, 0), false, false);
+		kernelBackedController.showOneVarStatistics();
+		assertInstanceOf(Result.GroupList.class, oneVarStatisticsView().getResult());
+
+		oneVarStatisticsView().setInputType(OneVarInputType.DATA_AND_FREQUENCIES);
+		assertEquals(
+				new OneVarInput(OneVarInputType.DATA_AND_FREQUENCIES, parseReference("A1:A3"), null),
+				oneVarStatisticsView().getInput());
+		assertEquals(
+				new Result.Invalid(
+						Error.TWO_NUMERIC_DATA_RANGES_OF_EQUAL_LENGTH_REQUIRED,
+						SpreadsheetStatistics.DataRange.Y),
+				oneVarStatisticsView().getResult());
+
+		// Focus the missing range only once, so that the user can leave the input field.
+		oneVarStatisticsView().commitInput();
+		assertEquals(
+				new Result.Invalid(Error.TWO_NUMERIC_DATA_RANGES_OF_EQUAL_LENGTH_REQUIRED, null),
+				oneVarStatisticsView().getResult());
+	}
+
+	@Test
+	void testSwitchingInputTypeFocusesMissingData() {
+		setupColumn(0, 1, 2, 3);
+		kernelBackedController.select(new TabularRange(0, 0, 2, 0), false, false);
+		kernelBackedController.showOneVarStatistics();
+		oneVarStatisticsView().setInput(new OneVarInput((SpreadsheetReference) null));
+		oneVarStatisticsView().commitInput();
+
+		oneVarStatisticsView().setInputType(OneVarInputType.DATA_AND_FREQUENCIES);
+		assertEquals(
+				new Result.Invalid(
+						Error.TWO_NUMERIC_DATA_RANGES_OF_EQUAL_LENGTH_REQUIRED,
+						SpreadsheetStatistics.DataRange.X),
+				oneVarStatisticsView().getResult());
+
+		oneVarStatisticsView().setInputType(OneVarInputType.RAW_DATA);
+		assertEquals(
+				new Result.Invalid(Error.NUMERIC_DATA_RANGE_REQUIRED, SpreadsheetStatistics.DataRange.X),
+				oneVarStatisticsView().getResult());
+	}
+
+	@Test
+	void testSwitchingToRawDataMergesDataAndFrequencies() {
+		setupColumn(0, 1, 2, 3);
+		setupColumn(1, 1, 1, 2);
+		kernelBackedController.select(new TabularRange(0, 0, 2, 1), false, false);
+		kernelBackedController.showOneVarStatistics();
+
+		oneVarStatisticsView().setInputType(OneVarInputType.RAW_DATA);
+
+		assertEquals(
+				new OneVarInput(parseReference("A1:B3")), oneVarStatisticsView().getInput());
+		assertEquals("6", oneVarStatisticsRows().get(5).clipboardValue());
+	}
+
+	@ParameterizedTest
+	@CsvSource({"0, 0, 4, 0, A1:A5", "0, 0, 4, 2, A1:C5", "4, 2, 0, 0, A1:C5"})
+	void testOneVarStatisticsWithOtherSelectionUsesRawData(
+			int fromRow, int fromColumn, int toRow, int toColumn, String rawData) {
+		assertEquals(
+				new OneVarInput(parseReference(rawData)),
+				oneVarStatisticsView(new TabularRange(fromRow, fromColumn, toRow, toColumn))
+						.getInput());
+	}
+
+	@ParameterizedTest
+	@CsvSource({"A1:B5, A1:A5, B1:B5", "A1:C5, A1:C5,", "A1:A5, A1:A5,", ",,"})
+	void testSwitchingToDataAndFrequencies(String rawData, String data, String frequencies) {
+		SpreadsheetStatisticsView.OneVar view = oneVarStatisticsView(new TabularRange(0, 0));
+		view.setInput(new OneVarInput(parseOrNull(rawData)));
+
+		view.setInputType(OneVarInputType.DATA_AND_FREQUENCIES);
+
+		assertEquals(
+				new OneVarInput(
+						OneVarInputType.DATA_AND_FREQUENCIES, parseOrNull(data), parseOrNull(frequencies)),
+				view.getInput());
+	}
+
+	@ParameterizedTest
+	@CsvSource({
+		"A1:A5, B1:B5, A1:B5",
+		"A1:A5, C1:C5, A1:A5",
+		"A1:A5, B2:B6, A1:A5",
+		"B1:B5, A1:A5, B1:B5",
+		"A1:B5, C1:C5, A1:B5",
+		"A1:A5,, A1:A5",
+		", B1:B5,"
+	})
+	void testSwitchingToRawData(String data, String frequencies, String rawData) {
+		SpreadsheetStatisticsView.OneVar view = oneVarStatisticsView(new TabularRange(0, 0, 4, 1));
+		view.setInput(new OneVarInput(
+				OneVarInputType.DATA_AND_FREQUENCIES, parseOrNull(data), parseOrNull(frequencies)));
+
+		view.setInputType(OneVarInputType.RAW_DATA);
+
+		assertEquals(new OneVarInput(parseOrNull(rawData)), view.getInput());
+	}
+
+	@Test
+	void testSwitchingToSameInputTypeKeepsInput() {
+		SpreadsheetStatisticsView.OneVar view = oneVarStatisticsView(new TabularRange(0, 0, 4, 1));
+		OneVarInput input = new OneVarInput(
+				OneVarInputType.DATA_AND_FREQUENCIES, parseReference("A1:A5"), parseReference("C1:C5"));
+		view.setInput(input);
+
+		view.setInputType(OneVarInputType.DATA_AND_FREQUENCIES);
+
+		assertEquals(input, view.getInput());
+	}
+
+	@Test
+	void testDraggingShouldUpdateFocusedFrequencyRange() {
+		setupTestData(new TabularRange(0, 0, 2, 2), Content.NUMBERS);
+		kernelBackedController.select(new TabularRange(0, 0, 2, 1), false, false);
+		kernelBackedController.showOneVarStatistics();
+		oneVarStatisticsView().setFocusedDataRange(SpreadsheetStatistics.DataRange.Y);
+
+		dragCells(0, 2, 2, 2);
+
+		assertEquals(
+				new OneVarInput(
+						OneVarInputType.DATA_AND_FREQUENCIES, parseReference("A1:A3"), parseReference("C1:C3")),
+				oneVarStatisticsView().getInput());
 	}
 
 	@Test
@@ -316,7 +513,7 @@ class SpreadsheetStatisticsTest {
 				oneVarStatisticsView().getResult());
 
 		// Second try
-		oneVarStatisticsView().setInput(new OneVarInput(new TabularRange(0, 0)));
+		oneVarStatisticsView().setInput(new OneVarInput(parseReference("A1")));
 		oneVarStatisticsView().commitInput();
 		assertEquals(
 				new Result.Invalid(Error.NUMERIC_DATA_RANGE_REQUIRED, null),
@@ -1183,6 +1380,21 @@ class SpreadsheetStatisticsTest {
 
 	private SpreadsheetStatisticsView.OneVar oneVarStatisticsView() {
 		return (SpreadsheetStatisticsView.OneVar) kernelBackedController.getStatisticsView();
+	}
+
+	private List<StatisticGroup.Row> oneVarStatisticsRows() {
+		Result.GroupList result =
+				assertInstanceOf(Result.GroupList.class, oneVarStatisticsView().getResult());
+		return result.statisticGroups().get(0).rows();
+	}
+
+	private SpreadsheetStatisticsView.OneVar oneVarStatisticsView(@NonNull TabularRange range) {
+		return new KernelSpreadsheetStatistics(app.getKernel())
+				.getOneVarStatistics(range, (focusedReference, unfocusedReferences) -> {});
+	}
+
+	private static SpreadsheetReference parseOrNull(String reference) {
+		return reference == null ? null : parseReference(reference);
 	}
 
 	private SpreadsheetStatisticsView.TwoVar twoVarStatisticsView() {

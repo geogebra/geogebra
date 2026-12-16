@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import org.geogebra.common.gui.view.table.regression.RegressionSpecification;
 import org.geogebra.common.main.Localization;
@@ -28,6 +29,8 @@ import org.geogebra.common.spreadsheet.core.SpreadsheetReference;
 import org.geogebra.common.spreadsheet.core.SpreadsheetReferenceParsing;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Grouping;
+import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Input.OneVarInput;
+import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.OneVarInputType;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatistics.Result;
 import org.geogebra.common.spreadsheet.core.SpreadsheetStatisticsView;
 import org.geogebra.common.states.State;
@@ -92,21 +95,56 @@ public final class SpreadsheetStatisticsDelegateW implements SpreadsheetStatisti
 
 	private void showOneVarStatistics(SpreadsheetStatisticsView.@NonNull OneVar statisticsView) {
 		inputPanel.clear();
+		OneVarInput input = statisticsView.getInput();
+		Localization loc = app.getLocalization();
+		List<String> items = Arrays.stream(OneVarInputType.values())
+				.map(inputType -> loc.getMenu(inputType.localizationKey))
+				.collect(Collectors.toList());
+		ComponentDropDown inputTypeChooser =
+				new ComponentDropDown(app, "InputType", items, input.inputType().ordinal());
+		inputTypeChooser.setFullWidth(true);
 		xRange = new ComponentInputField(
 				app,
 				null,
-				"Statistics.DataRange",
+				input.inputType().dataRangeLocalizationKey,
 				null,
-				rangeToString(statisticsView.getInput().cellRange()),
+				rangeToString(input.cellRange()),
 				"Statistics.SelectCellsOrEnterRange");
-		inputPanel.add(xRange);
-		ProcessInput update = () -> statisticsView.setInput(new SpreadsheetStatistics.Input.OneVarInput(
-				SpreadsheetReferenceParsing.parseReference(xRange.getText())));
-		yRange = null;
+		yRange = new ComponentInputField(
+				app,
+				null,
+				"ListOfFrequencies",
+				null,
+				rangeToString(input.frequencyRange()),
+				"Statistics.SelectCellsOrEnterRange");
+		yRange.setVisible(input.inputType() == OneVarInputType.DATA_AND_FREQUENCIES);
+		ProcessInput update = () -> statisticsView.setInput(new OneVarInput(
+				statisticsView.getInput().inputType(),
+				SpreadsheetReferenceParsing.parseReference(xRange.getText()),
+				SpreadsheetReferenceParsing.parseReference(yRange.getText())));
+		inputTypeChooser.addChangeHandler(() -> {
+			statisticsView.setInputType(OneVarInputType.values()[inputTypeChooser.getSelectedIndex()]);
+			showOneVarInput(statisticsView.getInput());
+			updateErrorsAndFocus(statisticsView);
+		});
 		xRange.addInputHandler(update);
+		yRange.addInputHandler(update);
 		addEnterHandlers(statisticsView);
-		statisticsView.setInputChangeListener(input -> updateRangeInput(xRange, input.cellRange()));
+		statisticsView.setInputChangeListener(newInput -> {
+			updateRangeInput(xRange, newInput.cellRange());
+			updateRangeInput(yRange, newInput.frequencyRange());
+		});
+		inputPanel.add(inputTypeChooser);
+		inputPanel.add(xRange);
+		inputPanel.add(yRange);
 		showSideSheet(statisticsView, null);
+	}
+
+	private void showOneVarInput(OneVarInput input) {
+		xRange.updateLabel(input.inputType().dataRangeLocalizationKey);
+		xRange.setInputText(rangeToString(input.cellRange()));
+		yRange.setInputText(rangeToString(input.frequencyRange()));
+		yRange.setVisible(input.inputType() == OneVarInputType.DATA_AND_FREQUENCIES);
 	}
 
 	private void showTwoVarStatistics(SpreadsheetStatisticsView.@NonNull TwoVar twoVarStatistics) {
