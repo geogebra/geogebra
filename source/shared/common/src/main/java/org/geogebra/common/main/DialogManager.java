@@ -577,8 +577,18 @@ public abstract class DialogManager {
 				return;
 			}
 
-			GeoElement[] geos = ec.getCompanion()
-					.regularPolygon(geoPoint1, geoPoint2, (GeoNumberValue) result[0], direction);
+			GeoNumberValue vertices = (GeoNumberValue) result[0];
+			// more vertices take too long to create
+			if (Math.round(vertices.getDouble()) > GeoPolygon.POLYGON_MAX_POINTS) {
+				handler.showError(Errors.InvalidInput.getError(app.getLocalization()));
+				if (cb != null) {
+					cb.callback(false);
+				}
+				return;
+			}
+
+			GeoElement[] geos =
+					ec.getCompanion().regularPolygon(geoPoint1, geoPoint2, vertices, direction);
 			GeoElement[] onlypoly = {null};
 			if (geos != null) {
 				onlypoly[0] = geos[0];

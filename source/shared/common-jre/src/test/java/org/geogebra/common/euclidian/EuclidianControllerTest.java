@@ -26,9 +26,12 @@ import java.util.ArrayList;
 import org.geogebra.common.jre.headless.AppCommon;
 import org.geogebra.common.kernel.Kernel;
 import org.geogebra.common.kernel.geos.GeoElement;
+import org.geogebra.common.kernel.geos.GeoPoint;
+import org.geogebra.common.main.DialogManager;
 import org.geogebra.common.plugin.EuclidianStyleConstants;
 import org.geogebra.test.TestEvent;
 import org.geogebra.test.annotation.Issue;
+import org.geogebra.test.commands.ErrorAccumulator;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -240,6 +243,27 @@ class EuclidianControllerTest extends BaseEuclidianControllerTest {
 				"D = (0, -4)",
 				"h = 2.82843",
 				"i = 2.82843");
+	}
+
+	@Test
+	@Issue("APPS-8352")
+	void regularPolygonDialogShouldRejectTooManyVertices() {
+		GeoPoint a = add("A = (0, 0)");
+		GeoPoint b = add("B = (1, 0)");
+		ErrorAccumulator errors = new ErrorAccumulator();
+		boolean[] success = {true};
+		DialogManager.makeRegularPolygon(
+				getApp(),
+				getApp().getActiveEuclidianView().getEuclidianController(),
+				"1001",
+				a,
+				b,
+				null,
+				errors,
+				ok -> success[0] = ok);
+		assertFalse(success[0]);
+		assertEquals("Please check your input", errors.getErrors());
+		checkContent("A = (0, 0)", "B = (1, 0)");
 	}
 
 	private void prepareInput(String... string) {
