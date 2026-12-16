@@ -8455,12 +8455,9 @@ public abstract class EuclidianController implements SpecialPointsListener {
 	 * @param startCapture
 	 *            whether to start event capture in HTML5
 	 */
-	@SuppressWarnings("PMD.AvoidDeeplyNestedIfStmts")
 	public void wrapMouseDraggedND(AbstractEvent event, boolean startCapture) {
 		// kill view moving when animation button pressed
-		if (shouldCancelDrag(event)
-				|| this.animationButtonPressed
-				|| event.isRightClick() && !app.isRightClickEnabled()) {
+		if (shouldCancelDrag(event) || this.animationButtonPressed) {
 			return;
 		}
 		scriptsHaveRun = false;
@@ -8521,13 +8518,11 @@ public abstract class EuclidianController implements SpecialPointsListener {
 			// Michael Borcherds 2007-10-07 allow right mouse button to drag
 			// points
 			// mathieu : also if it's mode point, we can drag the point
-			if ((app.isRightClick(event)
-							|| (mode == EuclidianConstants.MODE_POINT)
-							|| (mode == EuclidianConstants.MODE_COMPLEX_NUMBER)
-							|| (mode == EuclidianConstants.MODE_POINT_ON_OBJECT)
+			if (app.isRightClick(event)
+					? app.isRightClickEnabled() && mode != EuclidianConstants.MODE_SELECT_MOW
+					: (isPointMode(mode)
 							|| furnitureCreationMode
-							|| (mode == EuclidianConstants.MODE_TEXT))
-					&& mode != EuclidianConstants.MODE_SELECT_MOW) {
+							|| (mode == EuclidianConstants.MODE_TEXT))) {
 				setViewHits(event.getType());
 				GeoElement geo0 = null;
 				Hits hits0 = view.getHits();
@@ -8545,39 +8540,8 @@ public abstract class EuclidianController implements SpecialPointsListener {
 				}
 				// make sure slider tool drags only sliders, not other object
 				// types
-				if (mode == EuclidianConstants.MODE_SLIDER) {
-					if (view.getHits().size() != 1) {
-						filterFurnitureHitsForDrag(mode);
-					}
-
-					if (!view.getHits().isEmpty() && !(view.getHits().get(0) instanceof GeoNumeric)) {
-						return;
-					}
-				} else if ((mode == EuclidianConstants.MODE_BUTTON_ACTION)
-						|| (mode == EuclidianConstants.MODE_TEXTFIELD_ACTION)) {
-					if (view.getHits().size() != 1) {
-						filterFurnitureHitsForDrag(mode);
-					}
-
-					if (!view.getHits().isEmpty() && !(view.getHits().get(0) instanceof GeoButton)) {
-						return;
-					}
-				} else if (mode == EuclidianConstants.MODE_SHOW_HIDE_CHECKBOX) {
-					if (view.getHits().size() != 1) {
-						filterFurnitureHitsForDrag(mode);
-					}
-
-					if (!view.getHits().isEmpty() && !(view.getHits().get(0) instanceof GeoBoolean)) {
-						return;
-					}
-				} else if (mode == EuclidianConstants.MODE_TEXT) {
-					if (view.getHits().size() != 1) {
-						return;
-					}
-
-					if (!(view.getHits().get(0) instanceof GeoText)) {
-						return;
-					}
+				if (checkFurnitureOrTextDrag()) {
+					return;
 				}
 
 				if (viewHasHitsForMouseDragged()) {
@@ -8662,6 +8626,32 @@ public abstract class EuclidianController implements SpecialPointsListener {
 		}
 
 		handleMouseDragged(true, event, startCapture);
+	}
+
+	private boolean checkFurnitureOrTextDrag() {
+		if (mode == EuclidianConstants.MODE_SLIDER) {
+			if (view.getHits().size() != 1) {
+				filterFurnitureHitsForDrag(mode);
+			}
+			return !view.getHits().isEmpty() && !(view.getHits().get(0) instanceof GeoNumeric);
+		} else if ((mode == EuclidianConstants.MODE_BUTTON_ACTION)
+				|| (mode == EuclidianConstants.MODE_TEXTFIELD_ACTION)) {
+			if (view.getHits().size() != 1) {
+				filterFurnitureHitsForDrag(mode);
+			}
+			return !view.getHits().isEmpty() && !(view.getHits().get(0) instanceof GeoButton);
+		} else if (mode == EuclidianConstants.MODE_SHOW_HIDE_CHECKBOX) {
+			if (view.getHits().size() != 1) {
+				filterFurnitureHitsForDrag(mode);
+			}
+			return !view.getHits().isEmpty() && !(view.getHits().get(0) instanceof GeoBoolean);
+		} else if (mode == EuclidianConstants.MODE_TEXT) {
+			if (view.getHits().size() != 1) {
+				return true;
+			}
+			return !(view.getHits().get(0) instanceof GeoText);
+		}
+		return false;
 	}
 
 	private void handleContinuousDrag(AbstractEvent event, boolean startCapture) {

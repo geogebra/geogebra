@@ -69,14 +69,12 @@ public class EuclidianView3DNoGui extends EuclidianView3D {
 
 	@Override
 	public int getWidth() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 800;
 	}
 
 	@Override
 	public int getHeight() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 600;
 	}
 
 	@Override
