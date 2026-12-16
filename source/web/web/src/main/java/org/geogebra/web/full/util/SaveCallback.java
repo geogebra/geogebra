@@ -34,7 +34,7 @@ import org.geogebra.web.html5.main.AppW;
 public final class SaveCallback {
 
 	private final AppW app;
-	private SaveState state;
+	private final SaveState state;
 
 	/**
 	 * @param app

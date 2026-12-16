@@ -45,8 +45,8 @@ public final class AVSelectionController {
 	}
 
 	private GeoElement lastSelectedGeo;
-	private App app;
-	private SelectionManager selection;
+	private final App app;
+	private final SelectionManager selection;
 	private boolean selectHandled;
 	private SelectMode lastMode;
 

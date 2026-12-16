@@ -28,7 +28,7 @@ import org.gwtproject.user.client.ui.Label;
 public final class VideoErrorPanel extends PersistablePanel {
 	private final Localization loc;
 	private Label error;
-	private String errorId;
+	private final String errorId;
 
 	/**
 	 * Constructor

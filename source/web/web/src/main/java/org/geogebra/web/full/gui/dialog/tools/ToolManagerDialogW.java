@@ -63,7 +63,7 @@ public final class ToolManagerDialogW extends ComponentDialog
 	StandardButton openButton;
 
 	private static final class MacroListBox extends ListBox {
-		List<Macro> macros;
+		private final List<Macro> macros;
 
 		private MacroListBox() {
 			macros = new ArrayList<>();

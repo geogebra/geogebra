@@ -43,7 +43,7 @@ import org.geogebra.web.resources.SVGResource;
  */
 public class BaseActivity implements GeoGebraActivity {
 
-	private AppConfig config;
+	private final AppConfig config;
 	private BaseHeaderResizer headerResizer;
 
 	/**

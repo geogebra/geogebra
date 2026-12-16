@@ -29,7 +29,7 @@ import elemental2.dom.KeyboardEventInit;
  */
 public final class AutocompleteProcessing implements KeyboardListener {
 
-	private AutoCompleteTextFieldW field;
+	private final AutoCompleteTextFieldW field;
 
 	/**
 	 * Connector for keyboartd and input boxes

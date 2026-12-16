@@ -50,7 +50,7 @@ public final class FileManagerW extends FileManager {
 	BrowserStorage stockStore = BrowserStorage.LOCAL;
 
 	private int freeBytes = -1;
-	private TreeSet<Integer> offlineIDs = new TreeSet<>();
+	private final TreeSet<Integer> offlineIDs = new TreeSet<>();
 
 	/**
 	 * @param app

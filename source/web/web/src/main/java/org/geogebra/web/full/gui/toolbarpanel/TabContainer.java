@@ -21,7 +21,7 @@ package org.geogebra.web.full.gui.toolbarpanel;
  */
 public final class TabContainer implements ShowableTab {
 
-	private ToolbarPanel toolbarPanel;
+	private final ToolbarPanel toolbarPanel;
 
 	public TabContainer(ToolbarPanel toolbarPanel) {
 		this.toolbarPanel = toolbarPanel;

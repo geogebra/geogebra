@@ -33,12 +33,12 @@ import org.gwtproject.user.client.ui.Widget;
 
 /** Data panel */
 public final class DataPanelW extends FlowPanel implements StatPanelInterfaceW, RequiresResize {
-	private DataAnalysisViewW daView;
-	private DataAnalysisControllerW statController;
-	private ComponentCheckbox cbEnableAll;
+	private final DataAnalysisViewW daView;
+	private final DataAnalysisControllerW statController;
+	private final ComponentCheckbox cbEnableAll;
 	private Boolean[] selectionList;
 	private Label lblHeader;
-	private LocalizationW loc;
+	private final LocalizationW loc;
 	private StatTableW dataTable;
 	private ScrollPanel scrollPane;
 

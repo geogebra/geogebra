@@ -47,10 +47,10 @@ public class AriaStackPanel extends ComplexPanel implements StackPanelInterface 
 
 	private int visibleStack = -1;
 	private int lastVisibleStack = -1;
-	private UListElement ul;
-	private ArrayList<Widget> items = new ArrayList<>();
-	private ArrayList<Element> headers = new ArrayList<>();
-	private ArrayList<Element> contents = new ArrayList<>();
+	private final UListElement ul;
+	private final ArrayList<Widget> items = new ArrayList<>();
+	private final ArrayList<Element> headers = new ArrayList<>();
+	private final ArrayList<Element> contents = new ArrayList<>();
 
 	/**
 	 * Creates an empty stack panel.

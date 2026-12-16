@@ -62,7 +62,7 @@ public final class DockGlassPaneW extends AbsolutePanel
 
 	private static final int BORDER_WIDTH = 4;
 
-	private SimplePanel previewPanel;
+	private final SimplePanel previewPanel;
 
 	private HandlerRegistration reg0;
 	private HandlerRegistration reg1;

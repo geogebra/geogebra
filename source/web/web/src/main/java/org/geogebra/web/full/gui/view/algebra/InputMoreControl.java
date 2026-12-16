@@ -23,7 +23,7 @@ import org.geogebra.common.util.StringUtil;
  */
 public final class InputMoreControl implements InputItemControl {
 
-	private RadioTreeItem item;
+	private final RadioTreeItem item;
 
 	/**
 	 * @param item

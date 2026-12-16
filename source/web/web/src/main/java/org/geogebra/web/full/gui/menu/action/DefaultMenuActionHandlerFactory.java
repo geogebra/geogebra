@@ -48,7 +48,7 @@ import org.geogebra.web.full.main.AppWFull;
  */
 public final class DefaultMenuActionHandlerFactory implements MenuActionHandlerFactory {
 
-	private AppWFull app;
+	private final AppWFull app;
 
 	/**
 	 * @param app app

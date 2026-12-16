@@ -67,7 +67,7 @@ public final class OneVarInferencePanelW extends FlowPanel
 	private FlowPanel mainPanel;
 	private FlowPanel resultPanel;
 	private FlowPanel sigmaPanel;
-	private int fieldWidth = 6;
+	private static final int fieldWidth = 6;
 
 	// statistics
 

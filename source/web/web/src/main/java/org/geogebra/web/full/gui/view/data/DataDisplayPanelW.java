@@ -70,7 +70,7 @@ public final class DataDisplayPanelW extends FlowPanel
 	private static final int PLOTPANEL_MIN_WIDTH = 400;
 	private static final int PLOTPANEL_MIN_HEIGHT = 150;
 
-	private AppW app;
+	private final AppW app;
 	private final LocalizationW loc;
 	private DataDisplayModel model;
 	// display panels
@@ -82,8 +82,6 @@ public final class DataDisplayPanelW extends FlowPanel
 
 	private Canvas latexCanvas;
 	private final GeoNumeric sample;
-	// control panel
-	private FlowPanel controlPanel;
 	private DeckPanel controlDecks;
 	private ListBox lbDisplayType;
 	private List<PlotType> plotTypes;
@@ -119,13 +117,13 @@ public final class DataDisplayPanelW extends FlowPanel
 	private GPopupMenuW btnExport;
 	private AutoCompleteTextFieldW fldNumClasses;
 
-	private DataAnalysisModel daModel;
+	private final DataAnalysisModel daModel;
 
 	private ScrollPanel spFrequencyTable;
 
 	private int oldWidth;
 	private int oldHeight;
-	private DataAnalysisViewW daView;
+	private final DataAnalysisViewW daView;
 
 	/**
 	 * Constructs a ComboStatPanel
@@ -195,7 +193,7 @@ public final class DataDisplayPanelW extends FlowPanel
 		buttonPanel.add(LayoutUtilW.panelRow(btnOptions, btnExport.getPopupMenu()));
 
 		// control panel
-		controlPanel = new FlowPanel();
+		FlowPanel controlPanel = new FlowPanel();
 		controlPanel.add(LayoutUtilW.panelRow(lbDisplayType, controlDecks, buttonPanel));
 
 		plotPanel = new PlotPanelEuclidianViewW(app.getKernel());

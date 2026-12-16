@@ -36,7 +36,7 @@ import elemental2.dom.HTMLInputElement;
 import jsinterop.base.Js;
 
 public final class CsvImportHandler {
-	private AppW appW;
+	private final AppW appW;
 	private DataImportSnackbar progressSnackbar;
 	private final Command csvHandler = () -> {
 		FileUpload csvChooser = getCSVChooser();
@@ -44,7 +44,7 @@ public final class CsvImportHandler {
 			csvChooser.click();
 		} else {
 			DialogData data = new DialogData(null, "Cancel", "Overwrite");
-			OverwriteDataDialog overwriteDataDialog = new OverwriteDataDialog(appW, data);
+			OverwriteDataDialog overwriteDataDialog = new OverwriteDataDialog(getApp(), data);
 			overwriteDataDialog.setOnPositiveAction(csvChooser::click);
 			overwriteDataDialog.show();
 		}
@@ -103,5 +103,9 @@ public final class CsvImportHandler {
 
 	private TableValuesView getTable() {
 		return (TableValuesView) appW.getGuiManager().getTableValuesView();
+	}
+
+	private AppW getApp() {
+		return appW;
 	}
 }

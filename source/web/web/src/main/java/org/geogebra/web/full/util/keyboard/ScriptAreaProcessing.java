@@ -26,7 +26,7 @@ import org.geogebra.web.html5.Browser;
  */
 public final class ScriptAreaProcessing implements KeyboardListener {
 
-	private ScriptArea field;
+	private final ScriptArea field;
 
 	/**
 	 * @param field

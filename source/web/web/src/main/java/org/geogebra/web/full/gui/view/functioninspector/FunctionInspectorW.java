@@ -83,7 +83,7 @@ public final class FunctionInspectorW extends FunctionInspector {
 	PopupMenuButtonW btnAddColumn;
 	private StandardButton btnRemoveColumn;
 
-	private int pointCount = 9;
+	private static final int pointCount = 9;
 
 	/**
 	 * @param app

@@ -30,7 +30,7 @@ import org.geogebra.web.full.main.AppWFull;
  */
 public final class ExamMenuActionHandlerFactory implements MenuActionHandlerFactory {
 
-	private AppWFull app;
+	private final AppWFull app;
 
 	public ExamMenuActionHandlerFactory(AppWFull app) {
 		this.app = app;

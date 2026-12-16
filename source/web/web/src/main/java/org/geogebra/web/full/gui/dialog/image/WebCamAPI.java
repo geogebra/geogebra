@@ -39,7 +39,7 @@ import jsinterop.base.Js;
  *
  */
 public final class WebCamAPI {
-	private WebCamInputPanel webCamInputPanel;
+	private final WebCamInputPanel webCamInputPanel;
 	private MediaStream stream;
 	private HTMLVideoElement videoElement;
 

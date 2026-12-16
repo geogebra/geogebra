@@ -74,7 +74,7 @@ public final class GridModel {
 
 	public static class DataCell {
 		private boolean editable;
-		private Object value;
+		private final Object value;
 
 		/**
 		 * @param value

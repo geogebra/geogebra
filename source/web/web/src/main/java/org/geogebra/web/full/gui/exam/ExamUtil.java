@@ -35,7 +35,7 @@ import jsinterop.base.Js;
  */
 public final class ExamUtil {
 
-	private AppW app;
+	private final AppW app;
 	private static boolean examModeRunning = false;
 	private final ExamController examController;
 

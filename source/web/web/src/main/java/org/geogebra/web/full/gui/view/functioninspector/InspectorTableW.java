@@ -31,7 +31,7 @@ public final class InspectorTableW extends FlexTable implements IGridListener {
 	private static final int HEADER_ROW = 0;
 	private GridModel model;
 	private int selectedRow;
-	private AutoCompleteTextFieldW cellEditor;
+	private final AutoCompleteTextFieldW cellEditor;
 
 	/**
 	 * @param app

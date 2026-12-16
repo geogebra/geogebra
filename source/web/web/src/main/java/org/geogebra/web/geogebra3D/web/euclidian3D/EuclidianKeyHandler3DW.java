@@ -34,7 +34,7 @@ import org.gwtproject.event.dom.client.KeyUpHandler;
  */
 public final class EuclidianKeyHandler3DW implements KeyUpHandler, KeyDownHandler, KeyPressHandler {
 
-	private GlobalKeyDispatcherW gkd;
+	private final GlobalKeyDispatcherW gkd;
 
 	/**
 	 * Constructor.

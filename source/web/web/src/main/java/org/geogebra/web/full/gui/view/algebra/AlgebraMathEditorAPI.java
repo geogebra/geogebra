@@ -28,7 +28,7 @@ import com.himamis.retex.renderer.share.CursorBox;
  */
 public final class AlgebraMathEditorAPI implements MathEditorAPI {
 
-	private AlgebraViewW algebraView;
+	private final AlgebraViewW algebraView;
 
 	/**
 	 * @param algebraView

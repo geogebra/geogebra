@@ -29,7 +29,7 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  */
 public final class InputDialogSpherePointW extends InputDialogRadiusW {
 
-	private GeoPointND geoPoint;
+	private final GeoPointND geoPoint;
 
 	/**
 	 * @param app

@@ -30,9 +30,9 @@ import org.gwtproject.user.client.ui.FlowPanel;
  */
 class MaskWidget extends FlowPanel {
 	private final Style style;
-	private EuclidianView view;
-	private GeoPolygon polygon;
-	private GeoGebraFrameFull frame;
+	private final EuclidianView view;
+	private final GeoPolygon polygon;
+	private final GeoGebraFrameFull frame;
 
 	/**
 	 * @param polygon represents the mask.

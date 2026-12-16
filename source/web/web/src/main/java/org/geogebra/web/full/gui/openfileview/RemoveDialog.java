@@ -26,7 +26,7 @@ import org.gwtproject.user.client.ui.Label;
  * Confirmation dialog for removing cards.
  */
 public final class RemoveDialog extends ComponentDialog {
-	private MaterialCardI card;
+	private final MaterialCardI card;
 
 	/**
 	 * @param app

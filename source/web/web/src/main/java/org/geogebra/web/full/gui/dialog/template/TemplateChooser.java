@@ -22,7 +22,7 @@ import org.geogebra.web.shared.components.dialog.DialogData;
 import org.gwtproject.user.client.ui.FlowPanel;
 
 public final class TemplateChooser extends ComponentDialog {
-	private TemplateChooserController controller;
+	private final TemplateChooserController controller;
 
 	/**
 	 * @param app see {@link AppW}

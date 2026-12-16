@@ -32,13 +32,7 @@ import org.gwtproject.user.client.ui.Label;
 
 public final class DataImportSnackbar extends FlowPanel {
 	private final AppW appW;
-	private Timer fadeIn = new Timer() {
-		@Override
-		public void run() {
-			addStyleName("fadeIn");
-		}
-	};
-	private Timer fadeOut = new Timer() {
+	private final Timer fadeOut = new Timer() {
 		@Override
 		public void run() {
 			removeStyleName("fadeIn");
@@ -79,6 +73,12 @@ public final class DataImportSnackbar extends FlowPanel {
 		buildErrorGui(title, tryAgainRunnable);
 		appW.getAppletFrame().add(this);
 		positionSnackbar();
+		Timer fadeIn = new Timer() {
+			@Override
+			public void run() {
+				addStyleName("fadeIn");
+			}
+		};
 		fadeIn.schedule(100);
 		fadeOut.schedule(10000);
 	}

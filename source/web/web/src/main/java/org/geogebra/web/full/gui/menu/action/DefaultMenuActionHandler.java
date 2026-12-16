@@ -28,8 +28,8 @@ import org.geogebra.web.full.main.AppWFull;
  */
 class DefaultMenuActionHandler implements MenuActionHandler {
 
-	private AppWFull app;
-	private Map<Action, MenuAction<AppWFull>> actionMap = new HashMap<>();
+	private final AppWFull app;
+	private final Map<Action, MenuAction<AppWFull>> actionMap = new HashMap<>();
 
 	/**
 	 * Create a DefaultMenuActionHandler

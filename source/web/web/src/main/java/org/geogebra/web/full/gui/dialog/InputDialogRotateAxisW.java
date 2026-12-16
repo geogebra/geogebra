@@ -31,7 +31,7 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  */
 public final class InputDialogRotateAxisW extends InputDialogRotateW {
 
-	private GeoLineND[] lines;
+	private final GeoLineND[] lines;
 
 	/**
 	 * @param app

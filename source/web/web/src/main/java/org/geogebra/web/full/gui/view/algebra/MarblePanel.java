@@ -37,7 +37,7 @@ import elemental2.dom.KeyboardEvent;
  */
 public final class MarblePanel extends FlowPanel implements KeyDownHandler, AlgebraItemHeader {
 
-	private Marble marble;
+	private final Marble marble;
 	/** warning triangle / help button */
 	private StandardButton btnWarning;
 	/** plus button (new expression / text, ...) */

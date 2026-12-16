@@ -33,14 +33,13 @@ import org.gwtproject.user.client.ui.Label;
  * Material card
  */
 public final class MaterialCard extends FlowPanel implements MaterialCardI {
-	private AppWFull app;
+	private final AppWFull app;
 	// image of material
 	private MaterialImagePanel imgPanel;
 	// material information
 	private CardInfoPanel infoPanel;
-	private ContextMenuButtonMaterialCard moreBtn;
 	private FlowPanel infoPanelContent;
-	private MaterialCardController controller;
+	private final MaterialCardController controller;
 
 	/**
 	 * @param m
@@ -70,7 +69,8 @@ public final class MaterialCard extends FlowPanel implements MaterialCardI {
 		this.add(imgPanel);
 		// panel containing the info regarding the material
 
-		moreBtn = new ContextMenuButtonMaterialCard(app, getMaterial(), this);
+		ContextMenuButtonMaterialCard moreBtn =
+				new ContextMenuButtonMaterialCard(app, getMaterial(), this);
 		// panel for visibility state
 		infoPanelContent = new FlowPanel();
 		updateVisibility(getMaterial());

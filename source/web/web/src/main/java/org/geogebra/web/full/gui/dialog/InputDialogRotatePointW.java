@@ -31,7 +31,7 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  */
 public final class InputDialogRotatePointW extends InputDialogRotateW {
 
-	private GeoPointND[] points;
+	private final GeoPointND[] points;
 
 	/**
 	 * @param app

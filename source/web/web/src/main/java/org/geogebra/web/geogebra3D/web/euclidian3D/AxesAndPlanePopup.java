@@ -33,7 +33,7 @@ import org.geogebra.web.html5.main.AppW;
  */
 public final class AxesAndPlanePopup extends PopupMenuButtonWithDefault {
 
-	private EuclidianView3D ev;
+	private final EuclidianView3D ev;
 
 	/**
 	 * @param app

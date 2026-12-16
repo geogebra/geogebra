@@ -121,7 +121,7 @@ public class ZoomSplitLayoutPanel extends DockLayoutPanel {
 		private boolean toggleDisplayAllowed = false;
 		private double lastClick = 0;
 
-		private ZoomSplitLayoutPanel splitPanel;
+		private final ZoomSplitLayoutPanel splitPanel;
 
 		protected SplitterImpl impl =
 				NavigatorUtil.isMobile() ? new SplitterImplTouch() : new SplitterImpl();

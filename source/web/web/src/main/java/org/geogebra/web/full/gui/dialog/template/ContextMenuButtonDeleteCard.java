@@ -30,7 +30,7 @@ import org.geogebra.web.full.main.AppWFull;
 import org.geogebra.web.html5.gui.menu.AriaMenuItem;
 
 public final class ContextMenuButtonDeleteCard extends ContextMenuButtonCard {
-	private MaterialCardI card;
+	private final MaterialCardI card;
 
 	/**
 	 * @param app application

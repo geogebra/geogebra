@@ -27,9 +27,9 @@ import org.gwtproject.user.client.ui.Widget;
 public final class SelectionTableW extends Grid implements ClickHandler {
 	private int selectedColumn = -1;
 	private int selectedRow = -1;
-	private SelectionTable mode;
-	private int mNumRows;
-	private int mNumColumns;
+	private final SelectionTable mode;
+	private final int mNumRows;
+	private final int mNumColumns;
 	private boolean isIniting = true;
 	private ImageOrText[] values;
 

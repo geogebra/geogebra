@@ -239,7 +239,7 @@ public final class ConstructionProtocolNavigationW extends ConstructionProtocolN
 	}
 
 	private class AutomaticPlayer {
-		Timer timer;
+		private final Timer timer;
 
 		/**
 		 * Creates a new player to step through the construction

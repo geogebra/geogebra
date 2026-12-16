@@ -29,8 +29,8 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  * Dialog for segment with fixed radius.
  */
 public final class InputDialogSegmentFixedW extends ComponentInputDialog {
-	private GeoPointND geoPoint1;
-	private Kernel kernel;
+	private final GeoPointND geoPoint1;
+	private final Kernel kernel;
 
 	/**
 	 * @param app

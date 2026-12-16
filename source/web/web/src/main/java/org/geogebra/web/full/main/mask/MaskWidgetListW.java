@@ -44,11 +44,11 @@ import org.geogebra.web.html5.gui.util.ClickStartHandler;
  */
 public final class MaskWidgetListW implements MaskWidgetList {
 
-	private GeoGebraFrameFull appletFrame;
+	private final GeoGebraFrameFull appletFrame;
 	private final EuclidianView view;
 	private final EuclidianController controller;
 
-	private List<MaskWidget> widgets = new ArrayList<>();
+	private final List<MaskWidget> widgets = new ArrayList<>();
 
 	/**
 	 * Constructor

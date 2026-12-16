@@ -44,20 +44,19 @@ import org.gwtproject.user.client.ui.Label;
 public final class MinMaxPanel extends AdvancedFlowPanel
 		implements SetLabels, KeyHandler, MouseDownHandler, MouseUpHandler, HasDataTest {
 	private static volatile MinMaxPanel openedMinMaxPanel = null;
-	private SliderTreeItemRetex sliderTreeItem;
+	private final SliderTreeItemRetex sliderTreeItem;
 	/** min width of the panel */
 	public static final int MINMAX_MIN_WIDTH = 326;
 
-	private MinMaxAVField tfMin;
-	private MinMaxAVField tfMax;
-	private MinMaxAVField tfStep;
-	private Label lblValue;
-	private Label lblStep;
-	private GeoNumeric num;
+	private final MinMaxAVField tfMin;
+	private final MinMaxAVField tfMax;
+	private final MinMaxAVField tfStep;
+	private final Label lblStep;
+	private final GeoNumeric num;
 	private boolean keepOpen = false;
 	private boolean focusRequested = false;
-	private Kernel kernel;
-	private App app;
+	private final Kernel kernel;
+	private final App app;
 
 	/**
 	 * @return whether the given panel is the currently open one
@@ -107,7 +106,7 @@ public final class MinMaxPanel extends AdvancedFlowPanel
 		tfMin = new MinMaxAVField(this, 4, app);
 		tfMax = new MinMaxAVField(this, 4, app);
 		tfStep = new MinMaxAVField(this, 4, app);
-		lblValue = new Label(Unicode.LESS_EQUAL + " "
+		Label lblValue = new Label(Unicode.LESS_EQUAL + " "
 				+ num.getCaption(StringTemplate.defaultTemplate)
 				+ " "
 				+ Unicode.LESS_EQUAL);

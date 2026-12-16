@@ -299,8 +299,7 @@ public class AppWFull extends AppW implements HasKeyboard, MenuViewListener {
 	private List<String> functionVars = new ArrayList<>();
 	private OpenSearch search;
 	private CsvImportHandler csvImportHandler;
-	private ExamController examController;
-	private ExamControllerDelegateW examControllerDelegate;
+	private final ExamController examController;
 	private AutocompleteProvider autocompleteProvider;
 	private ExamEventBus examEventBus;
 	private InitialViewState initialViewState;
@@ -344,7 +343,7 @@ public class AppWFull extends AppW implements HasKeyboard, MenuViewListener {
 		initCoreObjects();
 
 		examController = suiteScope.examController;
-		examControllerDelegate = new ExamControllerDelegateW(this);
+		ExamControllerDelegateW examControllerDelegate = new ExamControllerDelegateW(this);
 		ExamControllerIntegrationW.setup(suiteScope, examControllerDelegate, examControllerDelegate);
 		ExamControllerIntegrationW.activate(this);
 		checkExamPerspective();

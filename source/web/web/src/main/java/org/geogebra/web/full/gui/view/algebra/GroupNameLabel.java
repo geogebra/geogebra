@@ -32,8 +32,8 @@ import org.gwtproject.user.client.ui.TreeItem;
  */
 public final class GroupNameLabel extends Label implements ClickHandler {
 
-	private TreeItem par;
-	private SelectionManager selection;
+	private final TreeItem par;
+	private final SelectionManager selection;
 
 	/**
 	 * @param selection

@@ -27,7 +27,7 @@ import org.geogebra.web.html5.main.AppW;
  */
 public final class DataAnalysisControllerW extends DataAnalysisController {
 
-	private DataAnalysisViewW view;
+	private final DataAnalysisViewW view;
 
 	/**
 	 * @param app

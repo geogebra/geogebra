@@ -36,11 +36,11 @@ import org.gwtproject.user.client.ui.ListBox;
  *
  */
 public final class TwoVarStatPanelW extends StatTableW implements TwoVarStatListener {
-	private AppW app;
-	private DataAnalysisViewW statDialog;
-	private StatDataTable statTable;
-	private TwoVarStatModel model;
-	private TwoVarInferencePanelW listener;
+	private final AppW app;
+	private final DataAnalysisViewW statDialog;
+	private final StatDataTable statTable;
+	private final TwoVarStatModel model;
+	private final TwoVarInferencePanelW listener;
 
 	/**
 	 * @param app

@@ -50,11 +50,11 @@ public final class ToolBarW extends FlowPanel
 	private int mode;
 
 	// panels for mobile submenu view
-	private FlowPanel submenuPanel;
+	private final FlowPanel submenuPanel;
 
 	private ArrayList<ModeToggleMenuW> modeToggleMenus;
 	private UnorderedList menuList;
-	private GGWToolBar tb;
+	private final GGWToolBar tb;
 	private boolean mobileToolbar;
 	private boolean isMouseDown = false;
 	private int mousePosition;

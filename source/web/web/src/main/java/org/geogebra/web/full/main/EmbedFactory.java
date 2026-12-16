@@ -47,7 +47,7 @@ public final class EmbedFactory implements AsyncOperation<URLStatus>, MaterialCa
 	private URLChecker urlChecker;
 	final AppW app;
 	private Runnable hideDialogCallback;
-	private MediaInputPanel mediaInputPanel;
+	private final MediaInputPanel mediaInputPanel;
 
 	/**
 	 * constructor

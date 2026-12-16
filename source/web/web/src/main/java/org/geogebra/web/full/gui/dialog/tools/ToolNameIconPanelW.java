@@ -52,7 +52,7 @@ public final class ToolNameIconPanelW extends FlowPanel {
 	private final Image icon;
 	private String iconFileName;
 
-	private AppW app;
+	private final AppW app;
 	private Macro macro;
 	private MacroChangeListener listener;
 

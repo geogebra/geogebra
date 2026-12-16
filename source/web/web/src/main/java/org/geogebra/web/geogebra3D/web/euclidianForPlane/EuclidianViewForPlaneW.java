@@ -37,7 +37,7 @@ import org.gwtproject.user.client.ui.Widget;
 public final class EuclidianViewForPlaneW extends EuclidianViewW
 		implements EuclidianViewForPlaneInterface {
 
-	private int panelID;
+	private final int panelID;
 
 	/**
 	 *
