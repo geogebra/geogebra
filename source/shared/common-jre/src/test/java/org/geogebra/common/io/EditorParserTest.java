@@ -228,6 +228,12 @@ class EditorParserTest {
 	}
 
 	@Test
+	@Issue("APPS-8355")
+	void mixedNumberAsFunctionName() {
+		assertParsesAs("((mixedNumber(1)))", "((mixedNumber(1)))");
+	}
+
+	@Test
 	void recurringDecimal() {
 		assertParsesAs("1.23\u03054\u0305", "1.23\u03054\u0305");
 		assertParsesAs("4.34\u03055\u03056\u0305", "4.34\u03055\u03056\u0305");

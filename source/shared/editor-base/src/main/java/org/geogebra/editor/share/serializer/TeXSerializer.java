@@ -390,15 +390,6 @@ public class TeXSerializer extends SerializerAdapter {
 			case VECTOR:
 				vector(function, stringBuilder);
 				break;
-			case MIXED_NUMBER:
-				stringBuilder.append("{");
-				serialize(function.getChild(0), stringBuilder);
-				stringBuilder.append("}\\frac{");
-				serialize(function.getChild(1), stringBuilder);
-				stringBuilder.append("}{");
-				serialize(function.getChild(2), stringBuilder);
-				stringBuilder.append("}");
-				break;
 			case RECURRING_DECIMAL:
 				stringBuilder.append("\\overline{");
 				serialize(function.getChild(0), stringBuilder);

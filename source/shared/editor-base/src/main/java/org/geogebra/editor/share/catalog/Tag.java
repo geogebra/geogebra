@@ -85,8 +85,6 @@ public enum Tag {
 
 	VECTOR("$vector"),
 
-	MIXED_NUMBER("mixedNumber"),
-
 	RECURRING_DECIMAL("recurringDecimal"),
 
 	APPLY,
