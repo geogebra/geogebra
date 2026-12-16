@@ -102,9 +102,9 @@ public class ExternalControl implements FocusableComponent {
 				if ("Tab".equals(kbd.code)) {
 					evt.preventDefault();
 					if (kbd.shiftKey) {
-						manager.focusPrevious();
+						manager.focusPrevious(AccessibilityGroup.EXTERNAL);
 					} else {
-						manager.focusNext();
+						manager.focusNext(AccessibilityGroup.EXTERNAL);
 					}
 				}
 			});

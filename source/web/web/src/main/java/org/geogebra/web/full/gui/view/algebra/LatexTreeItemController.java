@@ -274,9 +274,9 @@ public class LatexTreeItemController extends RadioTreeItemController
 			item.setFocus(false);
 			handled = item.getAV().focusAdjacentFromInput(shiftDown);
 		} else if (shiftDown) {
-			handled = app.getAccessibilityManager().focusPrevious();
+			handled = app.getAccessibilityManager().focusPrevious(null);
 		} else {
-			handled = app.getAccessibilityManager().focusNext();
+			handled = app.getAccessibilityManager().focusNext(null);
 		}
 		app.hideKeyboard();
 		return handled;

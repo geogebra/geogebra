@@ -97,10 +97,10 @@ public class AccessibilityManagerW implements AccessibilityManagerInterface {
 	}
 
 	@Override
-	public boolean focusNext() {
+	public boolean focusNext(AccessibilityGroup activeGroup) {
 		removeFocusFromInternals();
 		for (FocusableComponent entry : components) {
-			if (entry.hasFocus()) {
+			if (activeGroup == null ? entry.hasFocus() : entry.getAccessibilityGroup() == activeGroup) {
 				if (!entry.focusNext()) {
 					return focusFirstVisible(findNext(entry), entry);
 				}
@@ -170,10 +170,10 @@ public class AccessibilityManagerW implements AccessibilityManagerInterface {
 	}
 
 	@Override
-	public boolean focusPrevious() {
+	public boolean focusPrevious(AccessibilityGroup activeGroup) {
 		removeFocusFromInternals();
 		for (FocusableComponent entry : components) {
-			if (entry.hasFocus()) {
+			if (activeGroup == null ? entry.hasFocus() : entry.getAccessibilityGroup() == activeGroup) {
 				if (!entry.focusPrevious()) {
 					return focusLastVisible(findPrevious(entry), entry);
 				}

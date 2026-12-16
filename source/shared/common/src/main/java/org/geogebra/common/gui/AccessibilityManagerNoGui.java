@@ -39,13 +39,13 @@ public final class AccessibilityManagerNoGui implements AccessibilityManagerInte
 	}
 
 	@Override
-	public boolean focusNext() {
+	public boolean focusNext(AccessibilityGroup activeGroup) {
 		// only tab geos
 		return false;
 	}
 
 	@Override
-	public boolean focusPrevious() {
+	public boolean focusPrevious(AccessibilityGroup activeGroup) {
 		// only tab geos
 		return false;
 	}

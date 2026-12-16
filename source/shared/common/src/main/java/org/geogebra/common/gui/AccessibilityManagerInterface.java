@@ -20,6 +20,7 @@ import org.geogebra.common.gui.compositefocus.FocusableComposite;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.geos.GeoNumeric;
 import org.geogebra.common.kernel.geos.GeoText;
+import org.jspecify.annotations.Nullable;
 
 /**
  *
@@ -29,16 +30,20 @@ import org.geogebra.common.kernel.geos.GeoText;
 public interface AccessibilityManagerInterface {
 
 	/**
-	 * Focus next screen element
+	 * Focus next screen element relative to active group.
+	 * If active group is not specified, detect it based on UI element focus.
+	 * @param activeGroup active group
 	 * @return if there was a next element to focus
 	 */
-	boolean focusNext();
+	boolean focusNext(@Nullable AccessibilityGroup activeGroup);
 
 	/**
-	 * Focus previous screen element
+	 * Focus previous screen element relative to active group.
+	 * If active group is not specified, detect it based on UI element focus.
+	 * @param activeGroup active group
 	 * @return if there was a previous element to focus
 	 */
-	boolean focusPrevious();
+	boolean focusPrevious(@Nullable AccessibilityGroup activeGroup);
 
 	/** Focus first interactive element (widget or drawable) */
 	void focusFirstElement();

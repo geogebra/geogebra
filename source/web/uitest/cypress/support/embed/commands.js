@@ -34,3 +34,22 @@ Cypress.Commands.add("keyboardShouldPresent", {}, () => {
 Cypress.Commands.add("keyboardShouldNotPresent", {}, () => {
      cy.get(".TabbedKeyBoard").should('not.be.visible');
 });
+
+// cy.type does not support Tab, cy.press does not support Shift, build our own
+Cypress.Commands.add("pressShiftTab", {}, () => {
+    cy.window().then(win => {
+        ["keydown", "keypress"].forEach(type => {
+            // important to use KeyboardEvent from the right window
+            const event = new win.KeyboardEvent(type, {
+                key: 'Tab',
+                code: 'Tab',
+                shiftKey: true,
+                bubbles: true,
+                cancelable: true,
+                composed: true
+            });
+
+            win.document.activeElement.dispatchEvent(event);
+        });
+    });
+});

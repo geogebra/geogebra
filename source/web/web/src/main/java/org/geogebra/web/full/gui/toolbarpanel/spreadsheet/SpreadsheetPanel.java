@@ -18,6 +18,7 @@ package org.geogebra.web.full.gui.toolbarpanel.spreadsheet;
 
 import java.util.Objects;
 
+import org.geogebra.common.gui.AccessibilityGroup;
 import org.geogebra.common.gui.FocusableComponent;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.main.App;
@@ -200,8 +201,8 @@ public final class SpreadsheetPanel extends FlowPanel
 					KeyCodes keyCode = KeyCodeUtil.translateGWTCode(evt.getNativeKeyCode());
 					if (keyCode == KeyCodes.TAB && shouldTabLeaveSpreadsheet()) {
 						boolean handled = evt.isShiftKeyDown()
-								? app.getAccessibilityManager().focusPrevious()
-								: app.getAccessibilityManager().focusNext();
+								? app.getAccessibilityManager().focusPrevious(AccessibilityGroup.SPREADSHEET)
+								: app.getAccessibilityManager().focusNext(AccessibilityGroup.SPREADSHEET);
 
 						if (handled) {
 							evt.stopPropagation();

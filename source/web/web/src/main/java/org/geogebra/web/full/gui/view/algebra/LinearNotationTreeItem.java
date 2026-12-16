@@ -57,6 +57,7 @@ public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDo
 
 	private void createTextField() {
 		textField = new AutoCompleteTextFieldW(0, app, false, null);
+		textField.setTabEnabled(false);
 		textField.setAutoComplete(false);
 		textField.setAutoCloseParentheses(false);
 		updateInputText();
@@ -270,11 +271,11 @@ public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDo
 	public void onKeyDown(KeyDownEvent event) {
 		getController().setEditing(true);
 		if (DOM.isEnterKey(event.getNativeEvent())) {
+			app.getAccessibilityManager().resetTabOverGeos();
 			getController().onEnter(true);
 			event.preventDefault();
 			return;
-		} else if (DOM.isTabKey(event.getNativeEvent())
-				&& !isInputTreeItem()) { // skip input, let the text field handle it
+		} else if (DOM.isTabKey(event.getNativeEvent())) {
 			getController().onTab(event.getNativeEvent().shiftKey);
 			event.preventDefault();
 			return;

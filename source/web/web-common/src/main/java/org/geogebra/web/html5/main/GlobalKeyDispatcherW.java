@@ -408,9 +408,9 @@ public class GlobalKeyDispatcherW extends GlobalKeyDispatcher
 		am.blurCompositeFocus();
 
 		if (isShiftDown) {
-			return am.focusPrevious();
+			return am.focusPrevious(null);
 		} else {
-			return am.focusNext();
+			return am.focusNext(null);
 		}
 	}
 

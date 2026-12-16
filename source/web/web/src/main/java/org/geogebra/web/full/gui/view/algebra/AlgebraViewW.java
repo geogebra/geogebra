@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import org.geogebra.common.euclidian.ScreenReaderAdapter;
+import org.geogebra.common.gui.AccessibilityGroup;
 import org.geogebra.common.gui.view.algebra.AlgebraItem;
 import org.geogebra.common.gui.view.algebra.AlgebraView;
 import org.geogebra.common.gui.view.algebra.GeoSelectionCallback;
@@ -1958,8 +1959,8 @@ public final class AlgebraViewW extends Tree
 		allowScreenReaderForInput = true;
 		try {
 			return reverse
-					? app.getAccessibilityManager().focusPrevious()
-					: app.getAccessibilityManager().focusNext();
+					? app.getAccessibilityManager().focusPrevious(AccessibilityGroup.ALGEBRA_ITEM)
+					: app.getAccessibilityManager().focusNext(AccessibilityGroup.ALGEBRA_ITEM);
 		} finally {
 			allowScreenReaderForInput = false;
 		}

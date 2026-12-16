@@ -749,9 +749,6 @@ public class AutoCompleteTextFieldW extends FlowPanel
 
 	@Override
 	public void onKeyDown(KeyDownEvent e) {
-		if (!isTabEnabled()) {
-			return;
-		}
 		GlobalKeyDispatcherW.setDownAltKeys(e, true);
 
 		if (GlobalKeyDispatcherW.isLeftAltDown()) {
@@ -766,7 +763,7 @@ public class AutoCompleteTextFieldW extends FlowPanel
 		if (DOM.isTabKey(keyEvent) && moveToNextArgument(true, false)) {
 			e.preventDefault();
 		}
-		if (DOM.isTabKey(keyEvent)) {
+		if (DOM.isTabKey(keyEvent) && tabEnabled) {
 			e.preventDefault();
 			if (usedForInputBox()) {
 				AutoCompleteTextField tf = app.getActiveEuclidianView().getTextField();
@@ -1268,10 +1265,6 @@ public class AutoCompleteTextFieldW extends FlowPanel
 	@Override
 	public HandlerRegistration addBlurHandler(BlurHandler handler) {
 		return getTextBox().addBlurHandler(handler);
-	}
-
-	private boolean isTabEnabled() {
-		return tabEnabled;
 	}
 
 	public void setTabEnabled(boolean tabEnabled) {
