@@ -175,6 +175,19 @@ class ScheduledPreviewFromInputBarTest extends BaseUnitTest {
 		assertEquals("{1, 2}", lookup("a").toValueString(StringTemplate.defaultTemplate));
 	}
 
+	@Test
+	@Issue("APPS-8273")
+	void shouldNotDeleteIntersections() {
+		add("segmentAC=Segment((0,0), (0,2))");
+		add("segmentAB=Segment((0,0), (2,0))");
+		add("c=Circle(O,1)");
+		add("T1=Intersect(c,segmentAC)");
+		preview.updatePreviewFromInputBar("T2=Intersect(c,segmentAC)", errorHandler);
+		preview.updatePreviewFromInputBar("T2=Intersect(c,segmentAB)", errorHandler);
+		assertEquals("(0, 1)", lookup("T1").toValueString(StringTemplate.defaultTemplate));
+		assertNull(lookup("T2"));
+	}
+
 	private void updateOnPreview(GeoElementND[] previewGeos) {
 		View mockView = mock(View.class);
 		doAnswer(invocation -> {

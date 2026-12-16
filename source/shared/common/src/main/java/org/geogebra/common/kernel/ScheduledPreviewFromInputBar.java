@@ -114,7 +114,7 @@ public class ScheduledPreviewFromInputBar implements Runnable {
 		long start = System.currentTimeMillis();
 		try {
 			ValidExpression ve =
-					this.kernel.getAlgebraProcessor().getValidExpressionNoExceptionHandling(input);
+					kernel.getAlgebraProcessor().getValidExpressionNoExceptionHandling(input);
 
 			if (kernel.getSymbolicMode() == SymbolicMode.SYMBOLIC_AV
 					&& ve.any(Inspecting::isVectorDivision)) {
@@ -158,7 +158,7 @@ public class ScheduledPreviewFromInputBar implements Runnable {
 			if (validation != null) {
 				validation.resetError();
 			}
-			this.kernel.notifyUpdatePreviewFromInputBar(null, null);
+			kernel.notifyUpdatePreviewFromInputBar(null, null);
 			return;
 		}
 		if (!inputValid) {
@@ -166,7 +166,7 @@ public class ScheduledPreviewFromInputBar implements Runnable {
 				// timeout -- assume OK as we don't know if it's wrong
 				validation.showError(null);
 			}
-			this.kernel.notifyUpdatePreviewFromInputBar(null, null);
+			kernel.notifyUpdatePreviewFromInputBar(null, null);
 			return;
 		}
 		EvalInfo info = new EvalInfo(false, true)
@@ -176,14 +176,16 @@ public class ScheduledPreviewFromInputBar implements Runnable {
 				.withSymbolic(true)
 				.withCopyingPlainVariables(true);
 		Log.debug("preview for: " + input);
-		boolean silentModeOld = this.kernel.isSilentMode();
-		boolean suppressLabelsOld = this.kernel.getConstruction().isSuppressLabelsActive();
+		boolean silentModeOld = kernel.isSilentMode();
+		boolean suppressLabelsOld = kernel.getConstruction().isSuppressLabelsActive();
+		boolean isCachingIntersections = kernel.getAlgoDispatcher().isIntersectCacheEnabled();
 		previewGeos = null;
 		long start = System.currentTimeMillis();
 		try {
-			this.kernel.setSilentMode(true);
+			kernel.setSilentMode(true);
+			kernel.getAlgoDispatcher().setIntersectCacheEnabled(false);
 			ValidExpression ve =
-					this.kernel.getAlgebraProcessor().getValidExpressionNoExceptionHandling(input);
+					kernel.getAlgebraProcessor().getValidExpressionNoExceptionHandling(input);
 
 			if (!isCASeval(ve) && kernel.getSymbolicMode() != SymbolicMode.SYMBOLIC_AV) {
 				GeoElement existingGeo = original;
@@ -197,7 +199,7 @@ public class ScheduledPreviewFromInputBar implements Runnable {
 					if (inputGeos != null) {
 						buildPreviewGeos(inputGeos, ve.getLabel());
 					}
-					this.kernel.notifyUpdatePreviewFromInputBar(previewGeos, null);
+					kernel.notifyUpdatePreviewFromInputBar(previewGeos, null);
 				} else {
 					previewRedefine(ve, existingGeo, info);
 				}
@@ -212,11 +214,12 @@ public class ScheduledPreviewFromInputBar implements Runnable {
 			}
 		} catch (Throwable ee) {
 			Log.debug("-- invalid input" + ee + ":" + input);
-			this.kernel.setSilentMode(true);
-			this.kernel.notifyUpdatePreviewFromInputBar(null, null);
+			kernel.setSilentMode(true);
+			kernel.notifyUpdatePreviewFromInputBar(null, null);
 		} finally {
-			this.kernel.setSilentMode(silentModeOld);
-			this.kernel.getConstruction().setSuppressLabelCreation(suppressLabelsOld);
+			kernel.setSilentMode(silentModeOld);
+			kernel.getConstruction().setSuppressLabelCreation(suppressLabelsOld);
+			kernel.getAlgoDispatcher().setIntersectCacheEnabled(isCachingIntersections);
 		}
 		if (System.currentTimeMillis() > start + timeoutMs) {
 			maxLength = input.length();
