@@ -25,8 +25,8 @@ import org.geogebra.web.full.main.AppWFull;
  */
 class ImageExporter {
 
-	private AppWFull app;
-	private String extension;
+	private final AppWFull app;
+	private final String extension;
 
 	/**
 	 * @param app       app

@@ -25,8 +25,8 @@ import org.geogebra.common.gui.view.table.TableValuesModel;
  *
  */
 public final class TVRowData {
-	private int row;
-	private TableValuesModel model;
+	private final int row;
+	private final TableValuesModel model;
 
 	/**
 	 * Constructor.

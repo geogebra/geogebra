@@ -29,10 +29,10 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  * Web dialog for regular polygons
  */
 public final class InputDialogRegularPolygonW extends ComponentInputDialog {
-	private GeoPointND geoPoint1;
-	private GeoPointND geoPoint2;
-	private GeoCoordSys2D direction;
-	private EuclidianController ec;
+	private final GeoPointND geoPoint1;
+	private final GeoPointND geoPoint2;
+	private final GeoCoordSys2D direction;
+	private final EuclidianController ec;
 
 	/**
 	 * @param app

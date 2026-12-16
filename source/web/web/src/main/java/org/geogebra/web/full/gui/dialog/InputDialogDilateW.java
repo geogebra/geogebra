@@ -31,10 +31,10 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  * Dialog for dilate tool
  */
 public final class InputDialogDilateW extends ComponentInputDialog {
-	private GeoPointND[] points;
-	private GeoElement[] selGeos;
-	private Kernel kernel;
-	private EuclidianController ec;
+	private final GeoPointND[] points;
+	private final GeoElement[] selGeos;
+	private final Kernel kernel;
+	private final EuclidianController ec;
 
 	/**
 	 * @param app

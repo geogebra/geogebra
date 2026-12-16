@@ -31,8 +31,8 @@ import org.gwtproject.user.client.ui.ListBox;
 public final class TwoVarInferencePanelW extends FlowPanel
 		implements StatPanelInterfaceW, TwoVarInferenceListener {
 
-	private AppW app;
-	private DataAnalysisViewW daView;
+	private final AppW app;
+	private final DataAnalysisViewW daView;
 	private StatTableW resultTable;
 
 	private ListBox lbTitle1;
@@ -58,7 +58,7 @@ public final class TwoVarInferencePanelW extends FlowPanel
 	private final TwoVarInferenceModel model;
 	private boolean enablePooled;
 	private ComponentCheckbox ckPooled;
-	private Localization loc;
+	private final Localization loc;
 
 	/**
 	 * Construct a TwoVarInference panel

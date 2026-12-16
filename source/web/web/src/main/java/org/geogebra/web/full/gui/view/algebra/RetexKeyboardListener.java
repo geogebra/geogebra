@@ -27,8 +27,8 @@ import org.gwtproject.user.client.ui.Widget;
  */
 public final class RetexKeyboardListener implements MathKeyboardListener {
 
-	private Canvas canvas;
-	private MathFieldW mf;
+	private final Canvas canvas;
+	private final MathFieldW mf;
 	private boolean acceptsCommandInserts;
 
 	/**

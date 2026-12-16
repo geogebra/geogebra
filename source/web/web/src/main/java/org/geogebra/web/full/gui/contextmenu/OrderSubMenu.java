@@ -31,11 +31,10 @@ import org.gwtproject.resources.client.ResourcePrototype;
 
 public final class OrderSubMenu extends AriaMenuBar {
 
-	private App app;
-	private LayerManager layerManager;
-	private ContextMenuItemFactory factory;
+	private final App app;
+	private final ContextMenuItemFactory factory;
 
-	private ArrayList<GeoElement> geos;
+	private final ArrayList<GeoElement> geos;
 
 	/**
 	 * A submenu containing items for changing the drawing order of
@@ -46,7 +45,7 @@ public final class OrderSubMenu extends AriaMenuBar {
 		this.geos = geos;
 
 		this.app = app;
-		this.layerManager = app.getKernel().getConstruction().getLayerManager();
+		LayerManager layerManager = app.getKernel().getConstruction().getLayerManager();
 		this.factory = factory;
 
 		addItem("ContextMenu.BringToFront", layerManager::moveToFront);

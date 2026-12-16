@@ -34,15 +34,15 @@ import org.gwtproject.user.client.ui.InlineLabel;
  */
 public final class GCollapseMenuItem {
 
-	private AriaMenuItem menuItem;
-	private AriaMenuBar items;
-	private FlowPanel itemPanel;
+	private final AriaMenuItem menuItem;
+	private final AriaMenuBar items;
+	private final FlowPanel itemPanel;
 	private boolean expanded;
-	private SVGResource icon;
-	private Image imgExpand;
-	private Image imgCollapse;
-	private GPopupMenuW parentMenu;
-	private String title;
+	private final SVGResource icon;
+	private final Image imgExpand;
+	private final Image imgCollapse;
+	private final GPopupMenuW parentMenu;
+	private final String title;
 
 	/**
 	 * @param icon

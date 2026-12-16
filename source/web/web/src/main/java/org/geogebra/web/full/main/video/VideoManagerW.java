@@ -49,10 +49,10 @@ public final class VideoManagerW implements VideoManager {
 	private static final int DEFAULT_WIDTH = 420;
 	private static final int DEFAULT_HEIGHT = 365;
 
-	private AppWFull app;
+	private final AppWFull app;
 
-	private Map<DrawVideo, AbstractVideoPlayer> players = new HashMap<>();
-	private ArrayList<AbstractVideoPlayer> cache = new ArrayList<>();
+	private final Map<DrawVideo, AbstractVideoPlayer> players = new HashMap<>();
+	private final ArrayList<AbstractVideoPlayer> cache = new ArrayList<>();
 
 	public VideoManagerW(AppWFull app) {
 		this.app = app;

@@ -43,8 +43,8 @@ import org.gwtproject.user.client.ui.Widget;
  */
 public class AdvancedFlowPanel extends Composite
 		implements HasWidgets, HasAllKeyHandlers, HasAllMouseHandlers {
-	private FlowPanel mainPanel;
-	private FocusPanel focusPanel;
+	private final FlowPanel mainPanel;
+	private final FocusPanel focusPanel;
 
 	/**
 	 * New flow panel with focus handler.

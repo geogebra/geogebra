@@ -26,8 +26,8 @@ import org.gwtproject.user.client.ui.RequiresResize;
  */
 public final class InnerPanel extends FlowPanel implements RequiresResize {
 
-	private Panel content;
-	private DockPanelW dock;
+	private final Panel content;
+	private final DockPanelW dock;
 
 	/**
 	 * @param dock

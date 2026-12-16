@@ -26,7 +26,7 @@ import elemental2.dom.HTMLInputElement;
 import jsinterop.base.Js;
 
 public final class FileChooser extends FileUpload implements ChangeHandler {
-	private AppW app;
+	private final AppW app;
 
 	/**
 	 * Constructor

@@ -24,9 +24,9 @@ import org.geogebra.common.util.debug.Log;
 
 public final class GridModel {
 
-	private IGridListener listener;
-	private List<String> headers;
-	private List<List<DataCell>> data;
+	private final IGridListener listener;
+	private final List<String> headers;
+	private final List<List<DataCell>> data;
 	private int columnCount;
 	private int rowCount;
 	private DataCell editCell;

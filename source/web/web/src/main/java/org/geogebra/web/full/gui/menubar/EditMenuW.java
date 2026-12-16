@@ -36,7 +36,7 @@ public final class EditMenuW extends Submenu {
 	final SelectionManager selection;
 
 	private boolean valid = true;
-	private Localization loc;
+	private final Localization loc;
 
 	/**
 	 * Constructs the "Edit" menu

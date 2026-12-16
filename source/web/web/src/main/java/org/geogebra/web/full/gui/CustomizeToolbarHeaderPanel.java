@@ -36,10 +36,10 @@ public final class CustomizeToolbarHeaderPanel extends AuxiliaryHeaderPanel {
 	 */
 	static final int GENERAL = -1;
 
-	private AppW app;
+	private final AppW app;
 	private FlowPanel buttons;
 	private int selectedViewId = GENERAL;
-	private CustomizeToolbarListener listener;
+	private final CustomizeToolbarListener listener;
 
 	/**
 	 * Listens to updates of the toolbar

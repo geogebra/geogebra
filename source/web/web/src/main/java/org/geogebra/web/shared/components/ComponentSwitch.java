@@ -27,10 +27,8 @@ import org.gwtproject.user.client.ui.SimplePanel;
  * material design switch component
  */
 public final class ComponentSwitch extends FlowPanel {
-	private SimplePanel track;
-	private SimplePanel thumb;
 	private boolean isSwitchOn;
-	private AsyncOperation<Boolean> callback;
+	private final AsyncOperation<Boolean> callback;
 
 	/**
 	 * @param switchOn
@@ -44,9 +42,9 @@ public final class ComponentSwitch extends FlowPanel {
 		this.callback = callback;
 		this.addStyleName("switch");
 		this.addStyleName(switchOn ? "on" : "off");
-		track = new SimplePanel();
+		SimplePanel track = new SimplePanel();
 		track.addStyleName("track");
-		thumb = new SimplePanel();
+		SimplePanel thumb = new SimplePanel();
 		thumb.addStyleName("thumb");
 		this.add(track);
 		this.add(thumb);

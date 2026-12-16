@@ -28,10 +28,10 @@ import org.gwtproject.user.client.ui.TreeItem;
  */
 public final class OpenButton extends SimplePanel {
 
-	private SafeUri showUrl;
-	private SafeUri hiddenUrl;
+	private final SafeUri showUrl;
+	private final SafeUri hiddenUrl;
 	private Image img;
-	private String className;
+	private final String className;
 
 	/**
 	 * @param showUrl

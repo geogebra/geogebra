@@ -31,7 +31,7 @@ public final class AVItemHeaderScientific extends SimplePanel implements Algebra
 
 	private final Label number;
 	private NoDragImage warningImage;
-	private Localization loc;
+	private final Localization loc;
 
 	/**
 	 * Create new number header

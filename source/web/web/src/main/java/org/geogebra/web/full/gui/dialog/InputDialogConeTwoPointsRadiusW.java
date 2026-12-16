@@ -30,8 +30,8 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  */
 public final class InputDialogConeTwoPointsRadiusW extends InputDialogRadiusW {
 
-	private GeoPointND a;
-	private GeoPointND b;
+	private final GeoPointND a;
+	private final GeoPointND b;
 
 	/**
 	 *

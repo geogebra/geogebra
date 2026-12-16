@@ -36,12 +36,12 @@ import org.gwtproject.event.dom.client.KeyPressHandler;
 public class InputDialogAngleFixedW extends AngleInputDialogW implements KeyPressHandler {
 	private static String defaultRotateAngle = Unicode.FORTY_FIVE_DEGREES_STRING;
 
-	private GeoSegmentND[] segments;
-	private GeoPointND[] points;
+	private final GeoSegmentND[] segments;
+	private final GeoPointND[] points;
 
-	private Kernel kernel;
+	private final Kernel kernel;
 
-	private EuclidianController ec;
+	private final EuclidianController ec;
 
 	/**
 	 * @param app

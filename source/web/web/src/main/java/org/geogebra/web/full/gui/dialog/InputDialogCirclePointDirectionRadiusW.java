@@ -30,8 +30,8 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  */
 public final class InputDialogCirclePointDirectionRadiusW extends InputDialogRadiusW {
 
-	private GeoPointND geoPoint;
-	private GeoDirectionND forAxis;
+	private final GeoPointND geoPoint;
+	private final GeoDirectionND forAxis;
 
 	/**
 	 * @param app

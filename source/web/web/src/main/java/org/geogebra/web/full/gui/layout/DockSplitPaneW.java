@@ -593,8 +593,8 @@ public final class DockSplitPaneW extends ZoomSplitLayoutPanel
 	 * @version 2008-10-26
 	 */
 	public static class TreeReader {
-		private AppW app;
-		private ArrayList<DockSplitPaneData> splitPaneInfo;
+		private final AppW app;
+		private final ArrayList<DockSplitPaneData> splitPaneInfo;
 		private int windowWidth;
 		private int windowHeight;
 

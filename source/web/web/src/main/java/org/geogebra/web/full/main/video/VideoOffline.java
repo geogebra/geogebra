@@ -30,7 +30,7 @@ import org.gwtproject.user.client.ui.Widget;
  */
 public final class VideoOffline extends AbstractVideoPlayer {
 
-	private VideoErrorPanel errorPanel;
+	private final VideoErrorPanel errorPanel;
 
 	/**
 	 * Constructor. *

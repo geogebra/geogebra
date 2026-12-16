@@ -28,7 +28,7 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  * Dialog for circle with center and radius.
  */
 public final class InputDialogCirclePointRadiusW extends InputDialogRadiusW {
-	private GeoPoint geoPoint1;
+	private final GeoPoint geoPoint1;
 
 	/**
 	 *

@@ -26,7 +26,7 @@ import org.geogebra.common.main.Localization;
 import org.gwtproject.user.client.ui.FlowPanel;
 
 public final class RadioButtonPanel<T> extends FlowPanel implements SetLabels {
-	private List<ComponentRadioButton<T>> radioButtonList = new ArrayList<>();
+	private final List<ComponentRadioButton<T>> radioButtonList = new ArrayList<>();
 
 	/**
 	 * constructor for panel holding multiple radio buttons

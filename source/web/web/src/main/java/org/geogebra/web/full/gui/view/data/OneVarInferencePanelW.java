@@ -46,9 +46,9 @@ import org.gwtproject.user.client.ui.ListBox;
 public final class OneVarInferencePanelW extends FlowPanel
 		implements ClickHandler, BlurHandler, StatPanelInterfaceW {
 	// ggb fields
-	private AppW app;
-	private Kernel kernel;
-	private DataAnalysisViewW statDialog;
+	private final AppW app;
+	private final Kernel kernel;
+	private final DataAnalysisViewW statDialog;
 	private StatTableW resultTable;
 
 	// GUI

@@ -36,7 +36,7 @@ public final class StatisticsPanelW extends FlowPanel
 		implements StatPanelInterfaceW, IStatisticsModelListener {
 	private static final String SEPARATOR = "-------------------";
 
-	private StatisticsModel model;
+	private final StatisticsModel model;
 	// inference mode selection
 	private ListBox lbInferenceMode;
 
@@ -50,9 +50,9 @@ public final class StatisticsPanelW extends FlowPanel
 	private FlowPanel inferencePanel;
 
 	// ggb fields
-	private DataAnalysisViewW statDialog;
-	private AppW app;
-	private DataAnalysisModel daModel;
+	private final DataAnalysisViewW statDialog;
+	private final AppW app;
+	private final DataAnalysisModel daModel;
 
 	/*************************************
 	 * Constructor

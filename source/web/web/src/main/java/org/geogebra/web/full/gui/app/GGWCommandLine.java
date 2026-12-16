@@ -28,7 +28,7 @@ import org.gwtproject.user.client.ui.RequiresResize;
  */
 public final class GGWCommandLine extends Composite implements RequiresResize {
 
-	private AlgebraInputW algebraInput;
+	private final AlgebraInputW algebraInput;
 
 	/**
 	 * Create new input bar wrapper

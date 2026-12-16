@@ -34,7 +34,7 @@ import elemental2.dom.Event;
 public final class MultiRowsTabBar extends FlowPanel implements HasSelectionHandlers<Integer> {
 
 	private int selectedTab;
-	private MultiRowsTabPanel tabPanel;
+	private final MultiRowsTabPanel tabPanel;
 
 	/**
 	 * @param tabPanel2

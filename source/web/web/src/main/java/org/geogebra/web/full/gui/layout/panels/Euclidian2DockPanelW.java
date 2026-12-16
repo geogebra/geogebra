@@ -40,7 +40,7 @@ public final class Euclidian2DockPanelW extends EuclidianDockPanelWAbstract
 	EuclidianPanel euclidianpanel;
 
 	Canvas eview1 = null; // static foreground
-	private int idx;
+	private final int idx;
 
 	/**
 	 * @param stylebar

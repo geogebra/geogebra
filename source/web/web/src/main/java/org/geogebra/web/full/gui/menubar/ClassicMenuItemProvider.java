@@ -26,7 +26,7 @@ import org.geogebra.web.html5.main.AppW;
  */
 public final class ClassicMenuItemProvider {
 
-	private AppW app;
+	private final AppW app;
 
 	/**
 	 * @param app

@@ -26,7 +26,7 @@ import org.geogebra.web.shared.components.dialog.DialogData;
  * Dialog for one number and changing sign
  */
 public final class NumberChangeSignInputDialogW extends ComponentInputDialog {
-	private boolean changingSign;
+	private final boolean changingSign;
 
 	/**
 	 * @param app application
