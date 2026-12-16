@@ -21,16 +21,20 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
+import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.geogebra.common.BaseUnitTest;
 import org.geogebra.common.kernel.StringTemplate;
 import org.geogebra.common.kernel.geos.GeoElement;
+import org.geogebra.common.kernel.matrix.Coords;
 import org.geogebra.editor.share.util.Unicode;
 import org.geogebra.test.OrderingComparison;
 import org.geogebra.test.annotation.Issue;
@@ -129,5 +133,43 @@ class GeoImplicitCurveTest extends BaseUnitTest {
 				""");
 		assertTrue(lookup("c").isDefined());
 		assertEquals("x^3 + y^3 = 1", lookup("c").toValueString(StringTemplate.testTemplate));
+	}
+
+	@Test
+	@Issue("APPS-8343")
+	void redefinitionShouldWaitForPathUpdate() throws InterruptedException {
+		GeoImplicitCurve curve = add("x^3 + y^3 = 1");
+		GeoImplicitCurve other = add("x^4 + y^4 = 1");
+		assertChangesOnlyAfterPathUpdate(curve, () -> curve.set(other));
+	}
+
+	@Test
+	@Issue("APPS-8343")
+	void translationShouldWaitForPathUpdate() throws InterruptedException {
+		GeoImplicitCurve curve = add("x^3 + y^3 = 1");
+		assertChangesOnlyAfterPathUpdate(curve, () -> curve.translate(new Coords(1, 2, 1)));
+	}
+
+	/**
+	 * Holds the lock of the curve, as the render thread of the 3D view does while it updates the
+	 * path, and runs the change on a second thread.
+	 */
+	private static void assertChangesOnlyAfterPathUpdate(GeoImplicitCurve curve, Runnable change)
+			throws InterruptedException {
+		String coefficients = Arrays.deepToString(curve.getCoeff());
+		Thread changeThread = new Thread(change);
+		synchronized (curve) {
+			changeThread.start();
+			long deadline = System.currentTimeMillis() + 10_000;
+			while (changeThread.getState() != Thread.State.BLOCKED) {
+				if (!changeThread.isAlive() || System.currentTimeMillis() > deadline) {
+					fail("Curve changed without the lock of the curve");
+				}
+				Thread.yield();
+			}
+			assertEquals(coefficients, Arrays.deepToString(curve.getCoeff()));
+		}
+		changeThread.join();
+		assertNotEquals(coefficients, Arrays.deepToString(curve.getCoeff()));
 	}
 }

@@ -134,7 +134,10 @@ public class GeoImplicitCurve extends GeoElement
 	private int degY;
 	/* The coefficients of expression. */
 	private double[][] coeff;
-	/* The coefficients of each factorExpression. These are used on plotting. */
+	/*
+	 * The coefficients of each factorExpression. These are used on plotting. Change them only
+	 * while holding the lock of this curve: the 3D view reads them from its render thread.
+	 */
 	private double[][][] coeffSquarefree;
 
 	private final double[] eval = new double[2];
@@ -202,7 +205,7 @@ public class GeoImplicitCurve extends GeoElement
 	 *
 	 */
 	@Override
-	public void fromEquation(Equation eqn, double[][] coeffEqn) {
+	public synchronized void fromEquation(Equation eqn, double[][] coeffEqn) {
 
 		coeffSquarefree = null;
 
@@ -722,7 +725,7 @@ public class GeoImplicitCurve extends GeoElement
 	 *            number of a squarefree factor
 	 * @return the value of the function
 	 */
-	public double evaluateImplicitCurve(double x, double y, int factor) {
+	public synchronized double evaluateImplicitCurve(double x, double y, int factor) {
 		if (coeffSquarefree != null) {
 			return GeoImplicitCurve.evalPolyCoeffAt(x, y, coeffSquarefree[factor]);
 		}
@@ -1045,7 +1048,7 @@ public class GeoImplicitCurve extends GeoElement
 		euclidianViewUpdate();
 	}
 
-	private void updateCoeffFromExpr() {
+	private synchronized void updateCoeffFromExpr() {
 		if (coeff != null) {
 			updateCoeff(
 					new Equation(kernel, expression.getFunctionExpression(), new MyDouble(kernel, 0)));
@@ -1894,7 +1897,7 @@ public class GeoImplicitCurve extends GeoElement
 		return new FunctionVariable(kernel, name);
 	}
 
-	private void setCoeff(double[][][] coeffMatrix, boolean updatePath) {
+	private synchronized void setCoeff(double[][][] coeffMatrix, boolean updatePath) {
 		doSetCoeff(coeffMatrix[0]);
 		if (coeffMatrix[0] == null) {
 			return;
@@ -1913,7 +1916,7 @@ public class GeoImplicitCurve extends GeoElement
 		}
 	}
 
-	private void setCoeff(double[][] coeffMatrix, boolean updatePath) {
+	private synchronized void setCoeff(double[][] coeffMatrix, boolean updatePath) {
 		doSetCoeff(coeffMatrix);
 		if (coeffMatrix == null) {
 			return;
