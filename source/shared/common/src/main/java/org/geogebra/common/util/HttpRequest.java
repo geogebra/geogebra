@@ -114,7 +114,7 @@ public abstract class HttpRequest implements Cancelable {
 
 	@Override
 	public void cancel() {
-		// for now Android only
+		// platforms that can cancel a request override this (only iOS for now)
 	}
 
 	/**
