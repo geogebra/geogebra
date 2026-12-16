@@ -18,14 +18,20 @@ package org.geogebra.common.io;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTimeout;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.Duration;
+import java.util.Collections;
 import java.util.List;
 
 import org.geogebra.common.awt.AwtFactory;
 import org.geogebra.common.factories.AwtFactoryCommon;
 import org.geogebra.editor.share.catalog.TemplateCatalog;
 import org.geogebra.editor.share.editor.MathFieldInternal;
+import org.geogebra.editor.share.io.latex.ParseException;
+import org.geogebra.editor.share.io.latex.Parser;
+import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -71,5 +77,17 @@ class MathFieldTapTest {
 		internal.setReadOnly(true);
 		internal.onPointerUp(FAR_RIGHT, 0);
 		assertFalse(mathField.isCopyPasteButtonsVisible());
+	}
+
+	@Test
+	@Issue("APPS-8354")
+	void tapOnLongFormulaMovesCaretQuickly() throws ParseException {
+		String factor = "((x^(2)+y^(2)-12)^(2)-0.35)";
+		String input = String.join("*", Collections.nCopies(100, factor)) + "=0";
+		internal.setFormula(new Parser(new TemplateCatalog()).parse(input));
+		// the first tap loads the fonts and classes, which is slow only once
+		internal.onPointerUp(0, 0);
+		assertTimeout(Duration.ofSeconds(1), () -> internal.onPointerUp(Integer.MAX_VALUE, 0));
+		assertEquals(List.of(internal.getFormula().getRootNode().size()), mathField.getCaretPath());
 	}
 }

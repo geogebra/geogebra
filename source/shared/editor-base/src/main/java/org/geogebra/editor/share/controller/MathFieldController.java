@@ -22,7 +22,6 @@ import org.geogebra.editor.share.editor.EditorLocalization;
 import org.geogebra.editor.share.editor.MathField;
 import org.geogebra.editor.share.editor.SyntaxAdapter;
 import org.geogebra.editor.share.serializer.TeXBuilder;
-import org.geogebra.editor.share.serializer.TeXSerializer;
 import org.geogebra.editor.share.tree.Formula;
 import org.geogebra.editor.share.tree.InternalNode;
 import org.geogebra.editor.share.tree.Node;
@@ -47,8 +46,6 @@ public class MathFieldController {
 	@Weak
 	private final MathField mathField;
 
-	private final TeXSerializer texSerializer;
-
 	private double size = 16;
 	private int type = TeXFont.SERIF;
 
@@ -68,7 +65,6 @@ public class MathFieldController {
 			MatrixResizeController matrixResizeController,
 			PiecewiseController piecewiseController) {
 		this.mathField = mathField;
-		texSerializer = new TeXSerializer();
 		texBuilder = new TeXBuilder();
 		graphics = new GraphicsStub();
 		this.matrixResizeController = matrixResizeController;
@@ -102,7 +98,6 @@ public class MathFieldController {
 	 * @param simplePlaceholders Whether simple placeholders should be used for matrix editing
 	 */
 	public void useSimpleMatrixPlaceholders(boolean simplePlaceholders) {
-		texSerializer.useSimpleMatrixPlaceholders(simplePlaceholders);
 		texBuilder.useSimpleMatrixPlaceholders(simplePlaceholders);
 	}
 
@@ -184,18 +179,8 @@ public class MathFieldController {
 			int currentOffset,
 			Node selectionStart,
 			Node selectionEnd) {
-		TeXFormula texFormula = new TeXFormula();
-		boolean textMode = mathField.getInternal().getInputController().getPlainTextMode();
-		texFormula.root =
-				texBuilder.build(formula.getRootNode(), currentField, currentOffset, textMode);
-
 		try {
-			final TeXIcon renderer = texFormula.new TeXIconBuilder()
-					.setStyle(TeXConstants.STYLE_DISPLAY)
-					.setSize(size)
-					.setType(type)
-					.build();
-			renderer.setInsets(new Insets(1, 1, 1, 1));
+			final TeXIcon renderer = buildEditorIcon(formula, currentField, currentOffset);
 			Node input = selectionStart != null ? selectionStart : currentField;
 			while (input != null) {
 				if (input.getParent() != null && input.getParent().isRenderingOwnPlaceholders()) {
@@ -226,24 +211,29 @@ public class MathFieldController {
 	}
 
 	/**
-	 * Updates x and y position of CursorBox
-	 * @param formula
-	 *            formula
-	 * @param currentField
-	 *            current field
-	 * @param currentOffset
-	 *            current offset
+	 * Lays out the formula as it is drawn and measures all caret positions in it.
+	 * @param formula formula
+	 * @param editorState editor state; its caret changes the layout, as on screen
+	 * @return caret positions
 	 */
-	public void updateCursorPosition(Formula formula, SequenceNode currentField, int currentOffset) {
-		String serializedFormula = texSerializer.serialize(formula, currentField, currentOffset);
+	public CaretPositions measureCaretPositions(Formula formula, EditorState editorState) {
+		SequenceNode caretField = editorState.getCurrentNode();
+		TeXIcon icon = buildEditorIcon(formula, caretField, editorState.getCurrentOffset());
+		return new CaretPositions(texBuilder, icon, size, caretField);
+	}
 
-		TeXFormula texFormula = new TeXFormula(serializedFormula);
-		TeXIcon renderer = texFormula.new TeXIconBuilder()
+	private TeXIcon buildEditorIcon(Formula formula, SequenceNode currentField, int currentOffset) {
+		TeXFormula texFormula = new TeXFormula();
+		boolean textMode = mathField.getInternal().getInputController().getPlainTextMode();
+		texFormula.root =
+				texBuilder.build(formula.getRootNode(), currentField, currentOffset, textMode);
+		TeXIcon icon = texFormula.new TeXIconBuilder()
 				.setStyle(TeXConstants.STYLE_DISPLAY)
 				.setSize(size)
 				.setType(type)
 				.build();
-		drawWithStub(renderer);
+		icon.setInsets(new Insets(1, 1, 1, 1));
+		return icon;
 	}
 
 	/**
@@ -289,20 +279,9 @@ public class MathFieldController {
 	}
 
 	/**
-	 * Enables or disables line break in the editor.
-	 *
-	 * @param breakLines
-	 *            whether to enable break lines
-	 */
-	public void setLineBreakEnabled(boolean breakLines) {
-		texSerializer.setLineBeakEnabled(breakLines);
-	}
-
-	/**
 	 * @param syntaxAdapter syntax adapter
 	 */
 	public void setSyntaxAdapter(SyntaxAdapter syntaxAdapter) {
-		texSerializer.setSyntaxAdapter(syntaxAdapter);
 		texBuilder.setSyntaxAdapter(syntaxAdapter);
 	}
 
@@ -310,7 +289,6 @@ public class MathFieldController {
 	 * @param localization localization of the labels that are part of a formula
 	 */
 	public void setLocalization(@Nullable EditorLocalization localization) {
-		texSerializer.setLocalization(localization);
 		texBuilder.setLocalization(localization);
 	}
 }

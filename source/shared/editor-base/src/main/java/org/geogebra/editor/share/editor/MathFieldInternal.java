@@ -24,7 +24,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import org.geogebra.common.awt.GPoint2D;
 import org.geogebra.editor.share.catalog.Tag;
+import org.geogebra.editor.share.controller.CaretPositions;
 import org.geogebra.editor.share.controller.CursorController;
 import org.geogebra.editor.share.controller.CursorController.Traversal;
 import org.geogebra.editor.share.controller.EditorState;
@@ -59,7 +61,6 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.google.j2objc.annotations.Weak;
-import com.himamis.retex.renderer.share.CursorBox;
 import com.himamis.retex.renderer.share.SelectionBox;
 import com.himamis.retex.renderer.share.TeXIcon;
 import com.himamis.retex.renderer.share.platform.FactoryProvider;
@@ -558,28 +559,30 @@ public class MathFieldInternal implements KeyListener, FocusListener, ClickListe
 	}
 
 	private void moveToSelectionIterative(int x, int y) {
+		CaretPositions caretPositions = mathFieldController.measureCaretPositions(formula, editorState);
 		CursorController.firstField(
 				editorState, editorState.getRootNode().extractLocked(), Traversal.SELECTABLE_FIELDS);
-		double dist = Integer.MAX_VALUE;
+		double dist = Double.POSITIVE_INFINITY;
 		SequenceNode closestComponent = null;
 		int closestOffset = -1;
 		do {
-			if (!piecewiseController.isCursorTarget(x, y, editorState.getCurrentNode())) {
+			SequenceNode field = editorState.getCurrentNode();
+			if (!piecewiseController.isCursorTarget(x, y, field)) {
 				continue;
 			}
-			mathFieldController.updateCursorPosition(
-					formula, editorState.getCurrentNode(), editorState.getCurrentOffset());
-			double currentDist = Math.abs(x - CursorBox.startX) + Math.abs(y - CursorBox.startY);
+			GPoint2D caret = caretPositions.getPosition(field, editorState.getCurrentOffset());
+			if (caret == null) {
+				continue;
+			}
+			double currentDist = Math.abs(x - caret.getX()) + Math.abs(y - caret.getY());
 			if (currentDist < dist) {
 				dist = currentDist;
-				closestComponent = editorState.getCurrentNode();
+				closestComponent = field;
 				closestOffset = editorState.getCurrentOffset();
 			}
 		} while (CursorController.nextCharacter(editorState, false, Traversal.SELECTABLE_FIELDS));
 		if (closestComponent != null) {
 			moveCaretToClosestValidPoint(closestComponent, closestOffset);
-			mathFieldController.updateCursorPosition(
-					formula, editorState.getCurrentNode(), editorState.getCurrentOffset());
 		}
 	}
 

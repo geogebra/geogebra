@@ -29,6 +29,7 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import org.geogebra.common.AppCommonFactory;
+import org.geogebra.common.awt.GPoint2D;
 import org.geogebra.common.jre.headless.AppCommon;
 import org.geogebra.common.main.settings.config.AppConfigCas;
 import org.geogebra.common.util.CommandSyntaxLookupImpl;
@@ -36,6 +37,7 @@ import org.geogebra.common.util.SyntaxAdapterImpl;
 import org.geogebra.editor.share.catalog.Tag;
 import org.geogebra.editor.share.catalog.TemplateCatalog;
 import org.geogebra.editor.share.controller.CursorController;
+import org.geogebra.editor.share.controller.EditorState;
 import org.geogebra.editor.share.editor.MathFieldInternal;
 import org.geogebra.editor.share.input.KeyboardInputAdapter;
 import org.geogebra.editor.share.io.latex.ParseException;
@@ -53,7 +55,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import com.himamis.retex.renderer.share.CursorBox;
 import com.himamis.retex.renderer.share.platform.FactoryProvider;
 
 class IntegralEditorTests {
@@ -880,15 +881,14 @@ class IntegralEditorTests {
 
 	private void clickAtPath(Integer... path) {
 		MathFieldInternal mathField = checker.getMathField().getInternal();
-		CursorController.setPath(new ArrayList<>(Arrays.asList(path)), mathField.getEditorState());
-		mathField
+		EditorState state = mathField.getEditorState();
+		CursorController.setPath(new ArrayList<>(Arrays.asList(path)), state);
+		GPoint2D caret = mathField
 				.getMathFieldController()
-				.updateCursorPosition(
-						mathField.getFormula(),
-						mathField.getEditorState().getCurrentNode(),
-						mathField.getEditorState().getCurrentOffset());
+				.measureCaretPositions(mathField.getFormula(), state)
+				.getPosition(state.getCurrentNode(), state.getCurrentOffset());
 		// Click one pixel inside the lower-left cursor anchor to avoid rounded edge coordinates.
-		checker.click((int) Math.floor(CursorBox.startX) + 1, (int) Math.floor(CursorBox.startY) + 1);
+		checker.click((int) Math.floor(caret.getX()) + 1, (int) Math.floor(caret.getY()) + 1);
 	}
 
 	private static FunctionNode getInsertedFunction(EditorChecker checker) {

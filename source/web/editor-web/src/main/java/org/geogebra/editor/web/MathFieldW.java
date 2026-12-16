@@ -246,13 +246,6 @@ public class MathFieldW implements MathField, IsWidget, MathFieldAsync, BlurHand
 	}
 
 	/**
-	 * Enables or disables line break in the editor.
-	 */
-	public void setLineBreakEnabled(boolean b) {
-		mathFieldInternal.getMathFieldController().setLineBreakEnabled(b);
-	}
-
-	/**
 	 * Toggle the simple script behavior (exit script when operator is typed).
 	 * @param useSimpleScripts whether to use simple scripts.
 	 */

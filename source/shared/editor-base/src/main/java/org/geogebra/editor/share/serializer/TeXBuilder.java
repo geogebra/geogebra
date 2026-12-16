@@ -206,6 +206,7 @@ public class TeXBuilder {
 			a = new ScaleAtom(new PhantomAtom(placeholder), 0.1, 1);
 		} else {
 			a = getPlaceholder(mathFormula);
+			atomToNode.put(a, mathFormula);
 		}
 		return a;
 	}
@@ -718,7 +719,12 @@ public class TeXBuilder {
 		}
 		boolean otherwise = PiecewiseHelper.isOtherwise(zone) && teXSerializer.isPlaceholderEnabled();
 		if (zone != currentNode) {
-			return otherwise ? buildOtherwiseLabel() : build(zone);
+			if (!otherwise) {
+				return build(zone);
+			}
+			Atom label = buildOtherwiseLabel();
+			atomToNode.put(label, zone);
+			return label;
 		}
 		if (!otherwise) {
 			return buildTemplateField(zone);

@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.geogebra.common.AppCommonFactory;
+import org.geogebra.common.awt.GPoint2D;
 import org.geogebra.common.contextmenu.MathTemplateContextMenuItem;
 import org.geogebra.common.jre.headless.AppCommon;
 import org.geogebra.common.kernel.geos.GeoElement;
@@ -52,7 +53,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import com.himamis.retex.renderer.share.CursorBox;
 import com.himamis.retex.renderer.share.platform.FactoryProvider;
 
 class PiecewiseEditorTests {
@@ -693,8 +693,8 @@ class PiecewiseEditorTests {
 		MathFieldInternal mathFieldInternal = getMathFieldInternal();
 		SequenceNode root = mathFieldInternal.getFormula().getRootNode();
 		SequenceNode field = getPiecewise().getChild(zone);
-		// Hit testing lays the formula out again from its TeX form, which has to agree with
-		// what is drawn. Measure from the start of the structure: what comes before it is not
+		// Hit testing lays the formula out again, which has to agree with what is drawn. Measure from
+		// the start of the structure: what comes before it is not
 		// laid out by the code under test.
 		double[] drawnOrigin = getDrawnCaret(root, 2);
 		double[] drawn = getDrawnCaret(field, offset);
@@ -890,9 +890,10 @@ class PiecewiseEditorTests {
 
 	private double[] getHitTestCaret(SequenceNode field, int offset) {
 		MathFieldInternal mathFieldInternal = getMathFieldInternal();
-		mathFieldInternal
+		GPoint2D caret = mathFieldInternal
 				.getMathFieldController()
-				.updateCursorPosition(mathFieldInternal.getFormula(), field, offset);
-		return new double[] {CursorBox.startX, CursorBox.startY};
+				.measureCaretPositions(mathFieldInternal.getFormula(), mathFieldInternal.getEditorState())
+				.getPosition(field, offset);
+		return new double[] {caret.getX(), caret.getY()};
 	}
 }
