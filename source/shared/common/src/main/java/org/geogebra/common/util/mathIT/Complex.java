@@ -517,6 +517,7 @@ public class Complex {
 		} else {
 			reflec = true;
 			x[0] = 1. - x[0];
+			x[1] = -x[1];
 		}
 
 		double[] xh = {x[0] + .5, x[1]};
@@ -779,6 +780,7 @@ public class Complex {
 		} else {
 			reflec = true;
 			x[0] = 1. - x[0];
+			x[1] = -x[1];
 		}
 
 		double[] xh = {x[0] + .5, x[1]};
