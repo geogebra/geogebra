@@ -1502,63 +1502,69 @@ public class Ggb2giac {
 
 		// TODO check if it's easier to implement with giac's zip command
 		p("Zip.N", "eval(ggbzipans(%))");
-		// SolveCubic[x^3+3x^2+x-1]
-		// SolveCubic[x^3+3x^2+x-2]
-		// SolveCubic[x^3+3x^2+x-3]
-
-		// SolveCubic[x^3+6x^2-7*x-2]
-		// x^3-6x^2-7x+9
-
-		// check with CSolve first,eg
-		// f(x) = x^3-9x^2-2x+8
-
-		// adapted from xcas example by Bernard Parisse
 		p(
 				"SolveCubic.1",
-				"[" + "[j:=exp(2*i*pi/3)]," + "[ggbcub:=%0],"
-						+ "[V:=symb2poly(when(ggbcub[0]==equal,left(ggbcub)-right(ggbcub),ggbcub),x)],"
-						+ "[n:=size(V)]," +
-
-						// if (n!=4){
-						// throw(afficher(P)+" n'est pas de degre 3");
-						// }
-						// Reduction de l'equation
-
-						"[V:=V/V[0]],"
-						+ "[b:=V[1]]," + "[V:=ptayl(V,-b/3)],"
-						+ "[p:=V[2]]," + "[q:=V[3]]," +
-						// on est ramen x^3+p*x+q=0
-						// x=u+v -> u^3+v^3+(3uv+p)(u+v)+q=0
-						// On pose uv=-p/3 donc u^3+v^3=-q et u^3 et v^3 sont
-						// solutions
-						// de u^3 v^3 = -p^3/27 et u^3+v^3=-q
-						// donc de x^2+q*x-p^3/27=0
-						"[d:=q^2/4+p^3/27],"
-						+
-
-						// if (d==0){
-						// // racine double
-						// return solve(P,x);
-						// }
-						"[d:=sqrt(d)],"
-						+ "[u:=(-q/2+d)^(1/3)],"
-						+ "[v:=-p/3/u]," + "[x1:=u+v-b/3],"
-						+ "[x2:=u*j+v*conj(j)-b/3],"
-						+ "[x3:=u*conj(j)+v*j-b/3],"
-						+ "[x1s:=when(length(lname(x1))==0,regroup(normal(x1)),regroup(x1))],"
-						+ "[x2s:=when(length(lname(x2))==0,regroup(normal(x2)),regroup(x2))],"
-						+ "[x3s:=when(length(lname(x3))==0,regroup(normal(x3)),regroup(x3))],"
-
-						// for debugging
-						// + "[p,q,d,u,v,x1,x2,x3],"
-						// SolveCubic[x^3+1] -> u=0,v=?
-						+ "when(d==0||u==0,csolve(ggbcub,x),["
-
-						// GGB-2576 workaround for SolveCubic(3x^3-12x^2+6x+14)
-						// normal(regroup()) is going wrong for the real root
-						+ "when(real(x1s)==x1s,x1s,x1)"
-						+ ",x2s,x3s])"
-						+ "]" + "[19]");
+				"[[ggbcans:=?],[ggbc0:=(%0)],"
+						+ "[ggbcf:=when(ggbc0[0]==equal,left(ggbc0)-right(ggbc0),ggbc0)],"
+						+ "[ggbcvars:=when(type(ggbcf)==DOM_SYMBOLIC,lname(ggbcf),{})],"
+						+ "[ggbcvar:=when(size(ggbcvars intersect [x])>0,x,"
+						+ "when(size(ggbcvars)==1,ggbcvars[0],x))],"
+						+ "if type(ggbcf)==DOM_SYMBOLIC && size(ggbcvars)>0"
+						+ " && is_polynomial(ggbcf,ggbcvar) then "
+						+ "ggbccoef:=normal(symb2poly(ggbcf,ggbcvar)); "
+						+ "if type(ggbccoef)==DOM_LIST && size(ggbccoef)==4"
+						+ " && ggbccoef[0]!=0 then "
+						+ "ggbcflt:=count_eq(true,map(ggbccoef,ggbcc->(type(ggbcc)==DOM_FLOAT"
+						+ "||type(re(ggbcc))==DOM_FLOAT||type(im(ggbcc))==DOM_FLOAT)))>0; "
+						+ "ggbccz:=when(size(ggbcvars)==1,czeros(ggbcf,ggbcvar),{}); "
+						+ "ggbcbad:=count_eq(true,map(ggbccz,ggbct->(ggbct==undef"
+						+ "||inString(string(ggbct),\"rootof\")>=0"
+						+ "||inString(string(ggbct),\"czeros\")>=0))); "
+						+ "ggbcczflt:=count_eq(true,map(ggbccz,ggbct->(type(ggbct)==DOM_FLOAT"
+						+ "||type(re(ggbct))==DOM_FLOAT||type(im(ggbct))==DOM_FLOAT"
+						+ "||inString(string(ggbct),\".\")>=0))); "
+						+ "if size(ggbccz)>0 && ggbcbad==0"
+						+ " && (ggbcflt || ggbcczflt==0) then "
+						+ "ggbcans:=ggbccz; "
+						+ "else "
+						+ "ggbcsh:=normal(-ggbccoef[1]/(3*ggbccoef[0])); "
+						+ "ggbcdep:=normal(ptayl(ggbccoef/ggbccoef[0],ggbcsh)); "
+						+ "ggbcp:=ggbcdep[2]; ggbcq:=ggbcdep[3]; "
+						+ "if ggbcp==0 then "
+						+ "if ggbcq==0 then ggbcans:={ggbcsh}; "
+						+ "else ggbcu:=regroup(surd(-ggbcq,3)); "
+						+ "ggbcans:=map({ggbcsh+ggbcu,ggbcsh+ggbcu*(-1+i*sqrt(3))/2,"
+						+ "ggbcsh+ggbcu*(-1-i*sqrt(3))/2},ggbct->regroup(ggbct)); "
+						+ "fi; "
+						+ "else "
+						+ "ggbcdisc:=normal(ggbcq^2/4+ggbcp^3/27); "
+						+ "if ggbcdisc==0 then "
+						+ "ggbcans:={normal(ggbcsh-3*ggbcq/(2*ggbcp)),"
+						+ "normal(ggbcsh+3*ggbcq/ggbcp)}; "
+						+ "else "
+						+ "ggbcreal:=type(evalf(ggbcp)+0.0)==DOM_FLOAT"
+						+ " && type(evalf(ggbcq)+0.0)==DOM_FLOAT"
+						+ " && type(evalf(ggbcdisc)+0.0)==DOM_FLOAT; "
+						+ "if ggbcreal && evalf(ggbcdisc)<0 && evalf(ggbcp)<0"
+						+ " && abs(evalf(3*ggbcq/(2*ggbcp)*sqrt(-3/ggbcp)))<1 then "
+						+ "ggbctr:=regroup(2*sqrt(normal(-ggbcp/3))); "
+						+ "ggbcth:=acos(normal(3*ggbcq/(2*ggbcp)"
+						+ "*sqrt(normal(-3/ggbcp))))/3; "
+						+ "ggbcans:=map({ggbcsh+ggbctr*cos(ggbcth),"
+						+ "ggbcsh+ggbctr*cos(ggbcth+2*pi/3),"
+						+ "ggbcsh+ggbctr*cos(ggbcth-2*pi/3)},ggbct->regroup(ggbct)); "
+						+ "else "
+						+ "ggbcrad:=when(ggbcreal,regroup(-ggbcq/2"
+						+ "+when(evalf(ggbcq)>0,-sqrt(ggbcdisc),sqrt(ggbcdisc))),"
+						+ "-ggbcq/2+(ggbcdisc)^(1/2)); "
+						+ "ggbcu:=when(ggbcreal,regroup(surd(ggbcrad,3)),surd(ggbcrad,3)); "
+						+ "ggbcw:=when(ggbcreal,regroup(-ggbcp/(3*ggbcu)),-ggbcp/(3*ggbcu)); "
+						+ "ggbcroots:={ggbcsh+ggbcu+ggbcw,"
+						+ "ggbcsh-(ggbcu+ggbcw)/2+i*sqrt(3)*(ggbcu-ggbcw)/2,"
+						+ "ggbcsh-(ggbcu+ggbcw)/2-i*sqrt(3)*(ggbcu-ggbcw)/2}; "
+						+ "ggbcans:=when(ggbcreal,map(ggbcroots,ggbct->regroup(ggbct)),"
+						+ "ggbcroots); "
+						+ "fi; fi; fi; fi; fi; fi,ggbcans][-1]");
 
 		// GGB-1635
 		p(
