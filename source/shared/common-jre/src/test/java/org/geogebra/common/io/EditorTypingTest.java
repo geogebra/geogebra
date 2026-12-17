@@ -2010,8 +2010,8 @@ class EditorTypingTest extends BaseExamTestSetup {
 	}
 
 	@Test
-	void shouldNotSerializeMixedNumberMMSRestriction() {
-		startExam(ExamType.MMS); // has FeatureRestriction.DISABLE_MIXED_NUMBERS
+	void shouldNotSerializeMixedNumberWithRestriction() {
+		startExam(ExamType.WTR); // has FeatureRestriction.DISABLE_MIXED_NUMBERS
 		checker
 				.setModifiers(KeyEvent.CTRL_MASK)
 				.typeKey(JavaKeyCodes.VK_M)

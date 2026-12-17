@@ -21,16 +21,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
-import java.util.Set;
 
 import org.geogebra.common.SuiteSubApp;
 import org.geogebra.common.exam.BaseExamTestSetup;
-import org.geogebra.common.exam.ExamType;
 import org.geogebra.common.gui.view.table.TableValues;
 import org.geogebra.common.gui.view.table.dialog.StatisticGroup;
 import org.geogebra.common.gui.view.table.dialog.StatisticGroup.Row;
 import org.geogebra.common.kernel.StringTemplate;
-import org.geogebra.common.restrictions.FeatureRestriction;
 import org.geogebra.common.util.AttributedString;
 import org.geogebra.test.annotation.Issue;
 import org.junit.jupiter.api.BeforeEach;
@@ -283,101 +280,6 @@ class RegressionSpecificationTest extends BaseExamTestSetup {
 								column, view.getRegressionSpecifications(column).get(specificationIndex))
 						.toValueString(
 								StringTemplate.defaultTemplate.deriveWithoutCoefficientSimplification()));
-	}
-
-	@Test
-	void testCustomLinearRegression() {
-		startExam(ExamType.MMS);
-		getApp()
-				.getRegressionSpecBuilder()
-				.applyRestrictions(Set.of(FeatureRestriction.CUSTOM_MMS_REGRESSION_MODELS));
-		RegressionSpecification linearRegression =
-				view.getRegressionSpecifications(1).get(0);
-		assertEquals(
-				List.of(
-						new StatisticGroup(
-								model,
-								List.of(new Row("a", "20.8", false, "20.8"), new Row("b", "-27", false, "-27"))),
-						new StatisticGroup(fitQuality, List.of(new Row(pmmc, "r = 0.95", false, "0.9513699")))),
-				withLowPrecisionClipboard(view.getRegression(1, linearRegression)));
-	}
-
-	@Test
-	void testCustomExponentialPlusConstantRegression() {
-		startExam(ExamType.MMS);
-		getApp()
-				.getRegressionSpecBuilder()
-				.applyRestrictions(Set.of(FeatureRestriction.CUSTOM_MMS_REGRESSION_MODELS));
-		RegressionSpecification exponentialPlusConstantRegression =
-				view.getRegressionSpecifications(1).get(6);
-		assertEquals(
-				List.of(
-						new StatisticGroup(
-								model,
-								List.of(
-										new Row("a", "3.44", false, "3.4380718"),
-										new Row("b", "-6.76", false, "-6.7619424"),
-										new Row("c", "0.76", false, "0.7564421"))),
-						new StatisticGroup(fitQuality, List.of(new Row(pmmc, "r = 1", false, "0.9997548")))),
-				withLowPrecisionClipboard(view.getRegression(1, exponentialPlusConstantRegression)));
-	}
-
-	@Test
-	void testCustomExponentialRegression() {
-		startExam(ExamType.MMS);
-		getApp()
-				.getRegressionSpecBuilder()
-				.applyRestrictions(Set.of(FeatureRestriction.CUSTOM_MMS_REGRESSION_MODELS));
-		RegressionSpecification exponentialRegression =
-				view.getRegressionSpecifications(1).get(7);
-		assertEquals(
-				List.of(
-						new StatisticGroup(
-								model,
-								List.of(
-										new Row("a", "0.35", false, "0.3535534"),
-										new Row("b", "1.37", false, "1.3693045"))),
-						new StatisticGroup(fitQuality, List.of(new Row(pmmc, "r = 0.9", false, "0.8987162")))),
-				withLowPrecisionClipboard(view.getRegression(1, exponentialRegression)));
-	}
-
-	@ParameterizedTest(name = "{arguments}")
-	@CsvSource(
-			value = {
-				"0;20.8x - 27 * 1",
-				"1;11.8x",
-				"2;7.5x² - 16.7x + 10.5 * 1",
-				"3;5.81x² - 7.55x",
-				"4;4.26x² - 6.98 * 1",
-				"5;3.67x²",
-				"6;3.44ℯ^(x * 0.76) - 6.76",
-				"7;0.35ℯ^(1.37x)",
-				"8;-65.23x⁻¹ + 58.97 * 1",
-				"9;21.07x⁻¹",
-				"10;-44.73x⁻² + 40.92 * 1",
-				"11;9.27x⁻²",
-				"12;18.71x^0.5"
-			},
-			delimiter = ';')
-	void testMmsRegressionFormulas(int specificationIndex, String expected) {
-		startExam(ExamType.MMS);
-		getApp()
-				.getRegressionSpecBuilder()
-				.applyRestrictions(Set.of(FeatureRestriction.CUSTOM_MMS_REGRESSION_MODELS));
-		assertEquals(
-				expected,
-				view.plotRegression(1, view.getRegressionSpecifications(1).get(specificationIndex))
-						.toValueString(
-								StringTemplate.defaultTemplate.deriveWithoutCoefficientSimplification()));
-	}
-
-	@Test
-	void testCustomRegressionCount() {
-		startExam(ExamType.MMS);
-		getApp()
-				.getRegressionSpecBuilder()
-				.applyRestrictions(Set.of(FeatureRestriction.CUSTOM_MMS_REGRESSION_MODELS));
-		assertEquals(13, view.getRegressionSpecifications(1).size());
 	}
 
 	private List<StatisticGroup> withLowPrecisionClipboard(List<StatisticGroup> groups) {

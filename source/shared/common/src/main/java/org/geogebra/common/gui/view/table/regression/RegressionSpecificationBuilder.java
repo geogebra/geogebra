@@ -18,24 +18,13 @@ package org.geogebra.common.gui.view.table.regression;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.geogebra.common.kernel.statistics.Regression;
-import org.geogebra.common.restrictions.FeatureRestriction;
-import org.geogebra.common.restrictions.Restrictable;
-import org.geogebra.editor.share.util.Unicode;
-import org.jspecify.annotations.NonNull;
 
-public class RegressionSpecificationBuilder implements Restrictable {
+public class RegressionSpecificationBuilder {
 
 	private final ArrayList<RegressionSpecification> specs = new ArrayList<>();
-	private RegressionModelGroup modelGroup = RegressionModelGroup.STANDARD;
-
-	private enum RegressionModelGroup {
-		STANDARD,
-		MMS
-	}
 
 	/**
 	 * @param listSize size of the selected list
@@ -43,34 +32,11 @@ public class RegressionSpecificationBuilder implements Restrictable {
 	 */
 	public List<RegressionSpecification> getForListSize(int listSize) {
 		if (specs.isEmpty()) {
-			if (modelGroup == RegressionModelGroup.MMS) {
-				addMMSCustomSpecs();
-			} else {
-				addStandardSpecs();
-			}
+			addStandardSpecs();
 		}
 		return specs.stream()
 				.filter(spec -> spec.getCoeffOrdering().length() <= listSize)
 				.collect(Collectors.toList());
-	}
-
-	private void addMMSCustomSpecs() {
-		specs.add(new CustomRegressionSpecification("a x + b", 1, 0));
-		specs.add(new CustomRegressionSpecification("a x", 1));
-		specs.add(new CustomRegressionSpecification("a x^2 + b x + c", 2, 1, 0));
-		specs.add(new CustomRegressionSpecification("a x^2 + b x", 2, 1));
-		specs.add(new CustomRegressionSpecification("a x^2 + c", 2, 0));
-		specs.add(new CustomRegressionSpecification("a x^2", 2));
-		specs.add(new CustomRegressionSpecification(
-				"a * exp(b x) + c", "acb", CustomRegressionSpecification.Type.EXP_PLUS_CONSTANT));
-		specs.add(new CustomRegressionSpecification(
-				"a * exp(b x)", "ab", CustomRegressionSpecification.Type.EXPONENTIAL));
-		specs.add(new CustomRegressionSpecification("a / x + b", -1, 0));
-		specs.add(new CustomRegressionSpecification("a / x", -1));
-		specs.add(new CustomRegressionSpecification("a / x^2 + b", -2, 0));
-		specs.add(new CustomRegressionSpecification("a / x^2", -2));
-		specs.add(new CustomRegressionSpecification(
-				"a " + Unicode.CENTER_DOT + Unicode.SQUARE_ROOT + "x", .5));
 	}
 
 	private void addStandardSpecs() {
@@ -86,26 +52,9 @@ public class RegressionSpecificationBuilder implements Restrictable {
 		addSpec(Regression.LOGISTIC, 0, "y = \\frac{a}{1 + b\\cdot e^{-c\\ x}}", "bca");
 	}
 
-	private void setModelGroup(RegressionModelGroup modelGroup) {
-		this.modelGroup = modelGroup;
-		specs.clear();
-	}
-
 	private void addSpec(
 			Regression regression, int polynomialDegree, String formula, String coefficientOrdering) {
 		specs.add(new StandardRegressionSpecification(
 				regression, polynomialDegree, formula, coefficientOrdering));
-	}
-
-	@Override
-	public void applyRestrictions(@NonNull Set<FeatureRestriction> featureRestrictions) {
-		if (featureRestrictions.contains(FeatureRestriction.CUSTOM_MMS_REGRESSION_MODELS)) {
-			setModelGroup(RegressionModelGroup.MMS);
-		}
-	}
-
-	@Override
-	public void removeRestrictions(@NonNull Set<FeatureRestriction> featureRestrictions) {
-		setModelGroup(RegressionModelGroup.STANDARD);
 	}
 }

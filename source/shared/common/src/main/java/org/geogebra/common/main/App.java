@@ -5175,9 +5175,6 @@ public abstract class App
 		if (featureRestrictions.contains(FeatureRestriction.DISABLE_MIXED_NUMBERS)) {
 			getEditorFeatures().setMixedNumbersEnabled(false);
 		}
-		if (regressionSpecificationBuilder != null) {
-			regressionSpecificationBuilder.applyRestrictions(featureRestrictions);
-		}
 		spreadsheetRestricted = featureRestrictions.contains(FeatureRestriction.SPREADSHEET);
 	}
 
@@ -5196,9 +5193,6 @@ public abstract class App
 		}
 		if (featureRestrictions.contains(FeatureRestriction.DISABLE_MIXED_NUMBERS)) {
 			getEditorFeatures().setMixedNumbersEnabled(true);
-		}
-		if (regressionSpecificationBuilder != null) {
-			regressionSpecificationBuilder.removeRestrictions(featureRestrictions);
 		}
 		if (featureRestrictions.contains(FeatureRestriction.SPREADSHEET)) {
 			spreadsheetRestricted = false;

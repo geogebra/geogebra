@@ -27,7 +27,6 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.geogebra.common.SuiteSubApp;
@@ -35,7 +34,6 @@ import org.geogebra.common.gui.view.table.TableValuesStatisticsViewModel.Content
 import org.geogebra.common.gui.view.table.TableValuesStatisticsViewModel.Mode;
 import org.geogebra.common.gui.view.table.dialog.StatisticGroup;
 import org.geogebra.common.kernel.geos.GeoList;
-import org.geogebra.common.restrictions.FeatureRestriction;
 import org.geogebra.common.states.State.Subscription;
 import org.geogebra.test.BaseAppTestSetup;
 import org.junit.jupiter.api.Test;
@@ -156,21 +154,6 @@ class TableValuesStatisticsViewModelTests extends BaseAppTestSetup {
 		assertEquals(getLocalization().getMenu("Regression"), content.title());
 		assertEquals("Column y1", content.header().getRawValue());
 		assertEquals(getLocalization().getMenu("StatsDialog.NoDataMsgRegression"), content.message());
-	}
-
-	@Test
-	void testShowRegressionInMmsModeDoesNotExposePlotAction() {
-		setupApp(SuiteSubApp.GRAPHING);
-		getApp()
-				.getRegressionSpecBuilder()
-				.applyRestrictions(Set.of(FeatureRestriction.CUSTOM_MMS_REGRESSION_MODELS));
-		TableValues tableValues = setupTableValues("x = {1, 2, 3, 4}", "y_1 = {5, 6, 7, 8}");
-		tableValues.getStatisticsViewModel().show(Mode.REGRESSION, 1);
-
-		Content.Regression content = assertInstanceOf(
-				Content.Regression.class,
-				tableValues.getStatisticsViewModel().getContent().get());
-		assertNull(content.plotAction());
 	}
 
 	@Test

@@ -44,12 +44,11 @@ class RestrictionsControllerTests extends BaseExamTestSetup {
 
 	@Test
 	void testRestrictedSubApp() {
-		setupApp(SuiteSubApp.GRAPHING);
+		setupApp(SuiteSubApp.G3D);
 		Restrictions mmsRestrictions = ExamType.MMS.createRestrictions();
 		restrictionsController.applyRestrictions(mmsRestrictions);
-		assertTrue(
-				restrictionsController.getDisabledSubAppCodes().contains(SuiteSubApp.GRAPHING.appCode));
-		assertEquals(SuiteSubApp.CAS, getCurrentSubApp());
+		assertTrue(restrictionsController.getDisabledSubAppCodes().contains(SuiteSubApp.G3D.appCode));
+		assertEquals(SuiteSubApp.GRAPHING, getCurrentSubApp());
 	}
 
 	@Test
