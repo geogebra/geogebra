@@ -482,7 +482,9 @@ public class Ggb2giac {
 		p("ImplicitDerivative.3", "normal(regroup(-diff(%0,%2)/diff(%0,%1)))");
 		p("ImplicitDerivative.1", "normal(regroup(-diff(%0,x)/diff(%0,y)))");
 
-		String integrand = "when((%0)[0]==equal&&(%0)[1]=='y',(%0)[2],%0)";
+		// Giac takes the variable of integrate(f) from the unevaluated f, so a 'y' in it
+		// makes Giac integrate constants by y; compare as string instead
+		String integrand = "when((%0)[0]==equal&&string((%0)[1])==\"y\",(%0)[2],%0)";
 		// check for undef first: Giac crashes for eg integrate(exp(x/0))
 		p("Integral.1", "when(" + integrand + "==undef,undef,regroup(integrate(" + integrand + ")))");
 		p(

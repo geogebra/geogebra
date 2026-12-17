@@ -1285,6 +1285,13 @@ class GeoSymbolicTest extends BaseSymbolicTest {
 	}
 
 	@Test
+	@Issue("APPS-8309")
+	void integralOfConstantUsesX() {
+		t("Integral(1/2)", "1 / 2 * x + c_{1}");
+		t("Integral(2)", "2 * x + c_{2}");
+	}
+
+	@Test
 	void testIntegralTwinGeoHasSliderValue() {
 		GeoSymbolic symbolic = add("Integral(x)");
 		GeoNumeric slider = (GeoNumeric) lookup("c_1");
