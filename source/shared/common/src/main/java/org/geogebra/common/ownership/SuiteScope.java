@@ -64,6 +64,7 @@ public final class SuiteScope implements PropertyValueObserver {
 	final Set<App> apps = new HashSet<>();
 	private final Map<App, LanguageProperty> languageProperties = new HashMap<>();
 	private boolean synchronizingLanguage;
+	private boolean fileFeaturesEnabled = true;
 
 	/**
 	 * Prevent instantiation outside package.
@@ -94,6 +95,25 @@ public final class SuiteScope implements PropertyValueObserver {
 					.collect(Collectors.toList());
 		}
 		return SuiteSubApp.availableValues();
+	}
+
+	/**
+	 * @return Whether the file features are enabled: signing in, opening files from and saving
+	 * files to GeoGebra, and sharing files. Enabled by default.
+	 */
+	public boolean isFileFeaturesEnabled() {
+		return fileFeaturesEnabled;
+	}
+
+	/**
+	 * Enable or disable the file features (see {@link #isFileFeaturesEnabled()}). The host app
+	 * must set this during startup, before creating any UI that offers file features.
+	 * @apiNote Currently only used by the native apps; web uses the {@code enableFileFeatures}
+	 * applet parameter.
+	 * @param fileFeaturesEnabled Whether to enable the file features.
+	 */
+	public void setFileFeaturesEnabled(boolean fileFeaturesEnabled) {
+		this.fileFeaturesEnabled = fileFeaturesEnabled;
 	}
 
 	/**

@@ -150,6 +150,48 @@ class DefaultDrawerMenuFactoryTest extends BaseAppTestSetup {
 		}
 	}
 
+	/**
+	 * Apps without file features (e.g. the native Bayern Grafikrechner apps) must not offer anything
+	 * related to GeoGebra materials or accounts in the drawer menu, even if a user is logged in.
+	 */
+	@Test
+	void testNoFileOrAccountItemsWhenFileFeaturesDisabled() {
+		setupApp(SuiteSubApp.GRAPHING);
+		// logged in, so that the user group would show the profile and sign out items
+		Mockito.when(logInOperation.isLoggedIn()).thenReturn(true);
+		// open (search view), save (online), share, and the sign in/user group items
+		Action[] fileFeatureEnabledActions = {
+			Action.SHOW_SEARCH_VIEW,
+			Action.SAVE_FILE,
+			Action.SHARE_FILE,
+			Action.SIGN_IN,
+			Action.SIGN_OUT,
+			Action.OPEN_PROFILE_PAGE
+		};
+		DrawerMenuFactory factory = new DefaultDrawerMenuFactory(
+				GeoGebraConstants.Platform.ANDROID,
+				GeoGebraConstants.Version.SUITE,
+				null, // version number
+				logInOperation,
+				true, // createExamEntry
+				false, // enableFileFeatures
+				false, // isSuiteApp (no app switcher)
+				true); // createSwitchCalcEntry
+		DrawerMenu menu = factory.createDrawerMenu(getApp());
+
+		// only the main group (clear, export, exam) and the secondary group (settings, help),
+		// the user group (sign in, or profile and sign out) is omitted
+		assertEquals(2, menu.getMenuItemGroups().size());
+		// none of the remaining items is a file or account feature
+		for (MenuItemGroup menuItemGroup : menu.getMenuItemGroups()) {
+			List<MenuItem> menuItems = menuItemGroup.getMenuItems();
+			assertThat(
+					menuItems,
+					not(CoreMatchers.<MenuItem>hasItem(
+							hasProperty("action", is(in(fileFeatureEnabledActions))))));
+		}
+	}
+
 	@Test
 	void testSwitchCalculator() {
 		setupApp(SuiteSubApp.GRAPHING);
