@@ -32,6 +32,7 @@ import org.geogebra.common.gui.view.table.keyboard.TableValuesKeyboardNavigation
 import org.geogebra.common.kernel.geos.GeoFunctionable;
 import org.geogebra.common.kernel.geos.GeoList;
 import org.geogebra.common.kernel.kernelND.GeoEvaluatable;
+import org.geogebra.common.main.Localization;
 import org.geogebra.common.states.State;
 import org.geogebra.common.util.AttributedString;
 import org.geogebra.gwtutil.NavigatorUtil;
@@ -77,7 +78,7 @@ public final class StickyValuesTable extends StickyTable<TVRowData> implements T
 	final TableValuesModel tableModel;
 	private final TableValuesView view;
 	private final AppWFull app;
-	private final HeaderCell headerCell = new HeaderCell();
+	private final HeaderCell headerCell;
 	private final State.@Nullable Subscription contentSubscription;
 	private boolean transitioning;
 	private ContextMenuTV contextMenu;
@@ -114,8 +115,9 @@ public final class StickyValuesTable extends StickyTable<TVRowData> implements T
 
 		/**
 		 * Header
+		 * @param loc localization for the menu button label
 		 */
-		HeaderCell() {
+		HeaderCell(Localization loc) {
 			FlowPanel main = new FlowPanel();
 			main.setStyleName("content");
 			main.addStyleName(Shades.NEUTRAL_900.getFgColName());
@@ -123,6 +125,7 @@ public final class StickyValuesTable extends StickyTable<TVRowData> implements T
 			StandardButton menuButton =
 					new StandardButton(MaterialDesignResources.INSTANCE.more_vert_black(), 24);
 			TestHarness.setAttr(menuButton, "btn_tvHeader3dot");
+			menuButton.setAltText(loc.getMenu("More"));
 			main.add(menuButton);
 			value = main.getElement().getString();
 		}
@@ -147,6 +150,7 @@ public final class StickyValuesTable extends StickyTable<TVRowData> implements T
 	public StickyValuesTable(AppWFull app, TableValuesView view, boolean shadedColumns) {
 		getTable().addStyleName("shaded");
 		this.app = app;
+		this.headerCell = new HeaderCell(app.getLocalization());
 		this.view = view;
 		this.tableModel = view.getTableValuesModel();
 		this.cellDescriptionBuilder =

@@ -30,11 +30,14 @@ import org.gwtproject.core.client.Scheduler;
 import org.gwtproject.event.dom.client.KeyDownEvent;
 import org.gwtproject.event.dom.client.KeyDownHandler;
 import org.gwtproject.user.client.DOM;
+import org.gwtproject.user.client.ui.Label;
 import org.gwtproject.user.client.ui.Widget;
+import org.jspecify.annotations.Nullable;
 
 public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDownHandler {
 
 	AutoCompleteTextFieldW textField;
+	private @Nullable Label liveRegion;
 
 	/**
 	 * Creates an item for the input.
@@ -85,7 +88,22 @@ public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDo
 
 	private void setupMobileLiveRegion() {
 		if (NavigatorUtil.isMobile() || NavigatorUtil.isMacOS()) {
-			textField.getTextField().getElement().setAttribute("role", "status");
+			liveRegion = new Label();
+			liveRegion.setStyleName("screenReaderStyle");
+			AriaHelper.setRole(liveRegion, "status");
+		}
+	}
+
+	private void setLiveRegionText(String text) {
+		if (liveRegion != null) {
+			liveRegion.setText(text);
+		}
+	}
+
+	private void addTextField() {
+		content.add(textField);
+		if (liveRegion != null) {
+			content.add(liveRegion);
 		}
 	}
 
@@ -125,7 +143,7 @@ public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDo
 
 	private void buildItemWithTwoRows() {
 		createDVPanels();
-		content.add(textField);
+		addTextField();
 		if (updateOutputValuePanel()) {
 			outputPanel.addValuePanel();
 			content.add(outputPanel);
@@ -133,7 +151,7 @@ public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDo
 	}
 
 	private void buildItemWithSingleRow() {
-		content.add(textField);
+		addTextField();
 	}
 
 	@Override
@@ -234,6 +252,7 @@ public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDo
 	public void setText(String text) {
 		textField.setText(text);
 		setDefaultAriaLabel();
+		setLiveRegionText("");
 		if (getController().isEditing()) {
 			updatePreview();
 		}
@@ -300,6 +319,7 @@ public final class LinearNotationTreeItem extends RadioTreeItem implements KeyDo
 		String text = previewGeo.toValueString(StringTemplate.linearNotation);
 		outputPanel.showPlainTextPreview(text);
 		AriaHelper.setLabel(textField.getTextField(), "=" + text);
+		setLiveRegionText("=" + text);
 	}
 
 	@Override

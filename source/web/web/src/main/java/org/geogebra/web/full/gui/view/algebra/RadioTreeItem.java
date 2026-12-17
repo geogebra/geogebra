@@ -94,7 +94,6 @@ import org.gwtproject.dom.style.shared.Unit;
 import org.gwtproject.event.dom.client.DragStartEvent;
 import org.gwtproject.user.client.DOM;
 import org.gwtproject.user.client.ui.FlowPanel;
-import org.gwtproject.user.client.ui.Image;
 import org.gwtproject.user.client.ui.Label;
 import org.gwtproject.user.client.ui.RequiresResize;
 import org.gwtproject.user.client.ui.TreeItem;
@@ -691,8 +690,10 @@ public abstract class RadioTreeItem extends AVTreeItem
 				&& mayNeedOutput()) {
 			content.addStyleName("additionalRow");
 			updateFont(content);
-			Image arrow = new NoDragImage(MaterialDesignResources.INSTANCE.equal_sign_white(), 24, 24);
+			NoDragImage arrow =
+					new NoDragImage(MaterialDesignResources.INSTANCE.equal_sign_white(), 24, 24);
 			arrow.setStyleName("arrowOutputImg");
+			arrow.setPresentation();
 			content.insert(arrow, 0);
 		}
 	}

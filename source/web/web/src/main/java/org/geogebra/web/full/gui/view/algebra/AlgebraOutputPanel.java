@@ -37,7 +37,6 @@ import org.geogebra.web.html5.main.DrawEquationW;
 import org.gwtproject.canvas.client.Canvas;
 import org.gwtproject.user.client.ui.FlowPanel;
 import org.gwtproject.user.client.ui.HTML;
-import org.gwtproject.user.client.ui.Image;
 import org.gwtproject.user.client.ui.Label;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -85,8 +84,10 @@ public final class AlgebraOutputPanel extends FlowPanel {
 	 * add arrow prefix for av output
 	 */
 	void addEqualSignPrefix() {
-		final Image arrow = new NoDragImage(MaterialDesignResources.INSTANCE.equal_sign_black(), 24);
+		final NoDragImage arrow =
+				new NoDragImage(MaterialDesignResources.INSTANCE.equal_sign_black(), 24);
 		arrow.setStyleName("arrowOutputImg");
+		arrow.setPresentation();
 		add(arrow);
 	}
 

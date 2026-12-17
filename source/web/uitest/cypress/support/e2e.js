@@ -14,6 +14,7 @@
 // ***********************************************************
 import { addGeoGebraCommands } from '@geogebra/web-test-harness/commands';
 import 'cypress-axe';
+import './a11y.js';
 
 addGeoGebraCommands();
 

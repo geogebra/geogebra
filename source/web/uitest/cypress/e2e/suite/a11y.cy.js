@@ -1,28 +1,9 @@
 import '../../support/embed/commands.js'
 import {selectors} from '@geogebra/web-test-harness/selectors'
-
-function terminalLog(violations) {
-    console.log(violations);
-    // pluck specific keys to keep the table readable
-    const violationData = violations.map(
-        ({ id, impact, description, nodes }) => ({
-            id,
-            impact,
-            description,
-            nodes: nodes.length
-        })
-    )
-
-    cy.task('table', violationData)
-}
+import {AV_INPUTS} from '../../support/a11y.js';
 
 describe('Accessibility test', () => {
-    beforeEach(() => {
-        cy.visit('calculator.html');
-        cy.window().then(win => win.localStorage.setItem("keyboardwanted", "false"));
-        cy.injectAxe();
-        cy.get("body.application");
-    });
+    beforeEach(() => cy.openForA11y('calculator.html'));
 
     afterEach(cy.setSaved);
 
@@ -56,20 +37,17 @@ describe('Accessibility test', () => {
         pressTab();
         cy.wait(1000);
         cy.get("#hiddenCopyPasteLatexArea0").should("be.focused");
-        cy.checkA11y(null, {includedImpacts: ["critical"]}, terminalLog);
+        cy.checkA11yIn(null, {includedImpacts: ["critical"]});
     });
 
     it("Linear notation", () => {
-        cy.window().then(win => {
-            win.ggbApplet.setXML('<geogebra format="5.0"><kernel><algebraStyle val="4"/></kernel></geogebra>');
-            win.ggbApplet.evalCommand('a=1+2');
-        })
+        cy.useLinearNotation('a=1+2');
         selectors.euclidianView.get()
             .mouseEvent('down', 100, 40)
         pressTab();
         cy.focused().type("{ctrl}{rightArrow}");
-        cy.get(".AutoCompleteTextFieldW input").first().type("{leftArrow}3");
-        cy.get(".AutoCompleteTextFieldW input").first().should('have.value', 'a = 1 + 32');
+        cy.get(AV_INPUTS).first().type("{leftArrow}3");
+        cy.get(AV_INPUTS).first().should('have.value', 'a = 1 + 32');
     });
 
     it("Linear notation: shift tab", () => {

@@ -19,6 +19,7 @@ package org.geogebra.web.full.gui.view.algebra;
 import org.geogebra.common.kernel.geos.GeoBoolean;
 import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.web.full.gui.components.ComponentCheckbox;
+import org.geogebra.web.html5.gui.util.AriaHelper;
 import org.gwtproject.user.client.ui.TreeItem;
 import org.gwtproject.user.client.ui.Widget;
 
@@ -72,6 +73,7 @@ public final class CheckboxTreeItem extends LaTeXTreeItem {
 				new DOMIndexHTMLBuilder(getDefinitionValuePanel(), app));
 		content.add(getDefinitionValuePanel());
 		checkBox.setSelected(((GeoBoolean) geo).getBoolean());
+		AriaHelper.setLabel(checkBox, geo.getLabelSimple());
 	}
 
 	@Override

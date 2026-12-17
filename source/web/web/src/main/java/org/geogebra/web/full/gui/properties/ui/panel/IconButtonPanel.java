@@ -195,6 +195,8 @@ public final class IconButtonPanel extends FlowPanel
 	private void setChecked(IconButton iconButton, boolean checked) {
 		AriaHelper.setRole(iconButton, "radio");
 		iconButton.setActive(checked);
+		// setActive sets aria-pressed, which is not allowed on role="radio"
+		iconButton.getElement().removeAttribute("aria-pressed");
 		AriaHelper.setChecked(iconButton, checked);
 	}
 

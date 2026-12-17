@@ -157,7 +157,6 @@ public class StandardButton extends Widget implements HasResource {
 		SimplePanel imgPanel = new SimplePanel();
 		imgPanel.addStyleName("imgHolder");
 		btnImage = new NoDragImage(image, width, height);
-		btnImage.getElement().setTabIndex(-1);
 		imgPanel.add(btnImage);
 
 		this.getElement().removeAllChildren();
@@ -182,7 +181,6 @@ public class StandardButton extends Widget implements HasResource {
 		this.getElement().removeAllChildren();
 		if (image != null) {
 			btnImage = new NoDragImage(image, width, height);
-			btnImage.getElement().setTabIndex(-1);
 			AriaHelper.setDraggable(btnImage, false);
 
 			this.getElement().appendChild(btnImage.getElement());
