@@ -222,7 +222,9 @@ public abstract class GeoVec3D extends GeoElement implements Traceable {
 
 	/**
 	 * Calculates the cross product of vectors u and v. The result is stored in
-	 * w.
+	 * w. May be normalized, but sign of components is preserved. If the result is a point,
+	 * normalize both too big and too small coordinates, for lines keep the small ones
+	 * (x + y = 1e-15 rather than 1e15 x + 1e15 y = 1).
 	 *
 	 * @param u
 	 *            vector u
@@ -234,10 +236,11 @@ public abstract class GeoVec3D extends GeoElement implements Traceable {
 	public static void cross(GeoVec3D u, GeoVec3D v, GeoVec3D w) {
 		w.setCoords(u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x);
 		if ((Double.isFinite(w.z) && Math.abs(w.z) > Kernel.INV_MAX_DOUBLE_PRECISION)
-				|| (w.z != 0 && Math.abs(w.z) < Kernel.MAX_PRECISION)) {
-			w.x = w.x / w.z;
-			w.y = w.y / w.z;
-			w.z = 1;
+				|| w.z != 0 && Math.abs(w.z) < Kernel.MAX_PRECISION && w.isGeoPoint()) {
+			double absZ = Math.abs(w.z);
+			w.x = w.x / absZ;
+			w.y = w.y / absZ;
+			w.z = Math.signum(w.z);
 		}
 	}
 
