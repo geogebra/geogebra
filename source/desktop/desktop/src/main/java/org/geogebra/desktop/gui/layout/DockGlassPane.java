@@ -45,8 +45,8 @@ public class DockGlassPane extends JPanel implements AWTEventListener {
 	private static final long serialVersionUID = 1L;
 
 	private boolean dragInProgress = false;
-	private BasicStroke stroke;
-	private DockManagerD dockManager;
+	private final BasicStroke stroke;
+	private final DockManagerD dockManager;
 
 	private DockPanelD[] dockPanels;
 	private Rectangle[] dockPanelsBounds;

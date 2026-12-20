@@ -41,9 +41,9 @@ import org.geogebra.desktop.awt.GGraphics2DD;
  */
 public class DecorationAngleListRenderer extends JPanel implements ListCellRenderer {
 	private static final long serialVersionUID = 1L;
-	private Line2D.Double tick = new Line2D.Double();
-	private Arc2D.Double arc = new Arc2D.Double();
-	private GeneralPath polygon = new GeneralPath();
+	private final Line2D.Double tick = new Line2D.Double();
+	private final Arc2D.Double arc = new Arc2D.Double();
+	private final GeneralPath polygon = new GeneralPath();
 	private int id = 0;
 
 	public DecorationAngleListRenderer() {

@@ -43,9 +43,9 @@ public class ConstructionProtocolContextMenu extends JPopupMenu {
 
 	private static final long serialVersionUID = 1L;
 	/** Application */
-	AppD app;
+	private final AppD app;
 
-	private Construction cons;
+	private final Construction cons;
 	/** Construction protocol view associated with this menu */
 	ConstructionProtocolViewD constprotView;
 
@@ -114,9 +114,7 @@ public class ConstructionProtocolContextMenu extends JPopupMenu {
 		JCheckBoxMenuItem cbUseColors =
 				new JCheckBoxMenuItem(loc.getMenu("ColorfulConstructionProtocol"));
 		cbUseColors.setSelected(constprotView.getUseColors());
-		cbUseColors.addActionListener(e -> {
-			constprotView.setUseColors(!constprotView.getUseColors());
-		});
+		cbUseColors.addActionListener(e -> constprotView.setUseColors(!constprotView.getUseColors()));
 		optionsMenu.add(cbUseColors);
 		add(optionsMenu);
 

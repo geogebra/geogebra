@@ -39,7 +39,7 @@ public class ManagerGLList extends Manager {
 	 */
 	protected Renderer renderer;
 
-	private JoglAndGluProvider joglAndGluProvider;
+	private final JoglAndGluProvider joglAndGluProvider;
 
 	/**
 	 * common constructor

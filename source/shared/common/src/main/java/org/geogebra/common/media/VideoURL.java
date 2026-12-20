@@ -23,9 +23,9 @@ package org.geogebra.common.media;
  *
  */
 public class VideoURL {
-	private String url;
-	private boolean valid;
-	private MediaFormat format;
+	private final String url;
+	private final boolean valid;
+	private final MediaFormat format;
 
 	/**
 	 * Constructor

@@ -42,23 +42,22 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoSlopeField extends AlgoElement {
 	// input
-	private Evaluate2Var func;
-	private GeoNumeric n;
-	private GeoNumeric lengthRatio;
-	private GeoNumeric minX;
-	private GeoNumeric minY;
-	private GeoNumeric maxX;
-	private GeoNumeric maxY;
+	private final Evaluate2Var func;
+	private final GeoNumeric n;
+	private final GeoNumeric lengthRatio;
+	private final GeoNumeric minX;
+	private final GeoNumeric minY;
+	private final GeoNumeric maxX;
+	private final GeoNumeric maxY;
 
-	private GeoLocus locus; // output
+	private final GeoLocus locus; // output
 	/** locus points */
 	ArrayList<MyPoint> al;
 
-	private AlgoNumeratorDenominatorFun numAlgo;
-	private AlgoNumeratorDenominatorFun denAlgo;
-	private FunctionalNVar num;
-	private FunctionalNVar den;
-	private boolean quotient;
+	private final AlgoNumeratorDenominatorFun numAlgo;
+	private final AlgoNumeratorDenominatorFun denAlgo;
+	private final FunctionalNVar num;
+	private final FunctionalNVar den;
 
 	/**
 	 * @param cons
@@ -108,7 +107,7 @@ public class AlgoSlopeField extends AlgoElement {
 		num = (FunctionalNVar) numAlgo.getGeoElements()[0];
 		den = (FunctionalNVar) denAlgo.getGeoElements()[0];
 
-		quotient = num.isDefined() && den.isDefined();
+		boolean quotient = num.isDefined() && den.isDefined();
 
 		if (!quotient) {
 			cons.removeFromAlgorithmList(numAlgo);

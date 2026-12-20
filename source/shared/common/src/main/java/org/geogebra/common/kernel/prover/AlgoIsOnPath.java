@@ -41,10 +41,10 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
  */
 public class AlgoIsOnPath extends AlgoElement implements SymbolicParametersBotanaAlgoAre {
 
-	private GeoPoint inputPoint;
-	private Path inputPath;
+	private final GeoPoint inputPoint;
+	private final Path inputPath;
 
-	private GeoBoolean outputBoolean; // output
+	private final GeoBoolean outputBoolean; // output
 	private PPolynomial[][] botanaPolynomials;
 	private PVariable[] botanaVars;
 

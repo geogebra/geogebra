@@ -32,10 +32,10 @@ import org.geogebra.desktop.main.AppD;
 public class CASTableCellControllerD extends CASTableCellController
 		implements KeyListener, MouseListener {
 
-	private CASViewD view;
-	private CASTableD table;
-	private AppD app;
-	private CASTableCellEditorD tableCellEditor;
+	private final CASViewD view;
+	private final CASTableD table;
+	private final AppD app;
+	private final CASTableCellEditorD tableCellEditor;
 	private boolean rightClick = false;
 
 	/**

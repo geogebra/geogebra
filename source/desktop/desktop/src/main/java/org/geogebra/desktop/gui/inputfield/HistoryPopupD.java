@@ -56,8 +56,8 @@ import org.geogebra.desktop.awt.GColorD;
  */
 public class HistoryPopupD implements ListSelectionListener {
 
-	private AutoCompleteTextFieldD textField;
-	private JPopupMenu popup;
+	private final AutoCompleteTextFieldD textField;
+	private final JPopupMenu popup;
 	private final JList<String> historyList;
 	private boolean isDownPopup = false;
 
@@ -331,7 +331,7 @@ public class HistoryPopupD implements ListSelectionListener {
 		 */
 
 		// create grid lines with this border
-		private Border gridBorder = BorderFactory.createCompoundBorder(
+		private final Border gridBorder = BorderFactory.createCompoundBorder(
 				BorderFactory.createMatteBorder(
 						0, 0, 1, 0, GColorD.getAwtColor(GeoGebraColorConstants.TABLE_GRID_COLOR)),
 				BorderFactory.createEmptyBorder(2, 5, 2, 5));

@@ -45,7 +45,7 @@ import org.geogebra.desktop.sound.mp3transform.Decoder;
  */
 public class SoundManagerD implements SoundManager {
 
-	private App app;
+	private final App app;
 	private MidiSoundD midiSound;
 	private FunctionSoundD functionSound;
 
@@ -54,9 +54,8 @@ public class SoundManagerD implements SoundManager {
 	private static final int SOUNDTYPE_FUNCTION = 1;
 	int currentSoundType = SOUNDTYPE_NONE;
 
-	private boolean isRunning = false;
 	private boolean isPaused = false;
-	private List<PauseControl> controls = new ArrayList<>();
+	private final List<PauseControl> controls = new ArrayList<>();
 
 	/**
 	 * Constructor
@@ -70,10 +69,6 @@ public class SoundManagerD implements SoundManager {
 	// ====================================
 	// Getters/setters
 	// ====================================
-
-	public boolean isRunning() {
-		return isRunning;
-	}
 
 	public boolean isPaused() {
 		return isPaused;

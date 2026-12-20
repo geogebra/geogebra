@@ -47,7 +47,7 @@ public class AxisPanel extends JPanel
 
 	private static final long serialVersionUID = 1L;
 
-	private AxisModel model;
+	private final AxisModel model;
 
 	protected JCheckBox cbShowAxis;
 	protected JCheckBox cbAxisNumber;

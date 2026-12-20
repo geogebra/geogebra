@@ -51,14 +51,14 @@ import org.geogebra.desktop.main.LocalizationD;
  */
 public class SymbolTablePopupD {
 
-	private MyTextFieldD textField;
-	private JPopupMenu popup;
+	private final MyTextFieldD textField;
+	private final JPopupMenu popup;
 
 	private KeyListener keyListener;
 	private KeyListener[] textFieldKeyListeners;
 
 	private SelectionTableD symbolTable;
-	private AppD app;
+	private final AppD app;
 	private Locale locale;
 	private boolean openUpwards = true;
 

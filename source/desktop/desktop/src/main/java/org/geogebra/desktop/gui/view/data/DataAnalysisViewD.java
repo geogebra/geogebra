@@ -67,8 +67,8 @@ public class DataAnalysisViewD extends JPanel
 	private static final long serialVersionUID = 1L;
 
 	// ggb
-	private AppD app;
-	private Kernel kernel;
+	private final AppD app;
+	private final Kernel kernel;
 	private DataAnalysisModel model;
 	protected DataAnalysisControllerD daCtrl;
 	private DataAnalysisStyleBar stylebar;
@@ -92,7 +92,7 @@ public class DataAnalysisViewD extends JPanel
 	public static final Color OVERLAY_COLOR =
 			org.geogebra.desktop.awt.GColorD.getAwtColor(GeoGebraColorConstants.DARKBLUE);
 
-	private Color[] colors = {
+	private final Color[] colors = {
 		TABLE_GRID_COLOR,
 		TABLE_HEADER_COLOR,
 		HISTOGRAM_COLOR,

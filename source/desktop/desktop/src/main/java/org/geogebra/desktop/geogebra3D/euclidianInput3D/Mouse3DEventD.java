@@ -30,7 +30,7 @@ import org.geogebra.desktop.euclidian.event.MouseEventND;
  */
 public class Mouse3DEventD extends Mouse3DEvent implements MouseEventND {
 
-	private Component component;
+	private final Component component;
 
 	/**
 	 * constructor

@@ -727,13 +727,13 @@ public class DrawAxis {
 	}
 
 	private class TickNumber {
-		String text;
-		int x;
-		int y;
-		double xCrossPix;
-		double xoffset;
-		double width;
-		GGraphics2D g2;
+		private final String text;
+		private int x;
+		private final int y;
+		private final double xCrossPix;
+		private final double xoffset;
+		private final double width;
+		private final GGraphics2D g2;
 
 		TickNumber(
 				GGraphics2D graphics,

@@ -26,8 +26,8 @@ import org.geogebra.desktop.main.AppD;
 
 public class LoadFileListener implements ActionListener {
 
-	private AppD app;
-	private File file;
+	private final AppD app;
+	private final File file;
 
 	/**
 	 * @param app application

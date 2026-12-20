@@ -103,7 +103,7 @@ public abstract class ExportFrame extends JFrame implements ExportSettings {
 	protected JButton buttonSave;
 	// private ExportFrame ef;
 	protected File currentFile = null;
-	private GeoGebraExport ggb;
+	private final GeoGebraExport ggb;
 	protected final Localization loc;
 	ListenKey listenKey;
 	protected FileExtensions fileExtension = FileExtensions.TEX;

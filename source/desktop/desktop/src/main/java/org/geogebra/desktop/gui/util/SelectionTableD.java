@@ -52,8 +52,7 @@ public class SelectionTableD extends JTable {
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
-	private SelectionCellRenderer renderer;
+	private final AppD app;
 	private DefaultTableModel model;
 
 	private int rollOverRow = -1;
@@ -70,9 +69,9 @@ public class SelectionTableD extends JTable {
 	private final int numColumns;
 	private int columnWidth;
 
-	private Dimension iconSize;
+	private final Dimension iconSize;
 
-	private SelectionTable mode;
+	private final SelectionTable mode;
 
 	boolean useColorSwatchBorder = false;
 	private String[] toolTipArray = null;
@@ -159,7 +158,7 @@ public class SelectionTableD extends JTable {
 
 		// =======================================
 		// set cell renderer
-		renderer = new SelectionCellRenderer();
+		SelectionCellRenderer renderer = new SelectionCellRenderer();
 		this.setDefaultRenderer(Object.class, renderer);
 
 		// =======================================

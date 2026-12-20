@@ -38,9 +38,9 @@ public class InputDialogDilateD extends InputDialogD {
 	GeoPointND[] points;
 	GeoElement[] selGeos;
 
-	private Kernel kernel;
+	private final Kernel kernel;
 
-	private EuclidianController ec;
+	private final EuclidianController ec;
 
 	/**
 	 * @param app app

@@ -38,18 +38,15 @@ import org.geogebra.common.util.debug.Log;
 public class AlgoTTest extends AlgoElement {
 
 	// input
-	private GeoList geoList;
-	private GeoNumeric hypMean;
-	private GeoNumeric mean;
-	private GeoNumeric sd;
-	private GeoNumeric n;
-	private GeoText tail;
+	private final GeoList geoList;
+	private final GeoNumeric hypMean;
+	private final GeoNumeric mean;
+	private final GeoNumeric sd;
+	private final GeoNumeric n;
+	private final GeoText tail;
 
-	private GeoList result; // output
+	private final GeoList result; // output
 	private TTest tTestImpl;
-	private double[] val;
-	private double p;
-	private double testStat;
 
 	/**
 	 * @param cons
@@ -181,6 +178,8 @@ public class AlgoTTest extends AlgoElement {
 		}
 
 		// sample data input
+		double p;
+		double testStat;
 		if (input.length == 3) {
 
 			int size = geoList.size();
@@ -189,7 +188,7 @@ public class AlgoTTest extends AlgoElement {
 				return;
 			}
 
-			val = new double[size];
+			double[] val = new double[size];
 
 			for (int i = 0; i < size; i++) {
 				GeoElement geo = geoList.get(i);

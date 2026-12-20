@@ -66,8 +66,8 @@ public class OptionsPanelD extends JPanel
 		implements PropertyChangeListener, ActionListener, FocusListener, StatPanelInterface {
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
-	private StatPanelSettings settings;
+	private final AppD app;
+	private final StatPanelSettings settings;
 
 	// histogram panel GUI
 	private JCheckBox ckCumulative;
@@ -130,16 +130,16 @@ public class OptionsPanelD extends JPanel
 	private JPanel scatterplotPanel;
 	private JPanel barChartPanel;
 	private JPanel boxPlotPanel;
-	private JPanel mainPanel;
-	private JTabbedPane tabbedPane;
+	private final JPanel mainPanel;
+	private final JTabbedPane tabbedPane;
 
 	// misc fields
 	private static final int tab = 5;
 	private boolean isUpdating = false;
 
-	private DataAnalysisModel daModel;
+	private final DataAnalysisModel daModel;
 
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	private static final int fieldWidth = 8;
 

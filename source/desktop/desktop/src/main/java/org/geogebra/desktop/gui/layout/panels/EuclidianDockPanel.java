@@ -29,7 +29,7 @@ import org.geogebra.desktop.util.GuiResourcesD;
  */
 public class EuclidianDockPanel extends EuclidianDockPanelAbstract {
 	private static final long serialVersionUID = 1L;
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * Panel to hold euclidian view and navigation bar if necessary.

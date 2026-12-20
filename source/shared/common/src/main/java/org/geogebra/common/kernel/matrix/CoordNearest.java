@@ -24,9 +24,9 @@ package org.geogebra.common.kernel.matrix;
  */
 public class CoordNearest {
 
-	private Coords point;
+	private final Coords point;
 	private double currentDistance;
-	private Coords currentNearest;
+	private final Coords currentNearest;
 
 	/**
 	 *

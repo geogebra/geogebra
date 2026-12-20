@@ -85,7 +85,7 @@ public abstract class GeoCurveCartesianND extends GeoElement
 	 */
 	protected DistanceFunction distFun;
 
-	private ExpressionNode point;
+	private final ExpressionNode point;
 	/** derivative */
 	protected GeoCurveCartesianND derivGeoFun;
 

@@ -66,7 +66,7 @@ public class CheckboxCreationDialog extends Dialog
 	private final AppD app;
 	private GeoBoolean geoBoolean;
 
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	/**
 	 * Input Dialog for a GeoText object

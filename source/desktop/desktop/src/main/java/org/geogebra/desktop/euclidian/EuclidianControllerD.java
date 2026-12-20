@@ -38,7 +38,7 @@ public class EuclidianControllerD extends EuclidianController
 		implements EuclidianControllerListeners {
 
 	private int moveCounter = 0;
-	private int defaultInitialDelay;
+	private final int defaultInitialDelay;
 
 	/***********************************************
 	 * Creates new EuclidianController

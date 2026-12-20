@@ -34,12 +34,12 @@ import org.geogebra.common.kernel.geos.GeoPoint;
  */
 public class AlgoTangentFunctionNumber extends AlgoElement implements TangentAlgo {
 
-	private GeoNumberValue n; // input
-	private GeoElement ngeo;
-	private GeoFunctionable f; // input
-	private GeoLine tangent; // output
+	private final GeoNumberValue n; // input
+	private final GeoElement ngeo;
+	private final GeoFunctionable f; // input
+	private final GeoLine tangent; // output
 
-	private GeoPoint T;
+	private final GeoPoint T;
 	private final NoCASDerivativeCache cache;
 
 	/**

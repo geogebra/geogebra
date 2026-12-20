@@ -71,18 +71,18 @@ public class ToolbarConfigPanel extends JPanel implements ActionListener, TreeEx
 
 	private DockPanelD dockPanel;
 
-	private JButton insertButton;
-	private JButton moveUpButton;
-	private JButton moveDownButton;
-	private JButton deleteButton;
-	private JTree tree;
-	private JScrollPane configScrollPane;
-	private JScrollPane modeScrollPane;
-	private JPanel selectionPanel;
-	private JList<Integer> toolList;
-	private DefaultListModel<Integer> toolListModel;
-	private AppD app;
-	private LocalizationD loc;
+	private final JButton insertButton;
+	private final JButton moveUpButton;
+	private final JButton moveDownButton;
+	private final JButton deleteButton;
+	private final JTree tree;
+	private final JScrollPane configScrollPane;
+	private final JScrollPane modeScrollPane;
+	private final JPanel selectionPanel;
+	private final JList<Integer> toolList;
+	private final DefaultListModel<Integer> toolListModel;
+	private final AppD app;
+	private final LocalizationD loc;
 
 	/**
 	 * Creates new toolbar config panel.

@@ -35,7 +35,7 @@ public class ModeCellRenderer extends DefaultTreeCellRenderer implements ListCel
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * Creates new cell renderer

@@ -43,11 +43,11 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoAreCollinear extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgoAre {
 
-	private GeoPointND inputPoint1;
-	private GeoPointND inputPoint2;
-	private GeoPointND inputPoint3;
+	private final GeoPointND inputPoint1;
+	private final GeoPointND inputPoint2;
+	private final GeoPointND inputPoint3;
 
-	private GeoBoolean outputBoolean;
+	private final GeoBoolean outputBoolean;
 	private PPolynomial[] polynomials;
 	private PPolynomial[][] botanaPolynomials;
 

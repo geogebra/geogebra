@@ -34,10 +34,9 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoRandomDiscrete extends AlgoElement implements SetRandomValue {
 
-	private GeoList values; // input
-	private GeoList probabilities;
-	private GeoNumeric randomDiscrete; // output
-	private int size;
+	private final GeoList values; // input
+	private final GeoList probabilities;
+	private final GeoNumeric randomDiscrete; // output
 
 	/**
 	 *
@@ -88,7 +87,7 @@ public class AlgoRandomDiscrete extends AlgoElement implements SetRandomValue {
 
 	@Override
 	public final void compute() {
-		size = values.size();
+		int size = values.size();
 
 		if (!values.isDefined()
 				|| !probabilities.isDefined()

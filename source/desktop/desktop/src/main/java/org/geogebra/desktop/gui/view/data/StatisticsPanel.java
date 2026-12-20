@@ -53,7 +53,7 @@ public class StatisticsPanel extends JPanel
 		implements StatPanelInterface, ActionListener, IStatisticsModelListener {
 	private static final long serialVersionUID = 1L;
 
-	private StatisticsModel model;
+	private final StatisticsModel model;
 	// inference mode selection
 	private JComboBox cbInferenceMode;
 
@@ -67,9 +67,9 @@ public class StatisticsPanel extends JPanel
 	private JPanel inferencePanel;
 
 	// ggb fields
-	private DataAnalysisViewD statDialog;
-	private AppD app;
-	private DataAnalysisModel daModel;
+	private final DataAnalysisViewD statDialog;
+	private final AppD app;
+	private final DataAnalysisModel daModel;
 
 	/*************************************
 	 * Constructor
@@ -279,7 +279,7 @@ public class StatisticsPanel extends JPanel
 	private static final class InferenceModeRenderer extends JLabel implements ListCellRenderer {
 		private static final long serialVersionUID = 1L;
 		private static final String SEPARATOR = "SEPARATOR";
-		JSeparator separator;
+		private final JSeparator separator;
 
 		private InferenceModeRenderer() {
 			setOpaque(true);

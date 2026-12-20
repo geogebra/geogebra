@@ -50,17 +50,16 @@ import org.geogebra.desktop.util.GuiResourcesD;
 
 public class FormulaBar extends JToolBar implements ActionListener, FocusListener, SetLabels {
 	private static final long serialVersionUID = 1L;
-	private AppD app;
-	private SpreadsheetViewD view;
-	private MyTableD table;
+	private final AppD app;
+	private final SpreadsheetViewD view;
+	private final MyTableD table;
 
-	private JButton btnCancelFormula;
-	private JButton btnAcceptFormula;
-	private AutoCompleteTextFieldD fldFormula;
-	private AutoCompleteTextFieldD fldCellName;
-	private boolean isIniting;
+	private final JButton btnCancelFormula;
+	private final JButton btnAcceptFormula;
+	private final AutoCompleteTextFieldD fldFormula;
+	private final AutoCompleteTextFieldD fldCellName;
 
-	private MyCellEditorSpreadsheet editor;
+	private final MyCellEditorSpreadsheet editor;
 
 	/**
 	 * @param app application
@@ -120,7 +119,7 @@ public class FormulaBar extends JToolBar implements ActionListener, FocusListene
 		setLabels();
 	}
 
-	private DocumentListener documentListener = new DocumentListener() {
+	private final DocumentListener documentListener = new DocumentListener() {
 		@Override
 		public void changedUpdate(DocumentEvent documentEvent) {
 			// do nothing
@@ -217,10 +216,6 @@ public class FormulaBar extends JToolBar implements ActionListener, FocusListene
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		if (isIniting) {
-			return;
-		}
-
 		Object source = e.getSource();
 
 		if (source instanceof JTextField) {
@@ -229,10 +224,6 @@ public class FormulaBar extends JToolBar implements ActionListener, FocusListene
 	}
 
 	private void doTextFieldActionPerformed(JTextField source) {
-		if (isIniting) {
-			return;
-		}
-
 		String inputText = source.getText().trim();
 		if (source == fldCellName) {
 			if (table.setSelection(inputText)) {

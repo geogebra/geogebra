@@ -41,7 +41,7 @@ public class DashListRenderer extends JPanel implements ListCellRenderer<Integer
 	 */
 	private static final long serialVersionUID = 1L;
 	// map with (type, dashStrokes for type) pairs
-	private HashMap<Integer, BasicStroke> dashStrokeMap;
+	private final HashMap<Integer, BasicStroke> dashStrokeMap;
 	private BasicStroke dashStroke;
 	// private Color bgColor;
 	private boolean nullValue = false;

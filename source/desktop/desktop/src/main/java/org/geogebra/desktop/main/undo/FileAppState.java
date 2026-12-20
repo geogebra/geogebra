@@ -31,7 +31,7 @@ public class FileAppState implements AppState {
 
 	private static final String TEMP_FILE_PREFIX = "GeoGebraUndoInfo";
 
-	private File file;
+	private final File file;
 
 	/**
 	 * Creates a state and writes it to filesystem

@@ -29,14 +29,14 @@ import javax.swing.JTextField;
 public class TextValue extends JTextField implements KeyListener {
 	private static final long serialVersionUID = 1L;
 	// do we allow negative values in the textfeld?
-	private boolean ALLOW_NEGATIVE = false;
+	private final boolean allowNegative;
 	JFrame jf;
 	String actionCommand = "";
 
 	TextValue(JFrame jf, String s, boolean b, String actionCommand) {
 		super(s, 15);
 		this.jf = jf;
-		this.ALLOW_NEGATIVE = b;
+		this.allowNegative = b;
 		addKeyListener(this);
 		this.actionCommand = actionCommand;
 	}
@@ -65,7 +65,7 @@ public class TextValue extends JTextField implements KeyListener {
 				|| (c == KeyEvent.VK_BACK_SPACE)
 				|| (c == KeyEvent.VK_DELETE)
 				|| (c == '.'))) {
-			if (c != '-' || !ALLOW_NEGATIVE) {
+			if (c != '-' || !allowNegative) {
 				e.consume();
 			} else if (getText().indexOf('-') != -1 || getCaretPosition() != 0) {
 				e.consume();

@@ -35,7 +35,7 @@ import org.geogebra.desktop.awt.Log;
 public class MyCellEditorBoolean extends DefaultCellEditor {
 	private static final long serialVersionUID = 1L;
 	private GeoBoolean editGeo;
-	private JCheckBox checkBox;
+	private final JCheckBox checkBox;
 	boolean editing = false;
 
 	/**

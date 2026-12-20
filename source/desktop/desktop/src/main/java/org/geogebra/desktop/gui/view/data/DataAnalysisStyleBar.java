@@ -44,8 +44,8 @@ public class DataAnalysisStyleBar extends JToolBar implements ActionListener, Se
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
-	private DataAnalysisViewD daView;
+	private final AppD app;
+	private final DataAnalysisViewD daView;
 	protected int iconHeight = 18;
 	private JButton btnRounding;
 	private JButton btnPrint;

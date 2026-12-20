@@ -33,13 +33,13 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoFoldExpression extends AlgoElement {
 
-	private GeoElement expression; // input
-	private GeoNumeric to; // input
-	private GeoElement resultFun;
-	private Operation op;
-	private FoldComputer foldComputer;
-	private GeoNumeric from;
-	private GeoNumeric var;
+	private final GeoElement expression; // input
+	private final GeoNumeric to; // input
+	private final GeoElement resultFun;
+	private final Operation op;
+	private final FoldComputer foldComputer;
+	private final GeoNumeric from;
+	private final GeoNumeric var;
 
 	/**
 	 * Creates a labeled sum or product of an expression over a range of variable values.

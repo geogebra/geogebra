@@ -1050,7 +1050,7 @@ public class TextInputDialogD extends InputDialogD implements DocumentListener, 
 	 */
 	private class TextInputHandler implements InputHandler {
 
-		private Kernel kernel;
+		private final Kernel kernel;
 
 		protected TextInputHandler() {
 			kernel = app.getKernel();

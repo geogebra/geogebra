@@ -45,7 +45,7 @@ public class PointStyleListRenderer extends JPanel implements ListCellRenderer {
 
 	// for drawing
 	private int pointSize = 4;
-	private Ellipse2D.Double circle = new Ellipse2D.Double();
+	private final Ellipse2D.Double circle = new Ellipse2D.Double();
 	private Line2D.Double line1;
 	private Line2D.Double line2;
 	private Line2D.Double line3;

@@ -41,7 +41,7 @@ public class RowHeaderListener extends MouseAdapter implements KeyListener, List
 	private final JList rowHeader;
 	private int mousePressedRow;
 	private boolean rightClick;
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * @param table

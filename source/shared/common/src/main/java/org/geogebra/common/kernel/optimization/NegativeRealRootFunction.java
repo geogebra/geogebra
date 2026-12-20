@@ -24,7 +24,7 @@ import org.apache.commons.math3.analysis.UnivariateFunction;
  */
 public class NegativeRealRootFunction implements UnivariateFunction {
 
-	private UnivariateFunction f;
+	private final UnivariateFunction f;
 
 	/**
 	 * @param f

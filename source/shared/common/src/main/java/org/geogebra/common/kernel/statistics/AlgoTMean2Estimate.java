@@ -36,33 +36,18 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoTMean2Estimate extends AlgoElement {
 
-	private GeoList geoList1;
-	private GeoList geoList2; // input
-	private GeoNumeric geoLevel;
-	private GeoNumeric geoMean1;
-	private GeoNumeric geoSD1;
-	private GeoNumeric geoN1;
-	private GeoNumeric geoMean2;
-	private GeoNumeric geoSD2;
-	private GeoNumeric geoN2; // input
-	private GeoBoolean geoPooled; // input
+	private final GeoList geoList1;
+	private final GeoList geoList2; // input
+	private final GeoNumeric geoLevel;
+	private final GeoNumeric geoMean1;
+	private final GeoNumeric geoSD1;
+	private final GeoNumeric geoN1;
+	private final GeoNumeric geoMean2;
+	private final GeoNumeric geoSD2;
+	private final GeoNumeric geoN2; // input
+	private final GeoBoolean geoPooled; // input
 
-	private GeoList result; // output
-
-	private double[] val1;
-	private double[] val2;
-	private double level;
-	private double mean1;
-	private double var1;
-	private double n1;
-	private double mean2;
-	private double var2;
-	private double n2;
-	private double me;
-	private boolean pooled;
-	private SummaryStatistics stats;
-	private TDistribution tDist;
-	private double difference;
+	private final GeoList result; // output
 
 	/**
 	 * @param cons
@@ -236,6 +221,7 @@ public class AlgoTMean2Estimate extends AlgoElement {
 	private double getMarginOfError(
 			double v1, double size1, double v2, double size2, double confLevel, boolean pool)
 			throws ArithmeticException {
+		TDistribution tDist;
 		if (pool) {
 			double pooledVariance = ((size1 - 1) * v1 + (size2 - 1) * v2) / (size1 + size2 - 2);
 			double se = Math.sqrt(pooledVariance * (1d / size1 + 1d / size2));
@@ -255,6 +241,12 @@ public class AlgoTMean2Estimate extends AlgoElement {
 		try {
 
 			// get statistics from sample data input
+			double mean1;
+			double var1;
+			double n1;
+			double mean2;
+			double var2;
+			double n2;
 			if (input.length == 4) {
 
 				int size1 = geoList1.size();
@@ -269,7 +261,7 @@ public class AlgoTMean2Estimate extends AlgoElement {
 					return;
 				}
 
-				val1 = new double[size1];
+				double[] val1 = new double[size1];
 				for (int i = 0; i < size1; i++) {
 					GeoElement geo = geoList1.get(i);
 					if (geo instanceof NumberValue) {
@@ -281,7 +273,7 @@ public class AlgoTMean2Estimate extends AlgoElement {
 					}
 				}
 
-				val2 = new double[size2];
+				double[] val2 = new double[size2];
 				for (int i = 0; i < size2; i++) {
 					GeoElement geo = geoList2.get(i);
 					if (geo instanceof NumberValue) {
@@ -293,7 +285,7 @@ public class AlgoTMean2Estimate extends AlgoElement {
 					}
 				}
 
-				stats = new SummaryStatistics();
+				SummaryStatistics stats = new SummaryStatistics();
 				for (int i = 0; i < val1.length; i++) {
 					stats.addValue(val1[i]);
 				}
@@ -321,8 +313,8 @@ public class AlgoTMean2Estimate extends AlgoElement {
 				n2 = geoN2.getDouble();
 			}
 
-			level = geoLevel.getDouble();
-			pooled = geoPooled.getBoolean();
+			double level = geoLevel.getDouble();
+			boolean pooled = geoPooled.getBoolean();
 
 			// validate statistics
 			if (level < 0 || level > 1 || var1 < 0 || n1 < 1 || var2 < 0 || n2 < 1) {
@@ -331,11 +323,11 @@ public class AlgoTMean2Estimate extends AlgoElement {
 			}
 
 			// get interval estimate
-			me = getMarginOfError(var1, n1, var2, n2, level, pooled);
+			double me = getMarginOfError(var1, n1, var2, n2, level, pooled);
 
 			// return list = {low limit, high limit, difference, margin of
 			// error, df }
-			difference = mean1 - mean2;
+			double difference = mean1 - mean2;
 			result.clear();
 
 			result.addNumber(difference - me, null);

@@ -22,7 +22,7 @@ package org.geogebra.common.plugin;
  */
 @SuppressWarnings("serial")
 public class ScriptError extends Exception {
-	private String message;
+	private final String message;
 
 	/**
 	 * @param message

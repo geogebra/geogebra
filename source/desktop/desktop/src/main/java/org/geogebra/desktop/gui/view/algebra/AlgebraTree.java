@@ -74,7 +74,7 @@ public class AlgebraTree extends JTree {
 	/**
 	 * Flag for LaTeX rendering
 	 */
-	private boolean renderLaTeX = true;
+	private final boolean renderLaTeX;
 
 	/** Creates new AlgebraView */
 	public AlgebraTree(AlgebraTreeController algCtrl, boolean renderLaTeX) {

@@ -35,7 +35,7 @@ public class LanguageRenderer extends DefaultListCellRenderer {
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
+	private final AppD app;
 
 	LanguageRenderer(AppD app) {
 		super();

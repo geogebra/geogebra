@@ -64,7 +64,7 @@ public class OptionsSpreadsheetD implements OptionPanelD, ActionListener, FocusL
 	private JCheckBox cbEnableAutoComplete;
 	private JLabel descriptionLabel;
 	private JComboBox<String> description;
-	private JPanel wrappedPanel;
+	private final JPanel wrappedPanel;
 	private JCheckBox cbShowNavigation;
 
 	/**

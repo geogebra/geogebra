@@ -23,7 +23,7 @@ import org.geogebra.common.move.events.BaseEvent;
  * @author gabor
  */
 public class TubeAvailabilityCheckEvent extends BaseEvent {
-	private boolean available;
+	private final boolean available;
 
 	/**
 	 * @param available

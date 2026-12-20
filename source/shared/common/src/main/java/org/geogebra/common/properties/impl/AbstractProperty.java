@@ -26,8 +26,8 @@ import org.jspecify.annotations.NonNull;
  */
 public abstract class AbstractProperty implements Property {
 
-	private Localization localization;
-	private String name;
+	private final Localization localization;
+	private final String name;
 	private boolean frozen = false;
 
 	/**

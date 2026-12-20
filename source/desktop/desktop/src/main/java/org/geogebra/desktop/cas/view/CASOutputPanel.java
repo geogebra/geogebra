@@ -45,11 +45,11 @@ public class CASOutputPanel extends JPanel {
 
 	private static Color OUTPUT_PREFIX_COLOR = Color.gray;
 
-	private JLabel outputSign;
-	private JLabel outputArea;
-	private LaTeXPanel latexPanel;
-	private AppD app;
-	private JPanel centerPanel;
+	private final JLabel outputSign;
+	private final JLabel outputArea;
+	private final LaTeXPanel latexPanel;
+	private final AppD app;
+	private final JPanel centerPanel;
 
 	/**
 	 * @param app

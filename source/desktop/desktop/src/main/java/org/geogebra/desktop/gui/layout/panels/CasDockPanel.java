@@ -31,7 +31,7 @@ import org.geogebra.desktop.util.GuiResourcesD;
 public class CasDockPanel extends NavigableDockPanel {
 	private static final long serialVersionUID = 1L;
 
-	private AppD appCas;
+	private final AppD appCas;
 
 	/**
 	 * @param app

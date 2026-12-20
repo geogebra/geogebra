@@ -41,8 +41,8 @@ public class AlgebraInputTransferHandler extends TransferHandler implements Tran
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
-	private JTextComponent ta;
+	private final AppD app;
+	private final JTextComponent ta;
 
 	// supported data flavors
 	private static final DataFlavor[] supportedFlavors = {

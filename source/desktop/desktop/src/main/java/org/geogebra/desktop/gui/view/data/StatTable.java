@@ -416,7 +416,7 @@ public class StatTable extends JScrollPane {
 
 	private static final class StatCellRenderer extends DefaultTableCellRenderer {
 		private static final long serialVersionUID = 1L;
-		private StatTable statTable;
+		private final StatTable statTable;
 
 		private StatCellRenderer(StatTable statTable) {
 			// cell padding

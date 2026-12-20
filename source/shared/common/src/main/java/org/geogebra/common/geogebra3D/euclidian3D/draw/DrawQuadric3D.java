@@ -42,15 +42,15 @@ import org.geogebra.common.kernel.matrix.Coords;
  *
  */
 public class DrawQuadric3D extends Drawable3DSurfaces implements Previewable {
-	private Coords project = Coords.createInhomCoorsInD3();
-	private Coords p1 = Coords.createInhomCoorsInD3();
-	private Coords p2 = Coords.createInhomCoorsInD3();
+	private final Coords project = Coords.createInhomCoorsInD3();
+	private final Coords p1 = Coords.createInhomCoorsInD3();
+	private final Coords p2 = Coords.createInhomCoorsInD3();
 
-	private double[] parameters = new double[2];
-	private double[] parameters1 = new double[2];
-	private double[] parameters2 = new double[2];
+	private final double[] parameters = new double[2];
+	private final double[] parameters1 = new double[2];
+	private final double[] parameters2 = new double[2];
 	/**
-	 * Last longitude used for painting; helps avoiding updates
+	 * Last longitude used for painting; helps to avoid updates
 	 */
 	protected int longitude = 0;
 
@@ -59,8 +59,8 @@ public class DrawQuadric3D extends Drawable3DSurfaces implements Previewable {
 	private double alpha;
 	private double beta;
 	private Visible visible = Visible.TOTALLY_OUTSIDE;
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
 	private double[] uMinMax;
 	private double[] vMinMax;
 

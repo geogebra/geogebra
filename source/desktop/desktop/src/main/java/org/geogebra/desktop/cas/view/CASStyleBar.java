@@ -75,7 +75,7 @@ public class CASStyleBar extends JToolBar implements ActionListener {
 	private boolean needUndo = false;
 
 	private ArrayList<GeoElement> selectedRows;
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	/**
 	 * @param view

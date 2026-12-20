@@ -38,8 +38,8 @@ import org.geogebra.common.util.debug.Log;
 public class MyCellEditorList extends DefaultCellEditor implements ActionListener {
 	private static final long serialVersionUID = 1L;
 	private GeoList editGeo;
-	private JComboBox<GeoElement> comboBox;
-	private DefaultComboBoxModel<GeoElement> model;
+	private final JComboBox<GeoElement> comboBox;
+	private final DefaultComboBoxModel<GeoElement> model;
 
 	/**
 	 * Creates the editor

@@ -54,11 +54,11 @@ public class RendererImplGL2 extends RendererImpl implements JoglAndGluProvider 
 		GL2ES1.GL_CLIP_PLANE4,
 		GL2ES1.GL_CLIP_PLANE5
 	};
-	private RendererJogl jogl;
+	private final RendererJogl jogl;
 
-	private GLU glu = new GLU();
+	private final GLU glu = new GLU();
 
-	private double[][] clipPlaneEquations;
+	private final double[][] clipPlaneEquations;
 	private boolean clipPlanesNeedUpdate;
 	private int currentDash = Textures.DASH_INIT;
 
@@ -69,19 +69,19 @@ public class RendererImplGL2 extends RendererImpl implements JoglAndGluProvider 
 	/** perspective left position */
 	private final double[] perspLeft = new double[2];
 	/** perspective right position */
-	private double[] perspRight = new double[2];
+	private final double[] perspRight = new double[2];
 	/** perspective bottom position */
-	private double[] perspBottom = new double[2];
+	private final double[] perspBottom = new double[2];
 	/** perspective top position */
-	private double[] perspTop = new double[2];
+	private final double[] perspTop = new double[2];
 	/** perspective far position */
-	private double[] perspFar = new double[2];
+	private final double[] perspFar = new double[2];
 	/** perspective ratio */
-	private double[] perspDistratio = new double[2];
+	private final double[] perspDistratio = new double[2];
 	/** eye position for frustum */
-	private double[] glassesEyeX1 = new double[2];
+	private final double[] glassesEyeX1 = new double[2];
 	/** eye position for frustum */
-	private double[] glassesEyeY1 = new double[2];
+	private final double[] glassesEyeY1 = new double[2];
 
 	private int orthoLeft;
 	private int orthoRight;

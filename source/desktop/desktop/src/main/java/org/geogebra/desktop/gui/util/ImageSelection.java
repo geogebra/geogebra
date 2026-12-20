@@ -24,7 +24,7 @@ import java.io.IOException;
 
 // This class is used to hold an image while on the clipboard.
 public class ImageSelection implements Transferable {
-	private Image image;
+	private final Image image;
 
 	public ImageSelection(Image image) {
 		this.image = image;

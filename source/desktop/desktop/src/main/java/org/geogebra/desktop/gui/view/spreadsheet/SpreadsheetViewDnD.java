@@ -54,8 +54,8 @@ import org.geogebra.desktop.util.AlgebraViewTransferHandler;
 public class SpreadsheetViewDnD
 		implements DragGestureListener, DragSourceListener, DropTargetListener {
 
-	private AppD app;
-	private MyTableD table;
+	private final AppD app;
+	private final MyTableD table;
 
 	// current drag over cell
 	private SpreadsheetCoords currentCell = new SpreadsheetCoords(0, 0);
@@ -65,7 +65,7 @@ public class SpreadsheetViewDnD
 	private boolean isCopyByValue = true;
 	boolean allowDrop = true;
 
-	static DataFlavor HTMLflavor;
+	private static DataFlavor HTMLflavor;
 
 	static {
 		try {
@@ -424,7 +424,7 @@ public class SpreadsheetViewDnD
 		final DataFlavor algebraViewFlavor = new DataFlavor(AlgebraViewD.class, "geoLabel list");
 		private final DataFlavor[] supportedFlavors = {algebraViewFlavor};
 
-		private ArrayList<String> geoLabelList;
+		private final ArrayList<String> geoLabelList;
 
 		TransferableAlgebraView(ArrayList<String> geoLabelList) {
 			this.geoLabelList = geoLabelList;

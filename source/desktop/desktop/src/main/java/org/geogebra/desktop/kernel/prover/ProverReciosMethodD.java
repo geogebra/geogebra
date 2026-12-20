@@ -61,7 +61,6 @@ public class ProverReciosMethodD extends AbstractProverReciosMethod {
 		ERROR
 	}
 
-	private PointTester[] pointTesters;
 	/**
 	 * The queue which contains the coordinates of the points to test
 	 */
@@ -134,7 +133,7 @@ public class ProverReciosMethodD extends AbstractProverReciosMethod {
 
 		int useProcessors = 0; // do not use threads until #3399 is fixed
 
-		pointTesters = new PointTester[useProcessors];
+		PointTester[] pointTesters = new PointTester[useProcessors];
 		threads = new Thread[useProcessors];
 
 		for (int i = 0; i < useProcessors; i++) {
@@ -294,10 +293,10 @@ public class ProverReciosMethodD extends AbstractProverReciosMethod {
 	}
 
 	private static final class PointTester implements Runnable {
-		HashMap<PVariable, BigInteger> values;
-		PVariable[] variables;
-		ProverReciosMethodD prover;
-		SymbolicParameters s;
+		private final HashMap<PVariable, BigInteger> values;
+		private final PVariable[] variables;
+		private final ProverReciosMethodD prover;
+		private final SymbolicParameters s;
 		private int nrOfTests;
 
 		private PointTester(

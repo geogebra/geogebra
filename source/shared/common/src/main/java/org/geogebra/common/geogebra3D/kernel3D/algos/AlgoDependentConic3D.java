@@ -32,13 +32,13 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoDependentConic3D extends AlgoElement3D {
 
-	private GeoConic3D conic; // output
+	private final GeoConic3D conic; // output
 
-	private ExpressionValue[] coeffX;
-	private ExpressionValue[] coeffY;
-	private ExpressionValue[] coeffZ;
+	private final ExpressionValue[] coeffX;
+	private final ExpressionValue[] coeffY;
+	private final ExpressionValue[] coeffZ;
 
-	private boolean trig;
+	private final boolean trig;
 
 	/** Creates new dependent conic */
 	public AlgoDependentConic3D(

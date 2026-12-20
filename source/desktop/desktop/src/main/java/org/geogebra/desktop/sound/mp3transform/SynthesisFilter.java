@@ -22,14 +22,14 @@ package org.geogebra.desktop.sound.mp3transform;
  * are removed by ignoring higher subbands.
  */
 final class SynthesisFilter {
-	private double[] v1 = new double[512];
-	private double[] v2 = new double[512];
+	private final double[] v1 = new double[512];
+	private final double[] v2 = new double[512];
 	private double[] actualV = v1; // v1 or v2
 	private int actualWritePos = 15; // 0-15
-	private double[] samples = new double[32]; // 32 new subband samples
-	private int channel;
-	private double scaleFactor;
-	private double[] tmpOutBuffer = new double[32];
+	private final double[] samples = new double[32]; // 32 new subband samples
+	private final int channel;
+	private final double scaleFactor;
+	private final double[] tmpOutBuffer = new double[32];
 	// DOUBLE
 	private static final double MY_PI = 3.14159265358979323846;
 	private static final double COS1_64 = divCos(MY_PI / 64.0);

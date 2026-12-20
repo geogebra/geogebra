@@ -75,8 +75,8 @@ public class CASTableD extends JTable implements CASTable {
 	private static final BasicStroke dashed =
 			new BasicStroke(1.0f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10.0f, dash1, 0.0f);
 
-	private CASTableModel tableModel;
-	private Kernel kernel;
+	private final CASTableModel tableModel;
+	private final Kernel kernel;
 	/** application */
 	protected AppD app;
 	/** CAS view */
@@ -84,7 +84,7 @@ public class CASTableD extends JTable implements CASTable {
 	/** cell editor */
 	CASTableCellEditorD editor;
 
-	private CASTableCellRenderer renderer;
+	private final CASTableCellRenderer renderer;
 	private int currentWidth;
 	private boolean rightClick = false;
 	private int clickedRow;
@@ -321,7 +321,7 @@ public class CASTableD extends JTable implements CASTable {
 	 * Selection listener to repaint selection frame when selection changes
 	 */
 	public static class SelectionListener implements ListSelectionListener {
-		private JTable table;
+		private final JTable table;
 
 		/**
 		 * @param table

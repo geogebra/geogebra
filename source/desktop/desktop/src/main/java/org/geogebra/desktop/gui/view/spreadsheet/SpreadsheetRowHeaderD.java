@@ -33,7 +33,6 @@ import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPopupMenu;
-import javax.swing.JTable;
 import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
@@ -52,10 +51,10 @@ public class SpreadsheetRowHeaderD extends JList
 		implements MouseListener, MouseMotionListener, KeyListener, ListSelectionListener {
 
 	private static final long serialVersionUID = 1L;
-	private AppD app;
-	private SpreadsheetViewD view;
-	private MyTableD table;
-	private RowHeaderListModel listModel;
+	private final AppD app;
+	private final SpreadsheetViewD view;
+	private final MyTableD table;
+	private final RowHeaderListModel listModel;
 
 	// note: MyTable uses its own minSelectionRow and maxSelectionRow.
 	// The selection listener keeps them in sync.
@@ -63,7 +62,7 @@ public class SpreadsheetRowHeaderD extends JList
 	private int maxSelectionRow = -1;
 
 	// fields for resizing rows
-	private static Cursor resizeCursor = Cursor.getPredefinedCursor(Cursor.N_RESIZE_CURSOR);
+	private static final Cursor resizeCursor = Cursor.getPredefinedCursor(Cursor.N_RESIZE_CURSOR);
 	private Cursor otherCursor = resizeCursor;
 	private int mouseYOffset;
 	private int resizingRow;
@@ -90,7 +89,7 @@ public class SpreadsheetRowHeaderD extends JList
 		addKeyListener(this);
 		setFixedCellWidth(SpreadsheetViewD.ROW_HEADER_WIDTH);
 
-		setCellRenderer(new RowHeaderRenderer(table, this));
+		setCellRenderer(new RowHeaderRenderer());
 
 		table.getSelectionModel().addListSelectionListener(this);
 	}
@@ -134,15 +133,12 @@ public class SpreadsheetRowHeaderD extends JList
 	public class RowHeaderRenderer extends JLabel implements ListCellRenderer {
 
 		private static final long serialVersionUID = 1L;
+		private final Color defaultBackground;
 
-		protected JList rowHeader;
-		private Color defaultBackground;
-
-		protected RowHeaderRenderer(JTable table, JList rowHeader) {
+		protected RowHeaderRenderer() {
 			super("", SwingConstants.CENTER);
 			setOpaque(true);
 			defaultBackground = MyTableD.BACKGROUND_COLOR_HEADER;
-			this.rowHeader = rowHeader;
 			setBorder(BorderFactory.createMatteBorder(0, 0, 1, 1, MyTableD.HEADER_GRID_COLOR));
 		}
 

@@ -38,13 +38,13 @@ public class EuclidianView3DAnimationMouseMove extends EuclidianView3DAnimation 
 	private double xZeroOld;
 	private double yZeroOld;
 	private double zZeroOld;
-	private Coords tmpCoords1 = new Coords(4);
-	private Coords hittingDirection = new Coords(4);
-	private Coords hittingOrigin = Coords.createInhomCoorsInD3();
-	private Coords startTouchOnXOYPlane = Coords.createInhomCoorsInD3();
+	private final Coords tmpCoords1 = new Coords(4);
+	private final Coords hittingDirection = new Coords(4);
+	private final Coords hittingOrigin = Coords.createInhomCoorsInD3();
+	private final Coords startTouchOnXOYPlane = Coords.createInhomCoorsInD3();
 	private boolean canUseStartTouchOnXOYPlane;
-	private Coords moveTouchOnXOYPlane = Coords.createInhomCoorsInD3();
-	private Coords translation = Coords.createInhomCoorsInD3();
+	private final Coords moveTouchOnXOYPlane = Coords.createInhomCoorsInD3();
+	private final Coords translation = Coords.createInhomCoorsInD3();
 
 	/**
 	 *

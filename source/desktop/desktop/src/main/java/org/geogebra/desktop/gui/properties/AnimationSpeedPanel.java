@@ -55,14 +55,14 @@ public class AnimationSpeedPanel extends JPanel
 
 	private static final long serialVersionUID = 1L;
 
-	private AnimationSpeedModel model;
-	private JTextField tfAnimSpeed;
-	private JComboBox animationModeCB;
-	private JLabel modeLabel;
-	private JLabel speedLabel;
-	private AppD app;
-	private Kernel kernel;
-	private LocalizationD loc;
+	private final AnimationSpeedModel model;
+	private final JTextField tfAnimSpeed;
+	private final JComboBox animationModeCB;
+	private final JLabel modeLabel;
+	private final JLabel speedLabel;
+	private final AppD app;
+	private final Kernel kernel;
+	private final LocalizationD loc;
 
 	/**
 	 * @param app application

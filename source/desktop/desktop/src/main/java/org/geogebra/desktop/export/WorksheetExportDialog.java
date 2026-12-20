@@ -64,7 +64,7 @@ public class WorksheetExportDialog extends Dialog {
 	boolean kernelChanged = false;
 	MyTextFieldD titleField;
 
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	/**
 	 * @param app

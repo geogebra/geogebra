@@ -53,21 +53,21 @@ final class Layer3Decoder {
 	private final SideInfo si = new SideInfo();
 	private final ScaleFactor[] scaleFactors =
 			new ScaleFactor[] {new ScaleFactor(), new ScaleFactor()};
-	private int maxGr;
+	private final int maxGr;
 	private int frameStart;
 	private int part2Start;
-	private int channels;
+	private final int channels;
 	private int firstChannel;
 	private int lastChannel;
-	private int sfreq;
+	private final int sfreq;
 	private final int[] isPos = new int[576];
 	private final double[] isRatio = new double[576];
 	private final double[] tsOutCopy = new double[18];
 	private final double[] rawout = new double[36];
 	// subband samples are buffered and passed to the
 	// SynthesisFilter in one go.
-	private double[] samples1 = new double[32];
-	private double[] samples2 = new double[32];
+	private final double[] samples1 = new double[32];
+	private final double[] samples2 = new double[32];
 	private final int[] newSlen = new int[4];
 	int x;
 	int y;

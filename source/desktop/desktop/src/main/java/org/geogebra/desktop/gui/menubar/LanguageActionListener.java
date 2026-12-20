@@ -25,7 +25,7 @@ import org.geogebra.desktop.main.GeoGebraPreferencesD;
  */
 public class LanguageActionListener {
 
-	private AppD app;
+	private final AppD app;
 
 	public LanguageActionListener(AppD app) {
 		this.app = app;

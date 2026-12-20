@@ -35,9 +35,8 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoOrdinalRank extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 
 	private static Comparator<OrderedPair> comparator;
 
@@ -83,8 +82,7 @@ public class AlgoOrdinalRank extends AlgoElement {
 
 	@Override
 	public final void compute() {
-
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size == 0) {
 			outputList.setUndefined();
 			return;

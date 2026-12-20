@@ -31,7 +31,7 @@ import org.geogebra.desktop.main.AppD;
  */
 public class NumberChangeSignInputDialog extends InputDialogD {
 
-	private boolean changingSign;
+	private final boolean changingSign;
 
 	/**
 	 *

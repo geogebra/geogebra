@@ -80,22 +80,22 @@ class ColorPanel extends JPanel
 	private final PropertiesPanelD propertiesPanelD;
 
 	private static final long serialVersionUID = 1L;
-	private ColorObjectModel model;
-	private JLabel previewLabel;
-	private JLabel currentColorLabel;
-	private PreviewPanel previewPanel;
-	private JPanel opacityPanel;
-	private JPanel colorChooserContainer;
-	private JRadioButton rbtnForegroundColor;
-	private JRadioButton rbtnBackgroundColor;
-	private JButton btnClearBackground;
+	private final ColorObjectModel model;
+	private final JLabel previewLabel;
+	private final JLabel currentColorLabel;
+	private final PreviewPanel previewPanel;
+	private final JPanel opacityPanel;
+	private final JPanel colorChooserContainer;
+	private final JRadioButton rbtnForegroundColor;
+	private final JRadioButton rbtnBackgroundColor;
+	private final JButton btnClearBackground;
 
-	private JSlider opacitySlider;
-	private JPanel previewMetaPanel;
+	private final JSlider opacitySlider;
+	private final JPanel previewMetaPanel;
 
 	private Color selectedColor;
-	private JPanel southPanel;
-	private JCheckBox automatic;
+	private final JPanel southPanel;
+	private final JCheckBox automatic;
 
 	// For handle single bar
 	private JToggleButton[] selectionBarButtons;

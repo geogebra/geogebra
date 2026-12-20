@@ -70,7 +70,7 @@ public class DnDState {
 	 * The panel which was dragged by the user. Can't be changed from the
 	 * outside as a new source should create a new DockState.
 	 */
-	private DockPanelD source;
+	private final DockPanelD source;
 
 	/**
 	 * The panel the mouse is above at the moment.

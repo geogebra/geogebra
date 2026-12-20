@@ -57,35 +57,28 @@ public class SpreadsheetCellRendererD extends DefaultTableCellRenderer {
 	private static final long serialVersionUID = 1L;
 
 	// ggb fields
-	private AppD app;
-	private Kernel kernel;
+	private final AppD app;
+	private final Kernel kernel;
 	// private SpreadsheetView view;
-	private MyTableInterface myTable;
+	private final MyTableInterface myTable;
 
 	// LaTeX
-	private ScaledIcon latexIcon;
-	private ImageIcon emptyIcon;
-	private String latexStr;
+	private final ScaledIcon latexIcon;
+	private final ImageIcon emptyIcon;
 
 	// Cell formats
-	private CellFormat formatHandler;
-	private GPoint cellPoint;
-	private Integer alignment = -1;
-	private Integer fontStyle;
+	private final CellFormat formatHandler;
+	private final GPoint cellPoint;
 	boolean isCustomBGColor;
 
 	// Borders (not implemented yet)
-	private Border cellPadding = BorderFactory.createEmptyBorder(2, 5, 2, 5);
+	private final Border cellPadding = BorderFactory.createEmptyBorder(2, 5, 2, 5);
 
 	// Rendering objects for lists, buttons and booleans
-	private JCheckBox checkBox;
-	private JButton button;
-	private JComboBox comboBox;
-	private DefaultComboBoxModel cbModel;
-	private Color bgColor;
-
-	// Cell geo
-	private GeoElement geo;
+	private final JCheckBox checkBox;
+	private final JButton button;
+	private final JComboBox comboBox;
+	private final DefaultComboBoxModel cbModel;
 
 	/*********************************************************
 	 * Constructor
@@ -132,13 +125,12 @@ public class SpreadsheetCellRendererD extends DefaultTableCellRenderer {
 
 		Object c = formatHandler.getCellFormat(column, row, CellFormat.FORMAT_BGCOLOR);
 
+		Color bgColor;
 		if (c instanceof GColor) {
 			GColor col = (GColor) c;
 			bgColor = GColorD.getAwtColor(col);
 		} else {
 			bgColor = null;
-			// Log.error("problem " + ((c == null) ? "null" : "" +
-			// c.getClass()));
 		}
 
 		// bgColor = GColorD.getAwtColor(((GColor) formatHandler
@@ -153,6 +145,8 @@ public class SpreadsheetCellRendererD extends DefaultTableCellRenderer {
 
 		// Get the cell geo, exit if null
 		// ==================================================
+		// Cell geo
+		GeoElement geo;
 		if (value != null) {
 			geo = (GeoElement) value;
 		} else {
@@ -230,7 +224,7 @@ public class SpreadsheetCellRendererD extends DefaultTableCellRenderer {
 
 		// Set font
 		// ===============================================
-		fontStyle = (Integer)
+		Integer fontStyle = (Integer)
 				formatHandler.getCellFormat(cellPoint.x, cellPoint.y, CellFormat.FORMAT_FONTSTYLE);
 		if (fontStyle == null) {
 			fontStyle = Font.PLAIN;
@@ -267,7 +261,7 @@ public class SpreadsheetCellRendererD extends DefaultTableCellRenderer {
 
 		// Set horizontal alignment
 		// ===============================================
-		alignment =
+		Integer alignment =
 				(Integer) formatHandler.getCellFormat(cellPoint.x, cellPoint.y, CellFormat.FORMAT_ALIGN);
 		if (alignment != null) {
 			setHorizontalAlignment(alignment);
@@ -298,7 +292,7 @@ public class SpreadsheetCellRendererD extends DefaultTableCellRenderer {
 			boolean isSerif = false;
 			if (geo.isDefined() && app.getAlgebraStyle() == AlgebraStyle.VALUE) {
 
-				latexStr = geo.getFormulaString(StringTemplate.latexTemplate, true);
+				String latexStr = geo.getFormulaString(StringTemplate.latexTemplate, true);
 				if (geo.isLaTeXDrawableGeo()) {
 					try {
 						if (geo.isGeoText()) {

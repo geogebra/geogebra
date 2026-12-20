@@ -32,13 +32,6 @@ public class ComponentSnackbar extends FlowPanel {
 	private StandardButton actionBtn;
 	private Runnable btnAction;
 	private int showDuration;
-	private Timer fadeIn = new Timer() {
-		@Override
-		public void run() {
-			addStyleName("fadeIn");
-			fadeOut.schedule(showDuration);
-		}
-	};
 	private final Timer fadeOut = new Timer() {
 		@Override
 		public void run() {
@@ -66,6 +59,13 @@ public class ComponentSnackbar extends FlowPanel {
 		getElement().setId("snackbarID");
 		buildGui(toolTip, app);
 		app.getAppletFrame().add(this);
+		Timer fadeIn = new Timer() {
+			@Override
+			public void run() {
+				addStyleName("fadeIn");
+				fadeOut.schedule(showDuration);
+			}
+		};
 		fadeIn.schedule(100);
 	}
 

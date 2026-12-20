@@ -30,8 +30,8 @@ public class UserPublic implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-	private int id;
-	private String displayName;
+	private final int id;
+	private final String displayName;
 
 	/**
 	 * public user information
@@ -61,16 +61,6 @@ public class UserPublic implements Serializable {
 	 */
 	public int getId() {
 		return id;
-	}
-
-	/**
-	 * Set user ID
-	 *
-	 * @param id
-	 *            Unique key for identification of user
-	 */
-	public void setId(int id) {
-		this.id = id;
 	}
 
 	/**

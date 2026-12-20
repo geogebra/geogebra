@@ -32,7 +32,6 @@ import org.geogebra.common.gui.layout.DockPanel;
 import org.geogebra.common.io.layout.DockPanelData;
 import org.geogebra.common.io.layout.DockSplitPaneData;
 import org.geogebra.common.io.layout.PerspectiveDecoder;
-import org.geogebra.common.io.layout.ShowDockPanelListener;
 import org.geogebra.common.javax.swing.SwingConstants;
 import org.geogebra.common.main.App;
 import org.geogebra.common.util.ExtendedBoolean;
@@ -97,11 +96,6 @@ public final class DockManagerW extends DockManager {
 	 */
 	private final ArrayList<DockPanelW> dockPanels;
 
-	/**
-	 * List of DockPanelListeners, informed when some dockpanel is shown.
-	 */
-	private final List<ShowDockPanelListener> showDockPanelListener;
-
 	private boolean panelsMoved;
 
 	private final TreeSet<Integer> viewsInPerspective = new TreeSet<>();
@@ -115,7 +109,6 @@ public final class DockManagerW extends DockManager {
 		this.app = layout.getApplication();
 
 		dockPanels = new ArrayList<>();
-		showDockPanelListener = new ArrayList<>();
 	}
 
 	/**
@@ -940,10 +933,6 @@ public final class DockManagerW extends DockManager {
 		unmarkAlonePanels();
 		if (rootPane != null) {
 			markAlonePanel(rootPane);
-		}
-
-		for (ShowDockPanelListener l : showDockPanelListener) {
-			l.showDockPanel(panel);
 		}
 	}
 

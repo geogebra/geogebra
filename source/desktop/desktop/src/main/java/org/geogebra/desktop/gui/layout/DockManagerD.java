@@ -23,7 +23,6 @@ import java.awt.event.AWTEventListener;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
@@ -37,7 +36,6 @@ import org.geogebra.common.gui.layout.DockPanel;
 import org.geogebra.common.io.layout.DockPanelData;
 import org.geogebra.common.io.layout.DockSplitPaneData;
 import org.geogebra.common.io.layout.Perspective;
-import org.geogebra.common.io.layout.ShowDockPanelListener;
 import org.geogebra.common.main.App;
 import org.geogebra.common.util.debug.Log;
 import org.geogebra.desktop.awt.GRectangleD;
@@ -53,8 +51,8 @@ import org.geogebra.desktop.main.AppD;
  * @author Florian Sonner
  */
 public class DockManagerD extends DockManager implements AWTEventListener {
-	private AppD app;
-	private LayoutD layout;
+	private final AppD app;
+	private final LayoutD layout;
 
 	/**
 	 * False if the application is running in unsigned mode. We can only listen
@@ -65,7 +63,7 @@ public class DockManagerD extends DockManager implements AWTEventListener {
 	/**
 	 * The glass panel used for drag'n'drop.
 	 */
-	private DockGlassPane glassPane;
+	private final DockGlassPane glassPane;
 
 	/**
 	 * The root split pane.
@@ -85,12 +83,7 @@ public class DockManagerD extends DockManager implements AWTEventListener {
 	/**
 	 * A list with all registered dock panels.
 	 */
-	private ArrayList<DockPanelD> dockPanels;
-
-	/**
-	 * List of DockPanelListeners, informed when some dockpanel is shown.
-	 */
-	private List<ShowDockPanelListener> showDockPanelListener;
+	private final ArrayList<DockPanelD> dockPanels;
 
 	/**
 	 * Perspective that stores the configuration just before a dock panel is
@@ -112,7 +105,6 @@ public class DockManagerD extends DockManager implements AWTEventListener {
 		this.app = layout.getApplication();
 
 		dockPanels = new ArrayList<>();
-		showDockPanelListener = new ArrayList<>();
 		glassPane = new DockGlassPane(this);
 
 		app.setGlassPane(glassPane);
@@ -703,10 +695,6 @@ public class DockManagerD extends DockManager implements AWTEventListener {
 
 		unmarkAlonePanels();
 		markAlonePanel();
-
-		for (ShowDockPanelListener l : showDockPanelListener) {
-			l.showDockPanel(panel);
-		}
 
 		// make sure that 3D renderer works correctly
 		app.resume3DRenderer();

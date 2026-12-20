@@ -32,7 +32,7 @@ import org.geogebra.common.main.SpreadsheetTableModel;
  */
 public class SpreadsheetTableModelD extends SpreadsheetTableModel {
 
-	private DefaultTableModel defaultTableModel;
+	private final DefaultTableModel defaultTableModel;
 
 	/**
 	 * Constructor

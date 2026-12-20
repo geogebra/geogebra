@@ -53,7 +53,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 	private GeoList list; // input
 	private GeoText text; // output
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	// double debug0, debug1, debug2;
 	/**
@@ -1224,13 +1224,10 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 	private static class IntRelationFinder {
 
 		// constants (defined later)
-		private FixedScaleDecimal zero;
+		private final FixedScaleDecimal zero;
 		FixedScaleDecimal zeroLess;
-		private FixedScaleDecimal oneLess;
+		private final FixedScaleDecimal oneLess;
 
-		// parameters
-		private double tau;
-		private double rho;
 		private double gamma;
 		double err; // error bound for x
 
@@ -1243,20 +1240,14 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 		// working variables
 		private int fullScale1;
 		private int lessScale1;
-		private FixedScaleDecimal xNorm;
-		private FixedScaleDecimalMatrix mHfull;
 		private FixedScaleDecimalMatrix mH;
 		FixedScaleDecimalMatrix mI;
 		private FixedScaleDecimalMatrix mA;
 		private FixedScaleDecimalMatrix mB;
-		private FixedScaleDecimalMatrix mD;
 		// private Array2DRowFieldMatrix<Dfp> B_comp; //B_comp: *= new B_rest
 		// (B_rest is in IntRelation class)
 		private FixedScaleDecimalMatrix xB;
 
-		private FixedScaleDecimal b;
-		private FixedScaleDecimal l;
-		private FixedScaleDecimal d;
 		private int r;
 
 		// results
@@ -1323,14 +1314,15 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 				this.x_full[i] = new FixedScaleDecimal(fullScale1, x[i]);
 			}
 
-			rho = 2;
-			tau = 1.5; // arbitrarily chosen between 1+ and 2-
+			double rho = 2;
+			// parameters
+			double tau = 1.5; // arbitrarily chosen between 1+ and 2-
 			gamma = 1 / Math.sqrt(1 / tau / tau - 1 / rho / rho);
 
 			initialize_full();
-			b = new FixedScaleDecimal(lessScale1);
-			l = new FixedScaleDecimal(lessScale1);
-			d = new FixedScaleDecimal(lessScale1);
+			FixedScaleDecimal b = new FixedScaleDecimal(lessScale1);
+			FixedScaleDecimal l = new FixedScaleDecimal(lessScale1);
+			FixedScaleDecimal d = new FixedScaleDecimal(lessScale1);
 
 			boolean loopTillExhausted = true;
 			int iterCount = 0;
@@ -1453,7 +1445,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 
 		void initialize_full() {
 
-			xNorm = new FixedScaleDecimal(lessScale1);
+			FixedScaleDecimal xNorm = new FixedScaleDecimal(lessScale1);
 
 			// normalize x
 			Log.debug("normalizing " + n);
@@ -1494,7 +1486,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 			}
 
 			// initialize Matrix H (lower trapezoidal
-			mHfull = new FixedScaleDecimalMatrix(fullScale1, n, n - 1);
+			FixedScaleDecimalMatrix mHfull = new FixedScaleDecimalMatrix(fullScale1, n, n - 1);
 
 			for (int i = 0; i < n; i++) {
 				for (int j = 0; j < i; j++) {
@@ -1574,7 +1566,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 		}
 
 		private void hermiteReduction() {
-			mD = mI.copy();
+			FixedScaleDecimalMatrix mD = mI.copy();
 
 			for (int i = 1; i < n; i++) {
 				for (int j = i - 1; j >= 0; j--) {
@@ -1606,7 +1598,6 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 
 			// these are all copied from IntRelationFinder
 
-			private int nilDim; // dimension of the nil-subspace corresponding
 			// to vector m, that is, the # cols of B_sol
 			private FixedScaleDecimalMatrix B1;
 			private FixedScaleDecimalMatrix B_sol;
@@ -1627,7 +1618,8 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 				this.sig = sig;
 
 				orthoIndices = new int[n];
-				nilDim = 0;
+				// dimension of the nil-subspace corresponding
+				int nilDim = 0;
 
 				for (int j = 0; j < n; j++) { // we look at the j-th column of B
 					double sumBCol = 0;
@@ -1783,20 +1775,17 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 
 	private final class AlgebraicFit {
 
-		// input
-		private double num1;
-
 		// parameters
 		private int numOfConsts;
-		private int numOfRadicals;
+		private final int numOfRadicals;
 		private double[] constValues;
 		private String[] constStrings;
 		private int coeffBound; // largest acceptable absolute value of
 		// coefficients
-		private double err;
-		private AlgebraicFittingType aft;
+		private final double err;
+		private final AlgebraicFittingType aft;
 
-		private StringTemplate tpl;
+		private final StringTemplate tpl;
 
 		// working variables
 		private double[] numList;
@@ -1813,7 +1802,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 		private int[] bestRelation;
 
 		// output
-		private StringBuilder formalSolution;
+		private final StringBuilder formalSolution;
 
 		/**
 		 * @param constStrings
@@ -1877,7 +1866,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 
 		private void computeQuadratic(double number) {
 
-			num1 = number;
+			// input
 
 			numList = new double[(1 + numOfConsts) * 3]; // (numOfConsts+1)(degree+1)
 
@@ -1886,7 +1875,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 				temp = constValues[j];
 				for (int i = 0; i < 3; i++) {
 					numList[j * 3 + i] = temp;
-					temp *= num1;
+					temp *= number;
 				}
 			}
 
@@ -1895,7 +1884,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 			// instead of in the front
 			for (int i = 0; i < 3; i++) {
 				numList[numOfConsts * 3 + i] = temp;
-				temp *= num1;
+				temp *= number;
 			}
 
 			coeffs = mPSLQ((numOfConsts + 1) * 3, numList, err, coeffBound);
@@ -2134,7 +2123,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 						+ evaluateCombination(numOfConsts, constValues, bestRelation, 2, 3);
 				double discr = Bvalue * Bvalue - 4 * Avalue * Cvalue;
 				if (!DoubleUtil.isZero(discr)) {
-					if (num1 * 2 * Cvalue + Bvalue >= 0) {
+					if (number * 2 * Cvalue + Bvalue >= 0) {
 						formalSolution.append("+");
 					} else {
 						formalSolution.append("-");
@@ -2147,9 +2136,9 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 					formalSolution.append(")^2");
 
 					formalSolution.append("-4*(");
-					formalSolution.append(CString.toString());
+					formalSolution.append(CString);
 					formalSolution.append(")*(");
-					formalSolution.append(AString.toString());
+					formalSolution.append(AString);
 					formalSolution.append(")");
 
 					formalSolution.append(")");
@@ -2158,7 +2147,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 				formalSolution.append(")/(");
 
 				formalSolution.append("2*(");
-				formalSolution.append(CString.toString());
+				formalSolution.append(CString);
 				formalSolution.append(")");
 				formalSolution.append(")");
 			}

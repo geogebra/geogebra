@@ -29,9 +29,9 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 public abstract class AlgoMidpointND extends AlgoElement {
 
-	private GeoPointND P; // input
-	private GeoPointND Q; // input
-	private GeoPointND M; // output
+	private final GeoPointND P; // input
+	private final GeoPointND Q; // input
+	private final GeoPointND M; // output
 
 	/**
 	 *

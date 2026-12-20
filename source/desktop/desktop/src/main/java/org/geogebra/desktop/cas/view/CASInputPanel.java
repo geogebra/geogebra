@@ -34,9 +34,9 @@ public class CASInputPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	private AutoCompleteTextFieldD inputArea;
+	private final AutoCompleteTextFieldD inputArea;
 
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * @param app

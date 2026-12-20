@@ -85,8 +85,8 @@ public class TraceDialog extends Dialog
 	private static final long serialVersionUID = 1L;
 	// external components
 	private final AppD app;
-	private SpreadsheetViewD view;
-	private SpreadsheetTraceManager traceManager;
+	private final SpreadsheetViewD view;
+	private final SpreadsheetTraceManager traceManager;
 
 	private GeoElement geo;
 

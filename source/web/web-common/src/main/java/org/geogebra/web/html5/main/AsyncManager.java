@@ -49,9 +49,9 @@ public class AsyncManager implements AsyncManagerI {
 		AsyncModule.SPATIAL
 	};
 
-	private AppW app;
+	private final AppW app;
 
-	private List<Runnable> callbacks;
+	private final List<Runnable> callbacks;
 	private boolean callbackRunning;
 
 	/**

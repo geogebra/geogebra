@@ -41,9 +41,9 @@ import org.geogebra.desktop.main.AppD;
  */
 public class SpecialNumberFormat implements ActionListener {
 
-	private AppD app;
-	private SpecialNumberFormatInterface invoker;
-	private RoundingOptions roundingOptions;
+	private final AppD app;
+	private final SpecialNumberFormatInterface invoker;
+	private final RoundingOptions roundingOptions;
 
 	private JMenu menuDecimalPlaces;
 

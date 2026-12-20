@@ -26,8 +26,8 @@ package org.geogebra.common.kernel.discrete.delaunay;
  */
 public class CircleDt {
 
-	private PointDt c;
-	private double r;
+	private final PointDt c;
+	private final double r;
 
 	/**
 	 * Constructor. <br>

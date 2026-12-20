@@ -55,15 +55,15 @@ public class TitlePanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	private JTextField titleField;
-	private JTextField authorField;
+	private final JTextField titleField;
+	private final JTextField authorField;
 
-	private JFormattedTextField dateField;
+	private final JFormattedTextField dateField;
 
-	private ArrayList<ActionListener> listeners = new ArrayList<>();
+	private final ArrayList<ActionListener> listeners = new ArrayList<>();
 
-	private Construction cons;
-	private LocalizationD loc;
+	private final Construction cons;
+	private final LocalizationD loc;
 
 	/**
 	 * @param app application

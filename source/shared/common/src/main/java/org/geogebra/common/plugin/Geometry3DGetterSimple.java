@@ -38,17 +38,17 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 public class Geometry3DGetterSimple implements Geometry3DGetter {
 
-	private HashMap<GeometryType, GeometryStringBuilders> geometryStringsMap;
+	private final HashMap<GeometryType, GeometryStringBuilders> geometryStringsMap;
 	private GeometryStringBuilders currentGeometryStrings;
-	private String exportName;
-	private boolean filterGeoNames;
+	private final String exportName;
+	private final boolean filterGeoNames;
 
 	private static final class GeometryStringBuilders {
-		private StringBuilder vsb;
-		private StringBuilder nsb;
-		private StringBuilder csb;
-		private StringBuilder tsb;
-		private GeometryType type;
+		private final StringBuilder vsb;
+		private final StringBuilder nsb;
+		private final StringBuilder csb;
+		private final StringBuilder tsb;
+		private final GeometryType type;
 		private int index;
 		private int nextShift;
 

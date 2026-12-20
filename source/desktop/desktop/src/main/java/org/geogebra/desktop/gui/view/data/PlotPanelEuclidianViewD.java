@@ -91,7 +91,7 @@ public class PlotPanelEuclidianViewD extends EuclidianViewD
 	private DragSource ds;
 
 	/** DnD cursors */
-	private Cursor grabCursor;
+	private final Cursor grabCursor;
 
 	/** List of AbstractActions for the popup context menu */
 	ArrayList<AbstractAction> actionList;
@@ -100,7 +100,7 @@ public class PlotPanelEuclidianViewD extends EuclidianViewD
 	 * Action method export of GeoElements to EuclidianView. Since the action is
 	 * specific to the parent container, it is injected in the constructor.
 	 */
-	private AbstractAction exportToEVAction;
+	private final AbstractAction exportToEVAction;
 
 	/** DataFlavor for plotPanel drags */
 	public static final DataFlavor plotPanelFlavor = new DataFlavor(

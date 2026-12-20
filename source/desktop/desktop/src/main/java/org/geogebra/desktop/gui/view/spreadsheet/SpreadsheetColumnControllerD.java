@@ -54,11 +54,11 @@ import org.geogebra.desktop.util.GuiResourcesD;
 public class SpreadsheetColumnControllerD
 		implements KeyListener, MouseListener, MouseMotionListener {
 
-	private AppD app;
-	private SpreadsheetViewD view;
-	private Kernel kernel;
-	private MyTableD table;
-	private DefaultTableModel model;
+	private final AppD app;
+	private final SpreadsheetViewD view;
+	private final Kernel kernel;
+	private final MyTableD table;
+	private final DefaultTableModel model;
 
 	protected int column0 = -1;
 	protected boolean isResizing = false;
@@ -455,13 +455,13 @@ public class SpreadsheetColumnControllerD
 	protected class ColumnHeaderRenderer extends JPanel implements TableCellRenderer {
 		private static final long serialVersionUID = 1L;
 
-		private Color defaultBackground;
-		private JLabel lblHeader;
-		private JButton btnTrace;
-		private BorderLayout layout;
+		private final Color defaultBackground;
+		private final JLabel lblHeader;
+		private final JButton btnTrace;
+		private final BorderLayout layout;
 
-		private Icon pauseIcon = app.getScaledIcon(GuiResourcesD.SPREADSHEETTRACE_PAUSE);
-		private Icon recordIcon = app.getScaledIcon(GuiResourcesD.SPREADSHEETTRACE_RECORD);
+		private final Icon pauseIcon = app.getScaledIcon(GuiResourcesD.SPREADSHEETTRACE_PAUSE);
+		private final Icon recordIcon = app.getScaledIcon(GuiResourcesD.SPREADSHEETTRACE_RECORD);
 
 		ColumnHeaderRenderer() {
 			super(new BorderLayout());

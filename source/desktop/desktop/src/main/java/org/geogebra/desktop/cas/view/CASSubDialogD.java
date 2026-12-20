@@ -261,7 +261,7 @@ public class CASSubDialogD extends CASSubDialog implements ActionListener {
 
 		private static final long serialVersionUID = 1L;
 		boolean editing;
-		MathTextField delegate;
+		private final MathTextField delegate;
 
 		private MathTextCellEditor() {
 			super();

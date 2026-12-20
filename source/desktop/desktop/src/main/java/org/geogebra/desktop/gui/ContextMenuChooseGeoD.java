@@ -185,7 +185,7 @@ public class ContextMenuChooseGeoD extends ContextMenuGeoElementD {
 		 */
 		private static final long serialVersionUID = 1L;
 
-		private GeoElement geo;
+		private final GeoElement geo;
 
 		/**
 		 * Create chooser for this geo

@@ -36,10 +36,10 @@ import org.geogebra.editor.share.util.Unicode;
  */
 public class AlgoNormalDF extends AlgoElement implements AlgoDistributionDF {
 
-	private GeoNumberValue mean; // input
-	private GeoNumberValue sd; // input
-	private BooleanValue cumulative; // optional input
-	private GeoFunction ret; // output
+	private final GeoNumberValue mean; // input
+	private final GeoNumberValue sd; // input
+	private final BooleanValue cumulative; // optional input
+	private final GeoFunction ret; // output
 
 	/**
 	 * @param cons

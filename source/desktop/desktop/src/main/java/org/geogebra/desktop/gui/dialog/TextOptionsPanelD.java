@@ -66,15 +66,15 @@ class TextOptionsPanelD extends JPanel
 	private final PropertiesPanelD propertiesPanelD;
 
 	private static final long serialVersionUID = 1L;
-	private TextOptionsModel model;
-	private JLabel decimalLabel;
-	private JComboBox cbFont;
-	private JComboBox cbSize;
-	private JComboBox cbDecimalPlaces;
-	private JToggleButton btBold;
-	private JToggleButton btItalic;
+	private final TextOptionsModel model;
+	private final JLabel decimalLabel;
+	private final JComboBox cbFont;
+	private final JComboBox cbSize;
+	private final JComboBox cbDecimalPlaces;
+	private final JToggleButton btBold;
+	private final JToggleButton btItalic;
 
-	private JPanel secondLine;
+	private final JPanel secondLine;
 	private TextEditPanel editPanel;
 
 	TextOptionsPanelD(PropertiesPanelD propertiesPanelD) {

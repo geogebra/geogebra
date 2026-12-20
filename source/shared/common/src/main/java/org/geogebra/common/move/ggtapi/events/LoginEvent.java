@@ -26,10 +26,10 @@ import org.geogebra.common.move.ggtapi.models.GeoGebraTubeUser;
  *
  */
 public class LoginEvent extends BaseEvent {
-	private GeoGebraTubeUser user;
-	private boolean successful;
-	private boolean automatic;
-	private String userJSON;
+	private final GeoGebraTubeUser user;
+	private final boolean successful;
+	private final boolean automatic;
+	private final String userJSON;
 
 	/**
 	 * Creates a new Login event,

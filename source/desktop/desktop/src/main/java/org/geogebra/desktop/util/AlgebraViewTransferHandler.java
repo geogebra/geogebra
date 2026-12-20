@@ -39,7 +39,7 @@ import org.geogebra.desktop.main.AppD;
  */
 public class AlgebraViewTransferHandler extends TransferHandler implements Transferable {
 	private static final long serialVersionUID = 1L;
-	private AppD app;
+	private final AppD app;
 	/** for transferring geos into AV */
 	public static final DataFlavor algebraViewFlavor =
 			new DataFlavor(AlgebraViewD.class, "algebraView");

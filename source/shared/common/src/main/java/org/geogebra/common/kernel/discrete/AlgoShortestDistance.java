@@ -41,15 +41,14 @@ import edu.uci.ics.jung.graph.util.EdgeType;
  * Shortest path in graph
  */
 public class AlgoShortestDistance extends AlgoElement implements GraphAlgo {
-	private GeoPointND start;
-	private GeoPointND end;
-	private GeoList inputList;
-	private GeoLocusND<? extends MyPoint> locus;
-	private GeoBoolean weighted;
-	private int edgeCount = 0;
+	private final GeoPointND start;
+	private final GeoPointND end;
+	private final GeoList inputList;
+	private final GeoLocusND<? extends MyPoint> locus;
+	private final GeoBoolean weighted;
 	// weighted Shortest Path
 	// use length of segments to weight
-	private Function<TreeLink, Double> wtTransformer = link -> link.weight;
+	private final Function<TreeLink, Double> wtTransformer = link -> link.weight;
 
 	/**
 	 * @param cons
@@ -110,7 +109,7 @@ public class AlgoShortestDistance extends AlgoElement implements GraphAlgo {
 			return;
 		}
 
-		edgeCount = 0;
+		int edgeCount = 0;
 
 		HashMap<GeoPointND, TreeNode> nodes = new HashMap<>();
 

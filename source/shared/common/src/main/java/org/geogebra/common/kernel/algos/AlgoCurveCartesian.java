@@ -38,14 +38,14 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoCurveCartesian extends AlgoElement {
 
-	private GeoNumberValue[] coords; // input
-	private GeoNumberValue from; // input
-	private GeoNumberValue to; // input
-	private GeoNumeric localVar; // input
-	private GeoCurveCartesianND curve; // output
-	private boolean[] containsFunctions;
-	private ExpressionNode[] exp;
-	private boolean vectorFunctions;
+	private final GeoNumberValue[] coords; // input
+	private final GeoNumberValue from; // input
+	private final GeoNumberValue to; // input
+	private final GeoNumeric localVar; // input
+	private final GeoCurveCartesianND curve; // output
+	private final boolean[] containsFunctions;
+	private final ExpressionNode[] exp;
+	private final boolean vectorFunctions;
 
 	/**
 	 * Creates new AlgoJoinPoints

@@ -55,16 +55,16 @@ public class ToolNameIconPanelD extends JPanel {
 	/** Height of tool icon in pixels **/
 	public static final int ICON_HEIGHT = 32;
 
-	private JTextField tfCmdName;
-	private JTextField tfToolHelp;
-	private JTextField tfToolName;
-	private JCheckBox cbShowInToolBar;
-	private JLabel labelIcon;
+	private final JTextField tfCmdName;
+	private final JTextField tfToolHelp;
+	private final JTextField tfToolName;
+	private final JCheckBox cbShowInToolBar;
+	private final JLabel labelIcon;
 	private String iconFileName;
-	private JButton btIconFile;
+	private final JButton btIconFile;
 
-	private AppD app;
-	private boolean editHappens = false;
+	private final AppD app;
+	private final boolean editHappens;
 
 	// tool manager updating
 	private ToolManagerDialogD managerDialog;

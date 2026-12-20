@@ -31,7 +31,7 @@ import org.geogebra.desktop.main.AppD;
  */
 public class EuclidianDockPanelForPlaneD extends EuclidianDockPanelAbstract {
 	private static final long serialVersionUID = 1L;
-	private EuclidianViewForPlaneD view;
+	private final EuclidianViewForPlaneD view;
 
 	/**
 	 * @param app

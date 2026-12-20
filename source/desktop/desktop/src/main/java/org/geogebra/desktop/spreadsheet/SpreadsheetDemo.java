@@ -246,7 +246,7 @@ public class SpreadsheetDemo {
 
 				private final SpreadsheetCellEditor editor = new DesktopSpreadsheetCellEditor(frame, app);
 
-				private ClipboardInterface clipboard = new ClipboardD();
+				private final ClipboardInterface clipboard = new ClipboardD();
 
 				@Override
 				public @NonNull SpreadsheetCellEditor getCellEditor() {

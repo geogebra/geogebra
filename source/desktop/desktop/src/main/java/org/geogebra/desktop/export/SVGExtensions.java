@@ -43,8 +43,8 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class SVGExtensions extends org.freehep.graphicsio.svg.SVGGraphics2D {
 
-	private double cmWidth;
-	private double cmHeight;
+	private final double cmWidth;
+	private final double cmHeight;
 
 	protected String title;
 	protected String desc;

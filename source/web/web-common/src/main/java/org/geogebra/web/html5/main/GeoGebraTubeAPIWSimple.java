@@ -35,7 +35,7 @@ public class GeoGebraTubeAPIWSimple extends GeoGebraTubeAPI {
 	// delegation should be extended, until we can completely get rid
 	// of tube and this class.
 	private MaterialRestAPI materialRestAPI;
-	private AppletParameters articleElement;
+	private final AppletParameters articleElement;
 
 	/**
 	 * @param beta

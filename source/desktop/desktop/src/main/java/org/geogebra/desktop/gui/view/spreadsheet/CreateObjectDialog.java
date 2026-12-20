@@ -64,8 +64,7 @@ import org.geogebra.desktop.main.ScaledIcon;
 public class CreateObjectDialog extends InputDialogD
 		implements ListSelectionListener, FocusListener, ICreateObjectListener {
 
-	private MyTableD table;
-	private CreateObjectModel coModel;
+	private final CreateObjectModel coModel;
 	private JLabel lblObject;
 	private JLabel lblName;
 
@@ -98,7 +97,7 @@ public class CreateObjectDialog extends InputDialogD
 	public CreateObjectDialog(AppD app, SpreadsheetViewD view, int objectType) {
 
 		super(app.getFrame(), false, app.getLocalization());
-		this.table = (MyTableD) view.getSpreadsheetTable();
+		MyTableD table = (MyTableD) view.getSpreadsheetTable();
 		coModel = new CreateObjectModel(app, objectType, this);
 		coModel.setToolProcessor(table.getToolProcessor(app));
 		coModel.setSelectedRanges(table.getSelectedRanges());

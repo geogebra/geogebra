@@ -80,7 +80,7 @@ public class DataDisplayPanelD extends JPanel
 	private static final long serialVersionUID = 1L;
 
 	// ggb fields
-	private AppD app;
+	private final AppD app;
 	private final LocalizationD loc;
 	// privateDataAnalysisViewD daView;
 	private DataDisplayModel model;
@@ -97,7 +97,7 @@ public class DataDisplayPanelD extends JPanel
 	// control panel
 	private JPanel controlPanel;
 	private JPanel controlCards;
-	private boolean hasControlPanel = true;
+	private static final boolean hasControlPanel = true;
 	private JComboBox cbDisplayType;
 
 	// options button and sidebar panel
@@ -133,9 +133,9 @@ public class DataDisplayPanelD extends JPanel
 	private JToggleButton btnExport;
 	private JTextField fldNumClasses;
 
-	private DataAnalysisModel daModel;
+	private final DataAnalysisModel daModel;
 
-	private DataAnalysisViewD daView;
+	private final DataAnalysisViewD daView;
 
 	/*****************************************
 	 * Constructs a ComboStatPanel
@@ -604,9 +604,9 @@ public class DataDisplayPanelD extends JPanel
 		private static final long serialVersionUID = 1L;
 
 		private static final String SEPARATOR = "SEPARATOR";
-		JSeparator separator;
+		private final JSeparator separator;
 
-		private AppD app;
+		private final AppD app;
 
 		private PlotTypeRenderer(AppD app) {
 			this.app = app;

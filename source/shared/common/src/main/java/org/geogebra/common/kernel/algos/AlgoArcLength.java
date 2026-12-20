@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.kernelND.GeoConicPartND;
  */
 public class AlgoArcLength extends AlgoElement {
 
-	private GeoConicPartND arc; // input
-	private GeoNumeric num; // output
+	private final GeoConicPartND arc; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

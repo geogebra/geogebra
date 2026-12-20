@@ -29,8 +29,8 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
 public class AlgoBezierCurve extends AlgoElement {
 	private final GeoCurveCartesian result;
 	private final GeoPointND[] points;
-	private MyDouble[] xCoords = new MyDouble[4];
-	private MyDouble[] yCoords = new MyDouble[4];
+	private final MyDouble[] xCoords = new MyDouble[4];
+	private final MyDouble[] yCoords = new MyDouble[4];
 
 	/**
 	 * @param c construction

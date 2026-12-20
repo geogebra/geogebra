@@ -36,8 +36,8 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
  */
 public class AlgoAreaPolygon extends AlgoElement implements SymbolicParametersBotanaAlgo {
 
-	private GeoPolygon polygon; // input
-	private GeoNumeric area; // output
+	private final GeoPolygon polygon; // input
+	private final GeoNumeric area; // output
 
 	private PVariable[] botanaVars;
 

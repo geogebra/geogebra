@@ -44,7 +44,7 @@ import com.jogamp.opengl.fixedfunc.GLLightingFunc;
  */
 public class RendererImplShadersD extends RendererImplShaders {
 
-	private RendererJogl jogl;
+	private final RendererJogl jogl;
 	private int[] vboHandles;
 	private final int[] tmp = new int[1];
 

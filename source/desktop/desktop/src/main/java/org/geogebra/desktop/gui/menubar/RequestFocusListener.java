@@ -23,7 +23,7 @@ import javax.swing.JFrame;
 
 public class RequestFocusListener implements ActionListener {
 
-	private JFrame frame;
+	private final JFrame frame;
 
 	public RequestFocusListener(JFrame frame) {
 		this.frame = frame;

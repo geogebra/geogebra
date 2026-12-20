@@ -47,7 +47,7 @@ public class FileDropTargetListener implements DropTargetListener {
 		}
 	}
 
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * @param app

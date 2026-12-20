@@ -46,10 +46,10 @@ public class ModeToggleMenuD extends JPanel {
 	private final ToolToggleButton tbutton;
 	private ToolToggleButton mouseOverButton;
 	private final JPopupMenu popMenu;
-	private ArrayList<JMenuItem> menuItemList;
+	private final ArrayList<JMenuItem> menuItemList;
 
-	private ActionListener popupMenuItemListener;
-	private AppD app;
+	private final ActionListener popupMenuItemListener;
+	private final AppD app;
 	int size;
 
 	private final ToolbarD toolbar;
@@ -107,7 +107,7 @@ public class ModeToggleMenuD extends JPanel {
 	 * @return first mode
 	 */
 	public int getFirstMode() {
-		if (menuItemList == null || menuItemList.size() == 0) {
+		if (menuItemList == null || menuItemList.isEmpty()) {
 			return -1;
 		}
 		JMenuItem mi = menuItemList.get(0);
@@ -176,7 +176,6 @@ public class ModeToggleMenuD extends JPanel {
 	 * perspective.
 	 *
 	 * @author Florian Sonner
-	 * @version 2008-10-22
 	 */
 	public void clearModes() {
 		popMenu.removeAll();

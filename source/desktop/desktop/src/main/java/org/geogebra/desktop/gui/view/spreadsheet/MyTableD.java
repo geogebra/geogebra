@@ -109,7 +109,6 @@ public class MyTableD extends JTable implements FocusListener, MyTable {
 	protected SpreadsheetViewD view;
 	protected DefaultTableModel tableModel;
 	private CellRangeProcessor crProcessor;
-	private MyTableColumnModelListener columnModelListener;
 	private boolean isSelectAll = false;
 	private boolean isSelectNone = false;
 	private Rectangle targetcellFrame;
@@ -144,7 +143,6 @@ public class MyTableD extends JTable implements FocusListener, MyTable {
 
 	private SelectionType selectionType = SelectionType.CELLS;
 
-	private boolean doShowDragHandle = true;
 	private Color selectionRectangleColor = SELECTED_RECTANGLE_COLOR;
 
 	// Dragging vars
@@ -311,7 +309,7 @@ public class MyTableD extends JTable implements FocusListener, MyTable {
 		// editing
 		putClientProperty("terminateEditOnFocusLost", Boolean.TRUE);
 
-		columnModelListener = new MyTableColumnModelListener();
+		MyTableColumnModelListener columnModelListener = new MyTableColumnModelListener();
 		getColumnModel().addColumnModelListener(columnModelListener);
 
 		// set first cell active
@@ -1150,7 +1148,7 @@ public class MyTableD extends JTable implements FocusListener, MyTable {
 
 		// draw dragging dot
 		GPoint pixel1 = getMaxSelectionPixel();
-		if (doShowDragHandle && pixel1 != null && !editor.isEditing()) {
+		if (pixel1 != null && !editor.isEditing()) {
 
 			if (showCanDragBlueDot()) {
 				// Highlight the dragging dot if mouseover

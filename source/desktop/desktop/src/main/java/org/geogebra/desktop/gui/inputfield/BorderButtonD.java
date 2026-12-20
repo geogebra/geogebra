@@ -43,20 +43,20 @@ public class BorderButtonD extends AbstractBorder implements MouseListener, Mous
 
 	private static final long serialVersionUID = 1L;
 
-	private Component borderOwner;
+	private final Component borderOwner;
 
 	public static final String cmdSuffix = "BorderButtonAction";
-	private ScaledIcon[] icon;
+	private final ScaledIcon[] icon;
 	private static final int hGap = 7;
 
-	private boolean[] isVisibleIcon;
-	private boolean[] isMouseOverIcon;
-	private Rectangle[] iconRect;
-	private ActionListener[] al;
+	private final boolean[] isVisibleIcon;
+	private final boolean[] isMouseOverIcon;
+	private final Rectangle[] iconRect;
+	private final ActionListener[] al;
 	private Cursor otherCursor = Cursor.getDefaultCursor();
 	private boolean isMouseOverIconRegion = false;
 
-	private int maxIconCount = 4;
+	private static final int maxIconCount = 4;
 
 	/**************************************
 	 * Constructs a BorderButton

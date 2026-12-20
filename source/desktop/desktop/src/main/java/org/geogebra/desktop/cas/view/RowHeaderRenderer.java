@@ -45,8 +45,8 @@ import org.geogebra.desktop.util.GuiResourcesD;
 public class RowHeaderRenderer extends JPanel implements ListCellRenderer, MarbleRenderer {
 
 	private static final long serialVersionUID = 1L;
-	private CASTableD casTable;
-	private JLabel numLabel;
+	private final CASTableD casTable;
+	private final JLabel numLabel;
 	/** show hide option (also called plot tool) for this cell content */
 	protected JLabel showHideControl;
 
@@ -55,7 +55,7 @@ public class RowHeaderRenderer extends JPanel implements ListCellRenderer, Marbl
 	/** constraints */
 	protected GridBagConstraints c;
 
-	private AppD app;
+	private final AppD app;
 	private boolean marbleValue;
 
 	/**

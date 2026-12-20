@@ -65,17 +65,17 @@ class ColorFunctionPanel extends JPanel
 	/** color fun model */
 	ColorFunctionModel model;
 
-	private JTextField tfRed;
-	private JTextField tfGreen;
-	private JTextField tfBlue;
-	private JTextField tfAlpha;
-	private JButton btRemove;
-	private JLabel nameLabelR;
-	private JLabel nameLabelG;
-	private JLabel nameLabelB;
-	private JLabel nameLabelA;
+	private final JTextField tfRed;
+	private final JTextField tfGreen;
+	private final JTextField tfBlue;
+	private final JTextField tfAlpha;
+	private final JButton btRemove;
+	private final JLabel nameLabelR;
+	private final JLabel nameLabelG;
+	private final JLabel nameLabelB;
+	private final JLabel nameLabelA;
 
-	private JComboBox cbColorSpace;
+	private final JComboBox cbColorSpace;
 	private int colorSpace = GeoElement.COLORSPACE_RGB;
 	// flag to prevent unneeded relabeling of the colorSpace comboBox
 	private boolean allowSetComboBoxLabels = true;
@@ -85,8 +85,8 @@ class ColorFunctionPanel extends JPanel
 	private String defaultB = "0";
 	private String defaultA = "1";
 
-	private Kernel kernel;
-	private PropertiesPanelD propPanel;
+	private final Kernel kernel;
+	private final PropertiesPanelD propPanel;
 	private boolean processed = false;
 
 	/**

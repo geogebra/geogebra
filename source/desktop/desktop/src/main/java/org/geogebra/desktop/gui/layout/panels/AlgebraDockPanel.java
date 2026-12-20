@@ -35,7 +35,7 @@ import org.geogebra.desktop.util.GuiResourcesD;
  */
 public class AlgebraDockPanel extends NavigableDockPanel {
 	private static final long serialVersionUID = 1L;
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * @param app application

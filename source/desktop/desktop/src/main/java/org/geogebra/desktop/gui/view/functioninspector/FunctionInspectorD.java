@@ -122,7 +122,7 @@ public class FunctionInspectorD extends FunctionInspector
 	private JPanel helpPanel;
 
 	private boolean isChangingValue;
-	private int pointCount = 9;
+	private static final int pointCount = 9;
 
 	private SpecialNumberFormat nf;
 

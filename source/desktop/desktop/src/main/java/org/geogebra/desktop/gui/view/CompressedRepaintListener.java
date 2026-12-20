@@ -25,7 +25,7 @@ import java.awt.event.ActionListener;
  */
 public class CompressedRepaintListener implements ActionListener {
 
-	private CompressedView view;
+	private final CompressedView view;
 
 	/**
 	 * @param view

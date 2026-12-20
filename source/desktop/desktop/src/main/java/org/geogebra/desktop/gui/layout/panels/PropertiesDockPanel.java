@@ -33,7 +33,7 @@ import org.geogebra.desktop.util.GuiResourcesD;
  */
 public class PropertiesDockPanel extends DockPanelD implements WindowFocusListener {
 	private static final long serialVersionUID = 1L;
-	private AppD app;
+	private final AppD app;
 	private PropertiesViewD view;
 	private boolean closed;
 

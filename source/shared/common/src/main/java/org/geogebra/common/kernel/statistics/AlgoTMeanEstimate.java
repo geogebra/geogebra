@@ -35,21 +35,15 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoTMeanEstimate extends AlgoElement {
 	// input
-	private GeoList geoList;
-	private GeoNumeric geoLevel;
-	private GeoNumeric geoMean;
-	private GeoNumeric geoSD;
-	private GeoNumeric geoN;
+	private final GeoList geoList;
+	private final GeoNumeric geoLevel;
+	private final GeoNumeric geoMean;
+	private final GeoNumeric geoSD;
+	private final GeoNumeric geoN;
 
-	private GeoList result; // output
+	private final GeoList result; // output
 
-	private double[] val;
-	private double level;
-	private double mean;
-	private double sd;
-	private double n;
 	private double me;
-	private SummaryStatistics stats;
 
 	/**
 	 * @param cons
@@ -157,6 +151,9 @@ public class AlgoTMeanEstimate extends AlgoElement {
 	public final void compute() {
 		try {
 			// get statistics from sample data input
+			double mean;
+			double sd;
+			double n;
 			if (input.length == 2) {
 				int size = geoList.size();
 				if (!geoList.isDefined() || size < 2) {
@@ -164,7 +161,7 @@ public class AlgoTMeanEstimate extends AlgoElement {
 					return;
 				}
 
-				val = new double[size];
+				double[] val = new double[size];
 				for (int i = 0; i < size; i++) {
 					GeoElement geo = geoList.get(i);
 					if (geo instanceof NumberValue) {
@@ -175,7 +172,7 @@ public class AlgoTMeanEstimate extends AlgoElement {
 					}
 				}
 
-				stats = new SummaryStatistics();
+				SummaryStatistics stats = new SummaryStatistics();
 				for (int i = 0; i < val.length; i++) {
 					stats.addValue(val[i]);
 				}
@@ -190,7 +187,7 @@ public class AlgoTMeanEstimate extends AlgoElement {
 				n = geoN.getDouble();
 			}
 
-			level = geoLevel.getDouble();
+			double level = geoLevel.getDouble();
 
 			// validate statistics
 			if (level < 0 || level > 1 || sd < 0 || n < 1) {

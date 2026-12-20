@@ -38,31 +38,31 @@ public class DrawClippingCube3D extends Drawable3DCurves {
 	private static final int Y = 1;
 	private static final int Z = 2;
 
-	private double[][] minMax;
-	private double[][] minMaxLarge;
+	private final double[][] minMax;
+	private final double[][] minMaxLarge;
 
-	private double[][] currentBounds;
-	private double[][] minMaxObjects;
+	private final double[][] currentBounds;
+	private final double[][] minMaxObjects;
 
-	private Coords[] vertices;
-	private Coords[] verticesLarge;
+	private final Coords[] vertices;
+	private final Coords[] verticesLarge;
 
-	private Coords center;
+	private final Coords center;
 
-	private static double REDUCTION_LARGE = 0; // (1-1./1)/2
+	private static final double REDUCTION_LARGE = 0; // (1-1./1)/2
 
 	/**
 	 * enlarging factor from minMax values to minMaxLarge values
 	 */
 	public static final double REDUCTION_ENLARGE = 1.5;
 
-	private static double[] REDUCTION_VALUES = {
+	private static final double[] REDUCTION_VALUES = {
 		(1 - 1. / Math.sqrt(3)) / 2, // small
 		(1 - 1. / Math.sqrt(2)) / 2, // medium
 		REDUCTION_LARGE // large
 	};
 
-	private static double[] INTERIOR_RADIUS_FACTOR = {1, Math.sqrt(2), Math.sqrt(3)};
+	private static final double[] INTERIOR_RADIUS_FACTOR = {1, Math.sqrt(2), Math.sqrt(3)};
 	private double horizontalDiagonal;
 
 	/**
@@ -78,8 +78,8 @@ public class DrawClippingCube3D extends Drawable3DCurves {
 	private int nearestCornerX = -1;
 	private int nearestCornerY = -1;
 	private int nearestCornerZ = -1;
-	private Coords tmpCoords1 = new Coords(3);
-	private Coords tmpCoords2 = new Coords(3);
+	private final Coords tmpCoords1 = new Coords(3);
+	private final Coords tmpCoords2 = new Coords(3);
 	private double border;
 
 	/**

@@ -23,7 +23,7 @@ import org.geogebra.common.plugin.GeoClass;
 
 public class RuleCollection {
 
-	private RedefinitionRule[] rules;
+	private final RedefinitionRule[] rules;
 
 	public RuleCollection(RedefinitionRule... rules) {
 		this.rules = rules;

@@ -44,8 +44,8 @@ import org.geogebra.desktop.main.AppD;
 public class TwoVarInferencePanel extends JPanel
 		implements ActionListener, FocusListener, StatPanelInterface, TwoVarInferenceListener {
 	private static final long serialVersionUID = 1L;
-	private AppD app;
-	private DataAnalysisViewD daView;
+	private final AppD app;
+	private final DataAnalysisViewD daView;
 	private StatTable resultTable;
 
 	private JComboBox cbTitle1;

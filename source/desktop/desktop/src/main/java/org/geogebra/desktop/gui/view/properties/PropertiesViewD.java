@@ -64,7 +64,7 @@ public class PropertiesViewD extends PropertiesView implements SetLabels {
 	// private GeoTree geoTree;
 
 	private PropertiesStyleBarD styleBar;
-	private JPanel wrappedPanel;
+	private final JPanel wrappedPanel;
 
 	// option panels
 	private OptionsDefaultsD defaultsPanel;

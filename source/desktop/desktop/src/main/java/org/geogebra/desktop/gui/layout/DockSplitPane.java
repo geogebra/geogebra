@@ -194,8 +194,8 @@ public class DockSplitPane extends JSplitPane implements DockComponent {
 	 * @version 2008-10-26
 	 */
 	public static class TreeReader {
-		private AppD app;
-		private ArrayList<DockSplitPaneData> splitPaneInfo;
+		private final AppD app;
+		private final ArrayList<DockSplitPaneData> splitPaneInfo;
 		private int windowWidth;
 		private int windowHeight;
 

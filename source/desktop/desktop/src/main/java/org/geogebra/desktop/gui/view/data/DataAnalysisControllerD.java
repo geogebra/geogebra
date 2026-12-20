@@ -27,7 +27,7 @@ import org.geogebra.desktop.main.AppD;
  */
 public class DataAnalysisControllerD extends DataAnalysisController {
 
-	private DataAnalysisViewD view;
+	private final DataAnalysisViewD view;
 
 	/**
 	 * @param app application

@@ -50,24 +50,10 @@ public class AlgoCircleThreePoints extends AlgoElement implements SymbolicParame
 	protected GeoConicND circle; // output
 
 	// line bisectors
-	private GeoLine s0;
-	private GeoLine s1;
-	private GeoPoint center;
-	private double[] det = new double[3];
-	private double ax;
-	private double ay;
-	private double bx;
-	private double by;
-	private double cx;
-	private double cy;
-	private double ABx;
-	private double ABy;
-	private double ACx;
-	private double ACy;
-	private double BCx;
-	private double BCy;
-	private double maxDet;
-	private int casenr;
+	private final GeoLine s0;
+	private final GeoLine s1;
+	private final GeoPoint center;
+	private final double[] det = new double[3];
 	private BotanaCircleThreePoints botanaParams;
 
 	/**
@@ -197,16 +183,20 @@ public class AlgoCircleThreePoints extends AlgoElement implements SymbolicParame
 		}
 
 		// get inhomogeneous coords of points
-		ax = getA().inhomX;
-		ay = getA().inhomY;
-		bx = getB().inhomX;
-		by = getB().inhomY;
-		cx = getC().inhomX;
-		cy = getC().inhomY;
+		double ax = getA().inhomX;
+		double ay = getA().inhomY;
+		double bx = getB().inhomX;
+		double by = getB().inhomY;
+		double cx = getC().inhomX;
+		double cy = getC().inhomY;
 
 		// Log.debug("\n"+ax+","+ay+"\n"+bx+","+by+"\n"+cx+","+cy);
 
 		// same points
+		double ABx;
+		double ACx;
+		double ABy;
+		double ACy;
 		if (DoubleUtil.isEqual(ax, bx) && DoubleUtil.isEqual(ay, by)) { // A = B
 			if (DoubleUtil.isEqual(ax, cx) && DoubleUtil.isEqual(ay, cy)) { // A = B = C
 				circle.setCircle(getA(), 0.0); // single point
@@ -239,8 +229,8 @@ public class AlgoCircleThreePoints extends AlgoElement implements SymbolicParame
 		ABy = by - ay;
 		ACx = cx - ax;
 		ACy = cy - ay;
-		BCx = cx - bx;
-		BCy = cy - by;
+		double BCx = cx - bx;
+		double BCy = cy - by;
 
 		double lengthAB = MyMath.length(ABx, ABy);
 		double lengthAC = MyMath.length(ACx, ACy);
@@ -257,8 +247,8 @@ public class AlgoCircleThreePoints extends AlgoElement implements SymbolicParame
 		// AB, BC
 
 		// take ip[0] as init minimum and find minimum case
-		maxDet = det[0];
-		casenr = 0;
+		double maxDet = det[0];
+		int casenr = 0;
 		if (det[1] > maxDet) {
 			casenr = 1;
 			maxDet = det[1];

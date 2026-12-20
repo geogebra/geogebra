@@ -22,7 +22,7 @@ import org.geogebra.common.javax.swing.GImageIcon;
 
 public class GImageIconD extends GImageIcon {
 
-	private Icon impl;
+	private final Icon impl;
 
 	public GImageIconD(Icon ii) {
 		impl = ii;

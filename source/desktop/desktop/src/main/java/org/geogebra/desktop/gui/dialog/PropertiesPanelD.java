@@ -1480,7 +1480,7 @@ public class PropertiesPanelD extends JPanel implements SetLabels, UpdateFonts, 
 		private static final long serialVersionUID = 1L;
 
 		private final JTabbedPane tabbedPane;
-		ScriptInputModel[] models;
+		private final ScriptInputModel[] models;
 		private final List<ScriptInputDialog> panels = new ArrayList<>();
 
 		private ScriptEditPanel() {

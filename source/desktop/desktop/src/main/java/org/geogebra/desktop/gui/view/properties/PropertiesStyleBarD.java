@@ -53,8 +53,7 @@ public class PropertiesStyleBarD {
 	protected PopupMenuButtonD btnOption;
 	private JPopupMenu menu;
 
-	private JToolBar toolbar;
-	private JPanel wrappedPanel;
+	private final JPanel wrappedPanel;
 
 	protected HashMap<OptionType, AbstractButton> buttonMap;
 
@@ -91,7 +90,7 @@ public class PropertiesStyleBarD {
 
 	void buildGUI() {
 
-		toolbar = new JToolBar();
+		JToolBar toolbar = new JToolBar();
 		toolbar.setFloatable(false);
 
 		buttonMap = new HashMap<>();
@@ -308,14 +307,11 @@ public class PropertiesStyleBarD {
 	 */
 	public static class ToolTipMouseAdapter extends MouseAdapter {
 		private int defaultInitialDelay;
-		private boolean preventToolTipDelay = true;
 
 		@Override
 		public void mouseEntered(MouseEvent e) {
 			defaultInitialDelay = ToolTipManager.sharedInstance().getInitialDelay();
-			if (preventToolTipDelay) {
-				ToolTipManager.sharedInstance().setInitialDelay(0);
-			}
+			ToolTipManager.sharedInstance().setInitialDelay(0);
 		}
 
 		@Override

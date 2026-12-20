@@ -54,9 +54,9 @@ import org.geogebra.desktop.main.ScaledIcon;
 public class RegressionPanelD extends JPanel implements ActionListener, StatPanelInterface {
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
+	private final AppD app;
 	private final LocalizationD loc;
-	private DataAnalysisViewD statDialog;
+	private final DataAnalysisViewD statDialog;
 
 	// regression panel objects
 	private JLabel lblRegEquation;
@@ -66,14 +66,13 @@ public class RegressionPanelD extends JPanel implements ActionListener, StatPane
 	private JComboBox<String> cbPolyOrder;
 	private JLabel lblEvaluate;
 	private MyTextFieldD fldInputX;
-	private JLabel lblOutputY;
 
 	private String[] regressionLabels;
 	private JLabel fldOutputY;
 	private boolean isIniting = true;
 	private JPanel predictionPanel;
 
-	private DataAnalysisModel daModel;
+	private final DataAnalysisModel daModel;
 	private JPanel regressionPanel;
 
 	/**
@@ -160,7 +159,7 @@ public class RegressionPanelD extends JPanel implements ActionListener, StatPane
 		fldInputX.addActionListener(this);
 
 		fldInputX.setColumns(6);
-		lblOutputY = new JLabel();
+		JLabel lblOutputY = new JLabel();
 		fldOutputY = new JLabel();
 
 		p.add(lblEvaluate);

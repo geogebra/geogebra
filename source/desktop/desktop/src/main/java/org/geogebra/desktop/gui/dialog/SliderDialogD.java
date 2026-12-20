@@ -69,9 +69,9 @@ public class SliderDialogD extends Dialog implements ActionListener, KeyListener
 	private SliderPropertiesPanelD sliderPanel;
 
 	private GeoElement geoResult;
-	private GeoNumeric number;
-	private GeoAngle angle;
-	private LocalizationD loc;
+	private final GeoNumeric number;
+	private final GeoAngle angle;
+	private final LocalizationD loc;
 
 	/**
 	 * Creates a dialog to create a new GeoNumeric for a slider.

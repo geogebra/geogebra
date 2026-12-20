@@ -58,15 +58,15 @@ public class ButtonDialogD extends Dialog implements ActionListener, KeyListener
 	private JTextComponent tfCaption;
 	private JTextComponent tfScript;
 	// private DefaultListModel listModel;
-	private ButtonDialogModel model;
+	private final ButtonDialogModel model;
 
 	private JButton btOK;
 	private JButton btCancel;
 	private JPanel optionPane;
 
-	private AppD app;
+	private final AppD app;
 
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	/**
 	 * Creates a dialog to create a new GeoNumeric for a slider.

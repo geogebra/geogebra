@@ -26,7 +26,7 @@ import org.jspecify.annotations.NonNull;
  *
  */
 public class FocusListenerD implements java.awt.event.FocusListener {
-	private FocusListenerDelegate delegate;
+	private final FocusListenerDelegate delegate;
 
 	public FocusListenerD(@NonNull FocusListenerDelegate listener) {
 		delegate = listener;

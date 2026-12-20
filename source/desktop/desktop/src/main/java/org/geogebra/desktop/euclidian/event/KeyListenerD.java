@@ -23,7 +23,7 @@ import org.geogebra.common.euclidian.event.KeyHandler;
 
 public class KeyListenerD implements KeyListener {
 
-	private KeyHandler handler;
+	private final KeyHandler handler;
 
 	public KeyListenerD(KeyHandler handler) {
 		this.handler = handler;

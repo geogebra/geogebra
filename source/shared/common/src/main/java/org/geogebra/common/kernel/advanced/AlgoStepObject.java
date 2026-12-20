@@ -29,8 +29,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoStepObject extends AlgoElement {
 
-	private GeoElement inputGeo; // input
-	private GeoNumeric num; // output
+	private final GeoElement inputGeo; // input
+	private final GeoNumeric num; // output
 
 	// private Construction cons;
 

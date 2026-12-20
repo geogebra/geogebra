@@ -77,14 +77,14 @@ public class OptionsAdvancedD
 	/**
 	 * Application object.
 	 */
-	private AppD app;
+	private final AppD app;
 
 	private final LocalizationD loc;
 
 	/**
 	 * Settings for all kind of application components.
 	 */
-	private Settings settings;
+	private final Settings settings;
 
 	private JPanel virtualKeyboardPanel;
 	private JPanel guiFontsizePanel;
@@ -140,7 +140,7 @@ public class OptionsAdvancedD
 	 */
 	private String[] tooltipTimeouts = new String[] {"1", "3", "5", "10", "20", "30", "60", "-"};
 
-	private JPanel wrappedPanel;
+	private final JPanel wrappedPanel;
 
 	/**
 	 * Construct advanced option panel.

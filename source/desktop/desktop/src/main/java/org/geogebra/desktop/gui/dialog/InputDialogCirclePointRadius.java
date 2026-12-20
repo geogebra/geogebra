@@ -29,7 +29,7 @@ import org.geogebra.desktop.main.AppD;
  */
 public class InputDialogCirclePointRadius extends InputDialogRadiusD {
 
-	private GeoPoint geoPoint1;
+	private final GeoPoint geoPoint1;
 
 	/**
 	 * @param app application

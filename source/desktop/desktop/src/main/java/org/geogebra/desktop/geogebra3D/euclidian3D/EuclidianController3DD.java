@@ -41,7 +41,7 @@ import org.geogebra.desktop.main.AppD;
 public class EuclidianController3DD extends EuclidianController3D
 		implements EuclidianControllerListeners {
 
-	private int defaultInitialDelay;
+	private final int defaultInitialDelay;
 
 	/***********************************************
 	 * Creates new EuclidianController

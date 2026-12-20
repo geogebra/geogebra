@@ -702,7 +702,7 @@ public class ConstructionProtocolViewD extends ConstructionProtocolView
 		 */
 		private static final long serialVersionUID = -9165858653728142643L;
 
-		private JCheckBox cbTemp = new JCheckBox();
+		private final JCheckBox cbTemp = new JCheckBox();
 
 		ConstructionTableCellRenderer() {
 			setOpaque(true);

@@ -28,9 +28,9 @@ import org.geogebra.common.util.AsyncOperation;
  */
 public class ScriptErrorHandler implements ErrorHandler {
 
-	private App app;
-	private Event evt;
-	private int line;
+	private final App app;
+	private final Event evt;
+	private final int line;
 
 	/**
 	 * @param app

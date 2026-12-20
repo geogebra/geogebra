@@ -42,8 +42,8 @@ import org.geogebra.desktop.main.AppD;
  */
 public class DialogCopyToSpreadsheet extends Dialog implements ActionListener, SetLabels {
 	private static final long serialVersionUID = 1L;
-	private SpreadsheetViewDnD dndHandler;
-	private AppD app;
+	private final SpreadsheetViewDnD dndHandler;
+	private final AppD app;
 
 	private JButton btnCancel;
 	private JButton btnCopy;

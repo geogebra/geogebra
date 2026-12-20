@@ -114,7 +114,7 @@ public class GeoGebraFrame extends JFrame
 	protected AppD app;
 
 	private Timer timer;
-	private long born;
+	private final long born;
 
 	/**
 	 * New frame
@@ -496,7 +496,7 @@ public class GeoGebraFrame extends JFrame
 
 	private static final class StartupTask implements Runnable {
 
-		AppD app;
+		private final AppD app;
 
 		private StartupTask(AppD app) {
 			this.app = app;

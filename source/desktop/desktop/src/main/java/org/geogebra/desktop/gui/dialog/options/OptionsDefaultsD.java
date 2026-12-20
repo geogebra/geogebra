@@ -54,7 +54,7 @@ public class OptionsDefaultsD implements OptionPanelD, TreeSelectionListener, Se
 	/**
 	 * An instance of the GeoGebra application.
 	 */
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * The panel with the tabs for the different properties.
@@ -68,11 +68,6 @@ public class OptionsDefaultsD implements OptionPanelD, TreeSelectionListener, Se
 	private JTree tree;
 
 	private DefaultTreeCellRenderer treeCellRenderer;
-
-	/**
-	 * The tree model.
-	 */
-	private DefaultTreeModel treeModel;
 
 	/**
 	 * The root node of the tree.
@@ -121,9 +116,9 @@ public class OptionsDefaultsD implements OptionPanelD, TreeSelectionListener, Se
 	/**
 	 * The class which contains all default objects.
 	 */
-	private ConstructionDefaults defaults;
+	private final ConstructionDefaults defaults;
 
-	private JPanel wrappedPanel;
+	private final JPanel wrappedPanel;
 
 	/**
 	 * A dictionary which assigns a constant of the ConstructionsDefaults class
@@ -132,7 +127,7 @@ public class OptionsDefaultsD implements OptionPanelD, TreeSelectionListener, Se
 	private static HashMap<DefaultMutableTreeNode, Integer> typeToNode;
 
 	/**
-	 * Construct an panel where the user can assign new values to the default
+	 * Construct a panel where the user can assign new values to the default
 	 * objects.
 	 *
 	 * @param app
@@ -154,7 +149,7 @@ public class OptionsDefaultsD implements OptionPanelD, TreeSelectionListener, Se
 	private void initGUI() {
 		// init the model of the tree
 		initNodes();
-		treeModel = new DefaultTreeModel(rootNode);
+		DefaultTreeModel treeModel = new DefaultTreeModel(rootNode);
 
 		// init the real JTree component
 		tree = new JTree(treeModel);

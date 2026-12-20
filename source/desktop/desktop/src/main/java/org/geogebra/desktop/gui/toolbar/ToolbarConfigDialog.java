@@ -45,10 +45,10 @@ public class ToolbarConfigDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
-	private ToolbarConfigPanel confPanel;
+	private final AppD app;
+	private final ToolbarConfigPanel confPanel;
 
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	/**
 	 * Creates new dialog
@@ -149,8 +149,8 @@ public class ToolbarConfigDialog extends JDialog implements ActionListener {
 	 * Key value pairs.
 	 */
 	private static final class KeyValue {
-		int key;
-		String value;
+		private final int key;
+		private final String value;
 
 		private KeyValue(int key, String value) {
 			this.key = key;

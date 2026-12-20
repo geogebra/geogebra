@@ -59,9 +59,9 @@ public class OneVarInferencePanelD extends JPanel
 		implements ActionListener, FocusListener, StatPanelInterface {
 	private static final long serialVersionUID = 1L;
 	// ggb fields
-	private AppD app;
-	private Kernel kernel;
-	private DataAnalysisViewD statDialog;
+	private final AppD app;
+	private final Kernel kernel;
+	private final DataAnalysisViewD statDialog;
 	private StatTable resultTable;
 
 	// GUI

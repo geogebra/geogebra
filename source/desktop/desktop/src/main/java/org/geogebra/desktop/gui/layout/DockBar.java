@@ -43,7 +43,7 @@ public class DockBar extends JPanel implements SetLabels, DockBarInterface {
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
+	private final AppD app;
 
 	private PerspectivePanel popup;
 	private JPanel slimSidebarPanel;

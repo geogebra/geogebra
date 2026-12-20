@@ -32,8 +32,8 @@ import org.geogebra.common.kernel.kernelND.GeoConicPartND;
  */
 public class AlgoAreaConic extends AlgoElement {
 
-	private GeoConicND conic; // input
-	private GeoNumeric area; // output
+	private final GeoConicND conic; // input
+	private final GeoNumeric area; // output
 
 	/**
 	 *

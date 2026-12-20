@@ -81,9 +81,9 @@ public class PrintScalePanel extends JPanel {
 
 	private boolean pixelSizeEnabled = true;
 
-	private String jcbItemSizeInPixels = "";
-	private String jcbItemFixedSize = "";
-	private String jcbItemScaleInCentimeter = "";
+	private final String jcbItemSizeInPixels;
+	private final String jcbItemFixedSize;
+	private final String jcbItemScaleInCentimeter;
 
 	/**
 	 * @param app

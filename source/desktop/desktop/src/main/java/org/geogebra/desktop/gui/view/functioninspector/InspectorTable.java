@@ -100,7 +100,7 @@ public class InspectorTable extends JTable {
 		super.configureEnclosingScrollPane();
 		Container p = getParent();
 		if (p instanceof JViewport) {
-			((JViewport) p).setBackground(getBackground());
+			p.setBackground(getBackground());
 		}
 	}
 
@@ -169,12 +169,11 @@ public class InspectorTable extends JTable {
 
 		private static final long serialVersionUID = 1L;
 
-		private JTextField tf;
-		private Border editCellBorder;
-		private Border paddingBorder;
+		private final Border editCellBorder;
+		private final Border paddingBorder;
 
 		private InspectorCellRenderer() {
-			tf = new JTextField();
+			JTextField tf = new JTextField();
 			paddingBorder = BorderFactory.createEmptyBorder(2, 2, 2, 2);
 			// paddingBorder =
 			// BorderFactory.createMatteBorder(3,3,3,3,Color.RED);

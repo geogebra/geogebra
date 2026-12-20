@@ -39,9 +39,9 @@ import org.jspecify.annotations.Nullable;
  */
 public class AlgoFitPoly extends AlgoElement implements FitAlgo {
 
-	private GeoList geolist; // input
-	private GeoNumberValue degree; // input
-	private GeoFunction geofunction; // output
+	private final GeoList geolist; // input
+	private final GeoNumberValue degree; // input
+	private final GeoFunction geofunction; // output
 	private final RegressionMath regMath;
 	private double @Nullable [] coeff;
 

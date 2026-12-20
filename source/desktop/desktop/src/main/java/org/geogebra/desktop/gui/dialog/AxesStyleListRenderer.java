@@ -50,13 +50,13 @@ public class AxesStyleListRenderer extends JPanel implements ListCellRenderer<In
 
 	private static final int IMG_WIDTH = 32;
 	private static final int IMG_HEIGHT = 24;
-	private int arrowSize = 5;
-	private int filledArrowLength = 10;
+	private static final int arrowSize = 5;
+	private static final int filledArrowLength = 10;
 
 	// for drawing
-	private Line2D.Double tempLine = new Line2D.Double();
-	private GeneralPath gp = new GeneralPath();
-	private static BasicStroke borderStroke =
+	private final Line2D.Double tempLine = new Line2D.Double();
+	private final GeneralPath gp = new GeneralPath();
+	private static final BasicStroke borderStroke =
 			AwtFactoryD.getAwtStroke(EuclidianStatic.getDefaultStroke());
 
 	/**

@@ -43,7 +43,7 @@ public class OptionsCASD implements OptionPanelD, ActionListener, SetLabels {
 	/**
 	 * Application object.
 	 */
-	private AppD app;
+	private final AppD app;
 
 	private CASSettings casSettings;
 
@@ -58,7 +58,7 @@ public class OptionsCASD implements OptionPanelD, ActionListener, SetLabels {
 
 	private JCheckBox cbShowNavigation;
 
-	private JPanel wrappedPanel;
+	private final JPanel wrappedPanel;
 
 	/**
 	 * Construct CAS option panel.

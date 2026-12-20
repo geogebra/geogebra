@@ -50,14 +50,14 @@ public class SpreadsheetMouseListenerD implements MouseListener, MouseMotionList
 	protected String prefix0;
 	protected String postfix0;
 
-	private AppD app;
-	private SpreadsheetViewD view;
-	private Kernel kernel;
-	private MyTableD table;
-	private DefaultTableModel model;
-	private MyCellEditorSpreadsheet editor;
+	private final AppD app;
+	private final SpreadsheetViewD view;
+	private final Kernel kernel;
+	private final MyTableD table;
+	private final DefaultTableModel model;
+	private final MyCellEditorSpreadsheet editor;
 
-	private RelativeCopy relativeCopy;
+	private final RelativeCopy relativeCopy;
 
 	/*************************************************
 	 * Constructor

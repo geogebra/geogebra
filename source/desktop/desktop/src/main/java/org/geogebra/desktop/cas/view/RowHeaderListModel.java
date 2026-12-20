@@ -27,7 +27,7 @@ import javax.swing.event.TableModelListener;
 public class RowHeaderListModel extends AbstractListModel implements TableModelListener {
 
 	private static final long serialVersionUID = 1L;
-	private JTable table;
+	private final JTable table;
 	private int size;
 
 	/**

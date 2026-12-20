@@ -29,8 +29,8 @@ import org.geogebra.desktop.util.GuiResourcesD;
  */
 public class Euclidian2DockPanel extends EuclidianDockPanelAbstract {
 	private static final long serialVersionUID = 1L;
-	private AppD app;
-	private int idx;
+	private final AppD app;
+	private final int idx;
 
 	/**
 	 * @param app application

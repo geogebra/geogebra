@@ -101,19 +101,19 @@ public class GeoFunctionNVar extends GeoElement
 	private double[] from;
 
 	private double[] to;
-	private StringBuilder sbToString = new StringBuilder(80);
+	private final StringBuilder sbToString = new StringBuilder(80);
 	private Equation equalityChecker;
 	private GeoPoint helper;
 
 	private boolean hasLastHitParameters = false;
 	private double[][] xyzf;
 
-	private Coords der1 = new Coords(1, 0, 0);
-	private Coords der2 = new Coords(0, 1, 0);
-	private Coords normal = new Coords(3);
+	private final Coords der1 = new Coords(1, 0, 0);
+	private final Coords der2 = new Coords(0, 1, 0);
+	private final Coords normal = new Coords(3);
 
-	private CoordsDouble3 p1 = new CoordsDouble3();
-	private CoordsDouble3 p2 = new CoordsDouble3();
+	private final CoordsDouble3 p1 = new CoordsDouble3();
+	private final CoordsDouble3 p2 = new CoordsDouble3();
 	private String shortLHS;
 	/** whether style was initialized from defaults */
 	private boolean styleInitialized;

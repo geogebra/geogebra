@@ -57,23 +57,22 @@ public class DrawAngle extends Drawable implements Previewable {
 
 	private AlgoAngle algo;
 
-	private GArc2D drawArc = AwtFactory.getPrototype().newArc2D();
-	private GGeneralPath polygon = AwtFactory.getPrototype().newGeneralPath();
+	private final GArc2D drawArc = AwtFactory.getPrototype().newArc2D();
+	private final GGeneralPath polygon = AwtFactory.getPrototype().newGeneralPath();
 	private GEllipse2DDouble dot90degree;
 	private GShape shape;
 	private double[] m = new double[2];
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 	private double[] firstVec = new double[2];
 
-	private boolean drawDot;
 	private GeoPoint[] previewTempPoints;
 
 	// For decoration
 	private GShape shapeArc1;
 	private GShape shapeArc2;
-	private GArc2D decoArc = AwtFactory.getPrototype().newArc2D();
+	private final GArc2D decoArc = AwtFactory.getPrototype().newArc2D();
 	private GLine2D[] tick;
-	private double[] angleTick = new double[2];
+	private final double[] angleTick = new double[2];
 	/** maximum angle distance between two ticks. */
 	public static final double MAX_TICK_DISTANCE = Math.toRadians(15);
 
@@ -263,7 +262,7 @@ public class DrawAngle extends Drawable implements Previewable {
 		view.toScreenCoords(coords);
 
 		// for 90 degree angle
-		drawDot = false;
+		boolean drawDot = false;
 
 		// SPECIAL case for 90 degree angle, by Loic and Markus
 		if (show90degrees) {

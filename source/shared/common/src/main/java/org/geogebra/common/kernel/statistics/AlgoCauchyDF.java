@@ -34,10 +34,10 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class AlgoCauchyDF extends AlgoElement implements AlgoDistributionDF {
 
-	private GeoNumberValue a; // input
-	private GeoNumberValue b; // input
-	private BooleanValue cumulative; // optional input
-	private GeoFunction ret; // output
+	private final GeoNumberValue a; // input
+	private final GeoNumberValue b; // input
+	private final BooleanValue cumulative; // optional input
+	private final GeoFunction ret; // output
 
 	/**
 	 *

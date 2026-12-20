@@ -30,10 +30,10 @@ import org.geogebra.common.kernel.geos.GeoElement;
  * @author Lucas Binter
  */
 public class CompressedUpdateListener implements ActionListener {
-	private Timer updateTimer;
-	private Set<GeoElement> updateSet;
+	private final Timer updateTimer;
+	private final Set<GeoElement> updateSet;
 
-	private CompressedView view;
+	private final CompressedView view;
 
 	private final ReentrantLock lock;
 

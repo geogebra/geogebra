@@ -116,15 +116,15 @@ public class DrawSurface3D extends Drawable3DSurfaces implements HasZPick {
 	private boolean wireframeVisible = false;
 
 	/** Current culling box - set to view3d.(x|y|z)(max|min) */
-	private double[] cullingBox = new double[6];
+	private final double[] cullingBox = new double[6];
 	// corners for drawing wireframe (bottom and right sides)
 	private Corner[] wireframeBottomCorners;
 	private Corner[] wireframeRightCorners;
 	private int wireframeBottomCornersLength;
 	private int wireframeRightCornersLength;
 
-	private Coords3 evaluatedPoint = newCoords3();
-	private Coords3 evaluatedNormal = newCoords3();
+	private final Coords3 evaluatedPoint = newCoords3();
+	private final Coords3 evaluatedNormal = newCoords3();
 	/**
 	 * used to draw "still to split" corners
 	 */
@@ -151,23 +151,19 @@ public class DrawSurface3D extends Drawable3DSurfaces implements HasZPick {
 	private boolean splitsStartedNotFinished;
 	private boolean stillRoomLeft;
 
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
-	/**
-	 * first corner from root mesh
-	 */
-	private Corner firstCorner;
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
 
 	private CurveHitting curveHitting;
 
-	private ArrayList<GeoCurveCartesian3D> borders = new ArrayList<>();
+	private final ArrayList<GeoCurveCartesian3D> borders = new ArrayList<>();
 
-	private SurfaceParameter uParam = new SurfaceParameter();
-	private SurfaceParameter vParam = new SurfaceParameter();
+	private final SurfaceParameter uParam = new SurfaceParameter();
+	private final SurfaceParameter vParam = new SurfaceParameter();
 
 	private static class NotEnoughCornersException extends Exception {
 		private static final long serialVersionUID = 1L;
-		private DrawSurface3D surface;
+		private final DrawSurface3D surface;
 
 		NotEnoughCornersException(DrawSurface3D surface, String message) {
 			super(message);
@@ -390,7 +386,7 @@ public class DrawSurface3D extends Drawable3DSurfaces implements HasZPick {
 			cornerListIndex = 0;
 
 			try {
-				firstCorner = createRootMesh();
+				Corner firstCorner = createRootMesh();
 
 				// split root mesh as start
 				currentSplitIndex = 0;

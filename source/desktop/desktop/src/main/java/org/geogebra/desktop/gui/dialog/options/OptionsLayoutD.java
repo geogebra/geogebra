@@ -50,8 +50,8 @@ import org.geogebra.desktop.util.GuiResourcesD;
  */
 public class OptionsLayoutD implements OptionPanelD, ActionListener, FocusListener, SetLabels {
 
-	private AppD app;
-	private Settings settings;
+	private final AppD app;
+	private final Settings settings;
 
 	private JPanel sideBarPanel;
 	private JPanel inputBarPanel;

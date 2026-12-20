@@ -53,8 +53,8 @@ public class EuclidianViewTransferHandler extends TransferHandler implements Tra
 
 	private static final long serialVersionUID = 1L;
 
-	private EuclidianView ev;
-	private AppD app;
+	private final EuclidianView ev;
+	private final AppD app;
 
 	static DataFlavor textReaderFlavor;
 

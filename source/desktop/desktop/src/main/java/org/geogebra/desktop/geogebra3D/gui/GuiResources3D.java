@@ -48,7 +48,7 @@ public enum GuiResources3D implements ImageResourceD {
 
 	STYLINGBAR_GRAPHICS3D_STANDARDVIEW_ROTATE(
 			"/gui/images/64px/stylingbar_graphics3D_standardview_rotate.png");
-	private String fn;
+	private final String fn;
 
 	GuiResources3D(String fn) {
 		this.fn = fn;

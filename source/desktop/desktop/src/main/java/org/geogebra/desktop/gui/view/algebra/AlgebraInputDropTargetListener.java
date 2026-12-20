@@ -36,11 +36,8 @@ import org.geogebra.desktop.util.AlgebraViewTransferHandler;
 
 public class AlgebraInputDropTargetListener implements DropTargetListener {
 
-	private AppD app;
-	private JTextComponent textComp;
-
-	// supported data flavors
-	private String textImport;
+	private final AppD app;
+	private final JTextComponent textComp;
 
 	/**
 	 * @param app application
@@ -74,6 +71,8 @@ public class AlgebraInputDropTargetListener implements DropTargetListener {
 		try {
 
 			// handle text
+			// supported data flavors
+			String textImport;
 			if (t.isDataFlavorSupported(DataFlavor.stringFlavor)) {
 				textImport = (String) t.getTransferData(DataFlavor.stringFlavor);
 

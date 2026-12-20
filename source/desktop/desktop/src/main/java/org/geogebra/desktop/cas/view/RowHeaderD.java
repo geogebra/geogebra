@@ -37,7 +37,7 @@ public class RowHeaderD extends JList implements RowHeader {
 	 */
 	public static final int ROW_HEADER_WIDTH = 50;
 
-	private RowHeaderRenderer renderer;
+	private final RowHeaderRenderer renderer;
 
 	/**
 	 * @param table

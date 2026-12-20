@@ -64,7 +64,7 @@ public class AnimationExportDialogD extends Dialog {
 	/**
 	 * Application instance.
 	 */
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * List with all sliders in the worksheet.
@@ -88,7 +88,7 @@ public class AnimationExportDialogD extends Dialog {
 
 	private JButton exportButton;
 
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	private JProgressBar progressBar;
 	private RotOzSlider rotOzSlider;
@@ -213,7 +213,7 @@ public class AnimationExportDialogD extends Dialog {
 
 		private String description;
 
-		private EuclidianView3DInterface view3D;
+		private final EuclidianView3DInterface view3D;
 
 		private double value;
 

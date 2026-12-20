@@ -188,7 +188,7 @@ public class ViewMenuApplicationD extends ViewMenuD {
 
 	private class ShowViewAction extends AbstractAction {
 
-		private DockPanelD panel;
+		private final DockPanelD panel;
 		private final int viewId;
 		private JCheckBoxMenuItem cb;
 

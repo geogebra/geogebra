@@ -21,7 +21,7 @@ import java.util.Comparator;
 import org.geogebra.common.util.DoubleUtil;
 
 class ComparePoint implements Comparator<PointDt> {
-	private int _flag;
+	private final int _flag;
 
 	ComparePoint(int i) {
 		_flag = i;

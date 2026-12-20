@@ -117,7 +117,7 @@ public class ToolCreationDialogD extends Dialog implements GeoElementSelectionLi
 
 	private static final class OutputListModel extends DefaultListModel {
 		private static final long serialVersionUID = 1L;
-		private DefaultComboBoxModel cbOutputAddList;
+		private final DefaultComboBoxModel cbOutputAddList;
 
 		private OutputListModel(DefaultComboBoxModel cbOutputAddList) {
 			this.cbOutputAddList = cbOutputAddList;
@@ -156,7 +156,7 @@ public class ToolCreationDialogD extends Dialog implements GeoElementSelectionLi
 
 	private static final class InputListModel extends DefaultListModel {
 		private static final long serialVersionUID = 1L;
-		private DefaultComboBoxModel cbInputAddList;
+		private final DefaultComboBoxModel cbInputAddList;
 
 		private InputListModel(DefaultComboBoxModel cbInputAddList) {
 			this.cbInputAddList = cbInputAddList;
