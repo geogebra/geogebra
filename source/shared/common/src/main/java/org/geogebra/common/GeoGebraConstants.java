@@ -28,7 +28,7 @@ public interface GeoGebraConstants {
 	/** last build date */
 	String BUILD_DATE = "22 December 2026";
 	/** complete version string */
-	String VERSION_STRING = "5.4.941.1";
+	String VERSION_STRING = "5.4.941.2";
 	/** proper noun, should NOT be translated / transliterated */
 	String APPLICATION_NAME = "GeoGebra";
 
