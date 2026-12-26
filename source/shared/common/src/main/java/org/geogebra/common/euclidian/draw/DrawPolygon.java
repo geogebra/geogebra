@@ -54,12 +54,12 @@ public class DrawPolygon extends Drawable implements Previewable {
 	private boolean labelVisible;
 
 	private final @NonNull GeneralPathClipped gp;
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 	private ArrayList<GeoPointND> points;
 
 	private boolean fillShape = false;
 
-	private GPoint2D endPoint = new GPoint2D();
+	private final GPoint2D endPoint = new GPoint2D();
 
 	/**
 	 * Creates new DrawPolygon

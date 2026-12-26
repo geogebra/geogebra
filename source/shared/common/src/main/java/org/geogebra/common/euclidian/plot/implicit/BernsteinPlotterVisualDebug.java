@@ -32,7 +32,7 @@ import org.geogebra.common.kernel.MyPoint;
  */
 final class BernsteinPlotterVisualDebug implements VisualDebug {
 	private final EuclidianViewBounds bounds;
-	private List<BernsteinPlotCell> cells;
+	private final List<BernsteinPlotCell> cells;
 	private List<MyPoint> edgePoints = null;
 
 	/**

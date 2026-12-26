@@ -39,7 +39,7 @@ public class AlgoDependentCasCell extends AlgoElement implements AlgoCasCellInte
 	/** error key for undefined var */
 	public static final String UNDEFINED_VARIABLE = "UndefinedVariable";
 	// output CAS cell of this algorithm
-	private GeoCasCell casCell;
+	private final GeoCasCell casCell;
 
 	/**
 	 * Creates a new algorithm to handle updates of the given cell.

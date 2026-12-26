@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 abstract class AbstractMenuItemGroup implements MenuItemGroup {
 
-	private String title;
+	private final String title;
 
 	AbstractMenuItemGroup() {
 		this(null);

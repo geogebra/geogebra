@@ -32,7 +32,7 @@ import org.geogebra.common.util.StringUtil;
  */
 public class EchoScreenReader implements ScreenReaderAdapter {
 
-	private List<String> announcements = new ArrayList<>();
+	private final List<String> announcements = new ArrayList<>();
 
 	@Override
 	public void readText(String text) {

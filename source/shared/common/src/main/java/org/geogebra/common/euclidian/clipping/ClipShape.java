@@ -70,7 +70,7 @@ public class ClipShape {
 		/** path */
 		final GGeneralPath g;
 
-		private Stack<double[]> uncommittedPoints = new Stack<>();
+		private final Stack<double[]> uncommittedPoints = new Stack<>();
 		private double initialX;
 		private double initialY;
 

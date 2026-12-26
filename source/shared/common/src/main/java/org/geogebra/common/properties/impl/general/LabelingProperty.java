@@ -31,7 +31,7 @@ import org.geogebra.common.properties.impl.AbstractNamedEnumeratedProperty;
  */
 public class LabelingProperty extends AbstractNamedEnumeratedProperty<LabelVisibility> {
 
-	private LabelSettings labelSettings;
+	private final LabelSettings labelSettings;
 
 	/**
 	 * Labeling property for all apps except for Classic

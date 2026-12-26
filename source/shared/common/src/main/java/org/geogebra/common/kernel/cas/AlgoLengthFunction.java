@@ -30,10 +30,10 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoLengthFunction extends AlgoUsingTempCASalgo {
 
-	private GeoNumeric A;
-	private GeoNumeric B; // input
-	private GeoFunction f; // f1 is f'(x)
-	private GeoNumeric length; // output
+	private final GeoNumeric A;
+	private final GeoNumeric B; // input
+	private final GeoFunction f; // f1 is f'(x)
+	private final GeoNumeric length; // output
 	private LengthFunction lengthFunction; // is T = sqrt(1+(f')^2)
 
 	/**

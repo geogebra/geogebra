@@ -34,7 +34,7 @@ import org.geogebra.common.kernel.kernelND.GeoSurfaceCartesian2D;
  */
 public class DrawSurface extends Drawable {
 
-	private GeoSurfaceCartesian2D surface;
+	private final GeoSurfaceCartesian2D surface;
 	private GeneralPathClippedForCurvePlotter gp;
 
 	/**

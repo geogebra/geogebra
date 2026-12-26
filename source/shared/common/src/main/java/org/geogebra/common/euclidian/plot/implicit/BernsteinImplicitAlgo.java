@@ -48,7 +48,7 @@ public class BernsteinImplicitAlgo implements PlotterAlgo {
 	public static final BoundsRectangle UNIT_SQUARE = new BoundsRectangle(0, 1, 0, 1);
 	private final EuclidianViewBounds bounds;
 	private final GeoElement curve;
-	private List<BernsteinPlotCell> cells;
+	private final List<BernsteinPlotCell> cells;
 	private final BernsteinPolynomialConverter converter;
 	private final ContourAssembler assembler;
 	private final int minCellSizeInPixels;

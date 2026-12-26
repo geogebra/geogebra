@@ -1228,11 +1228,10 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 		FixedScaleDecimal zeroLess;
 		private final FixedScaleDecimal oneLess;
 
-		private double gamma;
 		double err; // error bound for x
 
 		// input
-		private int n;
+		private final int n;
 		private double[] x;
 		private FixedScaleDecimal[] x_full;
 		private FixedScaleDecimal[] x_double;
@@ -1317,7 +1316,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 			double rho = 2;
 			// parameters
 			double tau = 1.5; // arbitrarily chosen between 1+ and 2-
-			gamma = 1 / Math.sqrt(1 / tau / tau - 1 / rho / rho);
+			double gamma = 1 / Math.sqrt(1 / tau / tau - 1 / rho / rho);
 
 			initialize_full();
 			FixedScaleDecimal b = new FixedScaleDecimal(lessScale1);

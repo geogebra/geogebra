@@ -57,10 +57,10 @@ import org.geogebra.common.util.debug.Log;
 public class AlgoIntegralDefinite extends AlgoUsingTempCASalgo
 		implements DrawInformationAlgo, AlgoIntegralDefiniteInterface {
 
-	private GeoFunction f; // input
-	private NumberValue a; // input
-	private NumberValue b; // input
-	private GeoBoolean evaluate; // input
+	private final GeoFunction f; // input
+	private final NumberValue a; // input
+	private final NumberValue b; // input
+	private final GeoBoolean evaluate; // input
 	private GeoElement ageo;
 	private GeoElement bgeo;
 	private GeoNumeric n; // output g = integral(f(x), x, a, b)

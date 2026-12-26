@@ -50,10 +50,10 @@ import org.geogebra.common.util.debug.Log;
  */
 public class CASInputHandler {
 
-	private CASView casView;
-	private Kernel kernel;
-	private CASTable consoleTable;
-	private CASCellProcessor casCellProcessor;
+	private final CASView casView;
+	private final Kernel kernel;
+	private final CASTable consoleTable;
+	private final CASCellProcessor casCellProcessor;
 
 	/**
 	 * @param view

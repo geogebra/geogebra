@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 
 class XmlHeaderReaderTest {
 
-	private XmlHeaderReader xmlHeaderReader = new XmlHeaderReader();
+	private final XmlHeaderReader xmlHeaderReader = new XmlHeaderReader();
 
 	@Test
 	void testGetSubAppCode() {

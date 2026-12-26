@@ -26,11 +26,11 @@ import org.geogebra.common.util.debug.Log;
 
 public class CropBox implements BoundingBoxDelegate {
 	private static final int CROP_HANDLERS = 8;
-	private GBasicStroke outlineStroke = AwtFactory.getPrototype()
+	private final GBasicStroke outlineStroke = AwtFactory.getPrototype()
 			.newBasicStroke(6.0f, GBasicStroke.CAP_SQUARE, GBasicStroke.JOIN_ROUND);
-	private GBasicStroke handlerStroke = AwtFactory.getPrototype()
+	private final GBasicStroke handlerStroke = AwtFactory.getPrototype()
 			.newBasicStroke(4.0f, GBasicStroke.CAP_SQUARE, GBasicStroke.JOIN_ROUND);
-	private MediaBoundingBox box;
+	private final MediaBoundingBox box;
 
 	public CropBox(MediaBoundingBox box) {
 		this.box = box;

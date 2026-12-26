@@ -71,13 +71,13 @@ public class DrawAudio extends DrawWidget {
 	private boolean playing = false;
 	private int sliderWidth = -1;
 	private int diameter = 2 * GeoNumeric.DEFAULT_SLIDER_BLOB_SIZE + 1;
-	private GLine2D line = AwtFactory.getPrototype().newLine2D();
+	private final GLine2D line = AwtFactory.getPrototype().newLine2D();
 
 	// for dot
-	private GEllipse2DDouble circle = AwtFactory.getPrototype().newEllipse2DDouble();
-	private GEllipse2DDouble circleOuter = AwtFactory.getPrototype().newEllipse2DDouble();
+	private final GEllipse2DDouble circle = AwtFactory.getPrototype().newEllipse2DDouble();
+	private final GEllipse2DDouble circleOuter = AwtFactory.getPrototype().newEllipse2DDouble();
 
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 	private int sliderLeft;
 	private int duration;
 	private boolean sliderHighlighted = false;

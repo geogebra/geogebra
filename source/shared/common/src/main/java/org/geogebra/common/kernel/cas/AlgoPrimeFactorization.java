@@ -32,8 +32,8 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoPrimeFactorization extends AlgoElement {
 
-	private GeoNumberValue num; // input
-	private GeoList outputList; // output
+	private final GeoNumberValue num; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * Creates new factorization algo

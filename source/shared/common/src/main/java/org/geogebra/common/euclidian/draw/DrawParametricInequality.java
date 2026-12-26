@@ -37,7 +37,7 @@ import org.jspecify.annotations.NonNull;
  */
 class DrawParametricInequality extends SetDrawable implements MatchBorder {
 
-	private Inequality paramIneq;
+	private final Inequality paramIneq;
 	private GeneralPathClippedForCurvePlotter gp;
 
 	/**

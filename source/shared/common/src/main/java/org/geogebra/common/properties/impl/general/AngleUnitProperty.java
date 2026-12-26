@@ -32,7 +32,7 @@ import com.google.j2objc.annotations.Weak;
 public class AngleUnitProperty extends AbstractNamedEnumeratedProperty<Integer> {
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * Constructs an angle unit property.

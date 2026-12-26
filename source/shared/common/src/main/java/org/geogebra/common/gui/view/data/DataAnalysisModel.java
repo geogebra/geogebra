@@ -44,9 +44,8 @@ import org.geogebra.common.util.debug.Log;
  *
  */
 public class DataAnalysisModel {
-	// ggb
-	private App app;
-	private Kernel kernel;
+	private final App app;
+	private final Kernel kernel;
 	private StatGeo statGeo;
 
 	public static final int MODE_ONEVAR = EuclidianConstants.MODE_SPREADSHEET_ONEVARSTATS;
@@ -79,7 +78,7 @@ public class DataAnalysisModel {
 	// public static final int regressionTypes = 9;
 	private int regressionOrder = 2;
 
-	private DataAnalysisController ctrl;
+	private final DataAnalysisController ctrl;
 
 	private IDataAnalysisListener listener;
 

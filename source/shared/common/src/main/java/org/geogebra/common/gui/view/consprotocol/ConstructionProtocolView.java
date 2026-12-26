@@ -170,7 +170,7 @@ public class ConstructionProtocolView implements ConstructionStepper {
 		String caption;
 		boolean includesIndex;
 		boolean consProtocolVisible;
-		private boolean wrapHTML;
+		private final boolean wrapHTML;
 
 		/**
 		 * @param geo
@@ -317,10 +317,10 @@ public class ConstructionProtocolView implements ConstructionStepper {
 	public class ColumnData {
 		String title;
 		boolean isVisible; // column is shown in table
-		private int prefWidth;
-		private int minWidth;
-		private int alignment;
-		private boolean initShow; // should be shown from the beginning
+		private final int prefWidth;
+		private final int minWidth;
+		private final int alignment;
+		private final boolean initShow; // should be shown from the beginning
 
 		/**
 		 * @param title

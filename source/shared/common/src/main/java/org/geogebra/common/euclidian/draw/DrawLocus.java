@@ -47,13 +47,13 @@ import org.geogebra.common.util.debug.Log;
 public class DrawLocus extends Drawable {
 	private static final int BITMAP_PADDING = 20;
 
-	private GeoLocusND<? extends MyPoint> locus;
+	private final GeoLocusND<? extends MyPoint> locus;
 
 	private boolean isVisible;
 	private boolean labelVisible;
 	private GeneralPathClippedForCurvePlotter gp;
 	private double[] labelPosition;
-	private CoordSys transformSys;
+	private final CoordSys transformSys;
 
 	private GBufferedImage bitmap;
 

@@ -33,7 +33,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class DrawUpperLowerSum extends Drawable {
 
-	private GeoNumeric sum;
+	private final GeoNumeric sum;
 	private NumberValue a;
 	private NumberValue b; // interval borders
 
@@ -41,7 +41,7 @@ public class DrawUpperLowerSum extends Drawable {
 	private boolean labelVisible;
 	private AlgoFunctionAreaSums algo;
 	private GeneralPathClipped gp;
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 	private boolean trapeziums;
 	private boolean histogram;
 

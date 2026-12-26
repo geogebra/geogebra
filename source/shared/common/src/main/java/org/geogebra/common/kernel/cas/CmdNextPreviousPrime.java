@@ -29,7 +29,7 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class CmdNextPreviousPrime extends CmdOneNumber implements UsesCAS {
 
-	private boolean next;
+	private final boolean next;
 
 	/**
 	 * @param kernel

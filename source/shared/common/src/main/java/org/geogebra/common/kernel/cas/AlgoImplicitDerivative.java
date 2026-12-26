@@ -32,9 +32,9 @@ import org.geogebra.common.kernel.geos.GeoFunctionNVar;
  */
 public class AlgoImplicitDerivative extends AlgoElement implements UsesCAS {
 
-	private GeoFunctionNVar result;
-	private FunctionalNVar functional;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final GeoFunctionNVar result;
+	private final FunctionalNVar functional;
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

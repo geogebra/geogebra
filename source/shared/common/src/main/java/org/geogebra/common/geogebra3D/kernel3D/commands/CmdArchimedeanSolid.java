@@ -35,7 +35,7 @@ import org.geogebra.common.main.MyError;
  */
 public class CmdArchimedeanSolid extends CommandProcessor {
 
-	private Commands name;
+	private final Commands name;
 
 	/**
 	 * @param kernel

@@ -42,7 +42,7 @@ public class ToolCreationDialogModel {
 
 	// private Kernel kernel;
 	@Weak
-	private App app;
+	private final App app;
 
 	// Drop Down Lists
 	private ToolInputOutputList inputAddList;
@@ -53,7 +53,7 @@ public class ToolCreationDialogModel {
 	private ToolInputOutputList outputList;
 
 	// Change Listener
-	private ToolInputOutputListener listener;
+	private final ToolInputOutputListener listener;
 
 	private Macro newTool;
 

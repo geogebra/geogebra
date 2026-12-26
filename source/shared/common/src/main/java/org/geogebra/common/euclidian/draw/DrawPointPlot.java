@@ -43,24 +43,22 @@ public class DrawPointPlot extends Drawable {
 		POINT_PLOT
 	}
 
-	private DrawType drawType = DrawType.DOT_PLOT;
+	private final DrawType drawType;
 
 	private boolean isVisible;
 	private boolean labelVisible;
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 
 	private AlgoDotPlot algo;
 	private ArrayList<DrawPoint> drawPoints;
 
-	private int pointStyle;
 	private int pointSize;
 	private int oldPointSize = -1;
 	private int oldPointStyle = -1;
 	private GColor oldColor = null;
-	private GColor pointColor;
 
 	private double scaleFactor = 1;
-	private GeoList pointList;
+	private final GeoList pointList;
 
 	/*************************************************
 	 * @param view
@@ -175,9 +173,9 @@ public class DrawPointPlot extends Drawable {
 			doDotDensity();
 		}
 
-		pointStyle = pointList.getPointStyle();
+		int pointStyle = pointList.getPointStyle();
 		pointSize = pointList.getPointSize();
-		pointColor = geo.getObjectColor();
+		GColor pointColor = geo.getObjectColor();
 
 		boolean doVisualStyleUpdate = (oldPointSize != pointSize)
 				|| (oldPointStyle != pointStyle)

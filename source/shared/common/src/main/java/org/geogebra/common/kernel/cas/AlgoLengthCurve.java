@@ -34,11 +34,11 @@ import org.geogebra.common.kernel.kernelND.GeoCurveCartesianND;
  */
 public class AlgoLengthCurve extends AlgoUsingTempCASalgo {
 
-	private GeoNumeric t0; // input
-	private GeoNumeric t1; // input
-	private GeoCurveCartesianND c; // c1 is c'(x)
+	private final GeoNumeric t0; // input
+	private final GeoNumeric t1; // input
+	private final GeoCurveCartesianND c; // c1 is c'(x)
 
-	private GeoNumeric length; // output
+	private final GeoNumeric length; // output
 	private UnivariateFunction lengthCurve; // is T = sqrt(a'(t)^2+b'(t)^2)
 
 	/**

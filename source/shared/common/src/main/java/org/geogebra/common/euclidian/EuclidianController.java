@@ -307,7 +307,7 @@ public abstract class EuclidianController implements SpecialPointsListener {
 	protected boolean draggingOccurred = false;
 	protected boolean draggingOccurredBeforeRelease = false;
 	protected GeoPointND pointCreated = null;
-	private PathTracker pathTracker;
+	private final PathTracker pathTracker;
 
 	// may be omitted
 	protected boolean moveModeSelectionHandled;

@@ -40,16 +40,16 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoSolveODE2 extends AlgoElement {
 	// input
-	private GeoFunctionable b;
-	private GeoFunctionable c;
-	private GeoFunctionable f;
-	private GeoNumeric x;
-	private GeoNumeric y;
-	private GeoNumeric yDot;
-	private GeoNumeric end;
-	private GeoNumeric step;
+	private final GeoFunctionable b;
+	private final GeoFunctionable c;
+	private final GeoFunctionable f;
+	private final GeoNumeric x;
+	private final GeoNumeric y;
+	private final GeoNumeric yDot;
+	private final GeoNumeric end;
+	private final GeoNumeric step;
 	// output
-	private GeoLocus locus;
+	private final GeoLocus locus;
 	/** points of the locus */
 	ArrayList<MyPoint> al;
 

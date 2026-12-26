@@ -100,7 +100,7 @@ public abstract class GeoGebraExport {
 	protected StringBuilder codePreamble;
 	protected StringBuilder codeFilledObject;
 	protected StringBuilder codeBeginDoc;
-	private App app;
+	private final App app;
 	protected Kernel kernel;
 	protected Construction construction;
 	protected EuclidianView euclidianView;

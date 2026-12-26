@@ -45,7 +45,7 @@ import org.geogebra.common.util.MyMath;
  */
 public class DrawSegment extends SetDrawable implements Previewable, EndDecoratedDrawable {
 
-	private GPoint2D[] tmpClipPoints = {new GPoint2D(), new GPoint2D()};
+	private final GPoint2D[] tmpClipPoints = {new GPoint2D(), new GPoint2D()};
 
 	private final GeoLineND segment;
 
@@ -54,13 +54,13 @@ public class DrawSegment extends SetDrawable implements Previewable, EndDecorate
 	private ArrayList<GeoPointND> points;
 
 	private GLine2D line;
-	private double[] coordsA = new double[2];
-	private double[] coordsB = new double[2];
+	private final double[] coordsA = new double[2];
+	private final double[] coordsB = new double[2];
 
 	// For drawing ticks
 	private GLine2D[] decoTicks;
 
-	private GPoint2D endPoint = new GPoint2D();
+	private final GPoint2D endPoint = new GPoint2D();
 	private DrawSegmentWithEndings segmentWithEndings = null;
 
 	/**

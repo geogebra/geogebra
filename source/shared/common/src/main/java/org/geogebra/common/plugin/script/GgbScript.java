@@ -36,7 +36,7 @@ import org.geogebra.common.util.StringUtil;
  */
 public class GgbScript extends Script {
 
-	private AlgebraProcessor proc;
+	private final AlgebraProcessor proc;
 
 	/**
 	 * @param app

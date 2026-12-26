@@ -38,7 +38,7 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class DrawIntegralFunctions extends DrawFunctionArea {
 
-	private GeoNumeric n;
+	private final GeoNumeric n;
 	private GeoFunction f;
 	private GeoFunction g;
 	private NumberValue a;
@@ -47,7 +47,7 @@ public class DrawIntegralFunctions extends DrawFunctionArea {
 	private GeneralPathClippedForCurvePlotter gp;
 	private boolean isVisible;
 	private boolean labelVisible;
-	private boolean isCasObject;
+	private final boolean isCasObject;
 
 	/**
 	 * Creates drawable for integral between two functions

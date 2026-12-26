@@ -45,26 +45,24 @@ public class DrawTurtle extends Drawable {
 	private boolean isVisible;
 	private boolean labelVisible;
 	/** list of paths */
-	protected ArrayList<PartialPath> pathList;
-
-	private GRectangle boundRect;
+	private ArrayList<PartialPath> pathList;
 
 	private double turnAngle = 0.0;
 
-	private GRectangle turtleImageBounds = AwtFactory.getPrototype().newRectangle();
-	private double imageSize = 10;
-	private double[] currentCoords = new double[2];
-	private GAffineTransform at = AwtFactory.getPrototype().newAffineTransform();
+	private final GRectangle turtleImageBounds = AwtFactory.getPrototype().newRectangle();
+	private static final double imageSize = 10;
+	private final double[] currentCoords = new double[2];
+	private final GAffineTransform at = AwtFactory.getPrototype().newAffineTransform();
 	// ===================================================
 	// Turtle Shapes
 	//
 	// TODO: handle images when Common supports loading internal images
 	// ===================================================
 
-	private GEllipse2DDouble ellipse = AwtFactory.getPrototype().newEllipse2DDouble();
-	private GBasicStroke stroke1 = AwtFactory.getPrototype().newBasicStroke(1f);
-	private GBasicStroke stroke2 = AwtFactory.getPrototype().newBasicStroke(2f);
-	private GGeneralPath gPath = AwtFactory.getPrototype().newGeneralPath();
+	private final GEllipse2DDouble ellipse = AwtFactory.getPrototype().newEllipse2DDouble();
+	private final GBasicStroke stroke1 = AwtFactory.getPrototype().newBasicStroke(1f);
+	private final GBasicStroke stroke2 = AwtFactory.getPrototype().newBasicStroke(2f);
+	private final GGeneralPath gPath = AwtFactory.getPrototype().newGeneralPath();
 	private GShape legs;
 	private GShape head;
 	private GShape body;
@@ -111,7 +109,7 @@ public class DrawTurtle extends Drawable {
 		double turnAngle1 = 0d;
 		private GeneralPathClipped currentPath;
 		// private GeoPointND currentPosition = turtle.getStartPoint();
-		double[] coords = new double[2];
+		private final double[] coords = new double[2];
 
 		private DrawState() {
 			currentPath = new GeneralPathClipped(getView());
@@ -331,7 +329,7 @@ public class DrawTurtle extends Drawable {
 			return null;
 		}
 
-		boundRect = turtleImageBounds;
+		GRectangle boundRect = turtleImageBounds;
 		for (PartialPath path : pathList) {
 			boundRect = boundRect.union(path.path1.getBounds());
 		}

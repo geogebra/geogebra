@@ -25,8 +25,8 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class EuclidianView3DAnimationAxesRatio extends EuclidianView3DAnimationScaleAbstract {
 
-	private double zoomFactorY;
-	private double zoomFactorZ;
+	private final double zoomFactorY;
+	private final double zoomFactorZ;
 
 	/**
 	 *

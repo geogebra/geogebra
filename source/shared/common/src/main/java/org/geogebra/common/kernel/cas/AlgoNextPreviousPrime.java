@@ -31,10 +31,10 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoNextPreviousPrime extends AlgoElement implements UsesCAS {
 
-	private GeoNumberValue init;
-	private GeoNumeric result;
-	private boolean next;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final GeoNumberValue init;
+	private final GeoNumeric result;
+	private final boolean next;
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

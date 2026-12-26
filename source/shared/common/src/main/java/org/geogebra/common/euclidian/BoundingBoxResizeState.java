@@ -38,11 +38,11 @@ public class BoundingBoxResizeState {
 
 	private double widthHeightRatio = 1;
 
-	private GRectangle2D rect;
+	private final GRectangle2D rect;
 	private final EuclidianView view;
 	private final ArrayList<GeoElement> geos;
 
-	private HashMap<GeoElement, ArrayList<GPoint2D>> ratios;
+	private final HashMap<GeoElement, ArrayList<GPoint2D>> ratios;
 
 	/**
 	 * @param rect

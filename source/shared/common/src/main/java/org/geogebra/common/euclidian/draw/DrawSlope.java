@@ -35,7 +35,7 @@ import com.google.j2objc.annotations.Weak;
  */
 public class DrawSlope extends Drawable {
 
-	private GeoNumeric slope;
+	private final GeoNumeric slope;
 	private AlgoSlope algo;
 
 	private boolean isVisible;
@@ -44,11 +44,11 @@ public class DrawSlope extends Drawable {
 	private int yLabelHor;
 	private String horLabel; // horizontal label, i.e. triangleSize
 
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 	private GeneralPathClipped gp;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * Creates new drawable for slope

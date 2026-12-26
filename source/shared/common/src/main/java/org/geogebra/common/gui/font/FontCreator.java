@@ -25,8 +25,8 @@ import org.geogebra.common.main.settings.FontSettings;
  */
 public class FontCreator {
 
-	private FontManager fontManager;
-	private FontSettings fontSettings;
+	private final FontManager fontManager;
+	private final FontSettings fontSettings;
 
 	/**
 	 * @param fontManager font manager

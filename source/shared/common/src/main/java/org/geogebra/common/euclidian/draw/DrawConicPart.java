@@ -57,7 +57,7 @@ public class DrawConicPart extends Drawable implements Previewable {
 	private boolean isVisible;
 	private boolean labelVisible;
 
-	private GArc2D arc = AwtFactory.getPrototype().newArc2D();
+	private final GArc2D arc = AwtFactory.getPrototype().newArc2D();
 	private GShape shape;
 	// private GeoVec2D transVec;
 	private double[] halfAxes;
@@ -68,7 +68,7 @@ public class DrawConicPart extends Drawable implements Previewable {
 	private static final int DRAW_TYPE_SEGMENT = 2;
 	private static final int DRAW_TYPE_RAYS = 3;
 	private int draw_type;
-	private GAffineTransform transform = AwtFactory.getPrototype().newAffineTransform();
+	private final GAffineTransform transform = AwtFactory.getPrototype().newAffineTransform();
 
 	// these are needed for degenerate arcs
 	private DrawRay drawRay1;
@@ -76,7 +76,7 @@ public class DrawConicPart extends Drawable implements Previewable {
 	private DrawSegment drawSegment;
 	// private Drawable degDrawable;
 
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 
 	// preview
 	private ArrayList<GeoPointND> prevPoints;
@@ -84,7 +84,7 @@ public class DrawConicPart extends Drawable implements Previewable {
 	private int previewMode;
 	private int neededPrevPoints;
 
-	private boolean isPreview = false;
+	private final boolean isPreview;
 	private Coords[] ev;
 
 	/**

@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.geos.GeoFunction;
  *
  */
 public class AlgoTrigExpand extends AlgoCasBase {
-	private GeoFunction target;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final GeoFunction target;
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

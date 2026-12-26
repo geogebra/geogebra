@@ -24,7 +24,7 @@ import org.geogebra.common.main.Localization;
  */
 public class CASCellProcessor {
 
-	private Localization localization;
+	private final Localization localization;
 
 	/**
 	 * @param loc

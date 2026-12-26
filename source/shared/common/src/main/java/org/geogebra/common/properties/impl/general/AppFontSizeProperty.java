@@ -34,8 +34,8 @@ import org.geogebra.common.util.Util;
  */
 public class AppFontSizeProperty extends AbstractNamedEnumeratedProperty<Integer> {
 
-	private FontSettings fontSettings;
-	private FontSettingsUpdater fontSettingsUpdater;
+	private final FontSettings fontSettings;
+	private final FontSettingsUpdater fontSettingsUpdater;
 
 	/**
 	 * @param localization localization

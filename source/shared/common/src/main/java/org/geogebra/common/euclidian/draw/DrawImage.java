@@ -48,14 +48,14 @@ public class DrawImage extends Drawable {
 	private GAlphaComposite alphaComp;
 	private double alpha = -1;
 	private boolean isInBackground = false;
-	private GAffineTransform at;
-	private GAffineTransform tempAT;
+	private final GAffineTransform at;
+	private final GAffineTransform tempAT;
 	private boolean needsInterpolationRenderingHint;
 	private int screenX;
 	private int screenY;
 	private GRectangle classicBoundingBox;
 	private GGeneralPath highlighting;
-	private double[] hitCoords = new double[2];
+	private final double[] hitCoords = new double[2];
 
 	/**
 	 * the cropped image should have at least 50px width

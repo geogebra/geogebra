@@ -25,8 +25,8 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
 import org.geogebra.common.util.MyMath;
 
 public class AlgoIsPrime extends AlgoElement {
-	private GeoBoolean result;
-	private GeoNumberValue number;
+	private final GeoBoolean result;
+	private final GeoNumberValue number;
 
 	/**
 	 * @param cons

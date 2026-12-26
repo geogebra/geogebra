@@ -43,8 +43,8 @@ import org.jspecify.annotations.NonNull;
  */
 public class AlgoDependentSymbolic extends AlgoElement implements UsesCAS {
 
-	private GeoSymbolic symbolic;
-	private ArrayList<GeoElement> vars;
+	private final GeoSymbolic symbolic;
+	private final ArrayList<GeoElement> vars;
 
 	/**
 	 * @param c

@@ -29,8 +29,8 @@ public class AlgebraViewVisibilityDelegate {
 	private boolean updateOccurred;
 	private boolean clearOccurred;
 
-	private TreeSet<GeoElement> geosToAdd;
-	private TreeSet<GeoElement> geosToRemove;
+	private final TreeSet<GeoElement> geosToAdd;
+	private final TreeSet<GeoElement> geosToRemove;
 
 	/**
 	 * constructor

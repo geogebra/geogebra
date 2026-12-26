@@ -43,7 +43,7 @@ public class AlgoLimit extends AlgoElement implements AsynchronousCommand, UsesC
 	protected GeoNumeric outNum;
 
 	private String limitString;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

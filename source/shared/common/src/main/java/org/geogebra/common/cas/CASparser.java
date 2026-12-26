@@ -58,8 +58,8 @@ import org.geogebra.editor.share.util.Unicode;
  * @author Markus Hohenwarter
  */
 public class CASparser implements CASParserInterface {
-	private Parser parser;
-	private ParserFunctions parserFunctions;
+	private final Parser parser;
+	private final ParserFunctions parserFunctions;
 	// it's defined only for command Solve with parametric equation
 	private int nrOfVars = 0;
 	private Map<String, String> rbCasTranslations; // translates from

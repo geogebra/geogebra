@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Test;
 class MediaURLParserTest {
 	protected static final String MEBIS_REGEX =
 			"https://mediathek.mebis.bayern.de/\\?doc=provideVideo&identifier=[BYWS\\-0-9]+&type=video(&)?(#t=[0-9,]+)?";
-	private static AsyncOperation<VideoURL> INVALID = obj -> assertFalse(obj.isValid());
+	private static final AsyncOperation<VideoURL> INVALID = obj -> assertFalse(obj.isValid());
 
 	private static AsyncOperation<VideoURL> validYT(final String id) {
 		return valid(MediaFormat.VIDEO_YOUTUBE, id);

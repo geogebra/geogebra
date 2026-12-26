@@ -30,8 +30,8 @@ import org.geogebra.editor.share.util.Unicode;
  */
 public class AlgoSimplifyText extends AlgoElement {
 
-	private GeoText textIn; // input
-	private GeoText text; // output
+	private final GeoText textIn; // input
+	private final GeoText text; // output
 
 	/**
 	 * @param cons

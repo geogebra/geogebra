@@ -23,7 +23,7 @@ import org.geogebra.common.kernel.geos.GeoFunctionable;
 public class NoCASDerivativeCache {
 	private Function derivative;
 	private ExpressionNode lastFunctionExpression;
-	private GeoFunctionable functionable;
+	private final GeoFunctionable functionable;
 
 	/**
 	 * @param functionable

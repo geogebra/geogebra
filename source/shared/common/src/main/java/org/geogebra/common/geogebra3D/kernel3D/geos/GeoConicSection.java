@@ -38,20 +38,20 @@ import org.geogebra.common.util.MyMath;
  */
 public class GeoConicSection extends GeoConic3D implements GeoConicSectionInterface {
 
-	private double[] paramStart;
-	private double[] paramEnd;
-	private double[] paramExtent;
+	private final double[] paramStart;
+	private final double[] paramEnd;
+	private final double[] paramExtent;
 
-	private double[] edgeStartX;
-	private double[] edgeStartY;
-	private double[] edgeEndX;
-	private double[] edgeEndY;
-	private double[] edgeStartParam;
-	private double[] edgeEndParam;
+	private final double[] edgeStartX;
+	private final double[] edgeStartY;
+	private final double[] edgeEndX;
+	private final double[] edgeEndY;
+	private final double[] edgeStartParam;
+	private final double[] edgeEndParam;
 
-	private boolean[] edgeExists;
-	private TreeSet<IndexedParameter> parametersTree = new TreeSet<>();
-	private IndexedParameter[] parametersArray = new IndexedParameter[4];
+	private final boolean[] edgeExists;
+	private final TreeSet<IndexedParameter> parametersTree = new TreeSet<>();
+	private final IndexedParameter[] parametersArray = new IndexedParameter[4];
 
 	/**
 	 * @param c

@@ -67,7 +67,7 @@ public class DrawLine extends SetDrawable implements Previewable {
 		ANGLE_BISECTOR
 	}
 
-	private GeoLineND g;
+	private final GeoLineND g;
 	// private double [] coeffs = new double[3];
 
 	private GLine2D line;
@@ -102,12 +102,12 @@ public class DrawLine extends SetDrawable implements Previewable {
 	private GeoPointND startPoint;
 	private GeoPointND previewPoint2;
 
-	private GPoint2D endPoint = new GPoint2D();
+	private final GPoint2D endPoint = new GPoint2D();
 	private final Coords coordsForMousePos = new Coords(4);
 
 	// clipping attributes
-	private boolean[] attr1 = new boolean[4];
-	private boolean[] attr2 = new boolean[4];
+	private final boolean[] attr1 = new boolean[4];
+	private final boolean[] attr2 = new boolean[4];
 
 	/**
 	 * Creates new DrawLine

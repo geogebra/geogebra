@@ -36,7 +36,7 @@ public class RotateBoundingBox {
 	private final Construction construction;
 	private final EuclidianController ec;
 	private final MeasurementController measurementController;
-	private EuclidianView view;
+	private final EuclidianView view;
 
 	/**
 	 *

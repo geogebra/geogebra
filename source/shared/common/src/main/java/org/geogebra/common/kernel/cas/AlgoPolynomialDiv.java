@@ -29,9 +29,9 @@ import org.geogebra.common.kernel.geos.GeoFunction;
  */
 public class AlgoPolynomialDiv extends AlgoElement {
 
-	private GeoFunction f1; // input
-	private GeoFunction f2; // input
-	private GeoFunction g; // output
+	private final GeoFunction f1; // input
+	private final GeoFunction f2; // input
+	private final GeoFunction g; // output
 
 	/**
 	 * @param cons

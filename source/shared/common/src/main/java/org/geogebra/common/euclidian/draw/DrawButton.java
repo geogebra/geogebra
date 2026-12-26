@@ -33,7 +33,7 @@ import org.geogebra.common.main.App;
  */
 public final class DrawButton extends Drawable {
 
-	private GeoButton geoButton;
+	private final GeoButton geoButton;
 
 	private boolean isVisible;
 

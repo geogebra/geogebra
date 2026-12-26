@@ -32,9 +32,9 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoIsInRegion extends AlgoElement {
 
-	private GeoPointND pi;
-	private Region region;
-	private GeoBoolean result;
+	private final GeoPointND pi;
+	private final Region region;
+	private final GeoBoolean result;
 
 	/**
 	 * Creates new algo

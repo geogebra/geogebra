@@ -54,22 +54,22 @@ public class ColorProvider {
 	private static final GColor COLOR_LOCAL = GeoGebraColorConstants.LOCAL_OBJECT_COLOR;
 	private static final GColor COLOR_DEFAULT = GColor.BLACK;
 
-	private Kernel kernel;
+	private final Kernel kernel;
 	private Set<String> labels;
 	private Set<String> locals;
-	private ParserFunctions pf;
-	private List<Integer[]> definedObjectsIntervals;
-	private List<Integer[]> undefinedObjectsIntervals;
-	private List<Integer[]> ignoreIntervals;
-	private List<Integer[]> localVariableIntervals;
+	private final ParserFunctions pf;
+	private final List<Integer[]> definedObjectsIntervals;
+	private final List<Integer[]> undefinedObjectsIntervals;
+	private final List<Integer[]> ignoreIntervals;
+	private final List<Integer[]> localVariableIntervals;
 	private String text;
 	private boolean isCasInput;
 
 	/** Regular expression objects */
-	private RegExp commandReg =
+	private final RegExp commandReg =
 			RegExp.compile(LABEL_REGEX_STRING + "\\[(" + COMMAND_ARG + "|,)\\]", "g");
 
-	private RegExp commandParamReg = RegExp.compile("<(\\p{L}\\p{M}*| |\\-)*>", "g");
+	private final RegExp commandParamReg = RegExp.compile("<(\\p{L}\\p{M}*| |\\-)*>", "g");
 	private RegExp assignmentReg;
 
 	/**

@@ -43,7 +43,7 @@ public final class CmdIntegral extends CommandProcessor implements UsesCAS {
 	// from GeoGebra 4.0, Integral has been split into Integral and
 	// IntegralBetween
 	// old syntax and files will still work
-	private Commands command;
+	private final Commands command;
 
 	/**
 	 * Create new command processor

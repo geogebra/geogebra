@@ -33,11 +33,11 @@ import org.geogebra.common.kernel.geos.GeoStadium;
 public class ModeShapeStadium {
 	private final GGeneralPath gpPreview = AwtFactory.getPrototype().newGeneralPath();
 	private final EuclidianViewBounds bounds;
-	private GPoint2D rwStartPoint = new GPoint2D();
-	private AlgoStadium previewAlgo;
-	private GeoPoint p;
-	private GeoPoint q;
-	private GeoNumeric heightNum;
+	private final GPoint2D rwStartPoint = new GPoint2D();
+	private final AlgoStadium previewAlgo;
+	private final GeoPoint p;
+	private final GeoPoint q;
+	private final GeoNumeric heightNum;
 
 	/**
 	 *

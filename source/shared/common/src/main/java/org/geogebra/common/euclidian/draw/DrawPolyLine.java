@@ -59,12 +59,12 @@ public class DrawPolyLine extends Drawable implements Previewable, EndDecoratedD
 	private boolean labelVisible;
 
 	private GeneralPathClipped gp;
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 	private ArrayList<? extends GeoPointND> points;
 	// list of single points created by pen
-	private ArrayList<GPoint2D> pointList = new ArrayList<>();
+	private final ArrayList<GPoint2D> pointList = new ArrayList<>();
 	private boolean startPointAdded = false;
-	private GPoint2D endPoint = new GPoint2D();
+	private final GPoint2D endPoint = new GPoint2D();
 	private PolyLineBoundingBox boundingBox;
 	private DrawSegmentWithEndings segmentWithEndings;
 

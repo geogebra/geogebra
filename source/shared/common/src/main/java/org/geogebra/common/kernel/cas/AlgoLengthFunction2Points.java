@@ -31,10 +31,10 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoLengthFunction2Points extends AlgoUsingTempCASalgo {
 
-	private GeoPointND A;
-	private GeoPointND B; // input
-	private GeoFunction f;
-	private GeoNumeric length; // output
+	private final GeoPointND A;
+	private final GeoPointND B; // input
+	private final GeoFunction f;
+	private final GeoNumeric length; // output
 	private LengthFunction lengthFunction; // is T = sqrt(1+(f')^2)
 
 	/**

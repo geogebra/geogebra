@@ -131,6 +131,10 @@ public class AlgebraViewUIAdapter {
 			visibilityDelegate.setViewVisible(isVisible);
 		}
 
+		void setWrapped() {
+			isWrapped = true;
+		}
+
 		private boolean isShown(GeoElement geo) {
 			return AlgebraController.show(app, geo);
 		}

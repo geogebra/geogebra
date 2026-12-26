@@ -38,15 +38,15 @@ import org.geogebra.common.kernel.matrix.Coords;
 public abstract class AlgoQuadricLimitedConicHeight extends AlgoElement3D {
 
 	// input
-	private GeoConicND bottom;
-	private NumberValue height;
+	private final GeoConicND bottom;
+	private final NumberValue height;
 
 	// output
-	private GeoQuadric3DPart side;
+	private final GeoQuadric3DPart side;
 	protected GeoConic3D top;
-	private GeoQuadric3DLimited quadric;
+	private final GeoQuadric3DLimited quadric;
 
-	private AlgoQuadricSide algoSide;
+	private final AlgoQuadricSide algoSide;
 	private AlgoQuadricEndTop algoTop;
 
 	/**

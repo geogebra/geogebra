@@ -41,13 +41,12 @@ import org.geogebra.common.kernel.statistics.AlgoFitPoly;
  */
 public class AlgoTangentFunctionPoint extends AlgoElement implements TangentAlgo {
 
-	private GeoPointND P; // input
-	private GeoLine tangent; // output
-	private GeoFunctionable f;
-	private GeoPoint T;
+	private final GeoPointND P; // input
+	private final GeoLine tangent; // output
+	private final GeoFunctionable f;
+	private final GeoPoint T;
 	private boolean pointOnFunction;
 	private boolean freehand;
-	private AlgoFunctionFreehand freehandAlgo;
 	private GeoList freehandList;
 	private AlgoFitPoly algoFitPoly;
 	private GeoPoint[] points;
@@ -99,11 +98,9 @@ public class AlgoTangentFunctionPoint extends AlgoElement implements TangentAlgo
 		}
 		tangent.setStartPoint(T);
 
-		if (f.getParentAlgorithm() instanceof AlgoFunctionFreehand) {
+		if (f.getParentAlgorithm() instanceof AlgoFunctionFreehand freehandAlgo) {
 			// APPROXIMATE tangent for Freehand Functions
 			freehand = true;
-
-			freehandAlgo = (AlgoFunctionFreehand) f.getParentAlgorithm();
 
 			freehandList = freehandAlgo.getList();
 

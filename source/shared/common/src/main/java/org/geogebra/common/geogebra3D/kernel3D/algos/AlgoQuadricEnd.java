@@ -33,11 +33,11 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public abstract class AlgoQuadricEnd extends AlgoElement3D {
 
-	private GeoQuadric3DLimited quadric; // input
-	private GeoConic3D section; // output
-	private CoordSys coordsys;
-	private CoordMatrix pm = new CoordMatrix(4, 3);
-	private CoordMatrix pmt = new CoordMatrix(3, 4);
+	private final GeoQuadric3DLimited quadric; // input
+	private final GeoConic3D section; // output
+	private final CoordSys coordsys;
+	private final CoordMatrix pm = new CoordMatrix(4, 3);
+	private final CoordMatrix pmt = new CoordMatrix(3, 4);
 	private boolean isHelperAlgo = false;
 
 	// private GeoPoint3D help;

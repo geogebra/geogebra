@@ -22,8 +22,8 @@ package org.geogebra.common.euclidian.clipping;
  */
 public final class DoubleArrayFactory {
 
-	private double[] double2 = new double[2];
-	private double[] double6 = new double[6];
+	private final double[] double2 = new double[2];
+	private final double[] double6 = new double[6];
 
 	private boolean d2free = true;
 	private boolean d6free = true;

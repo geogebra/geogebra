@@ -37,10 +37,10 @@ public class ModeMacro {
 	protected Macro macro;
 	protected TestGeo[] macroInput;
 	private int index;
-	private EuclidianController ec;
-	private Kernel kernel;
-	private Localization localization;
-	private SelectionManager selection;
+	private final EuclidianController ec;
+	private final Kernel kernel;
+	private final Localization localization;
+	private final SelectionManager selection;
 
 	/**
 	 * @param ec

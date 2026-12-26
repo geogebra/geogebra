@@ -78,7 +78,7 @@ public class GeoGebraCAS implements GeoGebraCasInterface {
 	public static final String SUM_VAR_PREFIX = "gsumvar";
 
 	@Weak
-	private App app;
+	private final App app;
 
 	private final CASparser casParser;
 	private CASGenericInterface cas;

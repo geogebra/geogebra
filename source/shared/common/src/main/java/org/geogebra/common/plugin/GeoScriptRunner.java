@@ -24,7 +24,7 @@ import org.geogebra.common.plugin.script.Script;
  */
 public class GeoScriptRunner implements EventListener {
 
-	private App app;
+	private final App app;
 	private boolean eventsDuringClick;
 
 	/**

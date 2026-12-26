@@ -32,10 +32,10 @@ import com.google.j2objc.annotations.Weak;
  */
 public class SimpleTextRenderer implements TextRenderer {
 
-	private App app;
+	private final App app;
 
 	@Weak
-	private DrawInputBox drawable;
+	private final DrawInputBox drawable;
 
 	private final TextRendererSettings settings;
 

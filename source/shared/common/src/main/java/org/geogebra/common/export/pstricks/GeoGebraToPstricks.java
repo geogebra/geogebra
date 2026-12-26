@@ -86,7 +86,8 @@ public class GeoGebraToPstricks extends GeoGebraExport {
 	private static final int FORMAT_BEAMER = 1;
 	private StringBuilder codeBeginPic;
 
-	private NumberFormatAdapter opacityFormatter = FormatFactory.getPrototype().getNumberFormat(3);
+	private final NumberFormatAdapter opacityFormatter =
+			FormatFactory.getPrototype().getNumberFormat(3);
 
 	/**
 	 * Constructor for GeoGeBra export

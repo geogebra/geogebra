@@ -38,14 +38,14 @@ public class ToolbarD extends JToolBar {
 	/**
 	 * Instance of the application.
 	 */
-	private AppD app;
+	private final AppD app;
 
 	/**
 	 * Dock panel associated to this toolbar or null if this is the general
 	 * toolbar. Just a single toolbar might have no dock panel, otherwise the
 	 * ToolbarContainer logic will not work properly.
 	 */
-	private DockPanel dockPanel;
+	private final DockPanel dockPanel;
 
 	/**
 	 * The mode selected at the moment.

@@ -23,7 +23,7 @@ package org.geogebra.common.media;
  *
  */
 public class MebisURL extends VideoURL {
-	private MebisError error;
+	private final MebisError error;
 
 	/**
 	 * Constructor

@@ -41,17 +41,16 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoTangentCurve extends AlgoElement implements TangentAlgo {
 
-	private GeoPointND P; // input
+	private final GeoPointND P; // input
 	private GeoCurveCartesian f; // input f
 	private GeoCurveCartesian df;
-	private GeoLine tangent; // output
+	private final GeoLine tangent; // output
 	private GeoPoint T;
 	private boolean pointOnCurve;
 	private boolean pointOnCurveSpecial;
 	private ExpressionValue pointOnCurveSpecialParam;
-	private AlgoDerivative algo;
-	private double[] feval = new double[2];
-	private double[] dfeval = new double[2];
+	private final double[] feval = new double[2];
+	private final double[] dfeval = new double[2];
 
 	/**
 	 * @param cons
@@ -108,7 +107,7 @@ public class AlgoTangentCurve extends AlgoElement implements TangentAlgo {
 		tangent.setStartPoint(T);
 
 		// First derivative of curve f
-		algo = new AlgoDerivative(cons, f, true, new EvalInfo(false));
+		AlgoDerivative algo = new AlgoDerivative(cons, f, true, new EvalInfo(false));
 		this.df = (GeoCurveCartesian) algo.getResult();
 		cons.removeFromConstructionList(algo);
 	}

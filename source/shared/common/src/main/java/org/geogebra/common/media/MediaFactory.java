@@ -27,7 +27,7 @@ import org.geogebra.common.main.App;
  */
 public class MediaFactory {
 
-	private App app;
+	private final App app;
 
 	/**
 	 * @param app

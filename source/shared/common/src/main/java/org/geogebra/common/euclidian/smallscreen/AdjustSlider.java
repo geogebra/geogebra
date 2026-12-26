@@ -25,17 +25,17 @@ import org.geogebra.common.util.debug.Log;
  * Adjusts slider position on file load
  */
 public class AdjustSlider extends AdjustWidget {
-	private GeoNumeric number;
-	private boolean horizontal;
+	private final GeoNumeric number;
+	private final boolean horizontal;
 
 	static final int MARGIN_X = 15;
 	static final int MARGIN_Y = 15;
 	private double x;
 	private double y;
-	private Double origX;
-	private Double origY;
+	private final Double origX;
+	private final Double origY;
 	private double width;
-	private double origWidth;
+	private final double origWidth;
 
 	/**
 	 * @param num

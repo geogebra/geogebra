@@ -34,8 +34,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoDegree extends AlgoElement implements UsesCAS {
 
-	private GeoFunction f; // input
-	private GeoNumeric num; // output
+	private final GeoFunction f; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

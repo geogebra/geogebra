@@ -27,7 +27,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 public class ShowAuxiliaryProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
 
-	private App app;
+	private final App app;
 
 	/**
 	 * Constructs a property for showing or hiding auxiliary objects.

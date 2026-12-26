@@ -25,11 +25,10 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 
 public class AlgoInsert extends AlgoElement {
 
-	private GeoElement inputGeo; // input
-	private GeoList inputList; // input
-	private GeoNumeric n; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoElement inputGeo; // input
+	private final GeoList inputList; // input
+	private final GeoNumeric n; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons
@@ -88,7 +87,7 @@ public class AlgoInsert extends AlgoElement {
 	public final void compute() {
 
 		// size = inputGeo.size();
-		size = inputList.size();
+		int size = inputList.size();
 
 		int insertPoint = (int) n.getDouble();
 

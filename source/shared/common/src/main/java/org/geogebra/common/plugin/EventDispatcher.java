@@ -52,7 +52,7 @@ import com.google.j2objc.annotations.Weak;
 public class EventDispatcher implements ClientView {
 
 	@Weak
-	private App app;
+	private final App app;
 
 	private final List<EventListener> listeners = new ArrayList<>();
 	protected boolean listenersEnabled = true;

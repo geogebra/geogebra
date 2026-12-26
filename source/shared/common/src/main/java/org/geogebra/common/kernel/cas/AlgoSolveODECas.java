@@ -38,12 +38,12 @@ import org.geogebra.common.util.debug.Log;
  *
  */
 public class AlgoSolveODECas extends AlgoUsingTempCASalgo {
-	private CasEvaluableFunction f;
+	private final CasEvaluableFunction f;
 	private GeoFunction g;
 	private GeoPointND pt;
 	private String oldCASstring;
 	private boolean nocas = false;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

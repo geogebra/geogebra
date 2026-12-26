@@ -31,10 +31,9 @@ import org.geogebra.common.kernel.geos.GeoFunctionNVar;
  */
 public class AlgoLeftRightSide extends AlgoElement {
 
-	private GeoElement equation;
-	private GeoFunctionNVar side;
-	private boolean left;
-	private FunctionVariable[] fv;
+	private final GeoElement equation;
+	private final GeoFunctionNVar side;
+	private final boolean left;
 
 	/**
 	 * @param cons
@@ -50,6 +49,7 @@ public class AlgoLeftRightSide extends AlgoElement {
 		super(cons);
 		this.equation = equation;
 		this.left = left;
+		FunctionVariable[] fv;
 		if (equation.isGeoElement3D()) {
 			fv = new FunctionVariable[] {
 				new FunctionVariable(kernel, "x"),

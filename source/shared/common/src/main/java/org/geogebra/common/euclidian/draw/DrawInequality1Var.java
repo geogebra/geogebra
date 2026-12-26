@@ -44,11 +44,11 @@ public class DrawInequality1Var extends SetDrawable {
 	public static final double DOT_RADIUS = 1;
 
 	private final IneqTree parentTree;
-	private Inequality ineq;
+	private final Inequality ineq;
 	private GeneralPathClipped[] gp;
 	private GLine2D[] lines;
 	private GEllipse2DDouble[] circle;
-	private boolean varIsY;
+	private final boolean varIsY;
 
 	/**
 	 * Creates new drawable inequality

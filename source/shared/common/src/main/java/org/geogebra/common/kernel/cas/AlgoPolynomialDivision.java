@@ -35,11 +35,11 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoPolynomialDivision extends AlgoElement {
 
-	private GeoFunction f1; // input
-	private GeoFunction f2; // input
-	private GeoFunction g; // output
-	private GeoFunction h; // output
-	private GeoList result;
+	private final GeoFunction f1; // input
+	private final GeoFunction f2; // input
+	private final GeoFunction g; // output
+	private final GeoFunction h; // output
+	private final GeoList result;
 
 	/**
 	 * @param cons

@@ -29,7 +29,7 @@ import org.geogebra.common.kernel.geos.CasEvaluableFunction;
  *
  */
 public class AlgoPartialFractions extends AlgoCasBase {
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

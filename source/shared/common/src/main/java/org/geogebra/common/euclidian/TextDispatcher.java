@@ -44,9 +44,9 @@ import org.geogebra.common.util.StringUtil;
 import org.geogebra.common.util.debug.Log;
 
 public class TextDispatcher {
-	protected Localization loc;
-	protected Kernel kernel;
-	private EuclidianView view;
+	protected final Localization loc;
+	protected final Kernel kernel;
+	private final EuclidianView view;
 
 	/**
 	 * @param kernel

@@ -47,7 +47,7 @@ public final class DrawText extends Drawable {
 	public static final int DEFAULT_MARGIN = 3;
 	private final AlignDrawText alignment;
 
-	private GeoText text;
+	private final GeoText text;
 	private boolean isVisible;
 	private boolean isLaTeX;
 	private double fontSize = -1;

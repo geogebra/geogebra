@@ -30,9 +30,9 @@ public enum SliderInput {
 	 */
 	TILT("Tilt", -90, 90);
 
-	private double min;
-	private String description;
-	private double max;
+	private final double min;
+	private final String description;
+	private final double max;
 
 	SliderInput(String s, double min, double max) {
 		this.description = s;

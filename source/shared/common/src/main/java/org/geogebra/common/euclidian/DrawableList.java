@@ -30,7 +30,7 @@ import org.geogebra.common.kernel.geos.GeoPriorityComparator;
  */
 public class DrawableList extends ArrayList<Drawable> {
 
-	private Comparator<Drawable> comparator;
+	private final Comparator<Drawable> comparator;
 
 	/**
 	 * Create a DrawableList with the given GeoPriorityComparator

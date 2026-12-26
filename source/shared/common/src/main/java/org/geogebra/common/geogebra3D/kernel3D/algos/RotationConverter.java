@@ -29,14 +29,14 @@ public class RotationConverter implements CoordConverter {
 	/** Difference from closest 90deg multiple that allows snapping */
 	public static final double SNAP_PRECISION = 5 * Kernel.PI_180;
 
-	private GeoLineND axis;
-	private Coords rotationCenter = new Coords(3);
-	private Coords vStart = new Coords(3);
-	private Coords vCurrent = new Coords(3);
-	private Coords result = Coords.createInhomCoorsInD3();
-	private Coords lastStartPoint = Coords.createInhomCoorsInD3();
-	private Coords crossProduct = new Coords(4);
-	private Coords vStartNormalized = new Coords(4);
+	private final GeoLineND axis;
+	private final Coords rotationCenter = new Coords(3);
+	private final Coords vStart = new Coords(3);
+	private final Coords vCurrent = new Coords(3);
+	private final Coords result = Coords.createInhomCoorsInD3();
+	private final Coords lastStartPoint = Coords.createInhomCoorsInD3();
+	private final Coords crossProduct = new Coords(4);
+	private final Coords vStartNormalized = new Coords(4);
 
 	public RotationConverter(GeoLineND axis) {
 		this.axis = axis;

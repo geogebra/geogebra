@@ -37,7 +37,7 @@ import org.geogebra.editor.share.util.Unicode;
 
 public class GeoGebraKeys implements KeyListener {
 
-	private static StringBuilder altCodes = new StringBuilder();
+	private static final StringBuilder altCodes = new StringBuilder();
 
 	private boolean altPressed;
 

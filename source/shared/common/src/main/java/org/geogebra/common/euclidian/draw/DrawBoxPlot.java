@@ -37,7 +37,7 @@ public class DrawBoxPlot extends Drawable {
 	private boolean labelVisible;
 	private final double[] coords = new double[2];
 	private GeneralPathClipped gp;
-	private GeoNumeric sum;
+	private final GeoNumeric sum;
 	private AlgoBoxPlot algo;
 	private NumberValue a;
 	private NumberValue b;

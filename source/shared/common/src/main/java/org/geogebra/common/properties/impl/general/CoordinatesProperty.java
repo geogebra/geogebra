@@ -33,7 +33,7 @@ import com.google.j2objc.annotations.Weak;
 public class CoordinatesProperty extends AbstractNamedEnumeratedProperty<Integer> {
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * Constructs a coordinates property.

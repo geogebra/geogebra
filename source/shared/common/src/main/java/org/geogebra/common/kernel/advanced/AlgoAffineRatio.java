@@ -35,11 +35,11 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoAffineRatio extends AlgoElement {
 	// input
-	private GeoPointND A;
-	private GeoPointND B;
-	private GeoPointND C;
+	private final GeoPointND A;
+	private final GeoPointND B;
+	private final GeoPointND C;
 	// output
-	private GeoNumeric M;
+	private final GeoNumeric M;
 
 	/**
 	 * @param cons

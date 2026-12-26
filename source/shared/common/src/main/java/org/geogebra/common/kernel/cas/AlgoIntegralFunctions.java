@@ -38,11 +38,11 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 public class AlgoIntegralFunctions extends AlgoElement
 		implements DrawInformationAlgo, AlgoIntegralDefiniteInterface {
 
-	private GeoFunction f; // input
-	private GeoFunction g; // input
-	private NumberValue a; // input
-	private NumberValue b; // input
-	private GeoBoolean evaluate; // input
+	private final GeoFunction f; // input
+	private final GeoFunction g; // input
+	private final NumberValue a; // input
+	private final NumberValue b; // input
+	private final GeoBoolean evaluate; // input
 	private GeoNumeric n; // output n = integral(f(x) - g(x), x, a, b)
 
 	private GeoNumeric intF;

@@ -25,8 +25,8 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public abstract class EvPositioner {
 
-	private EuclidianView euclidianView;
-	private EuclidianSettings settings;
+	private final EuclidianView euclidianView;
+	private final EuclidianSettings settings;
 	private int moveToX;
 	private int moveToY;
 	private int oldWidth = -1;

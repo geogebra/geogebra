@@ -243,7 +243,7 @@ public enum BernsteinMarchingConfig implements MarchingConfig {
 
 	private final int flag;
 
-	private static Map<Integer, BernsteinMarchingConfig> map = new HashMap<>();
+	private static final Map<Integer, BernsteinMarchingConfig> map = new HashMap<>();
 
 	private static MyPoint moveTo(double x, double y) {
 		return new MyPoint(x, y, SegmentType.MOVE_TO);

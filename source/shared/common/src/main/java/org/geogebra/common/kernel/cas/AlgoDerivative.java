@@ -40,12 +40,12 @@ import org.geogebra.common.kernel.kernelND.GeoCurveCartesianND;
  */
 public class AlgoDerivative extends AlgoCasBase {
 
-	private GeoNumeric var;
-	private GeoNumberValue order;
+	private final GeoNumeric var;
+	private final GeoNumberValue order;
 
 	// true -> non-CAS version (faster, used by eg AlgoTangentXXX)
-	private boolean fast = false;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final boolean fast;
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

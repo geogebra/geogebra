@@ -49,20 +49,20 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoSolveODE extends AlgoElement {
 
-	private FunctionalNVar f0; // input
-	private FunctionalNVar f1;
-	private GeoNumeric x;
-	private GeoNumeric y;
-	private GeoNumeric end;
-	private GeoNumeric step; // input
-	private GeoLocus locus; // output
+	private final FunctionalNVar f0; // input
+	private final FunctionalNVar f1;
+	private final GeoNumeric x;
+	private final GeoNumeric y;
+	private final GeoNumeric end;
+	private final GeoNumeric step; // input
+	private final GeoLocus locus; // output
 	/** integral line points */
 	ArrayList<MyPoint> al;
 
 	private AlgoNumeratorDenominatorFun numAlgo;
 	private AlgoNumeratorDenominatorFun denAlgo;
-	private FunctionalNVar num;
-	private FunctionalNVar den;
+	private final FunctionalNVar num;
+	private final FunctionalNVar den;
 	/** whether expression is in the form f/g */
 	boolean quotient;
 

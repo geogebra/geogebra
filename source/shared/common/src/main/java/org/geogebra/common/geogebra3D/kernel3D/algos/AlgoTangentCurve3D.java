@@ -42,19 +42,18 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoTangentCurve3D extends AlgoLinePoint {
 
-	private GeoPointND P; // input
+	private final GeoPointND P; // input
 	private GeoCurveCartesian3D f; // input f
 	private GeoCurveCartesian3D df;
-	private GeoLine3D tangent; // output
+	private final GeoLine3D tangent; // output
 	private GeoPointND T;
 	private boolean pointOnCurve;
 	private boolean pointOnCurveSpecial;
 	private ExpressionValue pointOnCurveSpecialParam;
-	private AlgoDerivative algo;
 
-	private double[] feval = new double[3];
-	private double[] dfeval = new double[3];
-	private Coords direction = new Coords(0, 0, 0, 0);
+	private final double[] feval = new double[3];
+	private final double[] dfeval = new double[3];
+	private final Coords direction = new Coords(0, 0, 0, 0);
 
 	/**
 	 * @param cons
@@ -112,7 +111,7 @@ public class AlgoTangentCurve3D extends AlgoLinePoint {
 		tangent.setStartPoint(T);
 		EvalInfo info = new EvalInfo(false);
 		// First derivative of curve f
-		algo = new AlgoDerivative(cons, f, true, info);
+		AlgoDerivative algo = new AlgoDerivative(cons, f, true, info);
 		this.df = (GeoCurveCartesian3D) algo.getResult();
 		cons.removeFromConstructionList(algo);
 	}

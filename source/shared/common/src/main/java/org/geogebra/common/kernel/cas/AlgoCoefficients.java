@@ -43,8 +43,8 @@ import org.geogebra.common.kernel.statistics.FitAlgo;
  */
 public class AlgoCoefficients extends AlgoElement implements UsesCAS {
 
-	private GeoFunction f; // input
-	private GeoList g; // output
+	private final GeoFunction f; // input
+	private final GeoList g; // output
 
 	/**
 	 * @param cons

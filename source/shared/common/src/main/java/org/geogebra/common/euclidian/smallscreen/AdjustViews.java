@@ -20,7 +20,7 @@ import org.geogebra.common.main.App;
 
 public class AdjustViews {
 
-	private App app;
+	private final App app;
 	private boolean adjusted = false;
 
 	public AdjustViews(App app) {

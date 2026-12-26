@@ -32,11 +32,11 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoFactors extends AlgoElement implements UsesCAS {
 
-	private GeoFunction f; // input
-	private GeoList g; // output
+	private final GeoFunction f; // input
+	private final GeoList g; // output
 
-	private StringBuilder sb = new StringBuilder();
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final StringBuilder sb = new StringBuilder();
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

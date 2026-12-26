@@ -39,11 +39,11 @@ public class ButtonDialogModel {
 	private GeoElement linkedGeo = null;
 	private boolean textField = false;
 
-	private App app;
+	private final App app;
 
 	private GeoButton button = null;
-	private int x;
-	private int y;
+	private final int x;
+	private final int y;
 
 	/**
 	 * @param app

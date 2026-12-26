@@ -26,9 +26,9 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class EuclidianView3DAnimationCenter extends EuclidianView3DAnimation {
 
-	private double xEnd;
-	private double yEnd;
-	private double zEnd;
+	private final double xEnd;
+	private final double yEnd;
+	private final double zEnd;
 
 	/**
 	 *

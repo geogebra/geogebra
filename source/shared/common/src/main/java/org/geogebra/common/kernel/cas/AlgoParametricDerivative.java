@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 public class AlgoParametricDerivative extends AlgoElement implements UsesCAS {
 
-	private GeoCurveCartesian curve; // in
-	private GeoCurveCartesian paramDeriv; // out
+	private final GeoCurveCartesian curve; // in
+	private final GeoCurveCartesian paramDeriv; // out
 
 	/**
 	 * @param cons

@@ -35,8 +35,8 @@ import org.jspecify.annotations.Nullable;
 
 abstract class AbstractAppConfig implements AppConfig {
 
-	private String appCode;
-	private SuiteSubApp subAppCode;
+	private final String appCode;
+	private final SuiteSubApp subAppCode;
 	protected transient CommandFilter commandFilter;
 	protected transient EquationBehaviour equationBehaviour;
 	private transient ExpressionFilter expressionFilter;

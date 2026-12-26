@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.geos.GeoFunction;
  * Algorithm for TrigCombine
  */
 public class AlgoTrigCombine extends AlgoCasBase {
-	private GeoFunction target;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final GeoFunction target;
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

@@ -47,13 +47,13 @@ public class DrawRay extends SetDrawable implements Previewable {
 	private boolean isPreviewVisible;
 	private boolean labelVisible;
 	private ArrayList<GeoPointND> points;
-	private GPoint2D endPoint = new GPoint2D();
+	private final GPoint2D endPoint = new GPoint2D();
 
-	private GLine2D line = AwtFactory.getPrototype().newLine2D();
-	private double[] a = new double[2];
-	private double[] v = new double[2];
+	private final GLine2D line = AwtFactory.getPrototype().newLine2D();
+	private final double[] a = new double[2];
+	private final double[] v = new double[2];
 	private Coords tmpCoords2;
-	private GPoint2D[] tmpClipPoints = {new GPoint2D(), new GPoint2D()};
+	private final GPoint2D[] tmpClipPoints = {new GPoint2D(), new GPoint2D()};
 
 	/**
 	 * Creates new DrawRay

@@ -39,14 +39,14 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class DrawIntegral extends DrawFunctionArea {
 
-	private GeoNumeric n;
+	private final GeoNumeric n;
 	private GeoFunction f;
 	private NumberValue a;
 	private NumberValue b;
 	private GeneralPathClippedForCurvePlotter gp;
 	private boolean isVisible;
 	private boolean labelVisible;
-	private boolean isCasObject;
+	private final boolean isCasObject;
 
 	/**
 	 * Creates new drawable for integral

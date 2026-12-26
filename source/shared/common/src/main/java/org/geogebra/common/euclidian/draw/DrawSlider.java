@@ -38,13 +38,13 @@ import org.geogebra.common.main.GeoGebraColorConstants;
  */
 public class DrawSlider extends Drawable {
 
-	private GeoNumeric number;
+	private final GeoNumeric number;
 
 	private boolean isVisible;
 	private boolean labelVisible;
 
-	private double[] coordsRW = new double[2];
-	private double[] coordsScreen = new double[2];
+	private final double[] coordsRW = new double[2];
+	private final double[] coordsScreen = new double[2];
 	// private GeoPoint geoPoint;
 	// private DrawPointSlider drawPoint;
 	// private GeoPointND P;
@@ -52,16 +52,16 @@ public class DrawSlider extends Drawable {
 	private int lineThickness = GeoNumeric.DEFAULT_SLIDER_THICKNESS;
 
 	// for dot and selection
-	private GEllipse2DDouble circle = AwtFactory.getPrototype().newEllipse2DDouble();
-	private GEllipse2DDouble circleOuter = AwtFactory.getPrototype().newEllipse2DDouble();
-	private GEllipse2DDouble circleHighlight = AwtFactory.getPrototype().newEllipse2DDouble();
+	private final GEllipse2DDouble circle = AwtFactory.getPrototype().newEllipse2DDouble();
+	private final GEllipse2DDouble circleOuter = AwtFactory.getPrototype().newEllipse2DDouble();
+	private final GEllipse2DDouble circleHighlight = AwtFactory.getPrototype().newEllipse2DDouble();
 
 	private static final GBasicStroke borderStroke = EuclidianStatic.getDefaultStroke();
 	GBasicStroke highlightStroke = AwtFactory.getPrototype().newBasicStroke(2);
 
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 
-	private GLine2D line = AwtFactory.getPrototype().newLine2D();
+	private final GLine2D line = AwtFactory.getPrototype().newLine2D();
 
 	// use blue "halo" when blob is white
 	private GColor blueHalo;

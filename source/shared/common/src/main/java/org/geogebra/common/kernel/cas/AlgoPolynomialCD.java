@@ -30,12 +30,12 @@ import org.geogebra.common.kernel.geos.GeoFunction;
  */
 public class AlgoPolynomialCD extends AlgoElement {
 
-	private GeoFunction f1; // input
-	private GeoFunction f2; // input
-	private GeoFunction g; // output
+	private final GeoFunction f1; // input
+	private final GeoFunction f2; // input
+	private final GeoFunction g; // output
 
-	private StringBuilder sb = new StringBuilder();
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final StringBuilder sb = new StringBuilder();
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

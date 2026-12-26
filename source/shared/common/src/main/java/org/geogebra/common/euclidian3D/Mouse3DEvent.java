@@ -26,7 +26,7 @@ import org.geogebra.common.euclidian.event.PointerEventType;
  */
 public class Mouse3DEvent extends AbstractEvent {
 
-	private GPoint point;
+	private final GPoint point;
 
 	/**
 	 * constructor

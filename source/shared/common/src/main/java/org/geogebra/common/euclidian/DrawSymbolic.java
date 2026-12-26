@@ -26,7 +26,7 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class DrawSymbolic extends Drawable {
 
-	private GeoSymbolic symbolic;
+	private final GeoSymbolic symbolic;
 	private DrawableND twinDrawable;
 
 	/**

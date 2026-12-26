@@ -41,8 +41,8 @@ import org.geogebra.common.main.undo.UndoableDeletionExecutor;
  */
 public class ModeDeleteLocus {
 
-	private EuclidianView view;
-	private EuclidianController ec;
+	private final EuclidianView view;
+	private final EuclidianController ec;
 	private boolean objDeleteMode = false;
 	private boolean penDeleteMode = false;
 	private final GRectangle rect = AwtFactory.getPrototype().newRectangle(0, 0, 100, 100);

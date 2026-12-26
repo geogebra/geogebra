@@ -48,14 +48,14 @@ public abstract class AlgoOptimize extends AlgoElement {
 		MAXIMIZE
 	}
 
-	private Construction optCons = null;
-	private ExtremumFinderI extrFinder = null; // Uses ExtremumFinder for the
+	private final Construction optCons;
+	private final ExtremumFinderI extrFinder; // Uses ExtremumFinder for the
 	// dirty work
-	private UnivariateFunction i_am_not_a_real_function = null;
-	private GeoElement dep = null;
-	private Optimizer indep = null;
-	private GeoElement result = null;
-	private OptimizationType type = OptimizationType.MINIMIZE;
+	private final UnivariateFunction i_am_not_a_real_function;
+	private final GeoElement dep;
+	private final Optimizer indep;
+	private final GeoElement result;
+	private final OptimizationType type;
 	private boolean isrunning = false; // To stop recursive calls. Both Maximize
 	// and Minimize.
 

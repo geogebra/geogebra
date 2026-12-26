@@ -77,7 +77,7 @@ public final class AlgebraViewItems {
 	// TODO is AtomicInteger available with GWT? otherwise use simple int
 	private final AtomicInteger ITEM_ID = new AtomicInteger(1);
 
-	private App app;
+	private final App app;
 
 	AlgebraViewItems(@NonNull App app) {
 		this.app = app;

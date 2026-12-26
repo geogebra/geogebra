@@ -35,11 +35,11 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoLengthCurve2Points extends AlgoUsingTempCASalgo {
 
-	private GeoPointND A; // input
-	private GeoPointND B; // input
-	private GeoCurveCartesianND c;
+	private final GeoPointND A; // input
+	private final GeoPointND B; // input
+	private final GeoCurveCartesianND c;
 	private GeoCurveCartesianND derivative;
-	private GeoNumeric length; // output
+	private final GeoNumeric length; // output
 	private UnivariateFunction lengthCurve; // is T = sqrt(a'(t)^2+b'(t)^2)
 
 	/**

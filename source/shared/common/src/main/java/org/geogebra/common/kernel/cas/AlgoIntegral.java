@@ -40,11 +40,11 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoIntegral extends AlgoCasBase {
 
-	private GeoNumeric var;
-	private boolean allowConstant;
+	private final GeoNumeric var;
+	private final boolean allowConstant;
 	private boolean computedSymbolically = true;
-	private boolean numeric;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final boolean numeric;
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

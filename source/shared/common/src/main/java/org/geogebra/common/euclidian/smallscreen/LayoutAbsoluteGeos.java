@@ -42,9 +42,9 @@ import org.geogebra.common.util.MyMath;
 public class LayoutAbsoluteGeos {
 	private static final int Y_GAP = 5;
 	private static final int X_GAP = 5;
-	private List<AbsoluteScreenLocateable> originals = new ArrayList<>();
-	private List<AbsoluteScreenLocateable> all = new ArrayList<>();
-	private List<AbsoluteScreenLocateable> moveable = new ArrayList<>();
+	private final List<AbsoluteScreenLocateable> originals = new ArrayList<>();
+	private final List<AbsoluteScreenLocateable> all = new ArrayList<>();
+	private final List<AbsoluteScreenLocateable> moveable = new ArrayList<>();
 	private final EuclidianView view;
 	private static final AbsoluteGeoComparator comparatorX = new AbsoluteGeoComparator(false);
 	private static final AbsoluteGeoComparator comparatorY = new AbsoluteGeoComparator(true);

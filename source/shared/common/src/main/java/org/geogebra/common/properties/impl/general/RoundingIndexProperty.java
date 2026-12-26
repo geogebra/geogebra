@@ -37,7 +37,7 @@ import com.google.j2objc.annotations.Weak;
 public class RoundingIndexProperty extends AbstractNamedEnumeratedProperty<Integer> {
 
 	@Weak
-	private App app;
+	private final App app;
 
 	private final RoundingOptions roundingOptions;
 	private int figuresIndex;

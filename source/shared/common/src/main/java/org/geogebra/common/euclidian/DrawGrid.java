@@ -40,7 +40,7 @@ public class DrawGrid {
 	private static final int SUBGRID_PARTS = 5;
 
 	@Weak
-	private EuclidianView view;
+	private final EuclidianView view;
 
 	/**
 	 *

@@ -34,7 +34,7 @@ import org.geogebra.common.properties.impl.AbstractNamedEnumeratedProperty;
  */
 public class SortByProperty extends AbstractNamedEnumeratedProperty<AlgebraView.SortMode> {
 
-	private AlgebraSettings algebraSettings;
+	private final AlgebraSettings algebraSettings;
 
 	/**
 	 * Constructs a sort by property object.

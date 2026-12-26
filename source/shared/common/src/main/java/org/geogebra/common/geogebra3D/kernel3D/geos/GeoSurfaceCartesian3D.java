@@ -63,15 +63,15 @@ public class GeoSurfaceCartesian3D extends GeoSurfaceCartesianND
 	private double[] xyzuv;
 	private double lastHitU;
 	private double lastHitV;
-	private double[] tmp = new double[2];
+	private final double[] tmp = new double[2];
 	private boolean trace;
 	private boolean hasLastHitParameters = false;
 
-	private Coords der1 = new Coords(3);
-	private Coords der2 = new Coords(3);
-	private Coords normal = new Coords(3);
-	private CoordsDouble3 p1 = new CoordsDouble3();
-	private CoordsDouble3 p2 = new CoordsDouble3();
+	private final Coords der1 = new Coords(3);
+	private final Coords der2 = new Coords(3);
+	private final Coords normal = new Coords(3);
+	private final CoordsDouble3 p1 = new CoordsDouble3();
+	private final CoordsDouble3 p2 = new CoordsDouble3();
 	private ChangeableParent changeableParent;
 
 	/**

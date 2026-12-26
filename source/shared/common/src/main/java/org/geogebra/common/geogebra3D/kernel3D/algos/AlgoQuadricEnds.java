@@ -36,18 +36,18 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoQuadricEnds extends AlgoElement3D {
 
-	private GeoQuadricND quadric; // input
-	private GeoConic3D[] sections; // output
-	private CoordSys coordsys1;
-	private CoordSys coordsys2;
+	private final GeoQuadricND quadric; // input
+	private final GeoConic3D[] sections; // output
+	private final CoordSys coordsys1;
+	private final CoordSys coordsys2;
 
-	private CoordMatrix pm = new CoordMatrix(4, 3);
-	private CoordMatrix pmt = new CoordMatrix(3, 4);
-	private Coords o1 = new Coords(3);
-	private Coords o2 = new Coords(3);
-	private Coords v = new Coords(3);
-	private Coords vn1 = new Coords(3);
-	private Coords vn2 = new Coords(3);
+	private final CoordMatrix pm = new CoordMatrix(4, 3);
+	private final CoordMatrix pmt = new CoordMatrix(3, 4);
+	private final Coords o1 = new Coords(3);
+	private final Coords o2 = new Coords(3);
+	private final Coords v = new Coords(3);
+	private final Coords vn1 = new Coords(3);
+	private final Coords vn2 = new Coords(3);
 
 	/**
 	 *

@@ -43,7 +43,7 @@ public final class ExamControllerIntegration {
 
 	private final ExamController examController;
 	private final RestrictionsController restrictionsController;
-	private Collection<Restrictable> restrictables = new ArrayList<>();
+	private final Collection<Restrictable> restrictables = new ArrayList<>();
 
 	/**
 	 * Set up exam controller integration.

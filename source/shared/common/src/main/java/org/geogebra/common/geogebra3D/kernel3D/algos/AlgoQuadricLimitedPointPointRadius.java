@@ -42,18 +42,18 @@ import org.geogebra.common.kernel.matrix.Coords;
 public abstract class AlgoQuadricLimitedPointPointRadius extends AlgoElement3D {
 
 	// input
-	private GeoPointND origin;
-	private GeoPointND secondPoint;
-	private NumberValue radius;
+	private final GeoPointND origin;
+	private final GeoPointND secondPoint;
+	private final NumberValue radius;
 
 	// output
-	private GeoQuadric3DPart side;
+	private final GeoQuadric3DPart side;
 	protected GeoConic3D bottom;
 	protected GeoConic3D top;
-	private GeoQuadric3DLimited quadric;
+	private final GeoQuadric3DLimited quadric;
 
-	private AlgoQuadricSide algoSide;
-	private AlgoQuadricEnds algoEnds;
+	private final AlgoQuadricSide algoSide;
+	private final AlgoQuadricEnds algoEnds;
 
 	/**
 	 *

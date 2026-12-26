@@ -132,7 +132,7 @@ public class DrawConic extends SetDrawable implements Previewable, MatchBorder {
 	/** parabolic path */
 	protected GGeneralPath parabola;
 
-	private double[] parpoints = new double[8];
+	private final double[] parpoints = new double[8];
 
 	// CONIC_HYPERBOLA
 	/** whether this is the first time we draw a hyperbola */

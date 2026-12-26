@@ -80,7 +80,7 @@ public final class ExamController {
 	@Property
 	public @Nullable ExamControllerDelegate delegate;
 
-	private @NonOwning RestrictionsController restrictionsController;
+	private final @NonOwning RestrictionsController restrictionsController;
 	private Function<ExamType, Restrictions> examRestrictionsFactory = ExamType::createRestrictions;
 
 	private ContextDependencies activeDependencies;
