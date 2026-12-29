@@ -33,13 +33,13 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoFractionText extends AlgoElement {
 
-	private GeoBoolean singleFraction;
-	private GeoNumberValue num; // input
-	private GeoText text; // output
+	private final GeoBoolean singleFraction;
+	private final GeoNumberValue num; // input
+	private final GeoText text; // output
 
 	private double[] frac = {0, 0};
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	/**
 	 * @param cons

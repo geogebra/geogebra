@@ -30,7 +30,7 @@ import org.geogebra.common.main.MyError;
  * Histogram[ &lt;List&gt;, &lt;List&gt; ]
  */
 public class CmdHistogram extends CommandProcessor {
-	private boolean right;
+	private final boolean right;
 
 	/**
 	 * Create new command processor for left histogram

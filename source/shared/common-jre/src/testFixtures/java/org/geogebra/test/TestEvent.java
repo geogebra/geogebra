@@ -26,8 +26,8 @@ public class TestEvent extends AbstractEvent {
 	private final int y;
 	private String command;
 	private String[] inputs;
-	private PointerEventType type;
-	private boolean rightClick;
+	private final PointerEventType type;
+	private final boolean rightClick;
 
 	/**
 	 * @param x

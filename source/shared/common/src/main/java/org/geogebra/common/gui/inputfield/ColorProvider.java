@@ -266,22 +266,18 @@ public class ColorProvider {
 	// inner classes used for matching labels/functions/commands
 	private static final class CommandOrFunctionMatchResult {
 
-		int index;
-		List<String> groups;
-		private boolean isCommand;
+		private final int index;
+		private final List<String> groups;
+		private final boolean isCommand;
 
 		private CommandOrFunctionMatchResult(int index, List<String> groups, boolean isCommand) {
 			this.index = index;
 			this.groups = groups;
-			setCommand(isCommand);
+			this.isCommand = isCommand;
 		}
 
 		boolean isCommand() {
 			return isCommand;
-		}
-
-		void setCommand(boolean isCommand) {
-			this.isCommand = isCommand;
 		}
 
 		int getIndex() {

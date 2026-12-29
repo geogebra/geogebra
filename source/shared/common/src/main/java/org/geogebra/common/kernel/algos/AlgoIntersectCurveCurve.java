@@ -43,7 +43,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoIntersectCurveCurve extends AlgoIntersectCoordSysCurve implements UsesCAS {
 
-	private GeoCurveCartesianND curve2;
+	private final GeoCurveCartesianND curve2;
 	private GeoNumberValue t1;
 	private GeoNumberValue t2;
 

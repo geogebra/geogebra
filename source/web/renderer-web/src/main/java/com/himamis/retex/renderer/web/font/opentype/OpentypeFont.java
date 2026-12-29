@@ -53,7 +53,7 @@ import com.himamis.retex.renderer.web.font.FontW;
 
 public class OpentypeFont extends FontW implements OpentypeFontStatusListener {
 
-	private Opentype opentype = Opentype.INSTANCE;
+	private final Opentype opentype = Opentype.INSTANCE;
 	private List<FontLoadCallback> fontLoadCallbacks;
 
 	public OpentypeFont(String name, int style, int size) {

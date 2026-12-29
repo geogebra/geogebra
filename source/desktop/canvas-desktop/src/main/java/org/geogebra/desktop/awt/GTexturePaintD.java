@@ -36,7 +36,7 @@ public class GTexturePaintD implements GTexturePaint {
 		impl = paint;
 	}
 
-	private TexturePaint impl;
+	private final TexturePaint impl;
 
 	public TexturePaint getPaint() {
 		return impl;

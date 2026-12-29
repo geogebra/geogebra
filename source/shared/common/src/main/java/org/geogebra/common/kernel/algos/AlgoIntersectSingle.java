@@ -36,15 +36,15 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoIntersectSingle extends AlgoIntersect implements SymbolicParametersBotanaAlgo {
 
 	// input
-	private AlgoIntersect algo;
+	private final AlgoIntersect algo;
 	private GeoNumberValue index; // index of point in algo, can be input
 	// directly or be
 	// calculated from refPoint
-	private GeoPoint refPoint; // reference point in algo to calculate index;
+	private final GeoPoint refPoint; // reference point in algo to calculate index;
 	// can be null or undefined
 
 	// output
-	private GeoPoint point;
+	private final GeoPoint point;
 
 	private GeoPoint[] parentOutput;
 	private int idx;

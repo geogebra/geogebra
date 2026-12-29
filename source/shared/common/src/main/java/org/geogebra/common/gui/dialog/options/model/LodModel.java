@@ -29,7 +29,7 @@ import org.geogebra.common.main.Localization;
 
 public class LodModel extends MultipleOptionsModel {
 
-	private boolean isDefaults;
+	private final boolean isDefaults;
 
 	public LodModel(App app, boolean isDefaults) {
 		super(app);

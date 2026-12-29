@@ -34,8 +34,8 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoFitLineX extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoLine g; // output
+	private final GeoList geoList; // input
+	private final GeoLine g; // output
 
 	/**
 	 *

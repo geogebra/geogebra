@@ -34,11 +34,9 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public abstract class DrawComposite3D extends Drawable3D {
 
-	private boolean isVisible;
+	private final Drawable3DListsForDrawList3D drawable3DLists;
 
-	private Drawable3DListsForDrawList3D drawable3DLists;
-
-	private DrawList3DArray drawables;
+	private final DrawList3DArray drawables;
 	private int pickOrder = DRAW_PICK_ORDER_MAX;
 
 	/**
@@ -62,7 +60,7 @@ public abstract class DrawComposite3D extends Drawable3D {
 
 		// Log.debug("LIST -- "+getGeoElement());
 
-		isVisible = getGeoElement().isEuclidianVisible();
+		boolean isVisible = getGeoElement().isEuclidianVisible();
 		if (!isVisible) {
 			return true;
 		}

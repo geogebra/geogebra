@@ -112,7 +112,7 @@ public class GeoPoint3D extends GeoVec4D
 	private double z2D = 0;
 
 	/** temp inhomogeneous coordinates */
-	private Coords inhom = Coords.createInhomCoorsInD3();
+	private final Coords inhom = Coords.createInhomCoorsInD3();
 
 	private Coords inhom2D;
 	private double zScale = 1;

@@ -36,10 +36,9 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoSort extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private int size;
-	private GeoList valueList;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
+	private final GeoList valueList;
 
 	/**
 	 * Creates new list sorting algorithm
@@ -139,7 +138,7 @@ public class AlgoSort extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size == 0) {
 			outputList.setUndefined();
 			return;

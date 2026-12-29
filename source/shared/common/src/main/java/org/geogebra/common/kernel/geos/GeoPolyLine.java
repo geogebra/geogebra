@@ -62,7 +62,7 @@ public class GeoPolyLine extends GeoElement
 	protected boolean defined = false;
 	// dummy segment to use in calculations
 	private GeoSegment seg;
-	private StringBuilder sbToString = new StringBuilder(50);
+	private final StringBuilder sbToString = new StringBuilder(50);
 
 	private boolean trace;
 	private SegmentStyle startStyle = SegmentStyle.DEFAULT;

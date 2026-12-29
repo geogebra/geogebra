@@ -365,7 +365,7 @@ public abstract class DialogManager {
 	 */
 	public static class CreateGeoForRotatePoint implements CreateGeoForRotate {
 
-		private GeoPointND point;
+		private final GeoPointND point;
 
 		public CreateGeoForRotatePoint(GeoPointND point) {
 			this.point = point;
@@ -384,7 +384,7 @@ public abstract class DialogManager {
 
 	public static class CreateGeoForRotateLine implements CreateGeoForRotate {
 
-		private GeoLineND line;
+		private final GeoLineND line;
 
 		public CreateGeoForRotateLine(GeoLineND line) {
 			this.line = line;
@@ -844,7 +844,7 @@ public abstract class DialogManager {
 
 	public static class CreateSphereFromRadius implements CreateGeoFromRadius {
 
-		private GeoPointND point;
+		private final GeoPointND point;
 
 		public CreateSphereFromRadius(GeoPointND point) {
 			this.point = point;
@@ -858,8 +858,8 @@ public abstract class DialogManager {
 
 	public static class CreateConeFromRadius implements CreateGeoFromRadius {
 
-		private GeoPointND point1;
-		private GeoPointND point2;
+		private final GeoPointND point1;
+		private final GeoPointND point2;
 
 		/**
 		 * @param point1
@@ -880,8 +880,8 @@ public abstract class DialogManager {
 
 	public static class CreateCylinderFromRadius implements CreateGeoFromRadius {
 
-		private GeoPointND point1;
-		private GeoPointND point2;
+		private final GeoPointND point1;
+		private final GeoPointND point2;
 
 		/**
 		 * @param point1
@@ -902,8 +902,8 @@ public abstract class DialogManager {
 
 	public static class CreateCircleFromDirectionRadius implements CreateGeoFromRadius {
 
-		private GeoPointND point;
-		private GeoDirectionND forAxis;
+		private final GeoPointND point;
+		private final GeoDirectionND forAxis;
 
 		/**
 		 * @param point
@@ -924,7 +924,7 @@ public abstract class DialogManager {
 
 	public static class CreateCircleFromRadius implements CreateGeoFromRadius {
 
-		private GeoPointND point;
+		private final GeoPointND point;
 
 		public CreateCircleFromRadius(GeoPointND point) {
 			this.point = point;

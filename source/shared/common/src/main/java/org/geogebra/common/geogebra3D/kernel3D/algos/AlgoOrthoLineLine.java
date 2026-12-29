@@ -29,7 +29,7 @@ import org.geogebra.common.kernel.matrix.Coords;
 public abstract class AlgoOrthoLineLine extends AlgoElement3D {
 
 	protected GeoLineND line1; // input
-	private GeoLine3D line; // output
+	private final GeoLine3D line; // output
 	protected Coords origin;
 	protected Coords direction2;
 	protected Coords origin1;

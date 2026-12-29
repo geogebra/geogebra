@@ -31,7 +31,7 @@ import org.jspecify.annotations.Nullable;
 public class SegmentDecorationProperty extends AbstractEnumeratedProperty<Integer>
 		implements IconsEnumeratedProperty<Integer> {
 
-	private static List<Integer> values = List.of(GeoSegment.getDecoTypes());
+	private static final List<Integer> values = List.of(GeoSegment.getDecoTypes());
 	private final GeoElement element;
 
 	/**

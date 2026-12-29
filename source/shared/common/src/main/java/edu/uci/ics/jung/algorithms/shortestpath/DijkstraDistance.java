@@ -477,7 +477,7 @@ public class DijkstraDistance<V, E> implements Distance<V> {
 	 * order the tree.
 	 */
 	protected static class VertexComparator<V> implements Comparator<V> {
-		private Map<V, Number> distances;
+		private final Map<V, Number> distances;
 
 		protected VertexComparator(Map<V, Number> distances) {
 			this.distances = distances;

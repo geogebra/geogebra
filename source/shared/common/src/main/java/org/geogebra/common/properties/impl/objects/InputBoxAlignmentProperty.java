@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 public final class InputBoxAlignmentProperty extends AbstractEnumeratedProperty<HorizontalAlignment>
 		implements IconsEnumeratedProperty<HorizontalAlignment> {
 
-	private GeoInputBox inputBox;
+	private final GeoInputBox inputBox;
 
 	/**
 	 * @param localization localization

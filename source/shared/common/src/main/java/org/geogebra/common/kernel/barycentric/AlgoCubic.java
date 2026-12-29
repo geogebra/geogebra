@@ -42,11 +42,11 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoCubic extends AlgoElement {
 
-	private GeoPoint A;
-	private GeoPoint B;
-	private GeoPoint C; // input
-	private GeoNumberValue n; // number of curve
-	private GeoImplicit poly; // output
+	private final GeoPoint A;
+	private final GeoPoint B;
+	private final GeoPoint C; // input
+	private final GeoNumberValue n; // number of curve
+	private final GeoImplicit poly; // output
 
 	/**
 	 * Creates new triangle cubic algo

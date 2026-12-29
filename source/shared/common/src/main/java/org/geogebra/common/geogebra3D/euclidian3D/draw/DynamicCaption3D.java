@@ -23,7 +23,7 @@ import org.geogebra.common.kernel.geos.GeoText;
 
 public class DynamicCaption3D implements CaptionText {
 	private GFont font;
-	private GeoElement geo;
+	private final GeoElement geo;
 
 	public DynamicCaption3D(GeoElement geo) {
 		this.geo = geo;

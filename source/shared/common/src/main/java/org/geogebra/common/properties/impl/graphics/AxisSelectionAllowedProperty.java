@@ -25,8 +25,8 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 public class AxisSelectionAllowedProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
 	private final int axisIndex;
-	private EuclidianSettings euclidianSettings;
-	private EuclidianViewInterfaceCommon euclidianView;
+	private final EuclidianSettings euclidianSettings;
+	private final EuclidianViewInterfaceCommon euclidianView;
 
 	/**
 	 * Constructs the selection allowed property for axes.

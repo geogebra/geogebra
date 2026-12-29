@@ -53,7 +53,7 @@ public final class DockSplitPaneW extends ZoomSplitLayoutPanel
 	private double resizeWeight;
 	private int dividerLocation;
 
-	private AppW app;
+	private final AppW app;
 
 	/**
 	 * For calling the onResize method in a deferred way

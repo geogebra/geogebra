@@ -35,12 +35,10 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoANOVA extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoList result; // output
+	private final GeoList geoList; // input
+	private final GeoList result; // output
 
 	private ArrayList<double[]> categoryData;
-	private double p;
-	private double testStat;
 	private OneWayAnova anovaImpl;
 
 	/**
@@ -136,8 +134,8 @@ public class AlgoANOVA extends AlgoElement {
 			if (anovaImpl == null) {
 				anovaImpl = new OneWayAnova();
 			}
-			p = anovaImpl.anovaPValue(categoryData);
-			testStat = anovaImpl.anovaFValue(categoryData);
+			double p = anovaImpl.anovaPValue(categoryData);
+			double testStat = anovaImpl.anovaFValue(categoryData);
 
 			// put these results into the output list
 			result.clear();

@@ -49,9 +49,9 @@ import org.geogebra.common.util.debug.Log;
  */
 public class StatisticsCalculatorProcessor {
 
-	private Construction cons;
-	private StatisticsCalculator statCalc;
-	private StatisticsCollection sc;
+	private final Construction cons;
+	private final StatisticsCalculator statCalc;
+	private final StatisticsCollection sc;
 
 	private GeoNumeric n;
 	private GeoNumeric n2;
@@ -65,7 +65,6 @@ public class StatisticsCalculatorProcessor {
 	private GeoNumeric level;
 	private GeoText tail;
 	private GeoBoolean pooled;
-	private ArrayList<GeoElement> geos;
 
 	private ChiSquaredDistribution chisquared;
 
@@ -88,7 +87,7 @@ public class StatisticsCalculatorProcessor {
 
 	private void createGeos() {
 
-		geos = new ArrayList<>();
+		ArrayList<GeoElement> geos = new ArrayList<>();
 
 		n = new GeoNumeric(cons);
 		geos.add(n);

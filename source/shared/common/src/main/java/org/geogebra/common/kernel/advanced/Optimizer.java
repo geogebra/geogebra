@@ -25,7 +25,7 @@ import org.geogebra.common.kernel.geos.GeoElement;
  *
  */
 public abstract class Optimizer implements UnivariateFunction {
-	private NumberValue dep;
+	private final NumberValue dep;
 
 	/**
 	 * @param dep

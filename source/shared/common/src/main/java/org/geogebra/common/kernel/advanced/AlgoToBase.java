@@ -35,9 +35,9 @@ import org.geogebra.common.util.StringUtil;
  */
 public class AlgoToBase extends AlgoElement {
 
-	private GeoNumberValue base;
-	private GeoNumberValue number;
-	private GeoText result;
+	private final GeoNumberValue base;
+	private final GeoNumberValue number;
+	private final GeoText result;
 
 	/**
 	 * @param c

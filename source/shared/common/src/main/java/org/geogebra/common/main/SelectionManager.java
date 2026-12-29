@@ -81,7 +81,7 @@ public class SelectionManager {
 
 	private final ArrayList<UpdateSelection> listeners;
 
-	private ArrayList<GeoElementSelectionListener> selectionListeners;
+	private final ArrayList<GeoElementSelectionListener> selectionListeners;
 
 	private final ArrayList<GeoPointND> selectedPoints = new ArrayList<>();
 	private final ArrayList<GeoNumeric> selectedNumbers = new ArrayList<>();
@@ -107,9 +107,9 @@ public class SelectionManager {
 	private final ArrayList<GeoQuadric3DLimitedInterface> selectedQuadricLim = new ArrayList<>();
 	private final ArrayList<GeoPolyhedronInterface> selectedPolyhedron = new ArrayList<>();
 
-	private ArrayList<GeoPlaneND> selectedPlane = new ArrayList<>();
+	private final ArrayList<GeoPlaneND> selectedPlane = new ArrayList<>();
 	/** selected geos names just before undo/redo */
-	private ArrayList<String> selectedGeosNames = new ArrayList<>();
+	private final ArrayList<String> selectedGeosNames = new ArrayList<>();
 
 	private boolean geoToggled = false;
 

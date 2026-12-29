@@ -32,9 +32,9 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoIndexOf extends AlgoElement {
 
-	private GeoElement hayStack; // input
-	private GeoElement needle; // input
-	private GeoNumeric index; // output
+	private final GeoElement hayStack; // input
+	private final GeoElement needle; // input
+	private final GeoNumeric index; // output
 	private GeoNumberValue start;
 
 	/**

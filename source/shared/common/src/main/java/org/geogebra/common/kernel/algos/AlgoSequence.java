@@ -37,19 +37,19 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoSequence extends AlgoElement implements SetRandomValue {
 
-	private GeoElementND expression; // input expression dependent on var
-	private GeoNumeric var; // input: local variable
-	private GeoNumberValue var_from;
-	private GeoNumberValue var_to;
-	private GeoNumberValue var_step;
-	private GeoList list; // output
+	private final GeoElementND expression; // input expression dependent on var
+	private final GeoNumeric var; // input: local variable
+	private final GeoNumberValue var_from;
+	private final GeoNumberValue var_to;
+	private final GeoNumberValue var_step;
+	private final GeoList list; // output
 
 	private double last_from = Double.MIN_VALUE;
 	private double last_to = Double.MIN_VALUE;
 	private double last_step = Double.MIN_VALUE;
-	private boolean expIsFunctionOrCurve;
+	private final boolean expIsFunctionOrCurve;
 	private boolean isEmpty;
-	private AlgoElement expressionParentAlgo;
+	private final AlgoElement expressionParentAlgo;
 
 	// we need to check that some Object[] reference didn't cause infinite
 	// update cycle

@@ -53,9 +53,9 @@ public class StatisticsModel {
 	private HashMap<String, Integer> labelMapReverse;
 	private int selectedMode = SUMMARY_STATISTICS;
 	// ggb fields
-	private DataAnalysisModel daModel;
-	private IStatisticsModelListener listener;
-	private Localization loc;
+	private final DataAnalysisModel daModel;
+	private final IStatisticsModelListener listener;
+	private final Localization loc;
 
 	/**
 	 * UI delegate for this model.

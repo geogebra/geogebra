@@ -27,11 +27,11 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 
 public class AlgoDivision extends AlgoElement {
 
-	private GeoNumberValue a;
-	private GeoNumberValue b;
-	private GeoNumeric num;
-	private GeoNumeric mod;
-	private GeoList result;
+	private final GeoNumberValue a;
+	private final GeoNumberValue b;
+	private final GeoNumeric num;
+	private final GeoNumeric mod;
+	private final GeoList result;
 
 	/**
 	 * @param cons

@@ -25,7 +25,7 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class OptimizerNumeric extends Optimizer {
 
-	private GeoNumeric indep;
+	private final GeoNumeric indep;
 
 	/**
 	 * @param dep

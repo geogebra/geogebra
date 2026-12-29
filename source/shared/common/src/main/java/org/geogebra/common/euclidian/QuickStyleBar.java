@@ -42,7 +42,7 @@ public class QuickStyleBar implements EuclidianStyleBar {
 	public QuickStyleBar(App app, Localization localization, StylebarPositioner positioner) {
 		this.app = app;
 		SuiteScope suiteScope = GlobalScope.getSuiteScope(app);
-		assert suiteScope != null;
+		assert suiteScope != null : "Suite scope should not be null";
 		this.model = new QuickStyleBarModel(
 				app, suiteScope.geoElementPropertiesFactory, localization, positioner);
 	}

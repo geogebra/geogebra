@@ -41,7 +41,7 @@ import org.geogebra.common.plugin.Operation;
 public class AlgoDependentNumber extends AlgoElement
 		implements DependentAlgo, SymbolicParametersBotanaAlgo, SetRandomValue {
 
-	private GeoNumberValue number; // output
+	private final GeoNumberValue number; // output
 
 	private boolean rewriteFormula = true;
 

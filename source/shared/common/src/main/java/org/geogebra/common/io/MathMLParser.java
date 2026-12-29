@@ -43,17 +43,12 @@ public class MathMLParser {
 	private int pos;
 	private boolean wrappedEntities;
 	private boolean skipUnknownEntities;
-	private boolean geogebraSyntax;
+	private final boolean geogebraSyntax;
 
-	// temporary variables (declared global for better performance)
-	// protected String startTag, endTag;
-	private String nextTag;
-	private StringBuilder tagBuf = new StringBuilder(200); // used by
+	private final StringBuilder tagBuf = new StringBuilder(200); // used by
 	// readNextTag() &
 	// getBlockEnd()
-	private StringBuilder entity = new StringBuilder(32); // used by
-	// replaceEntities()
-	private String entitySubst = ""; // used by replaceEntities()
+	private final StringBuilder entity = new StringBuilder(32); // used by
 	private boolean closeBracketNext = false;
 
 	private static HashMap<String, String> geogebraMap;
@@ -886,6 +881,9 @@ public class MathMLParser {
 				inside = false;
 				// if there is a substitution for the next block, write it to
 				// 'result'
+				// temporary variables (declared global for better performance)
+				// protected String startTag, endTag;
+				String nextTag;
 				if ((substBuf = substitutions.get(startTag)) != null) {
 
 					int phIndex;
@@ -1277,6 +1275,9 @@ public class MathMLParser {
 				sbIndex++;
 			}
 
+			// replaceEntities()
+			// used by replaceEntities()
+			String entitySubst;
 			if ((entitySubst = substitutions.get(entity.toString())) != null) {
 				sb.delete(sbIndex - entity.length(), sbIndex);
 				sbIndex = sbIndex - entity.length();

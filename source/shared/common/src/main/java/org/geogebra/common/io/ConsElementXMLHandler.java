@@ -180,12 +180,12 @@ public class ConsElementXMLHandler {
 	private String pendingLabel;
 
 	private static class GeoNumericMinMax {
-		private GeoElement geoElement;
-		String min;
-		String max;
+		private final GeoElement geoElement;
+		private final String min;
+		private final String max;
 
 		GeoNumericMinMax(GeoElement g, String min, String max) {
-			setGeo(g);
+			this.geoElement = g;
 			this.min = min;
 			this.max = max;
 		}
@@ -193,17 +193,13 @@ public class ConsElementXMLHandler {
 		GeoElement getGeo() {
 			return geoElement;
 		}
-
-		void setGeo(GeoElement geo) {
-			this.geoElement = geo;
-		}
 	}
 
 	private static class LocateableExpPair {
-		Locateable locateable;
-		String exp; // String with expression to create point
-		GeoPointND point; // free point
-		int number; // number of startPoint
+		private final Locateable locateable;
+		private String exp; // String with expression to create point
+		private GeoPointND point; // free point
+		private final int number; // number of startPoint
 
 		LocateableExpPair(Locateable g, String s, int n) {
 			locateable = g;

@@ -30,8 +30,8 @@ import jsinterop.base.Js;
  *
  */
 public final class HTML5VideoWidget extends Widget {
-	private HTMLVideoElement elem;
-	private VideoListener listener;
+	private final HTMLVideoElement elem;
+	private final VideoListener listener;
 
 	/**
 	 * Listener to video element

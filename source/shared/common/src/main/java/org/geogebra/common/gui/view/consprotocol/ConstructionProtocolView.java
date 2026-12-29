@@ -523,9 +523,9 @@ public class ConstructionProtocolView implements ConstructionStepper {
 		protected HashMap<GeoElement, RowData> geoMap;
 		protected int columnsCount = columns.length;
 		private boolean notifyUpdateCalled;
-		private SetLabels gui;
+		private final SetLabels gui;
 		private boolean updateOnAdd;
-		private List<Integer> batchAddPositions = new ArrayList<>();
+		private final List<Integer> batchAddPositions = new ArrayList<>();
 
 		/**
 		 * @param gui
@@ -1128,44 +1128,17 @@ public class ConstructionProtocolView implements ConstructionStepper {
 
 				// toolbar icon will only be inserted on request
 
-				String str = "";
-
-				switch (column) {
-					default:
-						str = "";
-						break;
-
-					case NUMBER:
-						str = (nRow + 1) + "";
-						break;
-					case CAPTION:
-						str = getCaption(geo, false);
-						break;
-
-					case NAME:
-						str = getName(geo);
-						break;
-
-					case TOOLBARICON:
-						str = getModeIcon(geo);
-						break;
-
-					case DESCRIPTION:
-						str = getDescription(geo, false);
-						break;
-
-					case DEFINITION:
-						str = getDefinition(geo, false);
-						break;
-
-					case VALUE:
-						str = getAlgebra(geo);
-						break;
-
-					case BREAKPOINT:
-						str = getBreakpoint(geo) + "";
-						break;
-				}
+				String str =
+						switch (column) {
+							case NUMBER -> (nRow + 1) + "";
+							case CAPTION -> getCaption(geo, false);
+							case NAME -> getName(geo);
+							case TOOLBARICON -> getModeIcon(geo);
+							case DESCRIPTION -> getDescription(geo, false);
+							case DEFINITION -> getDefinition(geo, false);
+							case VALUE -> getAlgebra(geo);
+							case BREAKPOINT -> getBreakpoint(geo) + "";
+						};
 
 				sb.append("<td>");
 				if ("".equals(str)) {

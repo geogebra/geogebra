@@ -51,12 +51,10 @@ public class AlgoConicFivePoints extends AlgoElement implements SymbolicParamete
 	protected GeoConicND conic; // output
 	private boolean criticalCase; // true when 5 points is on a parabola
 
-	private double[][] A;
-	private double[][] B;
-	private double[][] C;
-	private double e1;
-	private double e2;
-	private GeoVec3D[] line;
+	private final double[][] A;
+	private final double[][] B;
+	private final double[][] C;
+	private final GeoVec3D[] line;
 
 	private PPolynomial[] botanaPolynomials;
 	private PVariable[] botanaVars;
@@ -212,8 +210,8 @@ public class AlgoConicFivePoints extends AlgoElement implements SymbolicParamete
 		degCone(line[0], line[1], A);
 		degCone(line[2], line[3], B);
 
-		e1 = evalMatrix(B, P[4]);
-		e2 = -evalMatrix(A, P[4]);
+		double e1 = evalMatrix(B, P[4]);
+		double e2 = -evalMatrix(A, P[4]);
 
 		// try to avoid tiny/huge value for matrix
 		if (shouldInvert(e1) && shouldInvert(e2)) {

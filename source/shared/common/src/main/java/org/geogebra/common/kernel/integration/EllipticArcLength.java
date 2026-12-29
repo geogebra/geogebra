@@ -29,7 +29,7 @@ public class EllipticArcLength {
 	/** half axes of the ellipse */
 	double[] halfAxes;
 
-	private UnivariateFunction arcLengthFunction;
+	private final UnivariateFunction arcLengthFunction;
 
 	/**
 	 * Creates new elliptic arc length calculator

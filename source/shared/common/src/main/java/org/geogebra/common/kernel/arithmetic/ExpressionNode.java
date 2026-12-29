@@ -62,10 +62,10 @@ import com.google.j2objc.annotations.Weak;
 public class ExpressionNode extends ValidExpression
 		implements ExpressionNodeConstants, ReplaceChildrenByValues {
 
-	private Localization loc;
+	private final Localization loc;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	private ExpressionValue left;
 	private ExpressionValue right;

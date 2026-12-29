@@ -28,9 +28,9 @@ import org.geogebra.common.kernel.geos.GeoText;
 
 public class AlgoSplit extends AlgoElement {
 
-	private GeoText inputText;
-	private GeoList splitList;
-	private GeoList outputList;
+	private final GeoText inputText;
+	private final GeoList splitList;
+	private final GeoList outputList;
 
 	/**
 	 * constructor for split command

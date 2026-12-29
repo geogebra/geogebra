@@ -31,11 +31,11 @@ import edu.uci.ics.jung.graph.Hypergraph;
  */
 public class BFSDistanceLabeler<V, E> {
 
-	private Map<V, Number> distanceDecorator = new HashMap<V, Number>();
+	private final Map<V, Number> distanceDecorator = new HashMap<>();
 	private List<V> mCurrentList;
 	private Set<V> mUnvisitedVertices;
 	private List<V> mVerticesInOrderVisited;
-	private Map<V, HashSet<V>> mPredecessorMap;
+	private final Map<V, HashSet<V>> mPredecessorMap;
 
 	/**
 	 * Creates a new BFS labeler for the specified graph and root set The

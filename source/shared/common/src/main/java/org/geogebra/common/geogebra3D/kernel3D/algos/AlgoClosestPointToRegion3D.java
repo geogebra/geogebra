@@ -32,10 +32,10 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoClosestPointToRegion3D extends AlgoElement3D implements FixedPathRegionAlgo {
 
-	private Region r;
-	private GeoPointND P;
+	private final Region r;
+	private final GeoPointND P;
 
-	private GeoPointND geoPointOnRegion;
+	private final GeoPointND geoPointOnRegion;
 
 	/**
 	 * @param c

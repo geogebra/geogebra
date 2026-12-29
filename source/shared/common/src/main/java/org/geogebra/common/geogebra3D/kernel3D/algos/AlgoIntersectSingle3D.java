@@ -29,12 +29,12 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
 public class AlgoIntersectSingle3D extends AlgoIntersect3D {
 
 	// input
-	private AlgoIntersect3D algo;
+	private final AlgoIntersect3D algo;
 	private int index; // index of point in algo
 	private GeoPointND refPoint;
 
 	// output
-	private GeoPoint3D point;
+	private final GeoPoint3D point;
 
 	private GeoPoint3D[] parentOutput;
 

@@ -31,7 +31,7 @@ import org.geogebra.common.kernel.geos.GeoPoint;
  */
 public class TransformApplyMatrix extends Transform {
 
-	private GeoList matrix;
+	private final GeoList matrix;
 
 	/**
 	 * @param cons

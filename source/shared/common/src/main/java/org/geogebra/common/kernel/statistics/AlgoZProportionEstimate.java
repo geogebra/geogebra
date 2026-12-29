@@ -31,11 +31,11 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoZProportionEstimate extends AlgoElement {
 	// input
-	private GeoNumeric proportion;
-	private GeoNumeric n;
-	private GeoNumeric level;
+	private final GeoNumeric proportion;
+	private final GeoNumeric n;
+	private final GeoNumeric level;
 
-	private GeoList result; // output
+	private final GeoList result; // output
 	private double se;
 	private double me;
 

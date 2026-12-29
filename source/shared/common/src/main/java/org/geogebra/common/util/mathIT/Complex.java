@@ -90,7 +90,7 @@ public class Complex {
 	static final double[] I_ = {.0, 1.};
 
 	/** Object attribute representing a complex number. */
-	private double[] z;
+	private final double[] z;
 
 	/**
 	 * Creates a complex number <i>z</i> = <i>x</i> + i<i>y</i> with real part

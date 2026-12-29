@@ -36,12 +36,12 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
 public class AlgoSample extends AlgoElement implements SetRandomValue {
 
 	// maximum size for a sample
-	private static int SAMPLE_MAXSIZE = 10000;
+	private static final int SAMPLE_MAXSIZE = 10000;
 
-	private GeoList inputList; // input
-	private GeoBoolean replacement;
-	private GeoNumberValue num;
-	private GeoList outputList; // output
+	private final GeoList inputList; // input
+	private final GeoBoolean replacement;
+	private final GeoNumberValue num;
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons

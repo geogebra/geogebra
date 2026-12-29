@@ -29,7 +29,7 @@ public class TexturesShaders extends Textures {
 	 * each description length must be equal and equal to a power of 2, number of
 	 * descriptions must be <= each description length
 	 */
-	private static byte[] DASH_DESCRIPTIONS = {
+	private static final byte[] DASH_DESCRIPTIONS = {
 		T, T, T, T, T, T, T, T, T, T, T, T, T, T, T, T, // DASH_ID_FULL
 		T, T, T, T, T, T, T, T, F, F, F, F, F, F, F, F, // DASH_ID_FULL
 		// (hidden)

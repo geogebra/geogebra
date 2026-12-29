@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.geos.GeoLine;
 public class AlgoDependentGeoCopy extends AlgoElement implements DependentAlgo {
 
 	private ExpressionNode origGeoNode;
-	private GeoElement origGeo; // input
-	private GeoElement copyGeo; // output
+	private final GeoElement origGeo; // input
+	private final GeoElement copyGeo; // output
 
 	/**
 	 * @param cons

@@ -39,9 +39,9 @@ public class AlgoBoxPlot extends AlgoElement implements DrawInformationAlgo {
 	private static final int TYPE_QUARTILES = 0;
 	private static final int TYPE_RAW = 1;
 	private static final int TYPE_FREQUENCY = 2;
-	private int type;
-	private GeoNumberValue yOffset;
-	private GeoNumberValue yScale;
+	private final int type;
+	private final GeoNumberValue yOffset;
+	private final GeoNumberValue yScale;
 	private GeoElement ageo;
 	private GeoElement bgeo;
 	private GeoElement minGeo;

@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.geos.GeoPoint;
  */
 public class AlgoNormalize extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoList normalList; // output
+	private final GeoList geoList; // input
+	private final GeoList normalList; // output
 
 	/**
 	 * @param cons

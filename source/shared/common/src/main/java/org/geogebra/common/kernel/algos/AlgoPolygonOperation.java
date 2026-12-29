@@ -57,14 +57,14 @@ public abstract class AlgoPolygonOperation extends AlgoElement {
 	/** output segments */
 	protected OutputHandler<GeoSegment> outputSegments;
 
-	private Path subject;
-	private Path clip;
-	private Paths solution;
+	private final Path subject;
+	private final Path clip;
+	private final Paths solution;
 	/**
 	 * whether labels were suppressed during constructor; in such case never
 	 * label outputs.
 	 **/
-	private boolean silent;
+	private final boolean silent;
 	/** operation type */
 	protected PolyOperation operationType;
 	/** output labels */
@@ -275,7 +275,7 @@ public abstract class AlgoPolygonOperation extends AlgoElement {
 		clipper.addPath(clip, PolyType.CLIP, true);
 		clipper.addPath(subject, PolyType.SUBJECT, true);
 
-		boolean solutionValid = false;
+		boolean solutionValid;
 		solution.clear();
 
 		// calculating output polygons

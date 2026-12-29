@@ -26,8 +26,8 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
 
 public class AlgoCentroidPolygon extends AlgoElement {
 
-	private GeoPolygon p; // input
-	private GeoPointND centroid; // output
+	private final GeoPolygon p; // input
+	private final GeoPointND centroid; // output
 
 	/**
 	 * @param cons

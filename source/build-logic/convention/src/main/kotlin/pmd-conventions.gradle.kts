@@ -6,7 +6,7 @@ plugins {
 
 pmd {
     isIgnoreFailures = System.getenv("CI") != null
-    toolVersion = "7.30.0"
+    toolVersion = "7.31.0"
     ruleSets = emptyList()
     ruleSetConfig = resources.text.fromString(Resources.getString("pmd.xml"))
 }

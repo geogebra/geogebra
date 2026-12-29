@@ -34,13 +34,13 @@ public final class DockPanelData {
 	private int viewId;
 	private boolean isVisible;
 	private boolean openInFrame;
-	private boolean showStyleBar;
-	private GRectangle frameBounds;
+	private final boolean showStyleBar;
+	private final GRectangle frameBounds;
 	// see DockManager.show() for an explanation of this, eg "1,1,1"
 	private String embeddedDef;
 	private String toolbarString;
-	private int embeddedSize;
-	private String plane;
+	private final int embeddedSize;
+	private final String plane;
 	private TabIds tabId = TabIds.ALGEBRA;
 
 	/**

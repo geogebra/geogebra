@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoColumnName extends AlgoElement {
 
-	private GeoElement geo; // input
-	private GeoText text; // output
+	private final GeoElement geo; // input
+	private final GeoText text; // output
 
 	/**
 	 * @param cons

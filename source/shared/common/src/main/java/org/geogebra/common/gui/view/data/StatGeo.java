@@ -72,17 +72,16 @@ import org.geogebra.common.util.debug.Log;
 public class StatGeo {
 
 	private static final double DEFAULT_BUFFER = 0.01;
-	private Kernel kernel;
-	private Construction cons;
+	private final Kernel kernel;
+	private final Construction cons;
 
 	private double xMinData;
 	private double xMaxData;
 	private double yMinData;
 	private double yMaxData;
 
-	private boolean histogramRight;
 	private boolean removeFromConstruction = true;
-	private ICreateColor listener;
+	private final ICreateColor listener;
 
 	/*************************************************
 	 * Constructs a StatGeo instance
@@ -234,7 +233,6 @@ public class StatGeo {
 	public GeoElementND createHistogram(
 			GeoList dataList, StatPanelSettings settings, boolean isFrequencyPolygon)
 			throws StatException {
-		histogramRight = !settings.isLeftRule();
 		GeoList valueList =
 				(GeoList) (settings.groupType() == GroupType.RAWDATA ? dataList : dataList.get(0));
 		// determine min/max X values
@@ -265,7 +263,7 @@ public class StatGeo {
 		double density = -1;
 
 		if (settings.getFrequencyType() == StatPanelSettings.TYPE_RELATIVE) {
-			density = 1.0 * settings.getClassWidth() / dataList.size();
+			density = settings.getClassWidth() / dataList.size();
 		} else if (settings.getFrequencyType() == StatPanelSettings.TYPE_NORMALIZED) {
 			density = 1.0 / dataList.size();
 		}
@@ -273,6 +271,7 @@ public class StatGeo {
 		// ==================
 		// create a histogram and (possibly) a frequency polygon
 		AlgoHistogram algoHistogram;
+		boolean histogramRight = !settings.isLeftRule();
 		if (settings.groupType() == GroupType.RAWDATA) {
 			// histogram constructed from data values
 			algoHistogram = new AlgoHistogram(
@@ -560,16 +559,11 @@ public class StatGeo {
 	public GeoElement createFrequencyTableGeo(GeoNumeric chart, PlotType plotType)
 			throws StatException {
 
-		AlgoFrequencyTable al = null;
-		switch (plotType) {
-			case HISTOGRAM:
-				al = new AlgoFrequencyTable(cons, chart);
-				break;
-			case BARCHART:
-				al = new AlgoFrequencyTable(cons, chart);
-				break;
-			default:
-				throw new StatException("unexpected plotType: " + plotType);
+		AlgoFrequencyTable al;
+		if (plotType == PlotType.HISTOGRAM || plotType == PlotType.BARCHART) {
+			al = new AlgoFrequencyTable(cons, chart);
+		} else {
+			throw new StatException("unexpected plotType: " + plotType);
 		}
 
 		removeFromConstructionList(al);
@@ -733,7 +727,7 @@ public class StatGeo {
 	 *            data model
 	 * @param settings
 	 *            settings
-	 * @return list of text labels
+	 * @return array of text labels
 	 */
 	public GeoElement[] createBoxPlotTitles(DataAnalysisModel statModel, StatPanelSettings settings) {
 

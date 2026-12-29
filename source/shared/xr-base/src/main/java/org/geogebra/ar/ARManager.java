@@ -35,15 +35,15 @@ public abstract class ARManager<TouchEventType> implements XRManagerInterface<To
 	protected CoordMatrix4x4 projectMatrix = new CoordMatrix4x4();
 	protected CoordMatrix4x4 modelMatrix = new CoordMatrix4x4();
 	protected CoordMatrix4x4 anchorMatrix = new CoordMatrix4x4();
-	private CoordMatrix4x4 undoRotationMatrix = new CoordMatrix4x4();
-	private CoordMatrix4x4 viewModelMatrix = new CoordMatrix4x4();
-	private CoordMatrix4x4 tmpMatrix1 = new CoordMatrix4x4();
-	private CoordMatrix4x4 tmpMatrix2 = new CoordMatrix4x4();
-	private CoordMatrix4x4 tmpMatrix3 = new CoordMatrix4x4();
+	private final CoordMatrix4x4 undoRotationMatrix = new CoordMatrix4x4();
+	private final CoordMatrix4x4 viewModelMatrix = new CoordMatrix4x4();
+	private final CoordMatrix4x4 tmpMatrix1 = new CoordMatrix4x4();
+	private final CoordMatrix4x4 tmpMatrix2 = new CoordMatrix4x4();
+	private final CoordMatrix4x4 tmpMatrix3 = new CoordMatrix4x4();
 	private float arScaleAtStart;
 	private float arScale = 1;
 
-	private RatioUtil ratioUtil = new RatioUtil();
+	private final RatioUtil ratioUtil = new RatioUtil();
 	protected static final String AR_RATIO_SETTINGS = "arRatioSettings";
 	protected static final String RATIO_UNIT_KEY = "arUnit";
 
@@ -56,24 +56,24 @@ public abstract class ARManager<TouchEventType> implements XRManagerInterface<To
 	protected boolean isTracking; // used in iOS
 	protected ARFrame arFrame;
 
-	private Coords tmpCoords1 = new Coords(4);
-	private Coords tmpCoords2 = new Coords(4);
-	private Coords tmpCoords3 = new Coords(4);
+	private final Coords tmpCoords1 = new Coords(4);
+	private final Coords tmpCoords2 = new Coords(4);
+	private final Coords tmpCoords3 = new Coords(4);
 
-	private Coords lastHitOrigin = new Coords(3);
+	private final Coords lastHitOrigin = new Coords(3);
 	private Coords rayEndOrigin = new Coords(3);
-	private Coords translationOffset = new Coords(3);
-	private Coords previousTranslationOffset = new Coords(3);
-	private Coords positionXY = new Coords(2);
+	private final Coords translationOffset = new Coords(3);
+	private final Coords previousTranslationOffset = new Coords(3);
+	private final Coords positionXY = new Coords(2);
 
 	protected boolean objectIsPlaced = false;
 	protected boolean drawing = false;
 	protected boolean arIsRendering = false;
 
 	protected CoordMatrix4x4 cHitMatrix = new CoordMatrix4x4();
-	private Coords rayOrigin = new Coords(4);
-	private Coords rayDirection = new Coords(4);
-	private Coords projection = Coords.createInhomCoorsInD3();
+	private final Coords rayOrigin = new Coords(4);
+	private final Coords rayDirection = new Coords(4);
+	private final Coords projection = Coords.createInhomCoorsInD3();
 
 	protected ARGestureManager arGestureManager;
 

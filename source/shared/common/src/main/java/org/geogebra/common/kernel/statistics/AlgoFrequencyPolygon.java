@@ -41,19 +41,19 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoFrequencyPolygon extends AlgoElement {
 	// input
-	private GeoList list1;
-	private GeoList list2;
-	private GeoList list3;
-	private GeoBoolean isCumulative;
-	private GeoBoolean useDensity;
-	private GeoNumeric density;
+	private final GeoList list1;
+	private final GeoList list2;
+	private final GeoList list3;
+	private final GeoBoolean isCumulative;
+	private final GeoBoolean useDensity;
+	private final GeoNumeric density;
 
-	private GeoPolyLine outputPolyLine; // output
+	private final GeoPolyLine outputPolyLine; // output
 
 	private GeoPointND[] points = null;
 	private AlgoHistogram algoHistogram;
 
-	private boolean right = false;
+	private static final boolean RIGHT_HISTOGRAM = false;
 
 	/**
 	 * Creates a frequency polygon from two data lists.
@@ -140,8 +140,8 @@ public class AlgoFrequencyPolygon extends AlgoElement {
 		boolean suppressLabelCreation = cons.isSuppressLabelsActive();
 		cons.setSuppressLabelCreation(true);
 
-		algoHistogram =
-				new AlgoHistogram(cons, isCumulative, list1, list2, list3, useDensity, density, right);
+		algoHistogram = new AlgoHistogram(
+				cons, isCumulative, list1, list2, list3, useDensity, density, RIGHT_HISTOGRAM);
 
 		cons.setSuppressLabelCreation(suppressLabelCreation);
 

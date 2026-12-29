@@ -23,7 +23,7 @@ import org.geogebra.common.plugin.EventListener;
 
 public class EventAccumulator implements EventListener {
 
-	private ArrayList<String> evts = new ArrayList<>();
+	private final ArrayList<String> evts = new ArrayList<>();
 
 	@Override
 	public void sendEvent(Event evt) {

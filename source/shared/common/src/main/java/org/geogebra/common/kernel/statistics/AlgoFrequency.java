@@ -37,16 +37,16 @@ import org.geogebra.common.util.DoubleUtil;
 
 public class AlgoFrequency extends AlgoElement {
 
-	private GeoList dataList; // input
-	private GeoList classList; // input
+	private final GeoList dataList; // input
+	private final GeoList classList; // input
 	private GeoBoolean isCumulative; // input
 	private GeoBoolean useDensity; // input
 	private GeoNumeric density; // input
 
-	private GeoList frequency; // output
+	private final GeoList frequency; // output
 
 	// for compute
-	private GeoList value = new GeoList(cons);
+	private final GeoList value = new GeoList(cons);
 	private String[] contingencyRowValues;
 	private String[] contingencyColumnValues;
 	private Boolean isContingencyTable = false;

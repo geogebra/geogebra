@@ -42,10 +42,10 @@ public class TextOptionsModel extends OptionsModel {
 
 	private boolean displayFontStyle;
 
-	private Localization loc;
-	private DynamicTextProcessor dTProcessor;
+	private final Localization loc;
+	private final DynamicTextProcessor dTProcessor;
 	private GeoText editGeo;
-	private RoundingOptions roundingOptions;
+	private final RoundingOptions roundingOptions;
 
 	public interface ITextOptionsListener extends PropertyListener {
 

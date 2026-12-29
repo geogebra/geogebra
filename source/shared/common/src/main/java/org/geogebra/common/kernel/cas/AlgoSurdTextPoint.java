@@ -33,9 +33,9 @@ import org.geogebra.editor.share.util.Unicode;
  */
 public class AlgoSurdTextPoint extends AlgoSurdText {
 
-	private GeoPointND p; // input
-	private GeoText text; // output
-	private StringBuilder sbp;
+	private final GeoPointND p; // input
+	private final GeoText text; // output
+	private final StringBuilder sbp;
 
 	/**
 	 * @param cons

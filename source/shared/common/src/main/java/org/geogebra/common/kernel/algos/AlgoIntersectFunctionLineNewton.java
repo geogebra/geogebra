@@ -37,10 +37,10 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoIntersectFunctionLineNewton extends AlgoRootNewton {
 
-	private GeoFunctionable f; // input
-	private GeoLine line; // input
-	private GeoPoint startPoint;
-	private GeoPoint rootPoint; // output
+	private final GeoFunctionable f; // input
+	private final GeoLine line; // input
+	private final GeoPoint startPoint;
+	private final GeoPoint rootPoint; // output
 	private GeoPointND tangentPoint;
 
 	private Function diffFunction;

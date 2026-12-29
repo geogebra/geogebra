@@ -33,12 +33,12 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoLineBisectorSegmentDirection3D extends AlgoElement3D {
 
-	private GeoSegmentND segment; // input
-	private GeoDirectionND direction; // input
+	private final GeoSegmentND segment; // input
+	private final GeoDirectionND direction; // input
 
-	private GeoLine3D line; // output
-	private Coords d = new Coords(3);
-	private Coords midpoint = new Coords(3);
+	private final GeoLine3D line; // output
+	private final Coords d = new Coords(3);
+	private final Coords midpoint = new Coords(3);
 
 	/**
 	 * @param cons

@@ -40,7 +40,7 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public final class SuggestionIntersectExtremum extends Suggestion {
 
-	private static Suggestion INSTANCE = new SuggestionIntersectExtremum();
+	private static final Suggestion INSTANCE = new SuggestionIntersectExtremum();
 
 	@Override
 	public void runCommands(GeoElementND geo) {

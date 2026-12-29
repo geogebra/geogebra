@@ -59,11 +59,11 @@ public class GeoImplicitSurface extends GeoElement3D
 	private static final Coords3 DUMMY_NORMAL = new CoordsDouble3(0, 0, 1.0);
 	private boolean defined;
 	private boolean hasDerivatives;
-	private double[] evals = new double[3];
-	private double[] normEval = new double[3];
+	private final double[] evals = new double[3];
+	private final double[] normEval = new double[3];
 	private GeoFunctionNVar expression;
-	private GeoTriangulatedSurface3D surface3D;
-	private FunctionNVar[] derivFunc = new FunctionNVar[3];
+	private final GeoTriangulatedSurface3D surface3D;
+	private final FunctionNVar[] derivFunc = new FunctionNVar[3];
 	private GeoFunctionNVar parametricFn;
 
 	/**
@@ -497,7 +497,7 @@ public class GeoImplicitSurface extends GeoElement3D
 
 		private static final int EMPTY_OR_INVALID = 0x1ff;
 
-		protected GeoImplicitSurface s;
+		protected final GeoImplicitSurface s;
 
 		private final int[][] EDGE_TABLE = new int[][] {
 			{}, // 0x00, 0xff
@@ -727,10 +727,6 @@ public class GeoImplicitSurface extends GeoElement3D
 		private static final int AVE_PXL = 40;
 		private static final int MAX_SUB_DIV = 25;
 
-		private int sizeX = 20;
-		private int sizeY = 20;
-		private int sizeZ = 20;
-
 		MarchingCube(GeoImplicitSurface s) {
 			super(s);
 		}
@@ -742,9 +738,9 @@ public class GeoImplicitSurface extends GeoElement3D
 		@Override
 		void update() {
 
-			sizeX = Math.min(MAX_SUB_DIV, pixels(x1, x2, scaleX) / AVE_PXL + 1);
-			sizeY = Math.min(MAX_SUB_DIV, pixels(y1, y2, scaleY) / AVE_PXL + 1);
-			sizeZ = Math.min(MAX_SUB_DIV, pixels(z1, z2, scaleZ) / AVE_PXL + 1);
+			int sizeX = Math.min(MAX_SUB_DIV, pixels(x1, x2, scaleX) / AVE_PXL + 1);
+			int sizeY = Math.min(MAX_SUB_DIV, pixels(y1, y2, scaleY) / AVE_PXL + 1);
+			int sizeZ = Math.min(MAX_SUB_DIV, pixels(z1, z2, scaleZ) / AVE_PXL + 1);
 			debug("{x:" + sizeX + ";y:" + sizeY + ";z:" + sizeZ + "}");
 
 			this.fracX = (x2 - x1) / sizeX;
@@ -864,11 +860,11 @@ public class GeoImplicitSurface extends GeoElement3D
 		/**
 		 * Coordinates of the cube (x1, y1, z1) (x2, y2, z2)
 		 */
-		private double[] coords = new double[6];
+		private final double[] coords = new double[6];
 		/**
 		 * Cached evaluated value at each corner of the cube
 		 */
-		private double[] cache = new double[8];
+		private final double[] cache = new double[8];
 
 		/**
 		 * Fill point array with point of intersection of edge e with the plane.

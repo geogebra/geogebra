@@ -25,8 +25,8 @@ public enum MaterialVisibility {
 	/** public */
 	Public(2, "O");
 
-	private int index;
-	private String token;
+	private final int index;
+	private final String token;
 
 	MaterialVisibility(int index, String tok) {
 		this.index = index;

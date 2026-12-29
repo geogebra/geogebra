@@ -34,8 +34,8 @@ import org.geogebra.common.kernel.geos.GeoFunctionable;
 @Deprecated
 public class AlgoFunctionableToFunction extends AlgoElement {
 
-	private GeoFunction outputFunction;
-	private GeoFunctionable functionable;
+	private final GeoFunction outputFunction;
+	private final GeoFunctionable functionable;
 
 	/**
 	 * @param construction

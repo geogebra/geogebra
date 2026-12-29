@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.kernelND.HasHeight;
  */
 public class AlgoOrientedHeight extends AlgoElement {
 
-	private HasHeight c; // input
-	private GeoNumeric num; // output
+	private final HasHeight c; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

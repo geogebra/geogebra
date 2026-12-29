@@ -29,7 +29,7 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoOrthoPlaneBisectorSegment extends AlgoOrthoPlane {
 
-	private GeoSegmentND segment; // input
+	private final GeoSegmentND segment; // input
 
 	/**
 	 * @param cons

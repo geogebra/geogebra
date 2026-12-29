@@ -33,7 +33,7 @@ import org.geogebra.common.plugin.EuclidianStyleConstants;
  */
 public class CmdShowHideLayer extends CmdScripting {
 
-	private boolean show;
+	private final boolean show;
 
 	/**
 	 * Create new command processor

@@ -37,8 +37,8 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoPolynomialFromFunctionNVar extends AlgoElement {
 
-	private GeoFunctionNVar f; // input
-	private GeoFunctionNVar g; // output
+	private final GeoFunctionNVar f; // input
+	private final GeoFunctionNVar g; // output
 	private ExpressionNode poly;
 	private FunctionVariable var1;
 	private FunctionVariable var2;

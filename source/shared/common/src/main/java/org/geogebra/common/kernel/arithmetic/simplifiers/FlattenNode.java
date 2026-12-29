@@ -28,10 +28,10 @@ import org.geogebra.common.kernel.arithmetic.Inspecting;
 import org.geogebra.common.plugin.Operation;
 
 public final class FlattenNode implements Inspecting, Iterable<ExpressionValue> {
-	private List<ExpressionValue> flatten = new ArrayList<>();
-	private List<Integer> multipliers = new ArrayList<>();
+	private final List<ExpressionValue> flatten = new ArrayList<>();
+	private final List<Integer> multipliers = new ArrayList<>();
 	private boolean minus;
-	private SimplifyUtils utils;
+	private final SimplifyUtils utils;
 
 	/**
 	 *

@@ -103,12 +103,11 @@ public class AlgoBarChart extends AlgoUsingUniqueAndFrequency implements DrawInf
 	private GeoElement pointType;
 	private GeoNumeric scale;
 
-	private int type;
+	private final int type;
 	private double[] yval; // y value (= min) in interval 0 <= i < N
 	private double[] leftBorder; // leftBorder (x val) of interval 0 <= i < N
 	private String[] value; // value string for each bar
 	private double barWidth;
-	private double freqMax;
 	private double dataSize;
 
 	// flag to determine if result sum measures area or length
@@ -648,7 +647,7 @@ public class AlgoBarChart extends AlgoUsingUniqueAndFrequency implements DrawInf
 	 * @return maximum frequency of a bar chart
 	 */
 	public double getFreqMax() {
-		freqMax = 0.0;
+		double freqMax = 0.0;
 		for (int k = 0; k < yval.length; ++k) {
 			freqMax = Math.max(yval[k], freqMax);
 		}

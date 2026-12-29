@@ -39,9 +39,9 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoNumeratorDenominatorFun extends AlgoElement {
 
-	private Evaluate2Var f; // input
-	private GeoElement g; // output
-	private Commands type;
+	private final Evaluate2Var f; // input
+	private final GeoElement g; // output
+	private final Commands type;
 
 	/**
 	 * @param cons

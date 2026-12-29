@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoTranspose extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons

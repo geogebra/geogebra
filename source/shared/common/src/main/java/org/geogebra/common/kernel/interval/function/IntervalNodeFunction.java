@@ -40,7 +40,7 @@ public class IntervalNodeFunction {
 	 */
 	public IntervalNodeFunction(
 			IntervalExpressionNode root, IntervalFunctionVariable functionVariable) {
-		assert root != null;
+		assert root != null : "Root cannot be null";
 		this.root = root;
 		this.functionVariable = functionVariable;
 	}

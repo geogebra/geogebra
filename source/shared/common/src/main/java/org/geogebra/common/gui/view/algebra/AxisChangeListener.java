@@ -26,10 +26,10 @@ import com.google.j2objc.annotations.Weak;
 public class AxisChangeListener implements SettingListener<EuclidianSettings> {
 
 	@Weak
-	private AlgebraView view;
+	private final AlgebraView view;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	private boolean isAnyAxisVisible;
 

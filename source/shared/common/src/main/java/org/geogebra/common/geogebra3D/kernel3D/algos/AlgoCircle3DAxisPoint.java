@@ -34,12 +34,12 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoCircle3DAxisPoint extends AlgoElement3D {
 
-	private GeoLineND axis; // input
-	private GeoPointND point; // input
-	private GeoConic3D circle; // output
-	private CoordSys coordsys;
+	private final GeoLineND axis; // input
+	private final GeoPointND point; // input
+	private final GeoConic3D circle; // output
+	private final CoordSys coordsys;
 
-	private Coords center = Coords.createInhomCoorsInD3();
+	private final Coords center = Coords.createInhomCoorsInD3();
 
 	private static final Coords O = new Coords(0, 0);
 

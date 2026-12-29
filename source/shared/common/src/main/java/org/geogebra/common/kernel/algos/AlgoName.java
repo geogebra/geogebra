@@ -29,8 +29,8 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoName extends AlgoElement {
 
-	private GeoElement geo; // input
-	private GeoText text; // output
+	private final GeoElement geo; // input
+	private final GeoText text; // output
 
 	/**
 	 * Creates text containing name of the geo

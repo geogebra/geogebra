@@ -57,9 +57,9 @@ public class PolygonTriangulation {
 
 	private Point firstPoint;
 
-	private ArrayList<PolygonPoints> polygonPointsList;
+	private final ArrayList<PolygonPoints> polygonPointsList;
 
-	private ArrayList<TriangleFan> fansList;
+	private final ArrayList<TriangleFan> fansList;
 
 	private GPoint2D[] pointsArray;
 	protected Point nextNewPointForNonSelfIntersectingPolygon = null;
@@ -223,9 +223,9 @@ public class PolygonTriangulation {
 	}
 
 	private final class Point implements Comparable<Point> {
-		private double x;
-		private double y;
-		private int id;
+		private final double x;
+		private final double y;
+		private final int id;
 		private String name;
 		private double orientationToNext;
 		Point prev; // previous point
@@ -586,8 +586,8 @@ public class PolygonTriangulation {
 	@SuppressWarnings("serial")
 	public static class TriangleFan extends ArrayList<Integer> {
 
-		private boolean isClockWise;
-		private int apex;
+		private final boolean isClockWise;
+		private final int apex;
 
 		/**
 		 *

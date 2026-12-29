@@ -27,9 +27,9 @@ import org.geogebra.common.kernel.kernelND.GeoQuadricND;
  */
 public abstract class AlgoSphereNDTwoPoints extends AlgoElement {
 
-	private GeoPointND M; // input
-	private GeoPointND P; // input
-	private GeoQuadricND sphereND; // output
+	private final GeoPointND M; // input
+	private final GeoPointND P; // input
+	private final GeoQuadricND sphereND; // output
 
 	/**
 	 * @param cons

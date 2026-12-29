@@ -55,9 +55,9 @@ import com.himamis.retex.renderer.web.graphics.Graphics2DW;
 
 public class TextLayoutW implements TextLayout {
 
-	private String string;
-	private FontW font;
-	private FontRenderContextW fontRenderContext;
+	private final String string;
+	private final FontW font;
+	private final FontRenderContextW fontRenderContext;
 
 	public TextLayoutW(String string, Font font, FontRenderContext fontRenderContext) {
 		this.string = string;

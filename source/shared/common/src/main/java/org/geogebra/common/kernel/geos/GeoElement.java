@@ -329,7 +329,7 @@ public abstract class GeoElement extends ConstructionElement implements GeoEleme
 
 	private double ordering = Double.NaN;
 
-	private static Comparator<AlgoElement> algoComparator = AlgoElement::compareTo;
+	private static final Comparator<AlgoElement> algoComparator = AlgoElement::compareTo;
 
 	/**
 	 * Creates new GeoElement for given construction

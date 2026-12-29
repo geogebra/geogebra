@@ -26,10 +26,10 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
 
 public class AlgoDistancePointPlane3D extends AlgoElement3D {
 
-	private GeoPointND point;
-	private GeoPlane3D plane;
+	private final GeoPointND point;
+	private final GeoPlane3D plane;
 
-	private GeoNumeric dist;
+	private final GeoNumeric dist;
 
 	/**
 	 * @param c

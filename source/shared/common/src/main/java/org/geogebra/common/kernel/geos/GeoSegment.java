@@ -51,7 +51,7 @@ public final class GeoSegment extends GeoLine
 	private boolean allowOutlyingIntersections = false;
 	private boolean keepTypeOnGeometricTransform = true; // for mirroring,
 	// rotation, ...
-	private StringBuilder sbToString = new StringBuilder(30);
+	private final StringBuilder sbToString = new StringBuilder(30);
 
 	private boolean forceSimpleTransform;
 

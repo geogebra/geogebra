@@ -34,10 +34,10 @@ import org.geogebra.common.kernel.kernelND.GeoConicPartND;
 public class AlgoCircumferenceConic extends AlgoElement {
 
 	// Take a conic as input
-	private GeoConicND conic;
+	private final GeoConicND conic;
 
 	// Output is a GeoNumeric (= a number)
-	private GeoNumeric circum;
+	private final GeoNumeric circum;
 
 	// Helper to calculate circumference for ellipse
 

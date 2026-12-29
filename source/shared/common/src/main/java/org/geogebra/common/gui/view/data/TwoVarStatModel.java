@@ -35,7 +35,7 @@ import org.geogebra.common.util.debug.Log;
 public class TwoVarStatModel {
 	protected Localization loc;
 
-	private Integer[] selectedDataIndex = {0, 1};
+	private final Integer[] selectedDataIndex = {0, 1};
 	private boolean isPairedData = false;
 
 	private double mean1;
@@ -46,7 +46,7 @@ public class TwoVarStatModel {
 	private double meanDifference;
 	private long n1;
 	private long n2;
-	private TwoVarStatListener listener;
+	private final TwoVarStatListener listener;
 
 	/**
 	 * UI delegate for this model.

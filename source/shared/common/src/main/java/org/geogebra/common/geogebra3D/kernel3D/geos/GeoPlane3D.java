@@ -103,7 +103,7 @@ public class GeoPlane3D extends GeoElement3D
 
 	private Coords tmpCoords1;
 	private Coords tmpCoords2;
-	private Coords canceledEquation = new Coords(4);
+	private final Coords canceledEquation = new Coords(4);
 	private boolean trace;
 
 	/** string repre of coordinates */

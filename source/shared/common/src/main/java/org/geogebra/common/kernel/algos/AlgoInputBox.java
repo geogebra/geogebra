@@ -30,8 +30,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class AlgoInputBox extends AlgoElement {
 
-	private @Nullable GeoElement linkedGeo; // input
-	private GeoInputBox inputBox; // output
+	private final @Nullable GeoElement linkedGeo; // input
+	private final GeoInputBox inputBox; // output
 
 	/**
 	 * @param cons

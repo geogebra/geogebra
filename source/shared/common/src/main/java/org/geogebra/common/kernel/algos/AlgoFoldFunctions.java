@@ -28,11 +28,11 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoFoldFunctions extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoNumeric truncate; // input
-	private GeoElement resultFun;
-	private Operation op;
-	private FoldComputer foldComputer;
+	private final GeoList geoList; // input
+	private final GeoNumeric truncate; // input
+	private final GeoElement resultFun;
+	private final Operation op;
+	private final FoldComputer foldComputer;
 
 	/**
 	 * Creates labeled function sum algo for truncated list (or whole list if

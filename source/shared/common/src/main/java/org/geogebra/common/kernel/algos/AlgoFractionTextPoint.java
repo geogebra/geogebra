@@ -30,14 +30,14 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoFractionTextPoint extends AlgoElement {
 
-	private GeoPointND p; // input
-	private GeoText text; // output
+	private final GeoPointND p; // input
+	private final GeoText text; // output
 
 	private double[] xCoord = {0, 0};
 	private double[] yCoord = {0, 0};
 	private double[] zCoord = {0, 0};
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	/**
 	 * @param cons

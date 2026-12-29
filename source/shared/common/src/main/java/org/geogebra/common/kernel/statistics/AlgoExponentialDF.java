@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class AlgoExponentialDF extends AlgoElement implements AlgoDistributionDF {
 
-	private GeoNumberValue lambda; // input
-	private BooleanValue cumulative; // optional input
-	private GeoFunction ret; // output
+	private final GeoNumberValue lambda; // input
+	private final BooleanValue cumulative; // optional input
+	private final GeoFunction ret; // output
 
 	/**
 	 * @param cons

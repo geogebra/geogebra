@@ -417,7 +417,7 @@ public abstract class App
 	 */
 	protected boolean showToolBar = true;
 
-	private Set<ToolCollectionFilter> toolFilters = new HashSet<>();
+	private final Set<ToolCollectionFilter> toolFilters = new HashSet<>();
 
 	/**
 	 * whether shift, drag and zoom features are enabled
@@ -4597,7 +4597,7 @@ public abstract class App
 
 	private ToolCollectionFactory createDefaultToolCollectionFactory() {
 		boolean isMobileApp = getPlatform().isMobile();
-		ToolCollectionFactory factory = null;
+		ToolCollectionFactory factory;
 		switch (getConfig().getToolbarType()) {
 			case GRAPHING_CALCULATOR:
 				factory = new GraphingToolCollectionFactory(isMobileApp);

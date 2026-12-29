@@ -30,9 +30,7 @@ import org.geogebra.common.kernel.arithmetic3D.Vector3DValue;
  */
 public class AlgoDependentPoint3D extends AlgoElement3D implements DependentAlgo {
 
-	private GeoPoint3D P; // output
-
-	private double[] temp;
+	private final GeoPoint3D P; // output
 
 	/**
 	 * Creates new dependent 3D point
@@ -83,7 +81,7 @@ public class AlgoDependentPoint3D extends AlgoElement3D implements DependentAlgo
 	@Override
 	public final void compute() {
 		try {
-			temp = ((Vector3DValue) P.getDefinition().evaluate(StringTemplate.defaultTemplate))
+			double[] temp = ((Vector3DValue) P.getDefinition().evaluate(StringTemplate.defaultTemplate))
 					.getPointAsDouble();
 			if (Double.isInfinite(temp[0]) || Double.isInfinite(temp[1]) || Double.isInfinite(temp[2])) {
 				P.setUndefined();

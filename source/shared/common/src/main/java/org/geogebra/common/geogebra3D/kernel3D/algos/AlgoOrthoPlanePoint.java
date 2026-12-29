@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public abstract class AlgoOrthoPlanePoint extends AlgoOrthoPlane {
 
-	private GeoPointND point; // input
-	private GeoElement secondInput; // input
+	private final GeoPointND point; // input
+	private final GeoElement secondInput; // input
 
 	/**
 	 *

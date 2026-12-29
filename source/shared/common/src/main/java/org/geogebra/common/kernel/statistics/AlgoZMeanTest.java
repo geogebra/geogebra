@@ -33,14 +33,14 @@ import org.geogebra.common.util.StringUtil;
  */
 public class AlgoZMeanTest extends AlgoElement {
 	// input
-	private GeoNumeric hypMean;
+	private final GeoNumeric hypMean;
 	private GeoNumeric mean;
-	private GeoNumeric sd;
+	private final GeoNumeric sd;
 	private GeoNumeric n;
 	private GeoList list;
-	private GeoText tail;
+	private final GeoText tail;
 
-	private GeoList result; // output
+	private final GeoList result; // output
 
 	/**
 	 * @param cons

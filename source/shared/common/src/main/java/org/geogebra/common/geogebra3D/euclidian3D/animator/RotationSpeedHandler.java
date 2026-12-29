@@ -34,7 +34,7 @@ public class RotationSpeedHandler {
 	private double lastDelay;
 	private int index;
 
-	private double[] speeds;
+	private final double[] speeds;
 
 	private PointerEventType pointerEventType;
 

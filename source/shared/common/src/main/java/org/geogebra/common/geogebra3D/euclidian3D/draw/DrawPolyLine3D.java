@@ -37,9 +37,9 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class DrawPolyLine3D extends Drawable3DCurves implements Previewable {
 
-	private double[] drawMinMax = new double[2];
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
+	private final double[] drawMinMax = new double[2];
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
 	private ArrayList<GeoPointND> selectedPoints;
 
 	/**

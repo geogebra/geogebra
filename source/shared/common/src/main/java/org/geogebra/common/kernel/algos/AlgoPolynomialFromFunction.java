@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.geos.GeoFunctionable;
  */
 public class AlgoPolynomialFromFunction extends AlgoElement {
 
-	private GeoFunctionable f; // input
-	private GeoFunction g; // output
+	private final GeoFunctionable f; // input
+	private final GeoFunction g; // output
 
 	/**
 	 * @param cons

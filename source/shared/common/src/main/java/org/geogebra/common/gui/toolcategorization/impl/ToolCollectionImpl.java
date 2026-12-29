@@ -33,12 +33,12 @@ import org.geogebra.common.gui.toolcategorization.ToolsetLevel;
  */
 class ToolCollectionImpl implements ToolCollection {
 
-	private Map<ToolsetLevel, ToolsCollection> levels = new HashMap<>();
+	private final Map<ToolsetLevel, ToolsCollection> levels = new HashMap<>();
 	private ToolsetLevel level;
 
 	private static final class ToolsCollection {
-		private List<ToolCategory> categories = new ArrayList<>();
-		private List<List<Integer>> tools = new ArrayList<>();
+		private final List<ToolCategory> categories = new ArrayList<>();
+		private final List<List<Integer>> tools = new ArrayList<>();
 	}
 
 	void addLevel(ToolsetLevel toolsetLevel) {

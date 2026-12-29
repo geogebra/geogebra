@@ -51,7 +51,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoDependentListExpression extends AlgoElement implements DependentAlgo {
 
-	private GeoList list; // output
+	private final GeoList list; // output
 
 	/**
 	 * Creates new dependent list algo.

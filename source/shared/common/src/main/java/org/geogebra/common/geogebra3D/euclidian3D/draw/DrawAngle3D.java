@@ -42,16 +42,16 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class DrawAngle3D extends Drawable3DCurves {
 
-	private Coords labelCenter = new Coords(4);
-	private Coords vn2 = new Coords(4);
+	private final Coords labelCenter = new Coords(4);
+	private final Coords vn2 = new Coords(4);
 	private Coords[] drawCoords = null;
 
-	private Coords tmpCoords = new Coords(4);
+	private final Coords tmpCoords = new Coords(4);
 	private Coords tmpCoords2;
-	private Coords vn = new Coords(4);
-	private Coords v1 = new Coords(4);
-	private Coords v2 = new Coords(4);
-	private Coords center = Coords.createInhomCoorsInD3();
+	private final Coords vn = new Coords(4);
+	private final Coords v1 = new Coords(4);
+	private final Coords v2 = new Coords(4);
+	private final Coords center = Coords.createInhomCoorsInD3();
 
 	private double size;
 	private double angleValue;

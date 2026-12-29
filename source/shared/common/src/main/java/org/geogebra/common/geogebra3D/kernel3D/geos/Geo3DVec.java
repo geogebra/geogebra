@@ -53,10 +53,10 @@ public final class Geo3DVec extends ValidExpression implements Vector3DValue, Ge
 	private double y = Double.NaN;
 	private double z = Double.NaN;
 	private int mode = Kernel.COORD_CARTESIAN_3D;
-	private StringBuilder sbToString = new StringBuilder(50);
+	private final StringBuilder sbToString = new StringBuilder(50);
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * Creates new GeoVec2D

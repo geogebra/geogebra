@@ -30,7 +30,7 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public abstract class AlgoQuadricPointNumber extends AlgoQuadric {
 
-	private GeoPointND origin;
+	private final GeoPointND origin;
 
 	/**
 	 * @param c

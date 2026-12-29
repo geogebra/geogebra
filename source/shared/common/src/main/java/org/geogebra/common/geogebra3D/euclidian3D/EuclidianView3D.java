@@ -320,16 +320,16 @@ public abstract class EuclidianView3D extends EuclidianView
 
 	private final Coords startPos;
 
-	private CoordMatrix4x4 startTranslation = CoordMatrix4x4.identity();
+	private final CoordMatrix4x4 startTranslation = CoordMatrix4x4.identity();
 
-	private EuclidianView3DAnimator animator;
+	private final EuclidianView3DAnimator animator;
 
 	// Mixed Reality and Augmented Reality
 	private EuclidianView3DDelegate delegate;
 	private boolean mIsXRDrawing;
 	private boolean mIsXREnabled;
 	protected boolean mIsUnity;
-	private Target target;
+	private final Target target;
 
 	// AR Ratio
 	public static final int RATIO_UNIT_METERS_CENTIMETERS_MILLIMETERS = 1;
@@ -4197,7 +4197,7 @@ public abstract class EuclidianView3D extends EuclidianView
 	@Override
 	public void settingsChanged(EuclidianSettings settings) {
 		companion.settingsChanged(settings);
-		assert settings instanceof EuclidianSettings3D;
+		assert settings instanceof EuclidianSettings3D : "3D settings expected";
 		EuclidianSettings3D evs = (EuclidianSettings3D) settings;
 
 		evs.updateOrigin(this);

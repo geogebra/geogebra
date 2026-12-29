@@ -46,7 +46,7 @@ public abstract class ConstructionElement implements Comparable<ConstructionElem
 
 	private int constIndex = -1; // index in construction list
 
-	private long ceID; // creation ID of this ConstructionElement, used for
+	private final long ceID; // creation ID of this ConstructionElement, used for
 	// sorting
 
 	/**

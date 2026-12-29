@@ -32,11 +32,11 @@ import org.geogebra.common.util.StringUtil;
  */
 public class AlgoRotateText extends AlgoElement {
 
-	private GeoText text; // output
-	private GeoText args; // input
-	private GeoNumberValue angle; // input
+	private final GeoText text; // output
+	private final GeoText args; // input
+	private final GeoNumberValue angle; // input
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	/**
 	 * Creates new unlabeled text rotation algo

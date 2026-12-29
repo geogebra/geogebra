@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.geos.GeoLine;
  */
 public class AlgoDependentLine extends AlgoElement implements DependentAlgo {
 
-	private Equation equation;
-	private ExpressionValue[] ev = new ExpressionValue[3]; // input
-	private GeoLine g; // output
+	private final Equation equation;
+	private final ExpressionValue[] ev = new ExpressionValue[3]; // input
+	private final GeoLine g; // output
 
 	/**
 	 * Creates new AlgoDependentLine

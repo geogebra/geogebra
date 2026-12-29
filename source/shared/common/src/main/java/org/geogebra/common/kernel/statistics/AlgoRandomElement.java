@@ -36,8 +36,8 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class AlgoRandomElement extends AlgoElement implements SetRandomValue {
 
-	private GeoList geoList; // input
-	private GeoElement element; // output
+	private final GeoList geoList; // input
+	private final GeoElement element; // output
 
 	/**
 	 * Creates new random element algo

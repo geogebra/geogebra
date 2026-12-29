@@ -156,20 +156,19 @@ public class MyXMLHandler implements DocHandler {
 
 	private String[] macroInputLabels;
 	private String[] macroOutputLabels;
-	private GeoElementND[] cmdOutput;
 	private boolean startAnimation;
 
 	@Weak
 	Kernel kernel;
 	// for macros we need to change the kernel, so remember the original kernel
 	// too
-	private Kernel origKernel;
+	private final Kernel origKernel;
 	/** construction */
 	@Weak
 	protected Construction cons;
 
 	Parser parser;
-	private Parser origParser;
+	private final Parser origParser;
 
 	/** errors encountered during load */
 	ArrayList<String> errors = new ArrayList<>();
@@ -214,13 +213,13 @@ public class MyXMLHandler implements DocHandler {
 
 	private int casMapParent;
 
-	private HashMap<EuclidianSettings, String> xmin = new HashMap<>();
-	private HashMap<EuclidianSettings, String> xmax = new HashMap<>();
-	private HashMap<EuclidianSettings, String> ymin = new HashMap<>();
-	private HashMap<EuclidianSettings, String> xtick = new HashMap<>();
-	private HashMap<EuclidianSettings, String> ytick = new HashMap<>();
-	private HashMap<EuclidianSettings, String> ztick = new HashMap<>();
-	private HashMap<EuclidianSettings, String> ymax = new HashMap<>();
+	private final HashMap<EuclidianSettings, String> xmin = new HashMap<>();
+	private final HashMap<EuclidianSettings, String> xmax = new HashMap<>();
+	private final HashMap<EuclidianSettings, String> ymin = new HashMap<>();
+	private final HashMap<EuclidianSettings, String> xtick = new HashMap<>();
+	private final HashMap<EuclidianSettings, String> ytick = new HashMap<>();
+	private final HashMap<EuclidianSettings, String> ztick = new HashMap<>();
+	private final HashMap<EuclidianSettings, String> ymax = new HashMap<>();
 	private String xValuesLabel;
 	private String xValuesCaption;
 	private ArrayList<String> entries;
@@ -3276,7 +3275,7 @@ public class MyXMLHandler implements DocHandler {
 				return true;
 			}
 			// process the command
-			cmdOutput = getAlgProcessor().processCommand(cmd, new EvalInfo(true, casMap));
+			GeoElementND[] cmdOutput = getAlgProcessor().processCommand(cmd, new EvalInfo(true, casMap));
 
 			if (randomVal != null && cmdOutput[0].getParentAlgorithm() instanceof SetRandomValue) {
 				SetRandomValue randomizableAlgo = (SetRandomValue) cmdOutput[0].getParentAlgorithm();

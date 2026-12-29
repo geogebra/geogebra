@@ -27,7 +27,7 @@ import org.geogebra.common.main.MyError;
  */
 public class RecurringDecimal extends MyDouble {
 
-	private RecurringDecimalModel model;
+	private final RecurringDecimalModel model;
 
 	/**
 	 * @param kernel Kernel

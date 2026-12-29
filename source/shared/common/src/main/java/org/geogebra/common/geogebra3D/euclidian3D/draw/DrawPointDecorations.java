@@ -33,7 +33,7 @@ import org.geogebra.common.plugin.EuclidianStyleConstants;
 public class DrawPointDecorations extends DrawCoordSys1D {
 
 	// private GgbMatrix4x4 segmentMatrix;
-	private CoordMatrix4x4 planeMatrix;
+	private final CoordMatrix4x4 planeMatrix;
 
 	private Coords p1;
 	private Coords p2;

@@ -30,7 +30,7 @@ public class EuclidianView3DAnimationRotation extends EuclidianView3DAnimation {
 	private double animatedRotTimeStart;
 	private double aOld;
 	private double bOld;
-	private boolean checkSameValues;
+	private final boolean checkSameValues;
 	private double aNew;
 	private double bNew;
 

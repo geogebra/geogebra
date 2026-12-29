@@ -55,9 +55,9 @@ public class CreateObjectModel {
 
 	private GeoElementND newGeo;
 	private boolean keepNewGeo = false;
-	private App app;
-	private ICreateObjectListener listener;
-	private Localization loc;
+	private final App app;
+	private final ICreateObjectListener listener;
+	private final Localization loc;
 
 	/**
 	 * UI delegate for the model.
@@ -388,7 +388,7 @@ public class CreateObjectModel {
 	 * @return index of options tab
 	 */
 	public int getOptionType() {
-		int idx = 0;
+		int idx;
 
 		switch (getObjectType()) {
 			default:

@@ -32,9 +32,9 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 public class AlgoListMinMax extends AlgoElement {
 
 	private final boolean isMin;
-	private GeoList geoList; // input
-	private GeoList freqList; // input
-	private GeoNumeric min; // output
+	private final GeoList geoList; // input
+	private final GeoList freqList; // input
+	private final GeoNumeric min; // output
 
 	/**
 	 * @param cons

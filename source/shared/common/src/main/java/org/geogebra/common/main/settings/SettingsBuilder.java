@@ -23,8 +23,8 @@ import org.geogebra.common.main.App;
  */
 public class SettingsBuilder {
 
-	private App app;
-	private DefaultSettings defaultSettings;
+	private final App app;
+	private final DefaultSettings defaultSettings;
 
 	/**
 	 * @param app app

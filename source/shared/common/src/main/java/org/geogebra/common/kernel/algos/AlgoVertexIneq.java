@@ -40,14 +40,14 @@ import org.geogebra.common.util.debug.Log;
 
 public class AlgoVertexIneq extends AlgoElement {
 
-	private OutputHandler<GeoElement> outputPoints;
-	private GeoFunctionNVar p;
-	private List<GeoPoint> vertices;
+	private final OutputHandler<GeoElement> outputPoints;
+	private final GeoFunctionNVar p;
+	private final List<GeoPoint> vertices;
 	private AlgoElement[][] helpers;
 	private int validVertices;
-	private GeoLine helperLine;
+	private final GeoLine helperLine;
 	private GeoFunction helperFunction;
-	private double[] co = new double[3];
+	private final double[] co = new double[3];
 
 	/**
 	 * Creates algo for Vertex[poly] (many output points) Creates new unlabeled

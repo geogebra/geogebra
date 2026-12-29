@@ -27,8 +27,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoAngleNumeric extends AlgoElement {
 
-	private GeoNumeric num; // input
-	private GeoAngle angle; // output
+	private final GeoNumeric num; // input
+	private final GeoAngle angle; // output
 
 	/**
 	 * @param cons

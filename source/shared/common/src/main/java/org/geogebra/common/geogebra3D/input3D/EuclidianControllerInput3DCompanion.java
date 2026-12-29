@@ -64,7 +64,7 @@ public class EuclidianControllerInput3DCompanion extends EuclidianController3DCo
 	protected CoordSys movedGeoPlaneStartCoordSys;
 	private Coords movedGeoStartPosition;
 
-	private Coords tmpCoords3 = new Coords(4);
+	private final Coords tmpCoords3 = new Coords(4);
 
 	protected ArrayList<GeoPointND> stickyPointsList;
 

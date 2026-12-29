@@ -33,8 +33,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoAnglePlanes extends AlgoAngle implements DrawInformationAlgo {
 
-	private GeoPlane3D p; // input
-	private GeoPlane3D q; // input
+	private final GeoPlane3D p; // input
+	private final GeoPlane3D q; // input
 	private GeoAngle angle; // output
 
 	private Coords vn;

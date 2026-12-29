@@ -35,12 +35,12 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoCrossRatio extends AlgoElement {
 	// input
-	private GeoPointND A;
-	private GeoPointND B;
-	private GeoPointND C;
-	private GeoPointND D;
+	private final GeoPointND A;
+	private final GeoPointND B;
+	private final GeoPointND C;
+	private final GeoPointND D;
 	// output
-	private GeoNumeric M;
+	private final GeoNumeric M;
 
 	/**
 	 * @param cons

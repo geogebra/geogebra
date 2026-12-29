@@ -51,14 +51,14 @@ public class GeoImplicitCurve3D extends GeoImplicitCurve implements MirrorableAt
 		PLANE_X
 	}
 
-	private CoordSys transformCoordSys;
+	private final CoordSys transformCoordSys;
 	private FunctionNVar functionExpression;
 	private double[] planeEquationNumbers;
 	private static final String[] VAR_STRING = {"x", "y"};
-	private Coords tmpCoords = new Coords(4);
-	private Coords tmpCoords3d = new Coords(4);
+	private final Coords tmpCoords = new Coords(4);
+	private final Coords tmpCoords3d = new Coords(4);
 	private double translateZ = 0;
-	private Coords planeEquation = new Coords(4);
+	private final Coords planeEquation = new Coords(4);
 	private CurveType type = CurveType.DEFAULT;
 
 	/**

@@ -36,12 +36,12 @@ import org.geogebra.common.main.PreviewFeature;
  */
 public abstract class AlgoSphereNDPointRadius extends AlgoElement {
 
-	private GeoPointND M; // input
+	private final GeoPointND M; // input
 	private GeoNumberValue r; // input
 	private GeoElement rgeo;
-	private GeoQuadricND sphereND; // output
+	private final GeoQuadricND sphereND; // output
 
-	private int type;
+	private final int type;
 	static final int TYPE_RADIUS = 0;
 	static final int TYPE_SEGMENT = 1;
 

@@ -22,8 +22,8 @@ import java.util.List;
 import org.geogebra.common.main.App;
 
 public class GroupModel extends OptionsModel {
-	private List<OptionsModel> models = new ArrayList<>();
-	private PropertyListener listener;
+	private final List<OptionsModel> models = new ArrayList<>();
+	private final PropertyListener listener;
 
 	public GroupModel(App app) {
 		super(app);

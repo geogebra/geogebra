@@ -58,7 +58,7 @@ public class MyVec3DNode extends ValidExpression
 	private ExpressionValue z;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	private int mode = Kernel.COORD_CARTESIAN_3D;
 	private boolean isCASVector;

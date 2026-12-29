@@ -41,7 +41,7 @@ import com.google.j2objc.annotations.Weak;
 public final class DataImporter {
 
 	@Weak
-	private DataImporterDelegate delegate;
+	private final DataImporterDelegate delegate;
 
 	private final TableValuesView tableValuesView;
 	private int maxRowCount = 1000;
@@ -376,12 +376,12 @@ public final class DataImporter {
 
 	private static class Row {
 
-		int rowNr; // note: 1-based (optional header is row 0)
-		int columnCount;
-		boolean isHeader;
-		Double[] values;
-		String[] rawValues;
-		boolean hasValidationIssues;
+		private final int rowNr; // note: 1-based (optional header is row 0)
+		private final int columnCount;
+		private final boolean isHeader;
+		private final Double[] values;
+		private final String[] rawValues;
+		private final boolean hasValidationIssues;
 
 		Row(
 				int rowNr,

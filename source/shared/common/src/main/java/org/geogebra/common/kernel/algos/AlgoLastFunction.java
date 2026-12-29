@@ -33,8 +33,8 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoLastFunction extends AlgoElement {
 
-	private GeoFunction function;
-	private GeoNumeric result;
+	private final GeoFunction function;
+	private final GeoNumeric result;
 
 	/**
 	 * @param cons

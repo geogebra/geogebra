@@ -28,7 +28,7 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class CmdDivisorsOrDivisorsSum extends CmdOneNumber {
 
-	private boolean sum;
+	private final boolean sum;
 
 	/**
 	 * @param kernel

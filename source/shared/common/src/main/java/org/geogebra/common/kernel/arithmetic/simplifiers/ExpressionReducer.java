@@ -29,7 +29,7 @@ public class ExpressionReducer implements SimplifyNode {
 	private final SimplifyUtils utils;
 	private final Operation operation;
 	private ExpressionValue num;
-	private List<ExpressionValue> expressions = new ArrayList<>();
+	private final List<ExpressionValue> expressions = new ArrayList<>();
 
 	/**
 	 *

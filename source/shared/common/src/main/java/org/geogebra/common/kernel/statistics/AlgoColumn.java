@@ -30,8 +30,8 @@ import org.geogebra.common.spreadsheet.core.SpreadsheetCoords;
  */
 public class AlgoColumn extends AlgoElement {
 
-	private GeoElement geo; // input
-	private GeoNumeric num; // output
+	private final GeoElement geo; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

@@ -29,9 +29,7 @@ import org.geogebra.common.kernel.geos.GeoVector;
  */
 public class AlgoDependentVector extends AlgoElement implements DependentAlgo {
 
-	private GeoVector v; // output
-
-	private GeoVec2D temp;
+	private final GeoVector v; // output
 
 	/**
 	 * @param cons
@@ -75,7 +73,8 @@ public class AlgoDependentVector extends AlgoElement implements DependentAlgo {
 	@Override
 	public final void compute() {
 		try {
-			temp = ((VectorValue) v.getDefinition().evaluate(StringTemplate.defaultTemplate)).getVector();
+			GeoVec2D temp =
+					((VectorValue) v.getDefinition().evaluate(StringTemplate.defaultTemplate)).getVector();
 			v.x = temp.getX();
 			v.y = temp.getY();
 		} catch (Exception e) {

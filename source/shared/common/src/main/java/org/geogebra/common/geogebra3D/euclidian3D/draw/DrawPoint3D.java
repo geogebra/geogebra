@@ -49,12 +49,12 @@ public class DrawPoint3D extends Drawable3DCurves implements Previewable, Functi
 
 	private final DrawHalo halo;
 
-	private Coords center = new Coords(4);
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
-	private Coords project = Coords.createInhomCoorsInD3();
+	private final Coords center = new Coords(4);
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
+	private final Coords project = Coords.createInhomCoorsInD3();
 
-	private double[] parameters = new double[2];
+	private final double[] parameters = new double[2];
 
 	/**
 	 * common constructor

@@ -35,7 +35,7 @@ public class LocateableList extends ArrayList<Locateable> {
 	 */
 	private static final long serialVersionUID = 9060255316180319972L;
 
-	private transient GeoPointND point;
+	private final transient GeoPointND point;
 
 	/**
 	 * constructor

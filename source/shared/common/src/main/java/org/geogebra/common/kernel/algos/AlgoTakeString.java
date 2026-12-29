@@ -30,11 +30,10 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoTakeString extends AlgoElement {
 
-	private GeoText inputText; // input
-	private GeoNumeric n;
-	private GeoNumeric m; // input
-	private GeoText outputText; // output
-	private int size;
+	private final GeoText inputText; // input
+	private final GeoNumeric n;
+	private final GeoNumeric m; // input
+	private final GeoText outputText; // output
 
 	/**
 	 * @param cons
@@ -105,7 +104,7 @@ public class AlgoTakeString extends AlgoElement {
 			return;
 		}
 
-		size = str.length();
+		int size = str.length();
 		int start = (int) m.getDouble();
 		double nVal = n == null ? size : n.getDouble();
 		int end = (int) nVal;

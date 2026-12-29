@@ -32,8 +32,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoLengthVector3D extends AlgoElement {
 
-	private GeoVectorND v; // input
-	private GeoNumeric num; // output
+	private final GeoVectorND v; // input
+	private final GeoNumeric num; // output
 
 	AlgoLengthVector3D(Construction cons, String label, GeoVectorND v) {
 		super(cons);

@@ -29,7 +29,7 @@ import org.geogebra.common.main.Localization;
 
 public class PlaneEqnModel extends MultipleOptionsModel {
 
-	private List<LinearEquationRepresentable.Form> eqnValues;
+	private final List<LinearEquationRepresentable.Form> eqnValues;
 
 	public PlaneEqnModel(App app) {
 		super(app);

@@ -57,14 +57,14 @@ import org.geogebra.editor.share.util.Unicode;
  * @author Zoltan Kovacs
  */
 public class Relation {
-	private GeoElement ra;
-	private GeoElement rb;
-	private GeoElement rc;
-	private GeoElement rd;
-	private App app;
+	private final GeoElement ra;
+	private final GeoElement rb;
+	private final GeoElement rc;
+	private final GeoElement rd;
+	private final App app;
 	private String[] relInfos;
 	private RelationCommand[] relAlgos;
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * @param app

@@ -33,9 +33,9 @@ import org.geogebra.common.plugin.Geometry3DGetter.GeometryType;
  */
 public class Geometry3DGetterManager {
 
-	private Geometry3DGetter getter;
-	private ManagerShaders geometriesManager;
-	private double xInvScale;
+	private final Geometry3DGetter getter;
+	private final ManagerShaders geometriesManager;
+	private final double xInvScale;
 	private int elementsOffset;
 
 	/**

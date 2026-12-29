@@ -34,14 +34,14 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoTrilinear extends AlgoElement {
 	// input
-	private GeoPointND P1;
-	private GeoPointND P2;
-	private GeoPointND P3;
-	private GeoNumberValue v1;
-	private GeoNumberValue v2;
-	private GeoNumberValue v3;
+	private final GeoPointND P1;
+	private final GeoPointND P2;
+	private final GeoPointND P3;
+	private final GeoNumberValue v1;
+	private final GeoNumberValue v2;
+	private final GeoNumberValue v3;
 	// output
-	private GeoPointND point;
+	private final GeoPointND point;
 
 	/**
 	 * Creates new trilinear algo

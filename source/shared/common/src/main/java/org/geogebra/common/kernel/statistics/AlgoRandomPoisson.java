@@ -34,12 +34,12 @@ import org.geogebra.common.util.MyMath2;
  */
 public class AlgoRandomPoisson extends AlgoElement implements SetRandomValue {
 
-	private GeoNumberValue lambda; // input
-	private GeoNumeric num; // output
+	private final GeoNumberValue lambda; // input
+	private final GeoNumeric num; // output
 
-	private static double halflog2pi = 0.5 * Math.log(2 * Math.PI);
+	private static final double halflog2pi = 0.5 * Math.log(2 * Math.PI);
 
-	private static double[] logtable = new double[10];
+	private static final double[] logtable = new double[10];
 
 	/**
 	 *

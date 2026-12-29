@@ -40,7 +40,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoIntersectImplicitPolynomials extends AlgoSimpleRootsPolynomial {
 
-	private GeoImplicit p1;
+	private final GeoImplicit p1;
 	private GeoImplicit p2;
 
 	private GeoConic c1;

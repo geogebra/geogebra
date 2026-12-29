@@ -43,11 +43,11 @@ public abstract class AlgoIntersectConic3D extends AlgoIntersect3D {
 	private GeoPoint3D[] D;
 
 	/** 2d description of g when included in conic coord sys */
-	private GeoLine g2d;
+	private final GeoLine g2d;
 	/** 2d points created by using AlgoIntersectLineConic.intersectLineConic */
-	private GeoPoint[] points2d;
+	private final GeoPoint[] points2d;
 
-	private Coords p2d;
+	private final Coords p2d;
 	private Coords tmpCoords;
 
 	/**

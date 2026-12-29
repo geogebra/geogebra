@@ -45,13 +45,13 @@ import org.geogebra.common.kernel.kernelND.GeoSurfaceCartesianND;
  */
 public class AlgoCurvatureSurfaceParametric extends AlgoElement {
 	// input
-	private GeoNumberValue param1;
-	private GeoNumberValue param2;
-	private GeoSurfaceCartesianND surface;
+	private final GeoNumberValue param1;
+	private final GeoNumberValue param2;
+	private final GeoSurfaceCartesianND surface;
 	// functions
-	private GeoFunctionNVar e;
-	private GeoFunctionNVar f;
-	private GeoFunctionNVar g;
+	private final GeoFunctionNVar e;
+	private final GeoFunctionNVar f;
+	private final GeoFunctionNVar g;
 	// partial derivatives
 	private GeoFunctionNVar eu;
 	private GeoFunctionNVar ev;
@@ -62,10 +62,10 @@ public class AlgoCurvatureSurfaceParametric extends AlgoElement {
 	private GeoFunctionNVar evv;
 	private GeoFunctionNVar fuv;
 	private GeoFunctionNVar guu;
-	private GeoNumeric n; // output
+	private final GeoNumeric n; // output
 
-	private Array2DRowRealMatrix matrix1 = new Array2DRowRealMatrix(3, 3);
-	private Array2DRowRealMatrix matrix2 = new Array2DRowRealMatrix(3, 3);
+	private final Array2DRowRealMatrix matrix1 = new Array2DRowRealMatrix(3, 3);
+	private final Array2DRowRealMatrix matrix2 = new Array2DRowRealMatrix(3, 3);
 
 	private AlgoDerivative algoCASeu;
 	private AlgoDerivative algoCASev;

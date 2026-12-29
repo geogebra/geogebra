@@ -29,9 +29,8 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoReverse extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * Creates new reverse list algo
@@ -85,7 +84,7 @@ public class AlgoReverse extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined()) {
 			outputList.setUndefined();
 			return;

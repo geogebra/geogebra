@@ -36,10 +36,10 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoImplicitPolyTangentLine extends AlgoElement implements AlgoTangentHelper {
 
-	private GeoImplicit poly;
-	private GeoLineND line;
+	private final GeoImplicit poly;
+	private final GeoLineND line;
 
-	private GeoImplicit tangentPoly;
+	private final GeoImplicit tangentPoly;
 
 	/**
 	 * @param c

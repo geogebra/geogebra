@@ -76,7 +76,6 @@ public class ComponentInputField extends FlowPanel
 	private final MulticastEvent<BlurEvent> onBlur = new MulticastEvent<>();
 	private final MulticastEvent<FocusEvent> onFocus = new MulticastEvent<>();
 
-	@SuppressWarnings("PMD.CommentRequired")
 	private interface InputAdapter extends IsWidget {
 
 		void focus();

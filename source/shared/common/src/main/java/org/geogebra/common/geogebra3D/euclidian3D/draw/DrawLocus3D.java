@@ -34,8 +34,8 @@ import org.geogebra.common.kernel.matrix.CoordSys;
  */
 public class DrawLocus3D extends Drawable3DCurves {
 
-	private GeoLocusND<? extends MyPoint> locus;
-	private CoordSys transformCoordSys;
+	private final GeoLocusND<? extends MyPoint> locus;
+	private final CoordSys transformCoordSys;
 
 	/**
 	 * @param a_view3d

@@ -32,11 +32,11 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoNumeratorDenominator extends AlgoElement {
 
-	private GeoNumeric f; // input
-	private GeoNumeric g; // output
-	private Commands type;
+	private final GeoNumeric f; // input
+	private final GeoNumeric g; // output
+	private final Commands type;
 
-	private ExpressionValue[] fraction = new ExpressionValue[2];
+	private final ExpressionValue[] fraction = new ExpressionValue[2];
 
 	/**
 	 * @param cons

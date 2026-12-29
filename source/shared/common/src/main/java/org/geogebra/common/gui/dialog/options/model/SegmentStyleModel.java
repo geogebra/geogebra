@@ -24,7 +24,7 @@ import org.geogebra.common.main.App;
 
 public class SegmentStyleModel extends IconOptionsModel {
 	private IComboListener listener;
-	private boolean isStartStyle;
+	private final boolean isStartStyle;
 
 	public SegmentStyleModel(App app, boolean isStartStyle) {
 		super(app);

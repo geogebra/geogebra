@@ -43,7 +43,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class Macro {
 
-	private Kernel kernel;
+	private final Kernel kernel;
 	private String cmdName = "";
 	private String toolName = "";
 	private String toolHelp = "";
@@ -59,7 +59,7 @@ public class Macro {
 	private String[] macroOutputLabels;
 	private TestGeo[] inputTypes;
 	private Integer viewId = null;
-	private LinkedList<AlgoElement> usingAlgos = new LinkedList<>();
+	private final LinkedList<AlgoElement> usingAlgos = new LinkedList<>();
 	private boolean copyCaptions;
 
 	/**

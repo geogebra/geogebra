@@ -27,7 +27,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 public class AxesColoredProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
 
-	private EuclidianSettings3D euclidianSettings;
+	private final EuclidianSettings3D euclidianSettings;
 
 	/**
 	 * Constructs an Axes colored property.

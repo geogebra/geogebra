@@ -25,9 +25,9 @@ import org.geogebra.common.kernel.geos.GeoPoint;
 
 public class AlgoImageCorner extends AlgoElement {
 
-	private GeoImage img; // input
-	private GeoPoint corner; // output
-	private GeoNumberValue number;
+	private final GeoImage img; // input
+	private final GeoPoint corner; // output
+	private final GeoNumberValue number;
 
 	/**
 	 * @param cons

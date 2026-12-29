@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test;
 
 class ProtectiveAlgebraOutputFilterTest extends BaseUnitTest {
 
-	private ProtectiveAlgebraOutputFilter filter = new ProtectiveAlgebraOutputFilter();
+	private final ProtectiveAlgebraOutputFilter filter = new ProtectiveAlgebraOutputFilter();
 
 	@BeforeEach
 	void setUp() {

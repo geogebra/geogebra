@@ -31,7 +31,7 @@ import org.geogebra.common.io.XMLStringBuilder;
  */
 public class SVGDocHandler implements DocHandler {
 
-	private Map<String, String> attrs = new HashMap<>();
+	private final Map<String, String> attrs = new HashMap<>();
 
 	@Override
 	public void startElement(String tag, Map<String, String> parsedAttrs) {

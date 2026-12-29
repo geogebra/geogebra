@@ -41,9 +41,9 @@ public class CASOutputPanel extends JPanel {
 	/**
 	 * The text color of the output
 	 */
-	private static Color ERROR_COLOR = Color.red;
+	private static final Color ERROR_COLOR = Color.red;
 
-	private static Color OUTPUT_PREFIX_COLOR = Color.gray;
+	private static final Color OUTPUT_PREFIX_COLOR = Color.gray;
 
 	private final JLabel outputSign;
 	private final JLabel outputArea;

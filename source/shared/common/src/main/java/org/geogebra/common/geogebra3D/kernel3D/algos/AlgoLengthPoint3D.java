@@ -33,8 +33,8 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoLengthPoint3D extends AlgoElement {
 
-	private GeoPointND p; // input
-	private GeoNumeric num; // output
+	private final GeoPointND p; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

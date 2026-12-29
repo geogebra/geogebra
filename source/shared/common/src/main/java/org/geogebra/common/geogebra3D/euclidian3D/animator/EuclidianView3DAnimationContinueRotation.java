@@ -27,7 +27,7 @@ public class EuclidianView3DAnimationContinueRotation extends EuclidianView3DAni
 
 	private static final double MAX_ROT_SPEED = 0.1;
 
-	private double animatedRotSpeed;
+	private final double animatedRotSpeed;
 	private double animatedRotTimeStart;
 	private double aOld;
 	private double bOld;

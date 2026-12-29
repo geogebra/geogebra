@@ -36,8 +36,8 @@ public final class SpreadsheetCellReference {
 
 	SpreadsheetCellReference(
 			int rowIndex, boolean rowIsAbsolute, int columnIndex, boolean columnIsAbsolute) {
-		assert columnIndex >= 0;
-		assert rowIndex >= 0;
+		assert columnIndex >= 0 : "Column must be non-negative";
+		assert rowIndex >= 0 : "Row must be non-negative";
 		this.rowIndex = rowIndex;
 		this.rowIsAbsolute = rowIsAbsolute;
 		this.columnIndex = columnIndex;
@@ -53,10 +53,9 @@ public final class SpreadsheetCellReference {
 
 	@Override
 	public boolean equals(Object object) {
-		if (!(object instanceof SpreadsheetCellReference)) {
+		if (!(object instanceof SpreadsheetCellReference other)) {
 			return false;
 		}
-		SpreadsheetCellReference other = (SpreadsheetCellReference) object;
 		return rowIndex == other.rowIndex
 				&& rowIsAbsolute == other.rowIsAbsolute
 				&& columnIndex == other.columnIndex

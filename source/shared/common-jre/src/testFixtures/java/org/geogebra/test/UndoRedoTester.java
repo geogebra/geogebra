@@ -25,8 +25,8 @@ import org.geogebra.common.main.App;
  */
 public class UndoRedoTester {
 
-	private App app;
-	private Construction construction;
+	private final App app;
+	private final Construction construction;
 
 	/**
 	 * @param app app

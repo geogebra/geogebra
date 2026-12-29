@@ -29,11 +29,11 @@ import org.geogebra.common.util.AsyncOperation;
 import org.geogebra.common.util.debug.Log;
 
 public class NumberInputHandler implements InputHandler {
-	private AlgebraProcessor algebraProcessor;
+	private final AlgebraProcessor algebraProcessor;
 	private GeoNumberValue num = null;
 	private AsyncOperation<GeoNumberValue> callback;
 	private App app;
-	private EvalInfo evalInfo;
+	private final EvalInfo evalInfo;
 
 	/**
 	 * @param algebraProcessor

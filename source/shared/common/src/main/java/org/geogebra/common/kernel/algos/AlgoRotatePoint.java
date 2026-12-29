@@ -40,12 +40,11 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoRotatePoint extends AlgoTransformation implements SymbolicParametersBotanaAlgo {
 
-	private GeoPointND Q;
+	private final GeoPointND Q;
 	private Rotatable out;
-	private GeoNumberValue angle;
+	private final GeoNumberValue angle;
 
 	private PVariable[] botanaVars;
-	private PPolynomial[] botanaPolynomials;
 
 	/**
 	 * Creates new unlabeled point rotation algo
@@ -250,6 +249,7 @@ public class AlgoRotatePoint extends AlgoTransformation implements SymbolicParam
 			}
 
 			// rotate by 0 degrees
+			PPolynomial[] botanaPolynomials;
 			if (angleValDeg == 0) {
 				botanaPolynomials = new PPolynomial[2];
 				botanaPolynomials[0] = a_1.subtract(a1).subtract(b1).add(a1);

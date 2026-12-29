@@ -25,8 +25,8 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 public class AxisPositiveDirectionProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
 	private final int axisIndex;
-	private EuclidianSettings euclidianSettings;
-	private EuclidianViewInterfaceCommon euclidianView;
+	private final EuclidianSettings euclidianSettings;
+	private final EuclidianViewInterfaceCommon euclidianView;
 
 	/**
 	 * Constructs the positive direction only property of axes.

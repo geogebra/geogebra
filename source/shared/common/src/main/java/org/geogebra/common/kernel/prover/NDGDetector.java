@@ -51,10 +51,10 @@ import org.geogebra.common.util.debug.Log;
  */
 public class NDGDetector {
 
-	private HashMap<String, NDGCondition> lookupTable;
-	private Prover prover;
-	private HashMap<PVariable, BigInteger> substitutions;
-	private Set<PVariable> freeVariables;
+	private final HashMap<String, NDGCondition> lookupTable;
+	private final Prover prover;
+	private final HashMap<PVariable, BigInteger> substitutions;
+	private final Set<PVariable> freeVariables;
 
 	/**
 	 * Creates an NDGDetector instance. The NDG detector will try to detect

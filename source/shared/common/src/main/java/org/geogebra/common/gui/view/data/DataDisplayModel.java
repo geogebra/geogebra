@@ -41,15 +41,15 @@ import org.geogebra.common.util.debug.Log;
  *
  */
 public class DataDisplayModel {
-	private App app;
-	private DataAnalysisModel daModel;
-	private StatGeo statGeo;
+	private final App app;
+	private final DataAnalysisModel daModel;
+	private final StatGeo statGeo;
 	// currently selected plot type
 	// private PlotType selectedPlot;
 
-	private StatPanelSettings settings;
+	private final StatPanelSettings settings;
 
-	private ArrayList<GeoElementND> plotGeoList;
+	private final ArrayList<GeoElementND> plotGeoList;
 
 	private GeoElement[] boxPlotTitles;
 	private GeoElementND frequencyPolygon;
@@ -65,11 +65,11 @@ public class DataDisplayModel {
 	private GeoElement freqTableGeo;
 
 	private boolean hasControlPanel = true;
-	private IDataDisplayListener listener;
+	private final IDataDisplayListener listener;
 
 	// 0 or 1
-	// can have two open at once
-	private int id;
+	// can have two panels open at once
+	private final int id;
 
 	/**
 	 * UI delegate for the model.

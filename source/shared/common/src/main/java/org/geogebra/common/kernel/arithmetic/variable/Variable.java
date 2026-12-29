@@ -51,9 +51,9 @@ public class Variable extends ValidExpression {
 	private String name;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
-	private VariableReplacerAlgorithm variableReplacerAlgorithm;
+	private final VariableReplacerAlgorithm variableReplacerAlgorithm;
 
 	/**
 	 * Creates new VarString

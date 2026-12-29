@@ -36,8 +36,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoIntersectPathPoint extends AlgoElement implements FixedPathRegionAlgo {
 
-	private Path path; // input
-	private GeoPointND point; // input
+	private final Path path; // input
+	private final GeoPointND point; // input
 	private GeoPointND P; // output
 
 	/**

@@ -35,12 +35,12 @@ import org.geogebra.common.util.DoubleUtil;
 
 public class AlgoCompleteSquare extends AlgoElement {
 
-	private GeoFunction f;
-	private GeoFunction square;
+	private final GeoFunction f;
+	private final GeoFunction square;
 	private FunctionVariable fv;
-	private MyDouble a;
-	private MyDouble h;
-	private MyDouble k; // a(x-h)^2+k
+	private final MyDouble a;
+	private final MyDouble h;
+	private final MyDouble k; // a(x-h)^2+k
 	private int lastDeg;
 	private int lastSign = 0;
 	private AlgoCoefficients algoCoef;

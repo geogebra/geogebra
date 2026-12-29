@@ -43,10 +43,10 @@ public class AlgoAttachCopyToView extends AlgoTransformation {
 
 	private MatrixTransformable out;
 	private GeoNumberValue viewID;
-	private GeoPointND corner1;
-	private GeoPointND corner3;
-	private GeoPointND screenCorner1;
-	private GeoPointND screenCorner3;
+	private final GeoPointND corner1;
+	private final GeoPointND corner3;
+	private final GeoPointND screenCorner1;
+	private final GeoPointND screenCorner3;
 
 	/**
 	 * Creates new apply matrix algorithm

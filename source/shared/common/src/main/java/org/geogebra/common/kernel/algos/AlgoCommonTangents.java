@@ -32,11 +32,11 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoCommonTangents extends AlgoCommonTangentsND {
 
-	private GeoLine[] tangents;
+	private final GeoLine[] tangents;
 	// private GeoPoint[] tangentPoints;
-	private GeoConic tg;
+	private final GeoConic tg;
 
-	private GeoLine currentTangent;
+	private final GeoLine currentTangent;
 	private AlgoIntersectConics algoIntersect;
 
 	/**

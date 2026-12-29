@@ -32,15 +32,15 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoAngularBisectorPoints3D extends AlgoElement3D {
 	// input
-	private GeoPointND A;
-	private GeoPointND B;
-	private GeoPointND C;
+	private final GeoPointND A;
+	private final GeoPointND B;
+	private final GeoPointND C;
 	// output
-	private GeoLine3D bisector;
+	private final GeoLine3D bisector;
 
-	private Coords o = new Coords(3);
-	private Coords d = new Coords(3);
-	private Coords v1 = new Coords(3);
+	private final Coords o = new Coords(3);
+	private final Coords d = new Coords(3);
+	private final Coords v1 = new Coords(3);
 
 	/**
 	 * Creates new AlgoLineBisector

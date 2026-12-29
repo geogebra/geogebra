@@ -29,8 +29,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoProductMatrices extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoList result; // output
+	private final GeoList geoList; // input
+	private final GeoList result; // output
 
 	/**
 	 * @param cons

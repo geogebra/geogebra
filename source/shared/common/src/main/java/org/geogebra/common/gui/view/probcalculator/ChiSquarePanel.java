@@ -27,8 +27,8 @@ public abstract class ChiSquarePanel {
 
 	protected Localization loc;
 	protected StatisticsCalculator statCalc;
-	private StatisticsCalculatorProcessor statProcessor;
-	private StatisticsCollection sc;
+	private final StatisticsCalculatorProcessor statProcessor;
+	private final StatisticsCollection sc;
 	private boolean showColumnMargin;
 
 	/**

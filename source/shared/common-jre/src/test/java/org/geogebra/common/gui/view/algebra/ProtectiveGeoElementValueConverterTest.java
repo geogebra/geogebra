@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test;
 
 class ProtectiveGeoElementValueConverterTest extends BaseUnitTest {
 
-	private ProtectiveGeoElementValueConverter converter =
+	private final ProtectiveGeoElementValueConverter converter =
 			new ProtectiveGeoElementValueConverter(new FunctionAndEquationFilter());
 
 	@Test

@@ -54,8 +54,6 @@ import com.himamis.retex.renderer.share.platform.font.FontLoader;
 
 public class FontLoaderD implements FontLoader {
 
-	private static boolean shouldRegisterFonts = true;
-
 	@Override
 	public Font loadFont(String name) throws ResourceParseException {
 		FactoryProvider.debugS("loadFont():" + name);
@@ -69,9 +67,7 @@ public class FontLoaderD implements FontLoader {
 			 * The following fails under java 1.5 graphicEnv.registerFont(f);
 			 * dynamic load then
 			 */
-			if (shouldRegisterFonts) {
-				graphicEnv.registerFont(f);
-			}
+			graphicEnv.registerFont(f);
 			return new FontD(f);
 		} catch (Exception e) {
 			throw new ResourceParseException(

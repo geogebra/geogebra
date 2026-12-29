@@ -41,8 +41,8 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoConvexHull extends AlgoElement implements GraphAlgo {
 
-	private GeoList inputList; // input
-	private GeoLocus locus; // output
+	private final GeoList inputList; // input
+	private final GeoLocus locus; // output
 	private ArrayList<MyPoint> al;
 	private ArrayList<Point2D> vl;
 

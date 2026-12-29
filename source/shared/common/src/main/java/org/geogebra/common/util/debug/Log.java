@@ -34,7 +34,7 @@ public abstract class Log {
 	/** logger */
 	private static volatile Log logger;
 
-	private static Object lock = new Object();
+	private static final Object lock = new Object();
 
 	/** Logging level */
 	public enum Level {

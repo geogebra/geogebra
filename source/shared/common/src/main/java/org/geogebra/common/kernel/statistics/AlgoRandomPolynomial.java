@@ -33,11 +33,10 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class AlgoRandomPolynomial extends AlgoElement {
 
-	private GeoNumberValue degree;
-	private GeoNumberValue min;
-	private GeoNumberValue max;
-	private GeoFunction polynomial;
-	private Function f;
+	private final GeoNumberValue degree;
+	private final GeoNumberValue min;
+	private final GeoNumberValue max;
+	private final GeoFunction polynomial;
 
 	/**
 	 *
@@ -98,7 +97,7 @@ public class AlgoRandomPolynomial extends AlgoElement {
 			// Log.error("coeff " + i + " is " + coeffs[i]);
 		}
 
-		f = AlgoPolynomialFromCoordinates.buildPolyFunctionExpression(kernel, coeffs);
+		Function f = AlgoPolynomialFromCoordinates.buildPolyFunctionExpression(kernel, coeffs);
 
 		polynomial.setFunction(f);
 	}

@@ -22,7 +22,7 @@ import org.geogebra.common.properties.aliases.BooleanProperty;
 import org.geogebra.common.properties.impl.AbstractValuedProperty;
 
 public class VerticalYAxis extends AbstractValuedProperty<Boolean> implements BooleanProperty {
-	private EuclidianSettings3D euclidianSettings;
+	private final EuclidianSettings3D euclidianSettings;
 
 	/**
 	 * Constructs a property to set the y-Axis vertical.

@@ -47,15 +47,15 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoSurfaceOfRevolution extends AlgoElement {
 
-	private ParametricCurve function; // input
-	private GeoNumberValue angle; // input
+	private final ParametricCurve function; // input
+	private final GeoNumberValue angle; // input
 
-	private GeoSurfaceCartesian3D surface; // output
-	private GeoLineND line;
-	private FunctionVariable[] funVar;
-	private Path path;
-	private double[] min;
-	private double[] max;
+	private final GeoSurfaceCartesian3D surface; // output
+	private final GeoLineND line;
+	private final FunctionVariable[] funVar;
+	private final Path path;
+	private final double[] min;
+	private final double[] max;
 
 	/**
 	 * @param cons

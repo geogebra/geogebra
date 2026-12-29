@@ -68,8 +68,8 @@ import com.himamis.retex.renderer.share.platform.graphics.Image;
 
 public class Graphics2DD implements Graphics2DInterface {
 
-	private Graphics2D impl;
-	private LinkedList<AffineTransform> transformationStack = new LinkedList<>();
+	private final Graphics2D impl;
+	private final LinkedList<AffineTransform> transformationStack = new LinkedList<>();
 
 	public Graphics2DD(Graphics2D impl) {
 		this.impl = impl;

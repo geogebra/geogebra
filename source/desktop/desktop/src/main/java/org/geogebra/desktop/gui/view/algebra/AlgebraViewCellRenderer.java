@@ -47,7 +47,7 @@ public class AlgebraViewCellRenderer extends AlgebraTreeCellRenderer {
 	@Override
 	protected String getDescription(GeoElement geo, GeoMutableTreeNode node) {
 
-		String text = null;
+		String text;
 		if (geo.isIndependent() && geo.getDefinition() == null) {
 			text = node.getAlgebraDescription();
 		} else {

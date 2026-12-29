@@ -36,11 +36,11 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class AlgoRandomUniformList extends AlgoElement implements SetRandomValue {
 	// input
-	private GeoNumberValue a;
-	private GeoNumberValue b;
-	private GeoNumberValue length;
+	private final GeoNumberValue a;
+	private final GeoNumberValue b;
+	private final GeoNumberValue length;
 	// output
-	private GeoList list;
+	private final GeoList list;
 
 	/**
 	 * @param cons

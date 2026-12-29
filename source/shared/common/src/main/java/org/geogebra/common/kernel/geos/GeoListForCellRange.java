@@ -27,7 +27,7 @@ import org.geogebra.common.kernel.statistics.AlgoCellRange;
  */
 public class GeoListForCellRange extends GeoList {
 
-	private AlgoCellRange algo;
+	private final AlgoCellRange algo;
 
 	/**
 	 * constructor

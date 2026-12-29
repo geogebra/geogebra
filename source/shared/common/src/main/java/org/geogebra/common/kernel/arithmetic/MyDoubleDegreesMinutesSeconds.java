@@ -26,8 +26,8 @@ import org.geogebra.editor.share.util.Unicode;
  *
  */
 public class MyDoubleDegreesMinutesSeconds extends MyDouble {
-	private StringBuilder sb = new StringBuilder();
-	private Value vDMS = new Value();
+	private final StringBuilder sb = new StringBuilder();
+	private final Value vDMS = new Value();
 
 	/**
 	 *

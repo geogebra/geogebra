@@ -196,9 +196,9 @@ public class PlotterSurfaceElements extends PlotterSurface {
 		private double r1;
 		private double r2;
 
-		private Coords c = Coords.createInhomCoorsInD3();
-		private Coords n = new Coords(4);
-		private Coords tmpCoords = new Coords(4);
+		private final Coords c = Coords.createInhomCoorsInD3();
+		private final Coords n = new Coords(4);
+		private final Coords tmpCoords = new Coords(4);
 
 		void set(
 				PlotterSurface surface,
@@ -320,14 +320,14 @@ public class PlotterSurfaceElements extends PlotterSurface {
 
 		protected boolean fading;
 
-		protected Coords c = Coords.createInhomCoorsInD3();
-		protected Coords n = new Coords(4);
-		protected Coords tmpCoords = new Coords(4);
-		protected double maxFadingStartTop;
-		protected double maxFadingEndTop;
-		protected double middleFading;
-		protected double maxFadingStartBottom;
-		protected double maxFadingEndBottom;
+		protected final Coords c = Coords.createInhomCoorsInD3();
+		private final Coords n = new Coords(4);
+		private final Coords tmpCoords = new Coords(4);
+		private double maxFadingStartTop;
+		private double maxFadingEndTop;
+		private double middleFading;
+		private double maxFadingStartBottom;
+		private double maxFadingEndBottom;
 
 		void set(
 				PlotterSurface surface,

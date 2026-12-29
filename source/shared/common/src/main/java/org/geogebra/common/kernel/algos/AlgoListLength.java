@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoListLength extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoNumeric length; // output
+	private final GeoList geoList; // input
+	private final GeoNumeric length; // output
 
 	/**
 	 * @param cons

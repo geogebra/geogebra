@@ -29,9 +29,9 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public abstract class AlgoOrthoPlane extends AlgoElement3D {
 
-	private GeoPlane3D plane; // output
-	private Coords vn1 = new Coords(3);
-	private Coords vn2 = new Coords(3);
+	private final GeoPlane3D plane; // output
+	private final Coords vn1 = new Coords(3);
+	private final Coords vn2 = new Coords(3);
 
 	/**
 	 *

@@ -21,7 +21,7 @@ import java.awt.Dimension;
 import org.geogebra.common.awt.GDimension;
 
 public class GDimensionD extends GDimension {
-	private Dimension impl;
+	private final Dimension impl;
 
 	public GDimensionD(Dimension dim) {
 		impl = dim;

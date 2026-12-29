@@ -82,7 +82,7 @@ public class Coords implements AnimatableValue<Coords> {
 
 	public final double[] val;
 
-	private int rows;
+	private final int rows;
 
 	private double[][] matrixForSolve;
 

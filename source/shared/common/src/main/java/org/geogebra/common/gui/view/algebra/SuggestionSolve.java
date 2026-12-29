@@ -27,7 +27,7 @@ import org.geogebra.common.util.StringUtil;
 public sealed class SuggestionSolve extends Suggestion permits SuggestionSolveForSymbolic {
 
 	static final Suggestion SINGLE_SOLVE = new SuggestionSolve();
-	private String[] labels;
+	private final String[] labels;
 
 	public SuggestionSolve(String... labels) {
 		this.labels = labels;

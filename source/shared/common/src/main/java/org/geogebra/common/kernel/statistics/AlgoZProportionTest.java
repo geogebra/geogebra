@@ -33,12 +33,12 @@ import org.geogebra.common.util.StringUtil;
  */
 public class AlgoZProportionTest extends AlgoElement {
 	// input
-	private GeoNumeric hypProportion;
-	private GeoNumeric proportion;
-	private GeoNumeric n;
-	private GeoText tail;
+	private final GeoNumeric hypProportion;
+	private final GeoNumeric proportion;
+	private final GeoNumeric n;
+	private final GeoText tail;
 
-	private GeoList result; // output
+	private final GeoList result; // output
 	private double se;
 
 	/**

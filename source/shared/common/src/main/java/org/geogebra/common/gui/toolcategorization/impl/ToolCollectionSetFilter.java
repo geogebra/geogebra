@@ -25,7 +25,7 @@ import org.geogebra.common.gui.toolcategorization.ToolCollectionFilter;
  */
 public class ToolCollectionSetFilter implements ToolCollectionFilter {
 
-	private Set<Integer> set;
+	private final Set<Integer> set;
 	private boolean include = false;
 
 	/**

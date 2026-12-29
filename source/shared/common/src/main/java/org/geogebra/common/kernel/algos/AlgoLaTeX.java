@@ -36,10 +36,10 @@ import org.geogebra.common.kernel.geos.HasSymbolicMode;
  */
 public class AlgoLaTeX extends AlgoElement {
 
-	private GeoElement geo; // input
-	private GeoBoolean substituteVars;
-	private GeoBoolean showName;
-	private GeoText text; // output
+	private final GeoElement geo; // input
+	private final GeoBoolean substituteVars;
+	private final GeoBoolean showName;
+	private final GeoText text; // output
 
 	/**
 	 * @param cons

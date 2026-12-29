@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
 public class AngleDecorationProperty extends AbstractEnumeratedProperty<Integer>
 		implements IconsEnumeratedProperty<Integer> {
 
-	private static List<Integer> values = List.of(GeoAngle.getDecoTypes());
+	private static final List<Integer> values = List.of(GeoAngle.getDecoTypes());
 	private final AngleProperties element;
 
 	/**

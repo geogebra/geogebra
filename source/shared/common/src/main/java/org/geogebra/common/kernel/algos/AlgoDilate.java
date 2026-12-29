@@ -37,8 +37,8 @@ public class AlgoDilate extends AlgoTransformation {
 
 	protected GeoPointND S;
 	private Dilateable out;
-	private NumberValue r;
-	private GeoElement rgeo;
+	private final NumberValue r;
+	private final GeoElement rgeo;
 
 	/**
 	 * Creates new labeled enlarge geo

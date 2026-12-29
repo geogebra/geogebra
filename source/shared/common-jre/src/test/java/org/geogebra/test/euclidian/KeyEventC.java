@@ -20,7 +20,7 @@ import org.geogebra.common.euclidian.event.KeyEvent;
 import org.geogebra.editor.share.util.KeyCodes;
 
 final class KeyEventC extends KeyEvent {
-	private KeyCodes keyCode;
+	private final KeyCodes keyCode;
 
 	KeyEventC(KeyCodes keyCode) {
 		this.keyCode = keyCode;

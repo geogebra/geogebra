@@ -24,7 +24,7 @@ public final class InfoErrorData {
 	private String title;
 	private String subtext;
 	private String actionButtonText;
-	private SVGResource img;
+	private final SVGResource img;
 
 	/**
 	 * info/error date constructor

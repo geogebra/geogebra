@@ -52,12 +52,12 @@ public class DrawConic3D extends Drawable3DCurves implements Functional2Var, Pre
 	protected Coords ev2;
 	protected double e1;
 	protected double e2;
-	private Coords boundsMin = new Coords(3);
+	private final Coords boundsMin = new Coords(3);
 	protected Coords boundsMax = new Coords(3);
 
 	private Coords tmpCoords1;
 	private Coords tmpCoords2;
-	private PathParameter hittingPathParameter = new PathParameter();
+	private final PathParameter hittingPathParameter = new PathParameter();
 	private double alpha;
 	private double beta;
 
@@ -66,7 +66,7 @@ public class DrawConic3D extends Drawable3DCurves implements Functional2Var, Pre
 	protected Coords globalCoords;
 	protected Coords inPlaneCoords;
 
-	private double[] parameters = new double[2];
+	private final double[] parameters = new double[2];
 	private int drawTypeAdded;
 	private Visible visible = Visible.TOTALLY_OUTSIDE;
 

@@ -29,9 +29,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoGeometricMean extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoNumeric result; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoNumeric result; // output
 
 	/**
 	 * @param cons
@@ -77,7 +76,7 @@ public class AlgoGeometricMean extends AlgoElement {
 
 		// ==========================
 		// validation
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size == 0) {
 			result.setUndefined();
 			return;

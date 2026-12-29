@@ -28,11 +28,11 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public abstract class AlgoQuadric extends AlgoElement3D {
 
-	private GeoQuadric3D quadric;
-	private GeoElementND secondInput;
-	private GeoNumberValue number;
+	private final GeoQuadric3D quadric;
+	private final GeoElementND secondInput;
+	private final GeoNumberValue number;
 
-	private AlgoQuadricComputer computer;
+	private final AlgoQuadricComputer computer;
 
 	/**
 	 * @param c

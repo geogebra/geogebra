@@ -42,8 +42,8 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoIntersectImplicitSurface extends AlgoIntersect3D {
 	private static final int SAMPLE_SIZE = 100;
-	private GeoImplicitSurfaceND surface;
-	private GeoElementND eqn;
+	private final GeoImplicitSurfaceND surface;
+	private final GeoElementND eqn;
 	private OutputHandler<GeoPoint3D> outputs;
 	private String[] labels;
 

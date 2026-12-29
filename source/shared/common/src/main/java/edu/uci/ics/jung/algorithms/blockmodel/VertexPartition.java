@@ -29,7 +29,7 @@ import edu.uci.ics.jung.graph.Graph;
 public class VertexPartition<V, E> {
 	private Map<V, Set<V>> vertex_partition_map;
 	private Collection<Set<V>> vertex_sets;
-	private Graph<V, E> graph;
+	private final Graph<V, E> graph;
 
 	/**
 	 * Creates an instance based on the specified graph and mapping from

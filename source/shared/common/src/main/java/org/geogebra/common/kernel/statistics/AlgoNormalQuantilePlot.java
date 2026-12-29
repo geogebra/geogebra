@@ -49,15 +49,14 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoNormalQuantilePlot extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 	private double[] zValues;
 	private double[] sortedData;
 
-	private GeoPoint startPoint;
-	private GeoPoint endPoint;
-	private GeoSegment seg;
+	private final GeoPoint startPoint;
+	private final GeoPoint endPoint;
+	private final GeoSegment seg;
 
 	/**
 	 * @param cons
@@ -161,7 +160,7 @@ public class AlgoNormalQuantilePlot extends AlgoElement {
 	public final void compute() {
 
 		// validate
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size == 0) {
 			outputList.setUndefined();
 			return;

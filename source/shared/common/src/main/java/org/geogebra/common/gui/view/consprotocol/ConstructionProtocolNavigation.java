@@ -45,7 +45,7 @@ public abstract class ConstructionProtocolNavigation {
 	/** Indicates whether animation is on or off */
 	private boolean isPlaying;
 
-	private int viewID;
+	private final int viewID;
 
 	/**
 	 * @param app

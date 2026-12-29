@@ -37,8 +37,8 @@ public class QDParser {
 	private static final int PRE = 15;
 	private static final int CDATA = 16;
 
-	private LinkedHashMap<String, String> attrs;
-	private Stack<Integer> stack;
+	private final LinkedHashMap<String, String> attrs;
+	private final Stack<Integer> stack;
 	private StringBuilder sb;
 	private StringBuilder etag;
 

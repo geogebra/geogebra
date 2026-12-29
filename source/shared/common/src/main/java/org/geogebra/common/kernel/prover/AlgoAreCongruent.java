@@ -49,10 +49,10 @@ import org.geogebra.common.util.debug.Log;
 public class AlgoAreCongruent extends AlgoElement
 		implements SymbolicParametersBotanaAlgoAre, SymbolicParametersAlgo {
 
-	private GeoElement inputElement1; // input
-	private GeoElement inputElement2; // input
+	private final GeoElement inputElement1; // input
+	private final GeoElement inputElement2; // input
 
-	private GeoBoolean outputBoolean; // output
+	private final GeoBoolean outputBoolean; // output
 	private PPolynomial[] polynomials;
 	private PPolynomial[][] botanaPolynomials;
 

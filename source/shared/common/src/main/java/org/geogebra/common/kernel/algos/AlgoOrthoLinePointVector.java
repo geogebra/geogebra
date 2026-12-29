@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class AlgoOrthoLinePointVector extends AlgoElement {
 
-	private GeoPoint P; // input
-	private GeoVector v; // input
-	private GeoLine g; // output
+	private final GeoPoint P; // input
+	private final GeoVector v; // input
+	private final GeoLine g; // output
 
 	/**
 	 * Creates new algo for PerpendicularLine[point, vector]

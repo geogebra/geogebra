@@ -29,7 +29,7 @@ import org.geogebra.common.awt.GShape;
  *
  */
 public class GBasicStrokeD implements GBasicStroke {
-	private BasicStroke impl;
+	private final BasicStroke impl;
 
 	public GBasicStrokeD(BasicStroke basicStroke) {
 		impl = basicStroke;

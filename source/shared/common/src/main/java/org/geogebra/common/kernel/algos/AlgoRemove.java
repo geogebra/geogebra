@@ -31,11 +31,10 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoRemove extends AlgoElement {
 
-	private GeoList inputList;
-	private GeoList inputList2; // input
-	private GeoList outputList; // output
-	private int size;
-	private ArrayList<GeoElement> geosToRemove = new ArrayList<>();
+	private final GeoList inputList;
+	private final GeoList inputList2; // input
+	private final GeoList outputList; // output
+	private final ArrayList<GeoElement> geosToRemove = new ArrayList<>();
 
 	/**
 	 * Creates new undefined removal algo
@@ -93,7 +92,7 @@ public class AlgoRemove extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 
 		if (!inputList.isDefined()) {
 			outputList.setUndefined();

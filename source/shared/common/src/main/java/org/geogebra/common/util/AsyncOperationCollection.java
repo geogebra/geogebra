@@ -27,7 +27,7 @@ import java.util.List;
  */
 public class AsyncOperationCollection<T> implements AsyncOperation<T> {
 
-	private List<AsyncOperation<T>> operations;
+	private final List<AsyncOperation<T>> operations;
 
 	/**
 	 * Construct a collection of async operations.

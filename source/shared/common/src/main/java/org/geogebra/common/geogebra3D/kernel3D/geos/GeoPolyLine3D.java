@@ -42,19 +42,13 @@ import org.geogebra.common.util.debug.Log;
  */
 public class GeoPolyLine3D extends GeoPolyLine implements RotatableND, MirrorableAtPlane {
 
-	private int index1;
-	private int index2;
-	private Coords direction1 = null;
-	private Coords direction2 = null;
-	private Coords direction3 = null;
-
 	/** for possibly planar object */
 	private boolean isPlanar = false;
 
 	private Coords normal = null;
 	private Coords tmpCoords;
 
-	private GeoSegment3D seg = new GeoSegment3D(cons);
+	private final GeoSegment3D seg = new GeoSegment3D(cons);
 
 	/**
 	 * common constructor for 3D.
@@ -306,8 +300,8 @@ public class GeoPolyLine3D extends GeoPolyLine implements RotatableND, Mirrorabl
 		}
 
 		normal = null;
-		index1 = index2 = 0;
-		direction1 = direction2 = direction3 = null;
+		int index1 = 0;
+		Coords direction1 = null;
 
 		for (; index1 < getNumPoints() - 1; index1++) {
 			if (!points[index1]
@@ -323,6 +317,8 @@ public class GeoPolyLine3D extends GeoPolyLine implements RotatableND, Mirrorabl
 			return;
 		}
 
+		int index2;
+		Coords direction2 = null;
 		for (index2 = index1 + 1; index2 < getNumPoints(); index2++) {
 			direction2 = points[index2].getInhomCoordsInD3().sub(points[index1].getInhomCoordsInD3());
 			normal = direction1.crossProduct(direction2);
@@ -338,6 +334,7 @@ public class GeoPolyLine3D extends GeoPolyLine implements RotatableND, Mirrorabl
 			return;
 		}
 
+		Coords direction3;
 		if (index2 + 1 < getNumPoints()) {
 			direction3 = points[index2 + 1].getInhomCoordsInD3().sub(points[index2].getInhomCoordsInD3());
 			if (!direction3
@@ -347,7 +344,6 @@ public class GeoPolyLine3D extends GeoPolyLine implements RotatableND, Mirrorabl
 				return;
 			}
 			isPlanar = true;
-			direction3 = null;
 		}
 	}
 

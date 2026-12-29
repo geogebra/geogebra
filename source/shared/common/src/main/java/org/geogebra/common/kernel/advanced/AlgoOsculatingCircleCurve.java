@@ -37,13 +37,13 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoOsculatingCircleCurve extends AlgoElement {
 
-	private GeoPoint A; // input
-	private GeoPoint R;
+	private final GeoPoint A; // input
+	private final GeoPoint R;
 	private GeoCurveCartesian f; // input
 	private GeoVector v; // curvature vector of f in point A
-	private GeoConic circle; // output
+	private final GeoConic circle; // output
 	private GeoConic gc = null;
-	private AlgoCurvatureVectorCurve cv;
+	private final AlgoCurvatureVectorCurve cv;
 
 	/**
 	 * @param cons

@@ -76,7 +76,7 @@ public class CommandDefinecolor extends Command {
 		}
 	}
 
-	private static Map<String, Converter> converters = new HashMap<String, Converter>(11) {
+	private static final Map<String, Converter> converters = new HashMap<>(11) {
 		{
 			put("gray", new Converter() {
 				@Override

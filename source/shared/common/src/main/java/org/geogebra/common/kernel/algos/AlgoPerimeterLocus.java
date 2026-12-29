@@ -31,10 +31,10 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 public class AlgoPerimeterLocus extends AlgoElement {
 
 	// Take a polygon as input
-	private GeoLocusNDInterface locus;
+	private final GeoLocusNDInterface locus;
 
 	// Output is a GeoNumeric (= a number)
-	private GeoNumeric circum;
+	private final GeoNumeric circum;
 
 	/**
 	 * @param cons

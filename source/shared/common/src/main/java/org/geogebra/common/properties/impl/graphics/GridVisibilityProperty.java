@@ -27,7 +27,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 public class GridVisibilityProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
 
-	private EuclidianSettings euclidianSettings;
+	private final EuclidianSettings euclidianSettings;
 
 	/**
 	 * Constructs a GridVisibility property.

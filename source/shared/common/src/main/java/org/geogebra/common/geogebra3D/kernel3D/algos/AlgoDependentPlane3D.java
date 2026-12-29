@@ -36,9 +36,9 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoDependentPlane3D extends AlgoElement3D {
 
-	private Equation equation;
-	private ExpressionValue[] ev = new ExpressionValue[4]; // input
-	private GeoPlane3D p; // output
+	private final Equation equation;
+	private final ExpressionValue[] ev = new ExpressionValue[4]; // input
+	private final GeoPlane3D p; // output
 	private ExpressionNode lhs0z = null;
 
 	/**

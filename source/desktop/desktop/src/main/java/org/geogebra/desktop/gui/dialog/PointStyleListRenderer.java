@@ -51,9 +51,9 @@ public class PointStyleListRenderer extends JPanel implements ListCellRenderer {
 	private Line2D.Double line3;
 	private Line2D.Double line4;
 	private GeneralPath gp = null;
-	private static BasicStroke borderStroke =
+	private static final BasicStroke borderStroke =
 			AwtFactoryD.getAwtStroke(EuclidianStatic.getDefaultStroke());
-	private static BasicStroke[] crossStrokes = new BasicStroke[10];
+	private static final BasicStroke[] crossStrokes = new BasicStroke[10];
 
 	public PointStyleListRenderer() {
 		setOpaque(true);

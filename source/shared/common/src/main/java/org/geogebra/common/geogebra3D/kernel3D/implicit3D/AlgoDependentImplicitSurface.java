@@ -39,9 +39,9 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  *
  */
 public class AlgoDependentImplicitSurface extends AlgoElement3D {
-	private Equation equation;
+	private final Equation equation;
 	private GeoElement geoElem;
-	private ExpressionValue[] ev = new ExpressionValue[10];
+	private final ExpressionValue[] ev = new ExpressionValue[10];
 
 	/**
 	 *

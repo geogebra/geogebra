@@ -30,8 +30,8 @@ import org.geogebra.common.util.StringUtil;
  */
 public class MacroManager {
 
-	private HashMap<String, Macro> macroMap; // maps macro name to macro object
-	private ArrayList<Macro> macroList; // lists all macros
+	private final HashMap<String, Macro> macroMap; // maps macro name to macro object
+	private final ArrayList<Macro> macroList; // lists all macros
 
 	/**
 	 * Creates new macro manager

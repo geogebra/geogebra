@@ -33,10 +33,9 @@ import org.geogebra.common.kernel.geos.GeoPoint;
  */
 public class AlgoRSquare extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoFunctionable function; // input
-	private GeoNumeric r2; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoFunctionable function; // input
+	private final GeoNumeric r2; // output
 
 	/**
 	 *
@@ -80,7 +79,7 @@ public class AlgoRSquare extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || !function.toGeoElement().isDefined()) {
 			r2.setUndefined();
 			return;

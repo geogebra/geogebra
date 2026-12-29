@@ -26,7 +26,7 @@ import org.geogebra.common.awt.GRectangle2D;
 
 public class GGenericRectangle2DD implements GRectangle2DD {
 
-	private Rectangle2D impl;
+	private final Rectangle2D impl;
 
 	public GGenericRectangle2DD() {
 		impl = new Rectangle2D.Double();

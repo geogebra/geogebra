@@ -51,7 +51,7 @@ public abstract class CommandDispatcher {
 
 	@NonOwning
 	@Weak
-	private Construction cons;
+	private final Construction cons;
 
 	@NonOwning
 	@Weak

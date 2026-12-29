@@ -40,7 +40,7 @@ import org.geogebra.common.plugin.GeoClass;
  */
 public class EuclidianViewFor3DCompanion extends EuclidianViewCompanion {
 
-	private GAffineTransform transform = AwtFactory.getPrototype().newAffineTransform();
+	private final GAffineTransform transform = AwtFactory.getPrototype().newAffineTransform();
 
 	/**
 	 * constructor

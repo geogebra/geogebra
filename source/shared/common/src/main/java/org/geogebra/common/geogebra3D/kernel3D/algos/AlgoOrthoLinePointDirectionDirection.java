@@ -33,11 +33,11 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoOrthoLinePointDirectionDirection extends AlgoElement3D {
 	// input
-	private GeoPointND point;
-	private GeoDirectionND direction1;
-	private GeoDirectionND direction2;
+	private final GeoPointND point;
+	private final GeoDirectionND direction1;
+	private final GeoDirectionND direction2;
 
-	private GeoLine3D line; // output
+	private final GeoLine3D line; // output
 
 	/**
 	 * @param cons

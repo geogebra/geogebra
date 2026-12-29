@@ -35,11 +35,11 @@ import org.geogebra.common.kernel.arithmetic.SymbolicMode;
  */
 public class AlgoDependentQuadric3D extends AlgoElement3D {
 
-	private Equation equation;
-	private ExpressionValue[] ev = new ExpressionValue[10]; // input
-	private GeoQuadric3D quadric; // output
+	private final Equation equation;
+	private final ExpressionValue[] ev = new ExpressionValue[10]; // input
+	private final GeoQuadric3D quadric; // output
 
-	private double[] coeffs;
+	private final double[] coeffs;
 
 	/**
 	 * Creates new AlgoDependentPlane

@@ -32,7 +32,7 @@ import org.geogebra.common.main.Localization;
 public class ReflexAngleModel extends MultipleOptionsModel {
 	private boolean hasOrientation;
 	private boolean isDrawable;
-	private boolean isDefaults;
+	private final boolean isDefaults;
 
 	public interface IReflexAngleListener extends IComboListener {
 		@MissingDoc

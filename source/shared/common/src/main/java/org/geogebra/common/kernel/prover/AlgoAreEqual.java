@@ -61,10 +61,10 @@ public class AlgoAreEqual extends AlgoElement implements SymbolicParametersBotan
 	private static final NumberFormatAdapter formatter =
 			FormatFactory.getPrototype().getNumberFormat(8);
 
-	private GeoElement inputElement1; // input
-	private GeoElement inputElement2; // input
+	private final GeoElement inputElement1; // input
+	private final GeoElement inputElement2; // input
 
-	private GeoBoolean outputBoolean; // output
+	private final GeoBoolean outputBoolean; // output
 	private PPolynomial[][] botanaPolynomials;
 
 	/**

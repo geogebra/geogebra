@@ -23,8 +23,8 @@ import org.geogebra.common.main.error.ErrorHandler;
 import org.geogebra.common.util.AsyncOperation;
 
 public class SegmentHandler {
-	private GeoPointND point;
-	private Kernel kernel;
+	private final GeoPointND point;
+	private final Kernel kernel;
 
 	/**
 	 * @param geoPoint2

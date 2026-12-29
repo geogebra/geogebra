@@ -42,11 +42,11 @@ class ComboPanel extends JPanel
 		implements ActionListener, SetLabels, UpdateFonts, UpdateablePropertiesPanel, GeoComboListener {
 	private static final long serialVersionUID = 1L;
 	private final Localization loc;
-	private JLabel label;
+	private final JLabel label;
 	protected JComboBox comboBox;
 	private OptionsModel model;
-	private String title;
-	private AppD app;
+	private final String title;
+	private final AppD app;
 
 	ComboPanel(AppD app, final String title) {
 		this.app = app;

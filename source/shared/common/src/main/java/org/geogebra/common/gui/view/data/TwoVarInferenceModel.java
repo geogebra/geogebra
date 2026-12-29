@@ -60,8 +60,8 @@ public class TwoVarInferenceModel {
 	private boolean pooled = false;
 	private double meanDifference;
 
-	private TwoVarInferenceListener listener;
-	private Localization loc;
+	private final TwoVarInferenceListener listener;
+	private final Localization loc;
 
 	/**
 	 * UI delegate for this model.

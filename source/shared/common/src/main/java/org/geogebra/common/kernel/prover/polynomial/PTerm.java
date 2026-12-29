@@ -29,7 +29,7 @@ import java.util.TreeMap;
  *
  */
 public class PTerm implements Comparable<PTerm> {
-	private TreeMap<PVariable, Integer> variables;
+	private final TreeMap<PVariable, Integer> variables;
 
 	/**
 	 * creates the 1 term

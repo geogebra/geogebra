@@ -18,7 +18,7 @@ package org.geogebra.common.gui.view.probcalculator;
 
 public abstract class ChiSquareCell {
 
-	private StatisticsCollection statsCollection;
+	private final StatisticsCollection statsCollection;
 
 	private boolean isMarginCell = false;
 	private boolean isHeaderCell = false;

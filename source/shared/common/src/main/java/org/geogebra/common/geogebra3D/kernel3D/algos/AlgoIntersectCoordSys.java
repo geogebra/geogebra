@@ -35,13 +35,13 @@ public abstract class AlgoIntersectCoordSys extends AlgoElement3D {
 
 	// inputs
 	/** first coord sys */
-	private GeoElementND cs1;
+	private final GeoElementND cs1;
 	/** second coord sys */
-	private GeoElementND cs2;
+	private final GeoElementND cs2;
 
 	// output
 	/** intersection */
-	private GeoElement3D intersection;
+	private final GeoElement3D intersection;
 
 	/**
 	 * Creates new AlgoIntersectLinePlane

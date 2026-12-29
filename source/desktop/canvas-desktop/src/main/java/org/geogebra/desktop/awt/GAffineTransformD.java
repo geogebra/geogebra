@@ -26,7 +26,7 @@ import org.geogebra.common.awt.GShape;
 
 public class GAffineTransformD implements GAffineTransform {
 
-	private AffineTransform at;
+	private final AffineTransform at;
 
 	public GAffineTransformD() {
 		at = new AffineTransform();

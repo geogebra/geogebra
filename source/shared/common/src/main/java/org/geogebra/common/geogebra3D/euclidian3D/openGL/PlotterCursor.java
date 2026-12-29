@@ -53,9 +53,9 @@ public class PlotterCursor {
 		/** for rotations */
 		ROTATION(10, true, true);
 
-		private int id;
-		private boolean useLight;
-		private boolean hasAllGLAttributes;
+		private final int id;
+		private final boolean useLight;
+		private final boolean hasAllGLAttributes;
 
 		Type(int id, boolean useLight, boolean hasAllGLAttributes) {
 			this.id = id;
@@ -97,29 +97,26 @@ public class PlotterCursor {
 		}
 	}
 
-	private static int TYPE_LENGTH = 11;
+	private static final int TYPE_LENGTH = 11;
 
-	private static float size = 12f;
-	private static float thickness = 1.25f;
-	private static float thickness2 = 1.25f;
-	private static float depth = 1f;
+	private static final float size = 12f;
+	private static final float thickness = 1.25f;
+	private static final float thickness2 = 1.25f;
 
-	private static float size_start_move = 7f;
-	private static float size_move = 40f;
-	private static float thickness3 = 2 * thickness;
+	private static final float size_start_move = 7f;
 
-	private static float size_cube = size_start_move;
+	private static final float size_cube = size_start_move;
 
-	private static float TARGET_DOT_ALPHA = 0.87f;
+	private static final float TARGET_DOT_ALPHA = 0.87f;
 
-	private static float TARGET_CIRCLE_THICKNESS =
+	private static final float TARGET_CIRCLE_THICKNESS =
 			EuclidianStyleConstants.DEFAULT_LINE_THICKNESS * PlotterBrush.LINE3D_THICKNESS / 2f;
-	private static float TARGET_CIRCLE_RADIUS = 50f;
-	private static float TARGET_CIRCLE_ALPHA = 0.38f;
+	private static final float TARGET_CIRCLE_RADIUS = 50f;
+	private static final float TARGET_CIRCLE_ALPHA = 0.38f;
 
-	private int[] index;
+	private final int[] index;
 
-	private Manager manager;
+	private final Manager manager;
 
 	private float r;
 	private float g;
@@ -166,7 +163,9 @@ public class PlotterCursor {
 		// xy
 		brush.start(-1);
 		brush.setColor(GColor.GRAY);
+		float thickness3 = 2 * thickness;
 		brush.setThickness(thickness3); // re sets the thickness
+		float size_move = 40f;
 		brush.segment(new Coords(size_start_move, 0, 0, 1), new Coords(size_move, 0, 0, 1));
 		brush.setThickness(thickness3); // re sets the thickness
 		brush.segment(new Coords(-size_start_move, 0, 0, 1), new Coords(-size_move, 0, 0, 1));
@@ -482,6 +481,7 @@ public class PlotterCursor {
 		color(1, 1, 1);
 
 		// up
+		float depth = 1f;
 		quad(
 				thickness,
 				size,

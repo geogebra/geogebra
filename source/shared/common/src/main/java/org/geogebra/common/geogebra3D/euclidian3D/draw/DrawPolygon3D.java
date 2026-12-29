@@ -67,9 +67,9 @@ public class DrawPolygon3D extends Drawable3DSurfaces implements Previewable {
 	private Coords globalCoords;
 	private Coords inPlaneCoords;
 
-	private double[] parameters = new double[2];
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
+	private final double[] parameters = new double[2];
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
 	private GeoPoint3D hittingPointForOutline;
 
 	/**

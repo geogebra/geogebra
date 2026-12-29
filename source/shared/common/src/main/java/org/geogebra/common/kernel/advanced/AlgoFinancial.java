@@ -74,26 +74,25 @@ public class AlgoFinancial extends AlgoElement {
 	}
 
 	// input
-	private GeoNumeric geoRate;
-	private GeoNumeric geoNper;
-	private GeoNumeric geoPmt;
-	private GeoNumeric geoPV;
-	private GeoNumeric geoFV;
-	private GeoNumeric geoPmtType;
-	private GeoNumeric geoGuess;
+	private final GeoNumeric geoRate;
+	private final GeoNumeric geoNper;
+	private final GeoNumeric geoPmt;
+	private final GeoNumeric geoPV;
+	private final GeoNumeric geoFV;
+	private final GeoNumeric geoPmtType;
+	private final GeoNumeric geoGuess;
 
 	// output
-	private GeoNumeric result;
+	private final GeoNumeric result;
 
 	// compute
-	private CalculationType calcType;
+	private final CalculationType calcType;
 	private double rate;
 	private double nper;
 	private double pmt;
 	private double pv;
 	private double fv;
 	private double pmtType;
-	private double guess;
 
 	/**
 	 * @param cons
@@ -489,11 +488,10 @@ public class AlgoFinancial extends AlgoElement {
 
 	private boolean setGuess() {
 		if (geoGuess == null) {
-			guess = 0.1;
 			return true;
 		}
 		if (geoGuess.isDefined()) {
-			guess = geoGuess.evaluateDouble();
+			double guess = geoGuess.evaluateDouble();
 			return !Double.isNaN(guess);
 		}
 		return false;

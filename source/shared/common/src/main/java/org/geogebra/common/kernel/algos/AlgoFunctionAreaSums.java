@@ -58,7 +58,7 @@ public abstract class AlgoFunctionAreaSums extends AlgoElement implements DrawIn
 	 **/
 	double CHECKPOINTS = 100;
 
-	private SumType type;
+	private final SumType type;
 
 	private GeoNumberValue d; // input: divider for Rectangle sum, 0..1
 	// input

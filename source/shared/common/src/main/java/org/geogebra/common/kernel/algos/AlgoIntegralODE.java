@@ -45,16 +45,16 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoIntegralODE extends AlgoElement {
 
-	private GeoElement geo; // input
-	private GeoPoint p;
-	private GeoLocus locus; // output
+	private final GeoElement geo; // input
+	private final GeoPoint p;
+	private final GeoLocus locus; // output
 
 	private FunctionalNVar f0 = null;
 
-	private AlgoNumeratorDenominatorFun numAlgo;
-	private AlgoNumeratorDenominatorFun denAlgo;
-	private FunctionalNVar num;
-	private FunctionalNVar den;
+	private final AlgoNumeratorDenominatorFun numAlgo;
+	private final AlgoNumeratorDenominatorFun denAlgo;
+	private final FunctionalNVar num;
+	private final FunctionalNVar den;
 
 	private boolean quotient;
 	private ArrayList<MyPoint> al;
@@ -231,7 +231,7 @@ public class AlgoIntegralODE extends AlgoElement {
 		locus.setDefined(true);
 	}
 
-	private StepHandler stepHandler = new StepHandler() {
+	private final StepHandler stepHandler = new StepHandler() {
 
 		@Override
 		public void handleStep(StepInterpolator interpolator, boolean isLast) {

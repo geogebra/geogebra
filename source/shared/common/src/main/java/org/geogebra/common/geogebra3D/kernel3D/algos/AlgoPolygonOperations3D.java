@@ -70,28 +70,26 @@ public abstract class AlgoPolygonOperations3D extends AlgoElement3D {
 	protected OutputHandler<GeoSegment3D> outputSegments;
 
 	// clipper library compatible types
-	private Path subject;
-	private Path clip;
-	private Paths solution;
+	private final Path subject;
+	private final Path clip;
+	private final Paths solution;
 
 	// auxiliary objects for getting corresponding coords values in 2D coords
 	// w.r.t input poly 0
-	private Coords tmpCoord;
-	private CoordMatrix matrix;
-	private Coords retCoords;
+	private final Coords tmpCoord;
 
 	// 3d line for polygon in two different but not parallel case
-	private GeoLine3D planeIntsctGeoLine3D;
-	private TreeMap<Double, Coords> newCoords;
-	private GeoPoint3D tmpPoint;
-	private ArrayList<Integer> intersectSegmentIndex;
+	private final GeoLine3D planeIntsctGeoLine3D;
+	private final TreeMap<Double, Coords> newCoords;
+	private final GeoPoint3D tmpPoint;
+	private final ArrayList<Integer> intersectSegmentIndex;
 
 	/** polygon operation type */
 	protected PolyOperation operationType;
 	/** output labels */
 	protected String[] labels;
 
-	private boolean silent;
+	private final boolean silent;
 
 	private Coords o1;
 	private Coords d1;
@@ -309,7 +307,7 @@ public abstract class AlgoPolygonOperations3D extends AlgoElement3D {
 			}
 
 			// add clip polygon
-			matrix = this.inPoly0.getCoordSys().getMatrixOrthonormal();
+			CoordMatrix matrix = this.inPoly0.getCoordSys().getMatrixOrthonormal();
 			clip.clear();
 			for (int i = 0; i < this.inPoly1.getPointsLength(); i++) {
 				this.inPoly1.getPoint3D(i).projectPlaneInPlaneCoords(matrix, tmpCoord);
@@ -324,7 +322,7 @@ public abstract class AlgoPolygonOperations3D extends AlgoElement3D {
 			clipper.addPath(clip, PolyType.CLIP, true);
 			clipper.addPath(subject, PolyType.SUBJECT, true);
 
-			boolean solutionValid = false;
+			boolean solutionValid;
 			solution.clear();
 
 			// calculating output polygons
@@ -367,7 +365,8 @@ public abstract class AlgoPolygonOperations3D extends AlgoElement3D {
 					for (int i = 0; i < path.size(); i++) {
 						GeoPoint3D point = outputPoints.getElement(pointCount);
 						DoublePoint calcPoint = path.get(i);
-						retCoords = this.inPoly0.getCoordSys().getPoint(calcPoint.getX(), calcPoint.getY());
+						Coords retCoords =
+								this.inPoly0.getCoordSys().getPoint(calcPoint.getX(), calcPoint.getY());
 
 						point.setCoords(retCoords.getX(), retCoords.getY(), retCoords.getZ(), 1);
 						// Log.debug("x: " + retCoords.getX() + " y: "

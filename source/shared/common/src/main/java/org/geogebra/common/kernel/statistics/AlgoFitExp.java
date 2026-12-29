@@ -38,9 +38,9 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoFitExp extends AlgoElement implements FitAlgo {
 
-	private GeoList geolist; // input
-	private GeoFunction geofunction; // output
-	private RegressionMath regMath;
+	private final GeoList geolist; // input
+	private final GeoFunction geofunction; // output
+	private final RegressionMath regMath;
 
 	/**
 	 * @param cons

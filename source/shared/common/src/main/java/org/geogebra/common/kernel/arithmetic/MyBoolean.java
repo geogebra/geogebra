@@ -40,7 +40,7 @@ public class MyBoolean extends ValidExpression implements BooleanValue, NumberVa
 	private boolean value;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	// #5223
 	private boolean isDefined = true;

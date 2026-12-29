@@ -27,11 +27,10 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoAppend extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoElement geo; // input
-	private GeoList outputList; // output
-	private int size;
-	private int order;
+	private final GeoList inputList; // input
+	private final GeoElement geo; // input
+	private final GeoList outputList; // output
+	private final int order;
 	private static final int ADD_OBJECT_AT_START = 0;
 	private static final int ADD_OBJECT_AT_END = 1;
 
@@ -115,7 +114,7 @@ public class AlgoAppend extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 
 		if (!inputList.isDefined()) {
 			outputList.setUndefined();

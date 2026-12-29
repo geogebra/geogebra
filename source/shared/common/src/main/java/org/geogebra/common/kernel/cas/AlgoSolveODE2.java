@@ -184,7 +184,7 @@ public class AlgoSolveODE2 extends AlgoElement {
 		locus.setDefined(true);
 	}
 
-	private StepHandler stepHandler = new StepHandler() {
+	private final StepHandler stepHandler = new StepHandler() {
 
 		@Override
 		public void init(double t0, double[] y0, double t) {
@@ -203,9 +203,9 @@ public class AlgoSolveODE2 extends AlgoElement {
 
 	private static final class ODE2 implements FirstOrderDifferentialEquations {
 
-		GeoFunctionable b;
-		GeoFunctionable c;
-		GeoFunctionable f;
+		private final GeoFunctionable b;
+		private final GeoFunctionable c;
+		private final GeoFunctionable f;
 
 		private ODE2(GeoFunctionable b, GeoFunctionable c, GeoFunctionable f) {
 			this.b = b;

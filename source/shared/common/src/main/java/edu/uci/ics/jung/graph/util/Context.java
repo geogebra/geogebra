@@ -22,7 +22,7 @@ package edu.uci.ics.jung.graph.util;
  * <code>equals</code>.
  */
 public class Context<G, E> {
-	private static Context instance = new Context();
+	private static final Context instance = new Context();
 
 	/**
 	 * The graph element which defines this context.

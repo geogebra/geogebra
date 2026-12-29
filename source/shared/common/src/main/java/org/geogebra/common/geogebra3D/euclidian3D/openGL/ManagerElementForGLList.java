@@ -29,7 +29,7 @@ import org.geogebra.common.geogebra3D.euclidian3D.draw.Drawable3D;
  */
 public class ManagerElementForGLList extends Manager {
 
-	private Manager managerOriginal;
+	private final Manager managerOriginal;
 	private ArrayList<Double> vx;
 	private ArrayList<Double> vy;
 	private ArrayList<Double> vz;
@@ -203,7 +203,7 @@ public class ManagerElementForGLList extends Manager {
 
 	private static class GLBufferIndicesForGLList implements GLBufferIndices {
 
-		private ManagerElementForGLList manager;
+		private final ManagerElementForGLList manager;
 
 		GLBufferIndicesForGLList(ManagerElementForGLList manager) {
 			this.manager = manager;

@@ -36,12 +36,12 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoLineBisector extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgo {
 
-	private GeoPoint A; // input
-	private GeoPoint B; // input
-	private GeoLine g; // output
+	private final GeoPoint A; // input
+	private final GeoPoint B; // input
+	private final GeoLine g; // output
 
 	// temp
-	private GeoPoint midPoint;
+	private final GeoPoint midPoint;
 	private PPolynomial[] polynomials;
 	private PPolynomial[] botanaPolynomials;
 	private PVariable[] botanaVars;

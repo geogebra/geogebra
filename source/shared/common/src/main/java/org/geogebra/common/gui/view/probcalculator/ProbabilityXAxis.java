@@ -34,8 +34,8 @@ import org.geogebra.common.plugin.Operation;
 public class ProbabilityXAxis {
 	private final Construction construction;
 	private final Kernel kernel;
-	private GeoPoint lowPoint;
-	private GeoPoint highPoint;
+	private final GeoPoint lowPoint;
+	private final GeoPoint highPoint;
 
 	/**
 	 * @param kernel the Kernel

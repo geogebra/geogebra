@@ -39,26 +39,12 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoAngularBisectorLines extends AlgoElement implements SymbolicParametersBotanaAlgo {
 
-	private GeoLine g; // input
-	private GeoLine h; // input
-	private GeoLine[] bisector; // output
+	private final GeoLine g; // input
+	private final GeoLine h; // input
+	private final GeoLine[] bisector; // output
 
-	// temp
-	private double gx;
-	private double gy;
-	private double hx;
-	private double hy;
-	private double wx;
-	private double wy;
-	private double bx;
-	private double by;
-	private double lenH;
-	private double lenG;
-	private double length;
-	private GeoVector[] wv; // direction of bisector line bisector
+	private final GeoVector[] wv; // direction of bisector line bisector
 	private final GeoPoint B; // intersection point of g, h
-	private boolean infiniteB;
-	private int index;
 
 	private PPolynomial[] botanaPolynomials;
 	private PVariable[] botanaVars;
@@ -167,29 +153,33 @@ public class AlgoAngularBisectorLines extends AlgoElement implements SymbolicPar
 	public final void compute() {
 		// calc intersection B of g and h
 		GeoVec3D.cross(g, h, B);
-		infiniteB = B.isInfinite();
 
 		// (gx, gy) is direction of g = B v A
-		gx = g.y;
-		gy = -g.x;
-		lenG = MyMath.length(gx, gy);
+		// temp
+		double gx = g.y;
+		double gy = -g.x;
+		double lenG = MyMath.length(gx, gy);
 		gx /= lenG;
 		gy /= lenG;
 
 		// (hx, hy) is direction of h = B v C
-		hx = h.y;
-		hy = -h.x;
-		lenH = MyMath.length(hx, hy);
+		double hx = h.y;
+		double hy = -h.x;
+		double lenH = MyMath.length(hx, hy);
 		hx /= lenH;
 		hy /= lenH;
 
 		// set direction vector of bisector: (wx, wy)
+		double wx;
+		double wy;
+		boolean infiniteB = B.isInfinite();
 		if (infiniteB) {
 			// if B is at infinity then g and h are parallel
 			// and the bisector line has same direction as g (or h)
 
 			// calc z value of line in the middle of g, h
 			// orientation of g, h may differ: 2 cases
+			int index;
 			if (gx * hx + gy * hy > 0) { // same orientation
 				index = 0; // set first bisector
 				bisector[index].z = (g.z / lenG + h.z / lenH) / 2.0;
@@ -258,7 +248,7 @@ public class AlgoAngularBisectorLines extends AlgoElement implements SymbolicPar
 			}
 
 			// make (wx, wy) a unit vector
-			length = MyMath.length(wx, wy);
+			double length = MyMath.length(wx, wy);
 			wx /= length;
 			wy /= length;
 
@@ -299,8 +289,8 @@ public class AlgoAngularBisectorLines extends AlgoElement implements SymbolicPar
 			}
 
 			// calc B's coords
-			bx = B.inhomX;
-			by = B.inhomY;
+			double bx = B.inhomX;
+			double by = B.inhomY;
 
 			// set first bisector through B
 			bisector[0].x = -wv[0].y;

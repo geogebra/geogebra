@@ -27,7 +27,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 public class AxesLabelsVisibilityProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
 
-	private EuclidianSettings euclidianSettings;
+	private final EuclidianSettings euclidianSettings;
 
 	/**
 	 * Constructs an Axes visibility property.

@@ -31,10 +31,10 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
 public class AlgoPathParameter extends AlgoElement {
 
 	// Take a polygon as input
-	private GeoPointND point;
+	private final GeoPointND point;
 
 	// Output is a GeoNumeric (= a number)
-	private GeoNumeric value;
+	private final GeoNumeric value;
 
 	/**
 	 * @param cons

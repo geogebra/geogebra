@@ -32,7 +32,7 @@ import org.geogebra.common.main.Localization;
 
 public class AnimationSpeedModel extends MultipleOptionsModel {
 	private boolean showSliders = false;
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	public interface IAnimationSpeedListener extends IComboListener, ITextFieldListener {}
 

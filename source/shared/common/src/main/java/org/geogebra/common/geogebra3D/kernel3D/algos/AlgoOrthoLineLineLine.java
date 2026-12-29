@@ -31,7 +31,7 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoOrthoLineLineLine extends AlgoOrthoLineLine {
 
-	private GeoLineND line2; // input
+	private final GeoLineND line2; // input
 
 	/**
 	 * @param cons

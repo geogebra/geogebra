@@ -23,7 +23,8 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class ProtectiveAlgebraOutputFilter implements AlgebraOutputFilter {
 
-	private FunctionAndEquationFilter functionAndEquationFilter = new FunctionAndEquationFilter();
+	private final FunctionAndEquationFilter functionAndEquationFilter =
+			new FunctionAndEquationFilter();
 
 	/**
 	 * Checks whether the geo element's output is allowed.

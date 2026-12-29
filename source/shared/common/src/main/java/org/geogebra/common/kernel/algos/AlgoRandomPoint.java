@@ -32,11 +32,11 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoRandomPoint extends AlgoElement implements SetRandomValue {
 	// input
-	private GeoNumberValue a;
-	private GeoNumberValue b;
-	private GeoNumberValue c;
-	private GeoNumberValue d;
-	private GeoPoint M; // output
+	private final GeoNumberValue a;
+	private final GeoNumberValue b;
+	private final GeoNumberValue c;
+	private final GeoNumberValue d;
+	private final GeoPoint M; // output
 
 	/**
 	 * @param cons

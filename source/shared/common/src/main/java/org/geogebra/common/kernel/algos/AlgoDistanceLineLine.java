@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoDistanceLineLine extends AlgoElement {
 
-	private GeoLine g; // input
-	private GeoLine h; // input
+	private final GeoLine g; // input
+	private final GeoLine h; // input
 	/** output: distance */
 	protected GeoNumeric dist;
 

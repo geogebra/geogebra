@@ -34,10 +34,10 @@ import com.google.j2objc.annotations.Weak;
  */
 public class MyStringBuffer extends ValidExpression implements TextValue {
 
-	private StringBuilder sb;
+	private final StringBuilder sb;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * @param kernel

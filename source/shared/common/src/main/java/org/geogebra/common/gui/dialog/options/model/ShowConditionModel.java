@@ -27,7 +27,7 @@ import org.geogebra.common.main.error.ErrorHelper;
 import org.geogebra.common.util.StringUtil;
 
 public class ShowConditionModel extends OptionsModel {
-	private IShowConditionListener listener;
+	private final IShowConditionListener listener;
 
 	public interface IShowConditionListener extends PropertyListener {
 		@MissingDoc

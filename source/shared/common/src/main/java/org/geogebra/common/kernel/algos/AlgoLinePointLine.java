@@ -43,9 +43,9 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoLinePointLine extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgo {
 
-	private GeoPoint P; // input
-	private Lineable2D l; // input
-	private GeoLine g; // output
+	private final GeoPoint P; // input
+	private final Lineable2D l; // input
+	private final GeoLine g; // output
 	private PPolynomial[] polynomials;
 	private PPolynomial[] botanaPolynomials;
 	private PVariable[] botanaVars;

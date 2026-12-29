@@ -28,7 +28,7 @@ public final class Trace extends TreeMap<TraceSettings, ArrayList<TraceIndex>> {
 
 	private transient TraceIndex lastTraceIndex;
 	private transient ArrayList<TraceIndex> lastTraceIndices;
-	private transient TraceSettings traceSettingsCurrent;
+	private final transient TraceSettings traceSettingsCurrent;
 
 	public Trace() {
 		traceSettingsCurrent = new TraceSettings();

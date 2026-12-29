@@ -25,7 +25,7 @@ import org.geogebra.common.util.AsyncOperation;
 
 public class LabelHiderCallback implements AsyncOperation<GeoElementND[]> {
 
-	private LabelController mLabelController;
+	private final LabelController mLabelController;
 	private boolean storeUndo = true;
 
 	public LabelHiderCallback() {

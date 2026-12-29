@@ -26,7 +26,7 @@ import java.util.Queue;
  */
 public class DoubleArrayPool {
 
-	private Map<Integer, Queue<double[]>> pool = new HashMap<>();
+	private final Map<Integer, Queue<double[]>> pool = new HashMap<>();
 
 	/**
 	 * Requests an array from the pool at given size.

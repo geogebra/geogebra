@@ -42,14 +42,14 @@ import org.geogebra.common.util.debug.Log;
 public class DrawAxis3D extends DrawLine3D {
 
 	private final GGraphics2D labelMeasuringGraphics;
-	private TreeMap<String, DrawAxisLabel3D> labels;
+	private final TreeMap<String, DrawAxisLabel3D> labels;
 	private float numbersXOffset;
 	private float numbersYOffset;
 	private float numbersZOffset;
 	private boolean outsideBox = false;
-	private static double SQRT3_DIV_3 = Math.sqrt(3.0) / 3.0;
-	private Coords tmpCoords1 = new Coords(4);
-	private Coords tmpCoords2 = new Coords(4);
+	private static final double SQRT3_DIV_3 = Math.sqrt(3.0) / 3.0;
+	private final Coords tmpCoords1 = new Coords(4);
+	private final Coords tmpCoords2 = new Coords(4);
 
 	/**
 	 * common constructor

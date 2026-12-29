@@ -37,9 +37,9 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoFitImplicit extends AlgoElement {
 
-	private GeoList pointlist; // input
+	private final GeoList pointlist; // input
 	private final GeoElement orderGeo;
-	private GeoImplicit fitfunction; // output
+	private final GeoImplicit fitfunction; // output
 
 	// variables:
 	private int datasize = 0; // rows in M and Y

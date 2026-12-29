@@ -37,13 +37,13 @@ import org.geogebra.common.util.StringUtil;
  */
 public class AlgoStemPlot extends AlgoElement implements TableAlgo {
 
-	private GeoList geoList; // input
-	private GeoNumeric scaleAdjustment; // input
-	private GeoText text; // output
+	private final GeoList geoList; // input
+	private final GeoNumeric scaleAdjustment; // input
+	private final GeoText text; // output
 	private StringBuilder low;
 	private StringBuilder high;
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	/**
 	 * @param cons

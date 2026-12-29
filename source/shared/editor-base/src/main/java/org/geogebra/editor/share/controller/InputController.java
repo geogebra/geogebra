@@ -1550,8 +1550,8 @@ public class InputController {
 
 	private static void deleteMatrixElementValue(EditorState editorState) {
 		Node selectionStart = editorState.getSelectionStart();
-		SequenceNode matrixElement = selectionStart instanceof SequenceNode
-				? (SequenceNode) selectionStart
+		SequenceNode matrixElement = selectionStart instanceof SequenceNode sequenceNode
+				? sequenceNode
 				: (SequenceNode) selectionStart.getParent();
 		matrixElement.clearChildren();
 		editorState.setCurrentOffset(0);
@@ -1564,10 +1564,10 @@ public class InputController {
 	 * @return if it is protected.
 	 */
 	public static boolean isProtected(Node node) {
-		if (!(node instanceof InternalNode)) {
+		if (!(node instanceof InternalNode internalNode)) {
 			return false;
 		}
-		return ((InternalNode) node).isProtected();
+		return internalNode.isProtected();
 	}
 
 	/**

@@ -40,19 +40,21 @@ public class Hits3D extends Hits {
 
 	private static final long serialVersionUID = 1L;
 	/** set of hits by picking order */
-	private TreeSetOfDrawable3D[] hitSet = new TreeSetOfDrawable3D[Drawable3D.DRAW_PICK_ORDER_MAX];
+	private final TreeSetOfDrawable3D[] hitSet =
+			new TreeSetOfDrawable3D[Drawable3D.DRAW_PICK_ORDER_MAX];
 	/** other hits */
-	private TreeSetOfDrawable3D hitsOthers =
+	private final TreeSetOfDrawable3D hitsOthers =
 			new TreeSetOfDrawable3D(new Drawable3D.DrawableComparator());
 	/** label hits */
-	private TreeSetOfDrawable3D hitsLabels =
+	private final TreeSetOfDrawable3D hitsLabels =
 			new TreeSetOfDrawable3D(new Drawable3D.DrawableComparator());
 	/** set of all the sets */
-	private TreeSet<TreeSetOfDrawable3D> hitSetSet = new TreeSet<>(new Drawable3D.SetComparator());
+	private final TreeSet<TreeSetOfDrawable3D> hitSetSet =
+			new TreeSet<>(new Drawable3D.SetComparator());
 
 	private Hits topHits = new Hits();
 
-	private ArrayList<Drawable3D> drawables3D = new ArrayList<>();
+	private final ArrayList<Drawable3D> drawables3D = new ArrayList<>();
 
 	/** number of quadrics 2D */
 	private int quadCount;

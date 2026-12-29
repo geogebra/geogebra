@@ -36,12 +36,12 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
  */
 public class AlgoConicPartCircle extends AlgoConicPart implements SymbolicParametersBotanaAlgo {
 
-	private GeoPoint center;
-	private GeoPoint startPoint;
-	private GeoPoint endPoint;
+	private final GeoPoint center;
+	private final GeoPoint startPoint;
+	private final GeoPoint endPoint;
 
-	private GeoPoint P;
-	private GeoPoint Q;
+	private final GeoPoint P;
+	private final GeoPoint Q;
 
 	private BotanaCircle botanaParams;
 

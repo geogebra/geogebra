@@ -45,12 +45,11 @@ import org.geogebra.common.kernel.optimization.ExtremumFinderI;
  */
 public class AlgoFunctionMinMax extends AlgoElement {
 
-	private GeoFunctionable f;
-	private GeoNumberValue left; // input
-	private GeoNumberValue right; // input
-	private GeoPoint E; // output
-	private ExtremumFinderI extrFinder = null;
-	private boolean isMin;
+	private final GeoFunctionable f;
+	private final GeoNumberValue left; // input
+	private final GeoNumberValue right; // input
+	private final GeoPoint E; // output
+	private final boolean isMin;
 
 	/**
 	 * Constructor for Extremum[f,l,r]
@@ -130,7 +129,7 @@ public class AlgoFunctionMinMax extends AlgoElement {
 		} // if input is ok?
 
 		// Brent's algorithm
-		extrFinder = kernel.getExtremumFinder();
+		ExtremumFinderI extrFinder = kernel.getExtremumFinder();
 
 		double min =
 				isMin ? extrFinder.findMinimum(l, r, f, 5.0E-8) : extrFinder.findMaximum(l, r, f, 5.0E-8);

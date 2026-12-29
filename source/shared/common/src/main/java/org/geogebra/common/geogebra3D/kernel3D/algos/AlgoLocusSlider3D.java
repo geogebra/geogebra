@@ -36,7 +36,7 @@ public class AlgoLocusSlider3D extends AlgoLocusSliderND<MyPoint3D> {
 	private double[] farZmax;
 	private double lastZ;
 
-	private static int MAX_Z_PIXEL_DIST = MAX_X_PIXEL_DIST;
+	private static final int MAX_Z_PIXEL_DIST = MAX_X_PIXEL_DIST;
 
 	/**
 	 * @param cons

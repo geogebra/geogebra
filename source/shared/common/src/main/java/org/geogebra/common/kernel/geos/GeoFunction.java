@@ -134,7 +134,7 @@ public class GeoFunction extends GeoElement
 	GeoFunction[] substituteFunctions;
 
 	private GeoFunction derivGeoFun;
-	private HashSet<SurfaceEvaluable> surfaceEvaluables;
+	private final HashSet<SurfaceEvaluable> surfaceEvaluables;
 	private Function includesFreehandOrDataFun = null;
 	private Function includesNonContinuousIntegralFun = null;
 	private Function includesDivisionByVarFun = null;

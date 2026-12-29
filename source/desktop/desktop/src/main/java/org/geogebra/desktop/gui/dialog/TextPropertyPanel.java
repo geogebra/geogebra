@@ -50,11 +50,11 @@ public class TextPropertyPanel extends JPanel
 
 	private static final long serialVersionUID = 1L;
 
-	private TextPropertyModel model;
-	private JLabel label;
-	private MyTextFieldD tfTextfieldSize;
+	private final TextPropertyModel model;
+	private final JLabel label;
+	private final MyTextFieldD tfTextfieldSize;
 
-	private LocalizationD loc;
+	private final LocalizationD loc;
 
 	/**
 	 * @param app app

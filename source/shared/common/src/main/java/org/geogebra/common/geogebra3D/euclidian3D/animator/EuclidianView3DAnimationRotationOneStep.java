@@ -27,7 +27,7 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class EuclidianView3DAnimationRotationOneStep extends EuclidianView3DAnimation {
 
-	private boolean checkSameValues;
+	private final boolean checkSameValues;
 	private double aNew;
 	private double bNew;
 

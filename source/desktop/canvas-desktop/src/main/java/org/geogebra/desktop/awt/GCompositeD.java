@@ -21,7 +21,7 @@ import java.awt.Composite;
 import org.geogebra.common.awt.GComposite;
 
 public class GCompositeD implements GComposite {
-	private Composite impl;
+	private final Composite impl;
 
 	public GCompositeD(Composite composite) {
 		impl = composite;

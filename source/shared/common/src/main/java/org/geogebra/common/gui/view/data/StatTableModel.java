@@ -41,7 +41,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class StatTableModel {
 	private App app;
-	private Construction cons;
+	private final Construction cons;
 	private StatTableListener listener;
 
 	/**

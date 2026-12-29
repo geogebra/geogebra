@@ -33,8 +33,8 @@ import org.geogebra.common.util.DoubleUtil;
 public class SliderModel extends OptionsModel {
 	public static final int TEXT_FIELD_FRACTION_DIGITS = 8;
 
-	private ISliderOptionsListener listener;
-	private Kernel kernel;
+	private final ISliderOptionsListener listener;
+	private final Kernel kernel;
 	private boolean widthUnit;
 	private boolean includeRandom;
 	private GColor blobColor;

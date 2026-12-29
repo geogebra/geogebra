@@ -28,10 +28,10 @@ public class SymbolicPolyFunction extends PolyFunction {
 
 	// symbolic coefficients, e.g. expression tree
 	// used to recalc the coefficients of this polynomial
-	private ExpressionNode[] symbCoeffs;
+	private final ExpressionNode[] symbCoeffs;
 
 	/**
-	 * Creates new symbolicpolynomial function
+	 * Creates a new symbolic polynomial function.
 	 *
 	 * @param degree
 	 *            degree of polynomial

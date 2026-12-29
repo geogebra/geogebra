@@ -34,8 +34,8 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class AlgoShuffle extends AlgoElement implements SetRandomValue {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 	private int size;
 
 	/**

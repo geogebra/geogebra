@@ -27,7 +27,7 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 public class DrawSurfaceComposite extends DrawComposite3D {
 
-	private GeoImplicitSurface geoSurface;
+	private final GeoImplicitSurface geoSurface;
 	private GeoElement surfaceCopy;
 
 	/**

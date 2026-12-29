@@ -26,8 +26,8 @@ import org.geogebra.common.kernel.kernelND.GeoEvaluatable;
  * Implementation of TableValuesDimensions.
  */
 public class TableValuesViewDimensions implements TableValuesDimensions, TableValuesListener {
-	private DimensionCache columnCache;
-	private TextSizeMeasurer measurer;
+	private final DimensionCache columnCache;
+	private final TextSizeMeasurer measurer;
 
 	/** Table values model */
 	TableValuesModel tableModel;

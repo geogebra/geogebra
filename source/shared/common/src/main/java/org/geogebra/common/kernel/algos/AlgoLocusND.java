@@ -56,18 +56,14 @@ public abstract class AlgoLocusND<T extends MyPoint> extends AlgoElement {
 	private int minStepsInstance = PathMover.MIN_STEPS;
 
 	protected static final int MAX_X_PIXEL_DIST = 5;
-	private static int MAX_Y_PIXEL_DIST = 5;
+	private static final int MAX_Y_PIXEL_DIST = 5;
 
 	protected GeoPointND movingPoint; // input
 	protected GeoPointND locusPoint; // input
 	protected GeoLocusND<T> locus; // output
 
-	// for efficient dependency handling
-	private GeoElement[] efficientInput;
-	private GeoElement[] standardInput;
-
-	private Path path; // path of P
-	private PathMover pathMover;
+	private final Path path; // path of P
+	private final PathMover pathMover;
 	protected int pointCount;
 
 	// copies of P and Q in a macro kernel
@@ -106,8 +102,8 @@ public abstract class AlgoLocusND<T extends MyPoint> extends AlgoElement {
 	protected boolean[] visibleEV = {false, false, false};
 
 	// small cache of 3 last parameters and Qcopy positions
-	private double[] paramCache = new double[3];
-	private T[] qcopyCache = createQCopyCache(3);
+	private final double[] paramCache = new double[3];
+	private final T[] qcopyCache = createQCopyCache(3);
 	private int cacheIndex = 0;
 
 	// private Updater updater;
@@ -314,7 +310,8 @@ public abstract class AlgoLocusND<T extends MyPoint> extends AlgoElement {
 		// remove P from input set!
 		inSet.remove(movingPoint);
 
-		efficientInput = new GeoElement[inSet.size()];
+		// for efficient dependency handling
+		GeoElement[] efficientInput = new GeoElement[inSet.size()];
 		it = inSet.iterator();
 		int i = 0;
 		while (it.hasNext()) {
@@ -324,7 +321,7 @@ public abstract class AlgoLocusND<T extends MyPoint> extends AlgoElement {
 
 		// the standardInput array should be used for
 		// the dependency graph
-		standardInput = new GeoElement[2];
+		GeoElement[] standardInput = new GeoElement[2];
 		standardInput[0] = (GeoElement) locusPoint;
 		standardInput[1] = (GeoElement) movingPoint;
 

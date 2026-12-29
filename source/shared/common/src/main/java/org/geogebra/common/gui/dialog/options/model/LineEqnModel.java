@@ -34,7 +34,7 @@ import org.geogebra.common.main.Localization;
 @Deprecated // replace with LinearEquationFormProperty
 public class LineEqnModel extends MultipleOptionsModel {
 
-	private List<LinearEquationRepresentable.Form> eqnValues;
+	private final List<LinearEquationRepresentable.Form> eqnValues;
 
 	public LineEqnModel(App app) {
 		super(app);

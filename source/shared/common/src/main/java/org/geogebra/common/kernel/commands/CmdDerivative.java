@@ -37,7 +37,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public final class CmdDerivative extends CommandProcessor {
 
-	private Commands cmd;
+	private final Commands cmd;
 
 	/**
 	 * Create new command processor

@@ -24,8 +24,8 @@ import java.util.ArrayList;
  */
 public class GeometryPacking extends Geometry {
 
-	private int geometryIndex;
-	private GeometriesSetPacking geometrySet;
+	private final int geometryIndex;
+	private final GeometriesSetPacking geometrySet;
 
 	/**
 	 *

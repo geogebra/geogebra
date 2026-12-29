@@ -160,8 +160,8 @@ public abstract class Prover {
 	 */
 	private boolean returnExtraNDGs;
 
-	private List<ProverEngine> proveAutoOrder;
-	private List<ProverEngine> proveDetailsAutoOrder;
+	private final List<ProverEngine> proveAutoOrder;
+	private final List<ProverEngine> proveDetailsAutoOrder;
 
 	/**
 	 * An object which contains a condition description (e.g. "AreCollinear")

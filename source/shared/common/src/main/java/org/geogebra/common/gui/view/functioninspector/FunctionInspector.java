@@ -42,7 +42,7 @@ public abstract class FunctionInspector
 	// ggb fields
 	private Kernel kernel;
 
-	private boolean isIniting;
+	private final boolean isIniting;
 
 	private boolean isChangingValue;
 

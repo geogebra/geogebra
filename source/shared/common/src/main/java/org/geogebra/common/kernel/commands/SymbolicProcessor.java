@@ -56,10 +56,10 @@ import com.google.j2objc.annotations.Weak;
  */
 public class SymbolicProcessor {
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	@Weak
-	private Construction cons;
+	private final Construction cons;
 
 	/**
 	 * Detect assignments of the type a=f(a) so that we can treat them as
@@ -324,12 +324,12 @@ public class SymbolicProcessor {
 	}
 
 	private FunctionVariable[] extractFunctionVariables(ExpressionNode value) {
-		assert isFunctionCall(value);
+		assert isFunctionCall(value) : "Function call expected";
 		return new FunctionVariable[] {(FunctionVariable) value.getRight()};
 	}
 
 	private FunctionVariable[] extractFunctionNVariables(ExpressionNode value) {
-		assert isFunctionNCall(value);
+		assert isFunctionNCall(value) : "Function call expected";
 		MyList args = (MyList) value.getRight();
 		FunctionVariable[] vars = new FunctionVariable[args.size()];
 		for (int i = 0; i < args.size(); i++) {

@@ -31,9 +31,9 @@ import org.geogebra.common.kernel.kernelND.GeoConicNDConstants;
  */
 public class AlgoAxisLength extends AlgoElement {
 
-	private GeoConicND c; // input
-	private GeoNumeric num; // output
-	private int axisId;
+	private final GeoConicND c; // input
+	private final GeoNumeric num; // output
+	private final int axisId;
 
 	/**
 	 * @param cons

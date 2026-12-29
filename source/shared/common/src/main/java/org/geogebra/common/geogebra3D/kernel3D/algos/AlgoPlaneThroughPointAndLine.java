@@ -31,7 +31,7 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoPlaneThroughPointAndLine extends AlgoPlaneThroughPoint {
 
-	private GeoLineND line; // input
+	private final GeoLineND line; // input
 
 	/**
 	 * @param cons

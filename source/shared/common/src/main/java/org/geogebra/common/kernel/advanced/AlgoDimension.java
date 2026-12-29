@@ -29,9 +29,9 @@ import org.geogebra.common.kernel.geos.GeoVector;
 public class AlgoDimension extends AlgoElement {
 
 	private GeoList matrixDimension;
-	private GeoNumeric firstDimension;
+	private final GeoNumeric firstDimension;
 	private GeoNumeric secondDimension;
-	private boolean matrix;
+	private final boolean matrix;
 	private GeoList list;
 	private GeoElement point;
 

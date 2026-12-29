@@ -78,13 +78,13 @@ public class DelaunayTriangulation {
 
 	private int nPoints = 0; // number of points
 	// additional data 4/8/05 used by the iterators
-	private Set<PointDt> _vertices;
+	private final Set<PointDt> _vertices;
 	private Vector<TriangleDt> _triangles;
 
 	// The triangles that were deleted in the last deletePoint iteration.
 	private Vector<TriangleDt> deletedTriangles;
 	// The triangles that were added in the last deletePoint iteration.
-	private Vector<TriangleDt> addedTriangles;
+	private final Vector<TriangleDt> addedTriangles;
 
 	private int _modCount = 0;
 	private int _modCount2 = 0;

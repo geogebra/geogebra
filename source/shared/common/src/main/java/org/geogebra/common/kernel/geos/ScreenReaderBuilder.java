@@ -34,7 +34,7 @@ import com.himamis.retex.renderer.share.serialize.TeXAtomSerializer;
 public class ScreenReaderBuilder {
 	public static final int MANY_PRIMES = 4;
 	private final Localization loc;
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 	private boolean isMobile = false;
 	private TeXAtomSerializer texAtomSerializer;
 

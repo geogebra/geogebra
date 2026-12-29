@@ -30,9 +30,7 @@ import org.geogebra.common.kernel.arithmetic3D.Vector3DValue;
  */
 public class AlgoDependentVector3D extends AlgoElement3D implements DependentAlgo {
 
-	private GeoVector3D vec; // output
-
-	private double[] temp;
+	private final GeoVector3D vec; // output
 
 	/** Creates new AlgoDependentVector */
 	public AlgoDependentVector3D(Construction cons, String label, ExpressionNode root) {
@@ -80,7 +78,7 @@ public class AlgoDependentVector3D extends AlgoElement3D implements DependentAlg
 	public final void compute() {
 		ExpressionNode def = vec.getDefinition();
 		try {
-			temp = ((Vector3DValue) vec.getDefinition().evaluate(StringTemplate.defaultTemplate))
+			double[] temp = ((Vector3DValue) vec.getDefinition().evaluate(StringTemplate.defaultTemplate))
 					.getPointAsDouble();
 
 			vec.setCoords(temp);

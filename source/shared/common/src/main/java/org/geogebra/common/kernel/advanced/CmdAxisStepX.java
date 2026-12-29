@@ -28,7 +28,7 @@ import org.geogebra.common.main.MyError;
  */
 public class CmdAxisStepX extends CommandProcessor {
 
-	private int axis;
+	private final int axis;
 
 	/**
 	 * Create new command processor

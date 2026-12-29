@@ -48,8 +48,8 @@ import org.geogebra.editor.share.util.Unicode;
  */
 public class AlgoProveDetails extends AlgoElement implements UsesCAS {
 
-	private GeoElement root; // input
-	private GeoList list; // output
+	private final GeoElement root; // input
+	private final GeoList list; // output
 	private boolean relTool = false;
 	private String inputFingerprint;
 

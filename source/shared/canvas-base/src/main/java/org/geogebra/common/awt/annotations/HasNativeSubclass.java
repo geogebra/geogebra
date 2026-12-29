@@ -16,4 +16,8 @@
 
 package org.geogebra.common.awt.annotations;
 
+/**
+ * Marks classes that have a native implementation for iOS.
+ * Changes in these classes must be reflected in the respective .m / .h files.
+ */
 public @interface HasNativeSubclass {}

@@ -33,7 +33,7 @@ import org.jspecify.annotations.NonNull;
  */
 public class CommandErrorMessageBuilder implements Restrictable {
 
-	private Localization localization;
+	private final Localization localization;
 
 	private boolean showingSyntax;
 

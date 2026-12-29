@@ -56,11 +56,11 @@ import org.geogebra.common.util.ExtendedBoolean;
 public class GeoConicPart extends GeoConic implements GeoConicPartND, LimitedPath, GeoNumberValue {
 
 	// parameters (e.g. angles) for arc
-	private GeoConicPartParameters parameters;
-	private StringBuilder sbToString = new StringBuilder(50);
+	private final GeoConicPartParameters parameters;
+	private final StringBuilder sbToString = new StringBuilder(50);
 	private PathParameter tempPP;
-	private Coords tmpCoords = new Coords(3);
-	private double[] tmpParameters = new double[2];
+	private final Coords tmpCoords = new Coords(3);
+	private final double[] tmpParameters = new double[2];
 
 	/**
 	 * GeoCirclePart is constructed by AlgoCirclePart...

@@ -34,11 +34,11 @@ import org.geogebra.common.kernel.geos.GeoPoint;
 public class AlgoSpearman extends AlgoElement {
 
 	// input
-	private GeoList geoListPts;
-	private GeoList geoListX;
-	private GeoList geoListY;
+	private final GeoList geoListPts;
+	private final GeoList geoListX;
+	private final GeoList geoListY;
 	// output
-	private GeoNumeric result;
+	private final GeoNumeric result;
 	private SpearmansCorrelation sp;
 
 	private double[] valX;

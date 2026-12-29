@@ -167,7 +167,7 @@ public class XMLStringBuilder {
 	 */
 	public void endTag() {
 		sb.append(currentTagEmpty ? "/>\n" : ">\n");
-		assert currentTag != null;
+		assert currentTag != null : "Cannot close a tag, no tag open";
 		currentTag = null;
 	}
 

@@ -26,8 +26,8 @@ import org.geogebra.common.main.App;
 import org.geogebra.common.util.StringUtil;
 
 public class ColorFunctionModel extends OptionsModel {
-	private IColorFunctionListener listener;
-	private Kernel kernel;
+	private final IColorFunctionListener listener;
+	private final Kernel kernel;
 
 	public interface IColorFunctionListener extends PropertyListener {
 		@MissingDoc

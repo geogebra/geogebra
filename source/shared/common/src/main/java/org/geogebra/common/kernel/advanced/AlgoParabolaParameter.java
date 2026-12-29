@@ -32,8 +32,8 @@ import org.geogebra.common.kernel.kernelND.GeoConicNDConstants;
  */
 public class AlgoParabolaParameter extends AlgoElement {
 
-	private GeoConic c; // input
-	private GeoNumeric num; // output
+	private final GeoConic c; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

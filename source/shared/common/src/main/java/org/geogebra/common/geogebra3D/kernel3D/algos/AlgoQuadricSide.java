@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoQuadricSide extends AlgoQuadric {
 
-	private boolean isHelperAlgo;
-	private GeoConicND bottom;
+	private final boolean isHelperAlgo;
+	private final GeoConicND bottom;
 
 	/**
 	 * @param c

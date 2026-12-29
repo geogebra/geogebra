@@ -35,12 +35,11 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
  */
 public class AlgoSemicircle extends AlgoElement implements SymbolicParametersBotanaAlgo {
 
-	private GeoPoint A; // input
-	private GeoPoint B; // input
-	private GeoConicPart conicPart; // output
+	private final GeoPoint A; // input
+	private final GeoPoint B; // input
+	private final GeoConicPart conicPart; // output
 
-	private GeoPoint M; // midpoint of AB
-	private GeoConic conic;
+	private final GeoConic conic;
 
 	private PPolynomial[] botanaPolynomials;
 	private PVariable[] botanaVars;
@@ -80,10 +79,11 @@ public class AlgoSemicircle extends AlgoElement implements SymbolicParametersBot
 		// helper algo to get midpoint
 		AlgoMidpoint algom = new AlgoMidpoint(cons, A, B);
 		cons.removeFromConstructionList(algom);
-		M = algom.getPoint();
+		// midpoint of AB
+		GeoPoint m = algom.getPoint();
 
 		// helper algo to get circle
-		AlgoCircleTwoPoints algo = new AlgoCircleTwoPoints(cons, M, B);
+		AlgoCircleTwoPoints algo = new AlgoCircleTwoPoints(cons, m, B);
 		cons.removeFromConstructionList(algo);
 		conic = algo.getCircle();
 

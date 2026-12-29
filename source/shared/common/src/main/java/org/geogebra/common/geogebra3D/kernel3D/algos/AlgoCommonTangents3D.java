@@ -37,12 +37,12 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoCommonTangents3D extends AlgoCommonTangentsND {
 
-	private GeoLine3D[] tangents;
+	private final GeoLine3D[] tangents;
 	// private GeoPoint[] tangentPoints;
-	private GeoConic tg;
-	private GeoConic c2d;
-	private GeoConic d2d;
-	private GeoLine3D currentTangent;
+	private final GeoConic tg;
+	private final GeoConic c2d;
+	private final GeoConic d2d;
+	private final GeoLine3D currentTangent;
 	private AlgoIntersectConics algoIntersect;
 	private GeoLine polar;
 

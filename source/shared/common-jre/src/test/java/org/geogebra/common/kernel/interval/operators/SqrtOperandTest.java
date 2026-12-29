@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test;
 
 class SqrtOperandTest {
 
-	private IntervalNodeEvaluator evaluator = new IntervalNodeEvaluator();
+	private final IntervalNodeEvaluator evaluator = new IntervalNodeEvaluator();
 
 	@Test
 	void sqrtPositiveInfinityShouldBePositiveInfinity() {

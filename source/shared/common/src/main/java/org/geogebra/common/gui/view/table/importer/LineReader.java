@@ -21,7 +21,7 @@ import java.io.Reader;
 
 final class LineReader {
 
-	private Reader reader;
+	private final Reader reader;
 	private int nextChar = -1;
 
 	LineReader(Reader reader) {

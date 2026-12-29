@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 @Deprecated // replace with QuadraticEquationFormProperty
 public class ConicEqnModel extends MultipleOptionsModel {
 
-	private Localization loc;
+	private final Localization loc;
 	private int implicitIndex;
 	private int explicitIndex;
 	private int specificIndex;

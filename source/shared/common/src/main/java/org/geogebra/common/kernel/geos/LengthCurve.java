@@ -23,8 +23,8 @@ import org.geogebra.common.kernel.kernelND.GeoCurveCartesianND;
  * T = sqrt(a'(t)^2+b'(t)^2)
  */
 public class LengthCurve implements UnivariateFunction {
-	private GeoCurveCartesianND c1;
-	private double[] f1eval = new double[] {0, 0, 0};
+	private final GeoCurveCartesianND c1;
+	private final double[] f1eval = new double[] {0, 0, 0};
 
 	/**
 	 * Curve length function for numeric estimation of curve length

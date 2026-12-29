@@ -27,7 +27,7 @@ import org.geogebra.common.awt.GRectangle2D;
 import org.geogebra.common.awt.GShape;
 
 public class GAreaD implements GArea, GShapeD {
-	private Area impl;
+	private final Area impl;
 
 	/*
 	 * public Area(GeneralPathClipped boundingPath) { impl = new

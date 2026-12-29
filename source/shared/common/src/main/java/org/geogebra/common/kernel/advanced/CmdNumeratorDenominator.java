@@ -35,7 +35,7 @@ import org.geogebra.common.main.MyError;
  */
 public class CmdNumeratorDenominator extends CommandProcessor {
 
-	private Commands type;
+	private final Commands type;
 
 	/**
 	 * Create new command processor

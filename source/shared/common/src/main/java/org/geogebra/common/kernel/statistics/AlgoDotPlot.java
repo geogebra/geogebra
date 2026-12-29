@@ -45,14 +45,12 @@ import org.geogebra.common.kernel.geos.GeoPoint;
  */
 public class AlgoDotPlot extends AlgoUsingUniqueAndFrequency {
 
-	private GeoList inputList; // input
-	private GeoBoolean stackAdjacentDots; // input
-	private GeoNumeric scale; // input
+	private final GeoList inputList; // input
+	private final GeoBoolean stackAdjacentDots; // input
+	private final GeoNumeric scale; // input
 
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList outputList; // output
 
-	private int oldListSize;
 	private String toolTipText;
 	private double scaleFactor;
 
@@ -129,7 +127,7 @@ public class AlgoDotPlot extends AlgoUsingUniqueAndFrequency {
 	@Override
 	public void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size == 0) {
 			outputList.setUndefined();
 			return;
@@ -154,7 +152,7 @@ public class AlgoDotPlot extends AlgoUsingUniqueAndFrequency {
 			outputList.remove(extraGeo);
 		}
 
-		oldListSize = outputList.size();
+		int oldListSize = outputList.size();
 
 		// ========================================
 		// create dot plot points

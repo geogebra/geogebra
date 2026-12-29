@@ -42,8 +42,8 @@ public class AlgoIntersectPlaneQuadric extends AlgoElement3D {
 	/** intersection */
 	protected GeoConic3D conic;
 
-	private CoordMatrix cm = new CoordMatrix(3, 3);
-	private CoordMatrix tmpMatrix = new CoordMatrix(3, 4);
+	private final CoordMatrix cm = new CoordMatrix(3, 3);
+	private final CoordMatrix tmpMatrix = new CoordMatrix(3, 4);
 	private CoordMatrix parametricMatrix;
 
 	/**

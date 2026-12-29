@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class AlgoChiSquaredDF extends AlgoElement implements AlgoDistributionDF {
 
-	private GeoNumberValue k; // input
-	private BooleanValue cumulative; // optional input
-	private GeoFunction ret; // output
+	private final GeoNumberValue k; // input
+	private final BooleanValue cumulative; // optional input
+	private final GeoFunction ret; // output
 
 	/**
 	 * @param cons

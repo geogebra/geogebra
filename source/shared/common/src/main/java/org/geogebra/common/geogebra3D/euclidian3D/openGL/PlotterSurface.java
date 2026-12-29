@@ -72,9 +72,9 @@ public class PlotterSurface {
 	private PlotterSurfaceElements plotterElements;
 
 	private Coords[] coordsArray = new Coords[0];
-	private Coords normal2 = new Coords(4);
+	private final Coords normal2 = new Coords(4);
 
-	private Coords coords1 = new Coords(4);
+	private final Coords coords1 = new Coords(4);
 
 	protected Coords m = new Coords(4);
 	protected Coords tmpCoords = new Coords(4);
@@ -90,7 +90,7 @@ public class PlotterSurface {
 
 	private final Coords[] centers = new Coords[] {center1, center2};
 
-	private Coords n = new Coords(4);
+	private final Coords n = new Coords(4);
 
 	/** texture coord for out (alpha = 0) */
 	private static final float TEXTURE_FADE_OUT = 0.75f;

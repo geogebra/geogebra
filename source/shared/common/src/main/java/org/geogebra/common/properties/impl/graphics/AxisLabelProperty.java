@@ -36,8 +36,8 @@ import org.jspecify.annotations.Nullable;
 public class AxisLabelProperty extends AbstractValuedProperty<String>
 		implements StringPropertyWithSuggestions {
 
-	private EuclidianSettings euclidianSettings;
-	private int axis;
+	private final EuclidianSettings euclidianSettings;
+	private final int axis;
 
 	/**
 	 * Constructs an xAxis property.

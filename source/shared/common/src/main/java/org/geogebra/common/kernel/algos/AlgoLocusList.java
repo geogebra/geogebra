@@ -43,16 +43,11 @@ public class AlgoLocusList extends AlgoElement {
 
 	ArrayList<AlgoElement> arrLocus;
 
-	private GeoPoint movingPoint; // input
-	private GeoPoint locusPoint; // input
-	private GeoLocus locus; // output
+	private final GeoPoint movingPoint; // input
+	private final GeoPoint locusPoint; // input
+	private final GeoLocus locus; // output
 
-	// for efficient dependency handling
-	private GeoElement[] efficientInput;
-	private GeoElement[] standardInput;
-
-	private Path path; // path of P
-	private boolean foundDefined;
+	private final Path path; // path of P
 	private TreeSet<GeoElement> Qin;
 
 	private boolean shouldUpdateScreenBorders = false;
@@ -267,7 +262,8 @@ public class AlgoLocusList extends AlgoElement {
 		// remove P from input set!
 		inSet.remove(movingPoint);
 
-		efficientInput = new GeoElement[inSet.size()];
+		// for efficient dependency handling
+		GeoElement[] efficientInput = new GeoElement[inSet.size()];
 		it = inSet.iterator();
 		int i = 0;
 		while (it.hasNext()) {
@@ -277,7 +273,7 @@ public class AlgoLocusList extends AlgoElement {
 
 		// the standardInput array should be used for
 		// the dependency graph
-		standardInput = new GeoElement[2];
+		GeoElement[] standardInput = new GeoElement[2];
 		standardInput[0] = locusPoint;
 		standardInput[1] = movingPoint;
 
@@ -308,7 +304,7 @@ public class AlgoLocusList extends AlgoElement {
 		fillLocusArray(locusPoint, movingPoint);
 
 		locus.clearPoints();
-		foundDefined = false;
+		boolean foundDefined = false;
 
 		AlgoElement actLocus;
 		GeoLocus actGeo;

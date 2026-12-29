@@ -42,9 +42,9 @@ public class AlgoPolyhedronNetConvex extends AlgoElement3D {
 
 	protected GeoPolyhedron p;
 	protected NumberValue v;
-	private GeoPolygon bottomFace;
+	private final GeoPolygon bottomFace;
 	protected int iBottom; // number of the polygon used as bottom
-	private GeoSegmentND[] userCutSegments;
+	private final GeoSegmentND[] userCutSegments;
 
 	protected OutputHandler<GeoPolyhedronNet> outputNet;
 
@@ -56,16 +56,16 @@ public class AlgoPolyhedronNetConvex extends AlgoElement3D {
 
 	protected OutputHandler<GeoSegment3D> outputSegments;
 	protected OutputHandler<GeoPolygon3D> outputPolygons;
-	private ArrayList<ArrayList<Integer>> netMap = new ArrayList<>();
-	private ArrayList<PolygonInfoElement> polygonInfo = new ArrayList<>();
-	private ArrayList<ArrayList<Integer>> polygonChildSegsList = new ArrayList<>();
+	private final ArrayList<ArrayList<Integer>> netMap = new ArrayList<>();
+	private final ArrayList<PolygonInfoElement> polygonInfo = new ArrayList<>();
+	private final ArrayList<ArrayList<Integer>> polygonChildSegsList = new ArrayList<>();
 
 	protected ArrayList<GeoSegmentND> segmentList = new ArrayList<>();
 
 	protected ArrayList<SegmentInfo> segmentInfoList = new ArrayList<>();
 
 	private boolean netComplete = true;
-	private Coords projCoord;
+	private final Coords projCoord;
 
 	static class SegmentInfo {
 		int segmentParent1;

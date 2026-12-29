@@ -68,11 +68,11 @@ import org.geogebra.common.util.DoubleUtil;
 public class FunctionInspectorModel {
 
 	// ggb fields
-	private App app;
-	private Kernel kernel;
-	private Construction cons;
+	private final App app;
+	private final Kernel kernel;
+	private final Construction cons;
 	private EuclidianView activeEV;
-	private IFunctionInspectorListener listener;
+	private final IFunctionInspectorListener listener;
 	protected final Localization loc;
 	private final RoundingOptions roundingOptions;
 
@@ -94,14 +94,13 @@ public class FunctionInspectorModel {
 	private static final int COL_CURVATURE = 3;
 
 	// list to store column types of dynamically appended columns
-	private ArrayList<Integer> extraColumnList;
+	private final ArrayList<Integer> extraColumnList;
 
 	// Geos
 	private GeoElement tangentLine;
 	private GeoElement oscCircle;
 	private GeoElement xSegment;
 	private GeoElement ySegment;
-	private GeoElement functionInterval;
 	private GeoElement integralGeo;
 	private GeoElement lengthGeo;
 	private GeoElement areaGeo;
@@ -115,27 +114,25 @@ public class FunctionInspectorModel {
 	private GeoPoint maxPoint;
 	private GeoList pts;
 
-	private ArrayList<GeoElement> intervalTabGeoList;
-	private ArrayList<GeoElement> pointTabGeoList;
-	private ArrayList<GeoElement> hiddenGeoList;
+	private final ArrayList<GeoElement> intervalTabGeoList;
+	private final ArrayList<GeoElement> pointTabGeoList;
+	private final ArrayList<GeoElement> hiddenGeoList;
 	private GeoElementND[] rootGeos;
 
 	// stores lists of column data from the point panel table
-	private ArrayList<Double[]> xyTableCopyList = new ArrayList<>();
+	private final ArrayList<Double[]> xyTableCopyList = new ArrayList<>();
 
-	private double xMin;
-	private double xMax;
 	private double start = -1;
 	private double step = 0.1;
 
 	// private boolean isChangingValue;
-	private int pointCount = 9;
+	private static final int pointCount = 9;
 
-	private ArrayList<String> property = new ArrayList<>();
-	private ArrayList<String> values = new ArrayList<>();
+	private final ArrayList<String> property = new ArrayList<>();
+	private final ArrayList<String> values = new ArrayList<>();
 	// store number values for copy
-	private ArrayList<Double[]> value2 = new ArrayList<>();
-	private String[] columnNames;
+	private final ArrayList<Double[]> value2 = new ArrayList<>();
+	private final String[] columnNames;
 
 	/**
 	 * Default number format
@@ -333,9 +330,9 @@ public class FunctionInspectorModel {
 
 		double[] coords = new double[3];
 		lowPoint.getCoords(coords);
-		xMin = coords[0];
+		double xMin = coords[0];
 		highPoint.getCoords(coords);
-		xMax = coords[0];
+		double xMax = coords[0];
 
 		// value of x that gives min y at endpoints
 		double yMinXval;
@@ -945,7 +942,7 @@ public class FunctionInspectorModel {
 
 		AlgoDependentFunction interval = new AlgoDependentFunction(cons, new Function(expr, x), false);
 
-		functionInterval = interval.getOutput(0);
+		GeoElement functionInterval = interval.getOutput(0);
 		functionInterval.setSelectionAllowed(false);
 		functionInterval.setEuclidianVisible(false);
 		functionInterval.setLineThickness(selectedGeo.getLineThickness() + 5);

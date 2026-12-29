@@ -32,9 +32,9 @@ import org.geogebra.common.kernel.geos.GeoVector;
  */
 public class AlgoLinePointVector extends AlgoElement {
 
-	private GeoPoint P; // input
-	private GeoVector v; // input
-	private GeoLine g; // output
+	private final GeoPoint P; // input
+	private final GeoVector v; // input
+	private final GeoLine g; // output
 
 	/**
 	 * Creates new algo for Line[point, vector]

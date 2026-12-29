@@ -32,10 +32,10 @@ import org.geogebra.common.kernel.kernelND.GeoSegmentND;
 public class AlgoPerimeterPoly extends AlgoElement {
 
 	// Take a polygon as input
-	private GeoPolygon polygon;
+	private final GeoPolygon polygon;
 
 	// Output is a GeoNumeric (= a number)
-	private GeoNumeric circum;
+	private final GeoNumeric circum;
 
 	/**
 	 * @param cons

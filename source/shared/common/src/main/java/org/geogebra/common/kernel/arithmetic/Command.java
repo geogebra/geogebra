@@ -63,10 +63,10 @@ public class Command extends ValidExpression implements ReplaceChildrenByValues,
 	private String name; // internal command name (in English)
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	@Weak
-	private App app;
+	private final App app;
 
 	private GeoElementND[] evalGeos; // evaluated Elements
 	private Macro macro; // command may correspond to a macro

@@ -41,7 +41,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoListElement extends AlgoElement {
 
-	private GeoList geoList; // input
+	private final GeoList geoList; // input
 	private GeoNumberValue index;
 	private GeoNumberValue[] indexes = null; // input
 	private GeoElement indexGeo;

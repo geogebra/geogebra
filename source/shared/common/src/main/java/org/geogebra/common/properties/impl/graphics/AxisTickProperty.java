@@ -32,11 +32,11 @@ import org.jspecify.annotations.Nullable;
  */
 public class AxisTickProperty extends AbstractEnumeratedProperty<Integer>
 		implements IconsEnumeratedProperty<Integer> {
-	private EuclidianSettings euclidianSettings;
+	private final EuclidianSettings euclidianSettings;
 	private final int axis;
-	private EuclidianViewInterfaceCommon euclidianView;
+	private final EuclidianViewInterfaceCommon euclidianView;
 
-	private PropertyResource[] icons = new PropertyResource[] {
+	private final PropertyResource[] icons = new PropertyResource[] {
 		PropertyResource.ICON_AXIS_TICK_MAJOR,
 		PropertyResource.ICON_AXIS_TICK_MAJOR_AND_MINOR,
 		PropertyResource.ICON_AXIS_TICK_OFF

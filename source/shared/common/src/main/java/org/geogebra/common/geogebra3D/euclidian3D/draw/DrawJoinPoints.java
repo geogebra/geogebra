@@ -40,7 +40,7 @@ import org.geogebra.common.plugin.Geometry3DGetter.GeometryType;
  */
 public abstract class DrawJoinPoints extends Drawable3DCurves implements Previewable {
 
-	private double[] drawMinMax = new double[2];
+	private final double[] drawMinMax = new double[2];
 	private Coords startPoint;
 	private Coords endPoint;
 	private ArrayList<GeoPointND> selectedPoints;

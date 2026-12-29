@@ -43,9 +43,9 @@ import org.geogebra.common.util.debug.Log;
 public class AlgoJoinPoints extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgo {
 
-	private GeoPoint P; // input
-	private GeoPoint Q; // input
-	private GeoLine g; // output
+	private final GeoPoint P; // input
+	private final GeoPoint Q; // input
+	private final GeoLine g; // output
 	private PPolynomial[] polynomials;
 	private PVariable[] botanaVars;
 

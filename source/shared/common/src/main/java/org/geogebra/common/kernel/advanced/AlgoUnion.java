@@ -27,11 +27,9 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoUnion extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList inputList2; // input
-	private GeoList outputList; // output
-	private int size;
-	private int size2;
+	private final GeoList inputList; // input
+	private final GeoList inputList2; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons
@@ -79,8 +77,8 @@ public class AlgoUnion extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
-		size2 = inputList2.size();
+		int size = inputList.size();
+		int size2 = inputList2.size();
 
 		if (!inputList.isDefined() || !inputList2.isDefined()) {
 			outputList.setUndefined();

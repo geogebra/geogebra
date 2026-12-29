@@ -21,9 +21,9 @@ import edu.uci.ics.jung.graph.Hypergraph;
  * @author Scott White
  */
 public class UnweightedShortestPath<V, E> implements ShortestPath<V, E>, Distance<V> {
-	private Map<V, Map<V, Number>> mDistanceMap;
-	private Map<V, Map<V, E>> mIncomingEdgeMap;
-	private Hypergraph<V, E> mGraph;
+	private final Map<V, Map<V, Number>> mDistanceMap;
+	private final Map<V, Map<V, E>> mIncomingEdgeMap;
+	private final Hypergraph<V, E> mGraph;
 	private Map<V, Number> distances = new HashMap<V, Number>();
 
 	/**
@@ -33,8 +33,8 @@ public class UnweightedShortestPath<V, E> implements ShortestPath<V, E>, Distanc
 	 *            the graph
 	 */
 	public UnweightedShortestPath(Hypergraph<V, E> g) {
-		mDistanceMap = new HashMap<V, Map<V, Number>>();
-		mIncomingEdgeMap = new HashMap<V, Map<V, E>>();
+		mDistanceMap = new HashMap<>();
+		mIncomingEdgeMap = new HashMap<>();
 		mGraph = g;
 	}
 

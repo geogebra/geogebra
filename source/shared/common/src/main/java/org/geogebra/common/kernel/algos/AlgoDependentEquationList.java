@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.implicit.GeoImplicitCurve;
  */
 public class AlgoDependentEquationList extends AlgoElement implements DependentAlgo {
 
-	private GeoList list; // output
-	private ExpressionNode lhs;
-	private ExpressionNode rhs;
+	private final GeoList list; // output
+	private final ExpressionNode lhs;
+	private final ExpressionNode rhs;
 	private boolean validTypes = true;
 
 	/**

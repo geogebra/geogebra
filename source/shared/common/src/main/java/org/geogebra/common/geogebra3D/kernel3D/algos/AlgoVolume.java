@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.kernelND.HasVolume;
  */
 public class AlgoVolume extends AlgoElement {
 
-	private HasVolume hasVolume; // input
-	private GeoNumeric volume; // output
+	private final HasVolume hasVolume; // input
+	private final GeoNumeric volume; // output
 
 	/**
 	 *

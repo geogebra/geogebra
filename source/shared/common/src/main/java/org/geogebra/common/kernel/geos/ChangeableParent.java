@@ -37,12 +37,12 @@ import org.geogebra.common.plugin.EuclidianStyleConstants;
 public class ChangeableParent {
 
 	private final GeoElementND surface;
-	private GeoNumeric changeableNumber = null;
-	private GeoElementND directorGeo = null;
+	private final GeoNumeric changeableNumber;
+	private final GeoElementND directorGeo;
 	private double startValue;
 	private Coords direction;
 	private Coords centroid;
-	private boolean forPolyhedronNet = false;
+	private final boolean forPolyhedronNet;
 	private GeoPolyhedronInterface parent;
 	private final CoordConverter converter;
 

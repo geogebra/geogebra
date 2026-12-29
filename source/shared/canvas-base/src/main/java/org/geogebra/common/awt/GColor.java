@@ -401,7 +401,7 @@ public final class GColor implements GPaint {
 	 * @return new color as ARGB
 	 */
 	public static GColor newColorHSB(double hue, double saturation, double brightness) {
-		int r = 0, g = 0, b = 0;
+		int r, g, b;
 		if (saturation == 0) {
 			r = g = b = (int) (brightness * 255.0f + 0.5f);
 		} else {

@@ -30,8 +30,8 @@ import org.geogebra.editor.share.input.Character;
  */
 public class MacroConstruction extends Construction {
 
-	private Construction parentCons;
-	private HashSet<String> reservedLabels;
+	private final Construction parentCons;
+	private final HashSet<String> reservedLabels;
 	private boolean globalVariableLookup = false;
 
 	/**

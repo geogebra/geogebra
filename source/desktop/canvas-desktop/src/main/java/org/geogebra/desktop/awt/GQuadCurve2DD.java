@@ -26,7 +26,7 @@ import org.geogebra.common.awt.GRectangle2D;
 
 public class GQuadCurve2DD implements GQuadCurve2D, GShapeD {
 
-	private QuadCurve2D.Double impl;
+	private final QuadCurve2D.Double impl;
 
 	public GQuadCurve2DD() {
 		impl = new QuadCurve2D.Double();

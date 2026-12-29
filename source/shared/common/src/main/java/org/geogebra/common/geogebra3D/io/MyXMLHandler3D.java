@@ -41,8 +41,8 @@ import org.geogebra.common.util.debug.Log;
  */
 public class MyXMLHandler3D extends MyXMLHandler {
 
-	private HashMap<EuclidianSettings3D, String> zmin = new HashMap<>();
-	private HashMap<EuclidianSettings3D, String> zmax = new HashMap<>();
+	private final HashMap<EuclidianSettings3D, String> zmin = new HashMap<>();
+	private final HashMap<EuclidianSettings3D, String> zmax = new HashMap<>();
 
 	/**
 	 * See Kernel3D for using the constructor

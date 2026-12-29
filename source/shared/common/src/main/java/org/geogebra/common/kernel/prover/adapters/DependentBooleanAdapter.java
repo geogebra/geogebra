@@ -65,8 +65,8 @@ public class DependentBooleanAdapter extends ProverAdapter {
 	private boolean leftWasDist = false;
 	private boolean rightWasDist = false;
 	private boolean substNeeded = false;
-	private Set<GeoSegment> allSegmentsFromExpression = new HashSet<>();
-	private ArrayList<PPolynomial> extraPolys = new ArrayList<>();
+	private final Set<GeoSegment> allSegmentsFromExpression = new HashSet<>();
+	private final ArrayList<PPolynomial> extraPolys = new ArrayList<>();
 	private int nrOfMaxDecimals;
 
 	// substitution list of segments with variables

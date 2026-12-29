@@ -165,9 +165,9 @@ public class GeoTriangulatedSurface3D {
 	public static class SurfaceMover {
 		private final int size;
 		private int next;
-		private MyPoint3D[] points;
-		private MyPoint3D[] normals;
-		private Triangle current = new Triangle(
+		private final MyPoint3D[] points;
+		private final MyPoint3D[] normals;
+		private final Triangle current = new Triangle(
 				new CoordsDouble3(0, 0, 0), new CoordsDouble3(0, 0, 0), new CoordsDouble3(0, 0, 0));
 
 		/**

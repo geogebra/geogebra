@@ -24,7 +24,7 @@ import org.geogebra.common.geogebra3D.euclidian3D.EuclidianView3D;
  */
 public class EuclidianView3DAnimationZoom extends EuclidianView3DAnimationScaleAbstract {
 
-	private double zoomFactor;
+	private final double zoomFactor;
 
 	/**
 	 *

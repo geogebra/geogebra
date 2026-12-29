@@ -30,9 +30,8 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoRemoveUndefined extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * Creates new undefined removal algo.
@@ -86,7 +85,7 @@ public class AlgoRemoveUndefined extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 
 		if (!inputList.isDefined()) {
 			outputList.setUndefined();

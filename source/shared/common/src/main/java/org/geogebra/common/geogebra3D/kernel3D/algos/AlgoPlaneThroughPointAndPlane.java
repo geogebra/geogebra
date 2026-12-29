@@ -32,7 +32,7 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoPlaneThroughPointAndPlane extends AlgoPlaneThroughPoint {
 
-	private GeoCoordSys2D cs; // input
+	private final GeoCoordSys2D cs; // input
 
 	/**
 	 * @param cons

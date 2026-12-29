@@ -30,10 +30,9 @@ import org.geogebra.common.util.debug.Log;
 public class AlgoDivisorsSum extends AlgoElement {
 
 	GeoNumeric result;
-	private GeoNumberValue number;
-	private AlgoPrimeFactorization factors;
-	private GeoList factorList;
-	private boolean sum;
+	private final GeoNumberValue number;
+	private final GeoList factorList;
+	private final boolean sum;
 
 	/**
 	 * @param c
@@ -49,7 +48,7 @@ public class AlgoDivisorsSum extends AlgoElement {
 		super(c);
 		this.number = number;
 		this.sum = sum;
-		factors = new AlgoPrimeFactorization(c, number);
+		AlgoPrimeFactorization factors = new AlgoPrimeFactorization(c, number);
 		factorList = factors.getResult();
 		result = new GeoNumeric(cons);
 		setInputOutput();

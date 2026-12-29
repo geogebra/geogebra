@@ -61,8 +61,8 @@ public abstract class UndoManager implements UndoProvider {
 	private ListIterator<UndoCommand> iterator;
 
 	private boolean storeUndoInfoNeededForProperties = false;
-	private List<UndoInfoStoredListener> undoInfoStoredListeners;
-	private ArrayList<UndoPossibleListener> mListener = new ArrayList<>();
+	private final List<UndoInfoStoredListener> undoInfoStoredListeners;
+	private final ArrayList<UndoPossibleListener> mListener = new ArrayList<>();
 	private final List<ActionExecutor> executors = new ArrayList<>();
 	private boolean allowCheckpoints = true;
 	private @Nullable List<GeoElement> elementsBeforeReload;

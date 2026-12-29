@@ -33,13 +33,13 @@ import org.geogebra.common.kernel.geos.GeoVec3D;
  */
 public class AlgoOrthoLinePointConic extends AlgoElement {
 
-	private GeoPoint P; // input
-	private GeoConic l; // input
-	private GeoLine[] g; // output
+	private final GeoPoint P; // input
+	private final GeoConic l; // input
+	private final GeoLine[] g; // output
 
 	private GeoNumeric[] n;
 	private AlgoPointOnPath[] algoPoint;
-	private AlgoClosestPoint closestPoint;
+	private final AlgoClosestPoint closestPoint;
 
 	/**
 	 * Creates new AlgoOrthoLinePointConic.

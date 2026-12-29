@@ -43,13 +43,11 @@ import org.geogebra.common.util.debug.Log;
 import com.google.j2objc.annotations.Weak;
 
 /**
- * @author ggb3D
- *
- *         Evaluator for ExpressionNode (used in Operation.evaluate())
+ * Evaluator for ExpressionNode (used in {@link Operation#handle}).
  */
 public class ExpressionNodeEvaluator implements ExpressionNodeConstants {
 
-	private Localization loc;
+	private final Localization loc;
 
 	/**
 	 * Kernel used to create the results

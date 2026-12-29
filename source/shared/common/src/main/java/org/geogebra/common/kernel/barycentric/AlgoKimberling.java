@@ -38,12 +38,12 @@ import org.geogebra.common.util.MyMath;
 public class AlgoKimberling extends AlgoElement {
 
 	// input
-	private GeoPointND A;
-	private GeoPointND B;
-	private GeoPointND C;
-	private GeoNumberValue n;
+	private final GeoPointND A;
+	private final GeoPointND B;
+	private final GeoPointND C;
+	private final GeoNumberValue n;
 	// output
-	private GeoPointND M;
+	private final GeoPointND M;
 
 	/**
 	 * Creates new algo for triangle center

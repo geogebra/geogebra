@@ -346,7 +346,7 @@ public class ProverBotanasMethod {
 		private String elimVarsWithAlmostFree;
 
 		private PPolynomial[] thesisFactors;
-		private HashMap<GeoElement, PPolynomial[]> geoPolys = new HashMap<>();
+		private final HashMap<GeoElement, PPolynomial[]> geoPolys = new HashMap<>();
 
 		/**
 		 * Number of maximal fix coordinates. -1 if no limit. Sometimes we need

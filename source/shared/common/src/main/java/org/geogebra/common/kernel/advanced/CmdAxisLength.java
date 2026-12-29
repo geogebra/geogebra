@@ -29,7 +29,7 @@ import org.geogebra.common.main.MyError;
  */
 public class CmdAxisLength extends CommandProcessor {
 
-	private int axisId;
+	private final int axisId;
 
 	/**
 	 * Create new command processor

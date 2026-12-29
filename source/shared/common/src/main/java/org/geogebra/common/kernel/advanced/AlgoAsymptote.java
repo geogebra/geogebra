@@ -34,13 +34,13 @@ import org.geogebra.common.kernel.kernelND.GeoConicNDConstants;
  */
 public class AlgoAsymptote extends AlgoElement {
 
-	private GeoConic c; // input
-	private GeoLine[] asymptotes; // output
+	private final GeoConic c; // input
+	private final GeoLine[] asymptotes; // output
 
-	private GeoVec2D[] eigenvec;
-	private double[] halfAxes;
-	private GeoVec2D b;
-	private GeoPoint P; // point on asymptotes = b
+	private final GeoVec2D[] eigenvec;
+	private final double[] halfAxes;
+	private final GeoVec2D b;
+	private final GeoPoint P; // point on asymptotes = b
 
 	/**
 	 * Creates new algo for Asymptote

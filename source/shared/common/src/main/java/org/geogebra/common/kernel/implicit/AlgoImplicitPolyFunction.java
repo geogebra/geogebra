@@ -35,8 +35,8 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoImplicitPolyFunction extends AlgoElement {
 
-	private GeoFunctionNVar function; // input
-	private GeoImplicit implicitPoly; // output
+	private final GeoFunctionNVar function; // input
+	private final GeoImplicit implicitPoly; // output
 
 	/**
 	 * @param c

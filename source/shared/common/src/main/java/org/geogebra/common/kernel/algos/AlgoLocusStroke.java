@@ -36,7 +36,7 @@ import org.geogebra.common.kernel.geos.GeoLocusStroke;
 public class AlgoLocusStroke extends AlgoElement {
 
 	/** output */
-	private GeoLocusStroke poly;
+	private final GeoLocusStroke poly;
 
 	/**
 	 * @param cons

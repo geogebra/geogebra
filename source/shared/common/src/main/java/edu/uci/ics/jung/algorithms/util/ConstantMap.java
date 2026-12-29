@@ -26,7 +26,7 @@ import java.util.Set;
  */
 public class ConstantMap<K, V> implements Map<K, V> {
 
-	private Map<K, V> delegate;
+	private final Map<K, V> delegate;
 
 	/**
 	 * Creates an instance whose {@code get} method always returns {@code value}

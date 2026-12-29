@@ -24,8 +24,8 @@ import org.geogebra.common.gui.menu.MenuItemGroup;
 
 class DrawerMenuImpl implements DrawerMenu {
 
-	private String title;
-	private List<MenuItemGroup> groups;
+	private final String title;
+	private final List<MenuItemGroup> groups;
 
 	DrawerMenuImpl(String title, MenuItemGroup... groups) {
 		this(title, Arrays.asList(groups));

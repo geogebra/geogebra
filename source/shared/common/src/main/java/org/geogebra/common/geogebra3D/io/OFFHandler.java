@@ -49,7 +49,7 @@ public class OFFHandler {
 	/** colors of faces */
 	public GColor[] facesColor;
 
-	private CSVParser parser;
+	private final CSVParser parser;
 	private static final String OFF = "OFF";
 	private static final String COMMENT_PREFIX = "#";
 

@@ -52,7 +52,7 @@ import jsinterop.base.Js;
 
 public class OpentypeFontWrapper implements FontWrapper {
 
-	private JsArray<Object> impl;
+	private final JsArray<Object> impl;
 
 	public OpentypeFontWrapper(JsArray<Object> impl) {
 		this.impl = impl;

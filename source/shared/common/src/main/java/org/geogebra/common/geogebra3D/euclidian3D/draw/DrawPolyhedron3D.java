@@ -58,8 +58,8 @@ public class DrawPolyhedron3D extends Drawable3DSurfaces implements Previewable 
 	private Coords globalCoords;
 	private Coords inPlaneCoords;
 
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
 
 	/**
 	 * Common constructor

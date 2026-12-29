@@ -38,12 +38,10 @@ import org.geogebra.common.plugin.Operation;
 public class AlgoDependentPoint extends AlgoElement
 		implements DependentAlgo, SymbolicParametersBotanaAlgo {
 
-	private GeoPoint P; // output
+	private final GeoPoint P; // output
 
 	private PVariable[] botanaVars;
 	private PPolynomial[] botanaPolynomials;
-
-	private GeoVec2D temp;
 
 	/**
 	 * @param cons
@@ -98,7 +96,8 @@ public class AlgoDependentPoint extends AlgoElement
 	@Override
 	public final void compute() {
 		try {
-			temp = ((VectorValue) P.getDefinition().evaluate(StringTemplate.defaultTemplate)).getVector();
+			GeoVec2D temp =
+					((VectorValue) P.getDefinition().evaluate(StringTemplate.defaultTemplate)).getVector();
 			if (Double.isInfinite(temp.getX()) || Double.isInfinite(temp.getY())) {
 				P.setUndefined();
 			} else {

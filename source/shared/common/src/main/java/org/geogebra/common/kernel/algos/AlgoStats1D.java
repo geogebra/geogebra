@@ -35,12 +35,12 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public abstract class AlgoStats1D extends AlgoElement {
 
-	private GeoList geoList; // data
-	private GeoList geoList2; // frequencies
-	private GeoNumeric Truncate; // input
-	private GeoNumeric result; // output
+	private final GeoList geoList; // data
+	private final GeoList geoList2; // frequencies
+	private final GeoNumeric Truncate; // input
+	private final GeoNumeric result; // output
 
-	private int stat;
+	private final int stat;
 
 	protected static final int STATS_MEAN = 0;
 	protected static final int STATS_VARIANCE = 1;

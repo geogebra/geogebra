@@ -112,10 +112,10 @@ import com.google.j2objc.annotations.Weak;
 public class Manager3D implements Manager3DInterface {
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	@Weak
-	private Construction cons;
+	private final Construction cons;
 
 	private Coords tmpCoords;
 	private Coords tmpCoords2;

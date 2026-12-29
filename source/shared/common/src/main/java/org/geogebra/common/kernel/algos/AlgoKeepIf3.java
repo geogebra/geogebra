@@ -31,11 +31,10 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoKeepIf3 extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private GeoBoolean bool; // input
-	private GeoElement var;
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
+	private final GeoBoolean bool; // input
+	private final GeoElement var;
 
 	/**
 	 * @param cons
@@ -90,7 +89,7 @@ public class AlgoKeepIf3 extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 
 		if (!inputList.isDefined()) {
 			outputList.setUndefined();

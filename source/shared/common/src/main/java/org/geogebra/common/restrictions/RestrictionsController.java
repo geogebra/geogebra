@@ -118,7 +118,7 @@ public final class RestrictionsController implements PropertiesRegistryListener 
 	 * @param restrictions A set of restrictions.
 	 */
 	public void applyRestrictions(@NonNull Restrictions restrictions) {
-		assert delegate != null; // delegate is mandatory, not setting it is a developer error
+		assert delegate != null : "delegate is mandatory, not setting it is a developer error";
 		applyRestrictionsToDelegate(restrictions);
 		// delay setting the restrictions field until after delegates have been notified
 		// (see https://git.geogebra.org/ggb/geogebra/-/merge_requests/9370#note_76206)

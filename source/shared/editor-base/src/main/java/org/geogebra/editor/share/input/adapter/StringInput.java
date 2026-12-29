@@ -23,7 +23,7 @@ import org.geogebra.editor.share.input.KeyboardInputAdapter;
 
 public abstract class StringInput implements KeyboardAdapter {
 
-	private String keyboard;
+	private final String keyboard;
 
 	public StringInput() {
 		this(null);

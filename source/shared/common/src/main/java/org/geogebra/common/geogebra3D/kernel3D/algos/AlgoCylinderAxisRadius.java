@@ -31,7 +31,7 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoCylinderAxisRadius extends AlgoQuadric {
 
-	private GeoLineND axis;
+	private final GeoLineND axis;
 
 	/**
 	 * @param c

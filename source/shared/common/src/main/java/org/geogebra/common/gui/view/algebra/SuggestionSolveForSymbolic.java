@@ -42,7 +42,7 @@ public final class SuggestionSolveForSymbolic extends SuggestionSolve {
 	private static final int EQUATION_LIMIT = 4;
 	private final List<GeoElementND> geos;
 	private final String[] vars;
-	private LabelController labelController = new LabelController();
+	private final LabelController labelController = new LabelController();
 
 	private SuggestionSolveForSymbolic(List<GeoElementND> geos, String[] vars) {
 		super();

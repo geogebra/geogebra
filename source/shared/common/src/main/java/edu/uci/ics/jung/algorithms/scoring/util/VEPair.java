@@ -22,8 +22,8 @@ package edu.uci.ics.jung.algorithms.scoring.util;
  *            the edge type
  */
 public class VEPair<V, E> {
-	private V v;
-	private E e;
+	private final V v;
+	private final E e;
 
 	/**
 	 * Creates an instance with the specified vertex and edge

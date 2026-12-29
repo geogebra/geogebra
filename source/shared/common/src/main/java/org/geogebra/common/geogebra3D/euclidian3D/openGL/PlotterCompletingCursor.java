@@ -29,27 +29,27 @@ public class PlotterCompletingCursor {
 	public static final float START_DRAW = 0.5f;
 	public static final float END_DRAW = 2f;
 
-	private static float coeff = 30f;
-	private static float coeffCircle = 1.25f;
-	private static float coeffCompleting = 1.25f;
-	private static float r = 0.25f;
-	private static float g = 0.25f;
-	private static float b = 0.25f;
-	private static float a = 0.5f;
+	private static final float coeff = 30f;
+	private static final float coeffCircle = 1.25f;
+	private static final float coeffCompleting = 1.25f;
+	private static final float r = 0.25f;
+	private static final float g = 0.25f;
+	private static final float b = 0.25f;
+	private static final float a = 0.5f;
 	/** line width */
 	public static final double WIDTH = 10;
 
 	private int index;
-	private int indexCircle;
-	private int indexCircleOut;
+	private final int indexCircle;
+	private final int indexCircleOut;
 
-	private Manager manager;
+	private final Manager manager;
 
-	private static float[] u;
-	private static float[] v;
+	private static final float[] u;
+	private static final float[] v;
 
 	private static final int longitude = 32;
-	private Coords p = new Coords(3);
+	private final Coords p = new Coords(3);
 
 	static {
 		float dt = (float) 1 / longitude;

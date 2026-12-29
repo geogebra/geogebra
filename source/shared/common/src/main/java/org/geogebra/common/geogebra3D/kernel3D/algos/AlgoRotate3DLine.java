@@ -35,7 +35,7 @@ import org.geogebra.common.kernel.kernelND.GeoLineND;
  */
 public class AlgoRotate3DLine extends AlgoRotate3D {
 
-	private GeoLineND line;
+	private final GeoLineND line;
 
 	AlgoRotate3DLine(
 			Construction cons, String label, GeoElement in, GeoNumberValue angle, GeoLineND line) {

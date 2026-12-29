@@ -27,7 +27,7 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoDynamicCoordinates3D extends AlgoDynamicCoordinates {
 
-	private GeoNumberValue z; // input
+	private final GeoNumberValue z; // input
 
 	/**
 	 * @param cons

@@ -28,7 +28,7 @@ import org.geogebra.common.plugin.EventType;
 
 public class CoordsModel extends MultipleOptionsModel {
 
-	private List<Integer> coordValues;
+	private final List<Integer> coordValues;
 
 	public CoordsModel(App app) {
 		super(app);

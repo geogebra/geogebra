@@ -44,7 +44,7 @@ public class AlgoFrequencyTable extends AlgoElement implements TableAlgo {
 		BARCHART
 	}
 
-	private InputType type;
+	private final InputType type;
 
 	private GeoList dataList; // input
 	private GeoList classList; // input
@@ -63,7 +63,7 @@ public class AlgoFrequencyTable extends AlgoElement implements TableAlgo {
 	private String[] strValue = null;
 	private String[] strFrequency = null;
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	private void createTable() {
 		table = new GeoText(cons);

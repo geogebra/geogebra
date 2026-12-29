@@ -33,7 +33,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoSVD extends AlgoElement {
 
-	private GeoList listOfLines; // input
+	private final GeoList listOfLines; // input
 	private int rows = 0; // rows in M
 	private int columns = 0; // columns in M
 	private RealMatrix M = null;
@@ -41,7 +41,7 @@ public class AlgoSVD extends AlgoElement {
 	private RealMatrix U;
 	private RealMatrix S;
 	private RealMatrix V;
-	private GeoList listOfMatrices; // output
+	private final GeoList listOfMatrices; // output
 
 	/**
 	 * @param cons

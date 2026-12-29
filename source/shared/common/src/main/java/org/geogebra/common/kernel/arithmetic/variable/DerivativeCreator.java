@@ -25,7 +25,7 @@ import org.geogebra.common.kernel.parser.FunctionParser;
 
 class DerivativeCreator {
 
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	DerivativeCreator(Kernel kernel) {
 		this.kernel = kernel;

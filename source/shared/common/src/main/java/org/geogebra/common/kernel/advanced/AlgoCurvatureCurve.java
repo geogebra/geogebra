@@ -35,9 +35,9 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoCurvatureCurve extends AlgoElement {
 
-	private GeoPointND A; // input
+	private final GeoPointND A; // input
 	private GeoCurveCartesianND f;
-	private GeoNumeric K; // output
+	private final GeoNumeric K; // output
 	private GeoConicND gc = null;
 	private double[] deriv = null;
 

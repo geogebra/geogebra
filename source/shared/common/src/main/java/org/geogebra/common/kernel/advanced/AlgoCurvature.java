@@ -33,9 +33,9 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoCurvature extends AlgoElement {
 
-	private GeoPointND A; // input
-	private GeoFunction f;
-	private GeoNumeric K; // output
+	private final GeoPointND A; // input
+	private final GeoFunction f;
+	private final GeoNumeric K; // output
 
 	/**
 	 * @param cons

@@ -31,11 +31,11 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoDependentFunctionNVar extends AlgoElement implements DependentAlgo {
 
-	private FunctionNVar fun;
-	private GeoFunctionNVar f; // output
-	private ExpressionNode expression;
+	private final FunctionNVar fun;
+	private final GeoFunctionNVar f; // output
+	private final ExpressionNode expression;
 	private FunctionNVar expandedFun;
-	private boolean expContainsFunctions;
+	private final boolean expContainsFunctions;
 
 	/**
 	 * @param cons construction

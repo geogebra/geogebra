@@ -26,11 +26,11 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
 
 public class AlgoCornerConicSection extends AlgoElement3D {
 
-	private GeoConicSection conic;
+	private final GeoConicSection conic;
 
-	private OutputHandler<GeoElement> outputPoints; // output
+	private final OutputHandler<GeoElement> outputPoints; // output
 
-	private AlgoIntersectPlaneQuadricLimited algoParent;
+	private final AlgoIntersectPlaneQuadricLimited algoParent;
 
 	/**
 	 * @param c

@@ -34,7 +34,7 @@ abstract class QuadTree {
 	protected double scaleX;
 	protected double scaleY;
 	protected ArrayList<MyPoint> locusPoints;
-	private ContourAssembler contour;
+	private final ContourAssembler contour;
 	static final int LIST_THRESHOLD = 400;
 
 	QuadTree() {

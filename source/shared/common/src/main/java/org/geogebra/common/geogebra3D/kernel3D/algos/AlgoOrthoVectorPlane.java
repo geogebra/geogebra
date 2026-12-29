@@ -38,7 +38,7 @@ public class AlgoOrthoVectorPlane extends AlgoElement3D {
 	protected GeoCoordSys2D plane;
 
 	/** ortho vector (output) */
-	private GeoVector3D vector;
+	private final GeoVector3D vector;
 
 	/**
 	 * output coords

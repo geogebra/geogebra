@@ -25,8 +25,8 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 public class StickToEdgeProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
 	private final int axis;
-	private EuclidianSettings euclidianSettings;
-	private EuclidianViewInterfaceCommon euclidianView;
+	private final EuclidianSettings euclidianSettings;
+	private final EuclidianViewInterfaceCommon euclidianView;
 
 	/** Creates a property enable/disable stick to edge property of axis.
 	 * @param localization localization

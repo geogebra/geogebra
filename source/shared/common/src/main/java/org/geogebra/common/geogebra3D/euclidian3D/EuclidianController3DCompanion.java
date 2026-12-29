@@ -54,11 +54,11 @@ import org.jspecify.annotations.NonNull;
 public class EuclidianController3DCompanion extends EuclidianControllerFor3DCompanion {
 
 	private EuclidianController3D ec3D;
-	private Coords tmpCoords1 = new Coords(4);
-	private Coords tmpCoords2 = new Coords(4);
-	private Coords tmpCoordsForOrigin = new Coords(4);
-	private Coords tmpCoordsForDirection = new Coords(4);
-	private Coords captureCoords = Coords.createInhomCoorsInD3();
+	private final Coords tmpCoords1 = new Coords(4);
+	private final Coords tmpCoords2 = new Coords(4);
+	private final Coords tmpCoordsForOrigin = new Coords(4);
+	private final Coords tmpCoordsForDirection = new Coords(4);
+	private final Coords captureCoords = Coords.createInhomCoorsInD3();
 
 	/** precision in Z */
 	private static final double AR_ROUNDING_PRECISION_PERCENTAGE = 10.0 / 100.0;

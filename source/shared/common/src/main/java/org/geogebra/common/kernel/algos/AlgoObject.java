@@ -31,9 +31,8 @@ import org.geogebra.common.kernel.geos.GeoText;
 public class AlgoObject extends AlgoElement {
 
 	private GeoElement geo; // output
-	private GeoText text; // input
+	private final GeoText text; // input
 
-	private String currentLabel;
 	private GeoElement refObject; // referenced object
 	private GeoElement[] inputForUpdateSetPropagation;
 
@@ -129,7 +128,7 @@ public class AlgoObject extends AlgoElement {
 
 	private void updateReferencedObject() {
 		// get new object
-		currentLabel = text.getTextString();
+		String currentLabel = text.getTextString();
 
 		/*
 		 * Do not remove this algorithm from update set of old referenced

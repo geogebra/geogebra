@@ -37,8 +37,8 @@ import org.geogebra.common.plugin.Operation;
 public class AlgoIf extends AlgoElement {
 
 	private GeoElement result; // output
-	private ArrayList<GeoElement> alternatives;
-	private ArrayList<GeoBoolean> conditions;
+	private final ArrayList<GeoElement> alternatives;
+	private final ArrayList<GeoBoolean> conditions;
 
 	/**
 	 * Algorithm for handling of an if-then-else construct

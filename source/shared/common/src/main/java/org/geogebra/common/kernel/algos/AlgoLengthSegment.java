@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.kernelND.GeoSegmentND;
  */
 public class AlgoLengthSegment extends AlgoElement {
 
-	private GeoSegmentND seg; // input
-	private GeoNumeric num; // output
+	private final GeoSegmentND seg; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

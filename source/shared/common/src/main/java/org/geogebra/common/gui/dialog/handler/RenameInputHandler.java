@@ -33,9 +33,9 @@ import org.geogebra.common.util.AsyncOperation;
 public class RenameInputHandler implements InputHandler {
 	private GeoElementND geo;
 
-	private boolean storeUndo;
+	private final boolean storeUndo;
 
-	private App app;
+	private final App app;
 
 	/**
 	 * @param app

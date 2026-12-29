@@ -40,9 +40,9 @@ public class AlgoPlaneTwoLines extends AlgoElement3D {
 	protected GeoCoordSys2D cs;
 
 	/** 3D lines */
-	private GeoLineND a;
+	private final GeoLineND a;
 
-	private GeoLineND b;
+	private final GeoLineND b;
 
 	/**
 	 * create a plane joining lines, with label.

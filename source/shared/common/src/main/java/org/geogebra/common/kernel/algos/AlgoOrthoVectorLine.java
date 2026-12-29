@@ -32,8 +32,8 @@ import org.geogebra.common.kernel.geos.GeoVector;
  */
 public class AlgoOrthoVectorLine extends AlgoElement {
 
-	private GeoLine g; // input
-	private GeoVector n; // output
+	private final GeoLine g; // input
+	private final GeoVector n; // output
 
 	// private GeoPoint startPoint;
 

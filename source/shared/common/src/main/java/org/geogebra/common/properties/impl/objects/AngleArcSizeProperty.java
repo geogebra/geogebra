@@ -28,7 +28,7 @@ import org.geogebra.common.properties.impl.objects.delegate.NotApplicablePropert
 public class AngleArcSizeProperty extends AbstractValuedProperty<Integer>
 		implements RangeProperty<Integer> {
 
-	private AngleProperties geoElement;
+	private final AngleProperties geoElement;
 
 	/**
 	 * @param localization localization

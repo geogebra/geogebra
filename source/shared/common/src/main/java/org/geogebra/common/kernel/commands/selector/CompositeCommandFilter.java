@@ -27,7 +27,7 @@ import org.geogebra.common.kernel.commands.Commands;
  */
 final class CompositeCommandFilter implements CommandFilter {
 
-	private List<CommandFilter> filters;
+	private final List<CommandFilter> filters;
 
 	/**
 	 * Create a CompositeCommandFilter.

@@ -25,7 +25,7 @@ import org.hamcrest.TypeSafeMatcher;
 
 public class MultipleResultsMatcher extends TypeSafeMatcher<String> {
 
-	private List<ValidResult> validResults;
+	private final List<ValidResult> validResults;
 
 	public MultipleResultsMatcher(String... validResults) {
 		this.validResults = removeSpaces(validResults);

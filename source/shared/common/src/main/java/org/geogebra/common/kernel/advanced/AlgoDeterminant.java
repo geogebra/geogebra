@@ -32,8 +32,8 @@ import org.geogebra.common.util.GgbMat;
  */
 public class AlgoDeterminant extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoNumeric num; // output
+	private final GeoList inputList; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

@@ -32,12 +32,12 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoVerticalText extends AlgoElement {
 
-	private GeoText text; // output
-	private GeoText args; // input
-	private GeoPointND startPoint; // optional input
+	private final GeoText text; // output
+	private final GeoText args; // input
+	private final GeoPointND startPoint; // optional input
 	private GeoPointND startPointCopy;
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	/**
 	 * Creates new algo for vertical text

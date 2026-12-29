@@ -128,7 +128,7 @@ public class Function extends FunctionNVar
 	 */
 	public Function(ExpressionNode expr, FunctionVariable[] buildVariables) {
 		super(expr, buildVariables);
-		assert buildVariables.length == 1;
+		assert buildVariables.length == 1 : "A single variable expected";
 	}
 
 	@Override

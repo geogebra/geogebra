@@ -24,10 +24,10 @@ import org.geogebra.common.kernel.kernelND.GeoPlaneND;
 
 public class AlgoDistancePlanes extends AlgoElement3D {
 
-	private GeoPlaneND g3D;
-	private GeoPlaneND h3D;
+	private final GeoPlaneND g3D;
+	private final GeoPlaneND h3D;
 
-	private GeoNumeric dist;
+	private final GeoNumeric dist;
 
 	/**
 	 * @param c

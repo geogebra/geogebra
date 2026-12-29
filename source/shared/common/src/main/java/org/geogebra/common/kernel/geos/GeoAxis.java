@@ -34,12 +34,12 @@ import org.geogebra.common.plugin.GeoClass;
  */
 public class GeoAxis extends GeoLine implements GeoAxisND {
 
-	private int type;
+	private final int type;
 	// for numbers and ticks
-	private int ticksize = 5; // TODO
+	private static final int ticksize = 5; // TODO
 
 	/** color used when axis is colored (not black) in 3D view */
-	private GColor coloredColorFor3D;
+	private final GColor coloredColorFor3D;
 
 	/**
 	 * Creates new axis

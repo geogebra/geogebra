@@ -30,7 +30,7 @@ import org.geogebra.common.main.error.ErrorHandler;
 import org.geogebra.common.scientific.LabelController;
 
 public class ObjectNameModel extends OptionsModel {
-	private IObjectNameListener listener;
+	private final IObjectNameListener listener;
 	private RenameInputHandler nameInputHandler;
 	private RedefineInputHandler defInputHandler;
 	private GeoElementND currentGeo;

@@ -28,9 +28,9 @@ import org.geogebra.common.kernel.geos.HasCorners;
  */
 public class AlgoTextCorner extends AlgoElement {
 
-	private HasCorners txt; // input
-	private GeoPoint corner; // output
-	private GeoNumberValue number;
+	private final HasCorners txt; // input
+	private final GeoPoint corner; // output
+	private final GeoNumberValue number;
 
 	/**
 	 * @param cons

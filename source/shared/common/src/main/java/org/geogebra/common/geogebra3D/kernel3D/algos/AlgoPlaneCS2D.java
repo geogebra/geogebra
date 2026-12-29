@@ -36,7 +36,7 @@ public class AlgoPlaneCS2D extends AlgoElement3D {
 	protected GeoCoordSys2D cs;
 
 	/** polygon */
-	private GeoCoordSys2D csInput;
+	private final GeoCoordSys2D csInput;
 
 	/**
 	 * @param c

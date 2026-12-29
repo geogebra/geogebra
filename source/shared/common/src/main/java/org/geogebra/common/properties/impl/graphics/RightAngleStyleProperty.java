@@ -30,7 +30,7 @@ public class RightAngleStyleProperty extends AbstractEnumeratedProperty<Integer>
 		implements IconsEnumeratedProperty<Integer> {
 	private final App app;
 
-	private PropertyResource[] icons = new PropertyResource[] {
+	private final PropertyResource[] icons = new PropertyResource[] {
 		PropertyResource.ICON_RIGHT_ANGLE_STYLE_NONE,
 		PropertyResource.ICON_RIGHT_ANGLE_STYLE_SQUARE,
 		PropertyResource.ICON_RIGHT_ANGLE_STYLE_DOT,

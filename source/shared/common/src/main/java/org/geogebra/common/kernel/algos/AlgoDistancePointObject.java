@@ -47,10 +47,10 @@ public class AlgoDistancePointObject extends AlgoElement implements DistanceAlgo
 	private static final double MIN_INTERVAL = 200;
 	private static final int FINE_TUNE_STEPS = 15;
 
-	private GeoPointND P; // input
-	private GeoElementND g; // input
-	private GeoNumeric dist; // output
-	private AlgoClosestPoint closePt;
+	private final GeoPointND P; // input
+	private final GeoElementND g; // input
+	private final GeoNumeric dist; // output
+	private final AlgoClosestPoint closePt;
 
 	/**
 	 * Distance between point and object.

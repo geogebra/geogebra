@@ -45,8 +45,8 @@ public class AlgoIntersectPolygons3D extends AlgoElement3D {
 	protected ArrayList<Coords> intersectingCoords;
 
 	// temporary lines
-	private GeoSegmentND[] segA;
-	private GeoSegmentND[] segB;
+	private final GeoSegmentND[] segA;
+	private final GeoSegmentND[] segB;
 
 	/**
 	 * constructor with labels

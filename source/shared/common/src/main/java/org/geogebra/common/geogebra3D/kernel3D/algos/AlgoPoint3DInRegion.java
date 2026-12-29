@@ -26,8 +26,8 @@ import org.geogebra.common.kernel.matrix.Coords;
 
 public class AlgoPoint3DInRegion extends AlgoElement3D {
 
-	private Region region; // input
-	private GeoPoint3D P; // output
+	private final Region region; // input
+	private final GeoPoint3D P; // output
 
 	/**
 	 * @param cons

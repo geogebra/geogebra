@@ -28,8 +28,8 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoOrdinal extends AlgoElement {
 
-	private GeoNumeric n; // input
-	private GeoText text; // output
+	private final GeoNumeric n; // input
+	private final GeoText text; // output
 
 	/**
 	 * @param cons

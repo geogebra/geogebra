@@ -55,7 +55,7 @@ public class CellFormat implements CellFormatInterface {
 	private String cellFormatString;
 
 	// Array of format tables
-	private NonNullHashMap[] formatMapArray;
+	private final NonNullHashMap[] formatMapArray;
 
 	// Format types.
 	// These are also array indices, so they must be sequential: 0..n
@@ -65,7 +65,7 @@ public class CellFormat implements CellFormatInterface {
 	public static final int FORMAT_FONTSTYLE = 3;
 	public static final int FORMAT_FGCOLOR = 4;
 
-	private int formatCount = 5;
+	private static final int formatCount = 5;
 
 	// Alignment constants
 	public static final int ALIGN_LEFT = 2; // SwingConstants.LEFT;

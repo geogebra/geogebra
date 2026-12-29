@@ -26,7 +26,7 @@ import org.geogebra.common.gui.menu.MenuItem;
  */
 public class MenuItemGroupImpl extends AbstractMenuItemGroup {
 
-	private List<MenuItem> menuItems;
+	private final List<MenuItem> menuItems;
 
 	public MenuItemGroupImpl(List<MenuItem> menuItems) {
 		this(null, menuItems);

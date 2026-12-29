@@ -45,10 +45,10 @@ public class AlgoTTest2 extends AlgoElement {
 	private GeoNumeric sd1;
 	private GeoNumeric n0;
 	private GeoNumeric n1;
-	private GeoText tail;
-	private GeoBoolean pooled;
+	private final GeoText tail;
+	private final GeoBoolean pooled;
 
-	private GeoList result; // output
+	private final GeoList result; // output
 	private TTest tTestImpl;
 	private double[] val0;
 	private double[] val1;

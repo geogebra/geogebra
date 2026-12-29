@@ -36,11 +36,11 @@ import org.jspecify.annotations.NonNull;
  */
 public class Settings {
 
-	private Set<Resettable> resettableSettings;
+	private final Set<Resettable> resettableSettings;
 
 	private final EuclidianSettings[] euclidianSettings;
 
-	private HashMap<String, EuclidianSettings> euclidianSettingsForPlane;
+	private final HashMap<String, EuclidianSettings> euclidianSettingsForPlane;
 
 	private AlgebraSettings algebraSettings;
 

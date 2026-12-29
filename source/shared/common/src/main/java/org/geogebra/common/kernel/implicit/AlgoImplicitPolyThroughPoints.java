@@ -26,8 +26,8 @@ import org.geogebra.common.kernel.geos.GeoList;
  *
  */
 public class AlgoImplicitPolyThroughPoints extends AlgoElement {
-	private GeoList P; // input points
-	private GeoImplicit implicitPoly; // output
+	private final GeoList P; // input points
+	private final GeoImplicit implicitPoly; // output
 
 	/**
 	 * @param cons

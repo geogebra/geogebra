@@ -27,7 +27,7 @@ import org.geogebra.common.util.AsyncOperation;
  */
 public final class TestErrorHandler implements ErrorLogger {
 
-	private boolean withSliders;
+	private final boolean withSliders;
 
 	/**
 	 * Singleton instance

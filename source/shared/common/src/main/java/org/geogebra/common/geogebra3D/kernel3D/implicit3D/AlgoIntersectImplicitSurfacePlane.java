@@ -39,9 +39,9 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoIntersectImplicitSurfacePlane extends AlgoElement implements HasShortSyntax {
 
-	private GeoImplicitSurface surface;
-	private GeoPlaneND plane;
-	private GeoImplicitCurve3D curve;
+	private final GeoImplicitSurface surface;
+	private final GeoPlaneND plane;
+	private final GeoImplicitCurve3D curve;
 	private boolean shortSyntax;
 
 	/**

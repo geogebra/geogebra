@@ -31,8 +31,8 @@ import org.geogebra.common.util.GgbMat;
  */
 public class AlgoReducedRowEchelonForm extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * Creates new reduced echelon form algo

@@ -258,9 +258,9 @@ public final class ChiSquarePanelW extends ChiSquarePanel implements ChangeHandl
 	 */
 	public final class ChiSquareCellW extends ChiSquareCell implements FocusHandler, KeyUpHandler {
 
-		private FlowPanel wrappedCellPanel;
-		private AutoCompleteTextFieldW fldInput;
-		private Label[] label;
+		private final FlowPanel wrappedCellPanel;
+		private final AutoCompleteTextFieldW fldInput;
+		private final Label[] label;
 
 		private Boolean isInputCell = false;
 

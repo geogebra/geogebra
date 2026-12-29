@@ -33,8 +33,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  *
  */
 public class DrawSegment3D extends DrawCoordSys1D {
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
 	private double radius = 0;
 
 	/**

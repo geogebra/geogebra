@@ -49,13 +49,13 @@ public class AlgoIntersectPathLinePolygon extends AlgoElement {
 	protected OutputHandler<GeoElement> outputSegments; // output
 
 	protected TreeMap<Double, Coords> newCoords;
-	private Coords project = Coords.createInhomCoorsInD3();
+	private final Coords project = Coords.createInhomCoorsInD3();
 	private Coords project1;
 	private Coords project2;
 	private double[] lineCoords;
 	private double[] tmp;
 
-	private double[] parameters = new double[2];
+	private final double[] parameters = new double[2];
 	protected Coords o1;
 	protected Coords d1;
 	private boolean hasLabels = false;

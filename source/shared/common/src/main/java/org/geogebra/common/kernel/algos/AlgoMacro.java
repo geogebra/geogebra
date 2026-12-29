@@ -53,11 +53,11 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoMacro extends AlgoElement implements AlgoMacroInterface, FixedPathRegionAlgo {
 
-	private Macro macro;
+	private final Macro macro;
 
 	// macro construction, its input and output used by this algo
-	private GeoElement[] macroInput;
-	private GeoElement[] macroOutput;
+	private final GeoElement[] macroInput;
+	private final GeoElement[] macroOutput;
 
 	// maps macro geos to algo geos
 	private HashMap<GeoElementND, GeoElement> macroToAlgoMap;

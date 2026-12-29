@@ -40,7 +40,7 @@ public class AlgoIntersectLinePolygon3D extends AlgoElement3D {
 
 	protected OutputHandler<GeoElement> outputPoints; // output
 
-	private TreeMap<Double, Coords> newCoords;
+	private final TreeMap<Double, Coords> newCoords;
 	protected Coords o1;
 	protected Coords d1;
 

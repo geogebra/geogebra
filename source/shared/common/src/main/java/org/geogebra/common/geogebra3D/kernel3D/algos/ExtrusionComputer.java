@@ -27,7 +27,7 @@ public class ExtrusionComputer {
 	private static final int MIN_COMPUTATIONS_VALIDATING_DRAGGING = 1;
 	private static final int MIN_COMPUTATIONS_VALIDATING_DRAGGING_AR = 15;
 
-	private AlgoForExtrusion algo;
+	private final AlgoForExtrusion algo;
 	private int computed;
 
 	/**

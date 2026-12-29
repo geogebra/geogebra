@@ -38,14 +38,14 @@ import org.geogebra.common.kernel.geos.GeoVector;
  */
 public class AlgoCurvatureVectorCurve extends AlgoElement {
 
-	private GeoPoint A; // input
+	private final GeoPoint A; // input
 	private GeoCurveCartesian f; // input
 	private GeoCurveCartesian f1; // f1 = f'
 	private GeoCurveCartesian f2; // f2 = f''
-	private GeoVector v; // output
+	private final GeoVector v; // output
 
-	private double[] f1eval = new double[2];
-	private double[] f2eval = new double[2];
+	private final double[] f1eval = new double[2];
+	private final double[] f2eval = new double[2];
 
 	AlgoDerivative algoCAS;
 	AlgoDerivative algoCAS2;

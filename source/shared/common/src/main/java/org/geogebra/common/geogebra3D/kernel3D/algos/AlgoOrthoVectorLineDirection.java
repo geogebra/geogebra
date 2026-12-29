@@ -34,12 +34,12 @@ import org.geogebra.common.kernel.matrix.Coords;
 public class AlgoOrthoVectorLineDirection extends AlgoElement3D {
 
 	// input
-	private GeoLineND line;
-	private GeoDirectionND direction;
+	private final GeoLineND line;
+	private final GeoDirectionND direction;
 
 	// output
 	/** ortho vector */
-	private GeoVector3D vector;
+	private final GeoVector3D vector;
 
 	/**
 	 * Creates new AlgoIntersectLinePlane

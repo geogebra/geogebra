@@ -122,8 +122,8 @@ public class GeoPolyhedron extends GeoElement3D
 	/** edges */
 	protected TreeMap<Long, GeoSegment3D> segments;
 
-	/** edges linked (e.g basis of the prism -- WARNING: not always updated) */
-	private TreeMap<ConstructionElementCycle, GeoSegmentND> segmentsLinked;
+	/** edges linked (e.g. basis of the prism -- WARNING: not always updated) */
+	private final TreeMap<ConstructionElementCycle, GeoSegmentND> segmentsLinked;
 
 	/** faces index */
 	protected TreeMap<ConstructionElementCycle, Integer> polygonsIndex;
@@ -149,7 +149,7 @@ public class GeoPolyhedron extends GeoElement3D
 	 */
 	private int topFaceIndex;
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 	private boolean allLabelsAreSet = false;
 	private static Comparator<GeoPointND> pointIdComparator = null;
 	private TreeMap<GeoPointND, GeoPoint3D> copyPoints;
@@ -164,7 +164,7 @@ public class GeoPolyhedron extends GeoElement3D
 	 */
 	private double orientedHeight;
 
-	private StringBuilder sbToString = new StringBuilder(50);
+	private final StringBuilder sbToString = new StringBuilder(50);
 
 	private boolean childrenLabelsSet = false;
 
@@ -173,7 +173,7 @@ public class GeoPolyhedron extends GeoElement3D
 	 */
 	public static class DummyGeoPoint3D extends GeoPoint3D {
 
-		private int index;
+		private final int index;
 
 		/**
 		 * constructor
@@ -202,7 +202,7 @@ public class GeoPolyhedron extends GeoElement3D
 	 */
 	public static class DummyGeoSegment3D extends GeoSegment3D {
 
-		private int index;
+		private final int index;
 
 		/**
 		 * constructor
@@ -227,9 +227,9 @@ public class GeoPolyhedron extends GeoElement3D
 	}
 
 	private static final class PointChangedHelper {
-		private Coords coordsOld;
-		private GeoPoint3D point;
-		private boolean useLine;
+		private final Coords coordsOld;
+		private final GeoPoint3D point;
+		private final boolean useLine;
 		private double minDistLine;
 		private double minDist;
 		private Coords result;

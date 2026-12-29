@@ -28,7 +28,7 @@ import org.geogebra.common.properties.impl.objects.delegate.NotApplicablePropert
 
 public class LevelOfDetailProperty
 		extends AbstractNamedEnumeratedProperty<SurfaceEvaluable.LevelOfDetail> {
-	private GeoElement element;
+	private final GeoElement element;
 
 	/**
 	 * @param localization localization

@@ -39,17 +39,16 @@ import org.geogebra.common.kernel.geos.LabelManager;
  */
 public class AlgoNSolveODE extends AlgoElement {
 
-	private GeoList fun; // input
-	private GeoList startY; // input
-	private GeoNumeric startX; // input
-	private GeoNumeric endX; // input
+	private final GeoList fun; // input
+	private final GeoList startY; // input
+	private final GeoNumeric startX; // input
+	private final GeoNumeric endX; // input
 
 	private GeoLocus[] out; // output
 	/** list of solutions */
 	protected ArrayList<ArrayList<MyPoint>> al;
 
-	private double t0;
-	private double[] y0;
+	private final double[] y0;
 	/** dimension (number of functions) */
 	protected int dim;
 
@@ -132,7 +131,6 @@ public class AlgoNSolveODE extends AlgoElement {
 			return;
 		}
 
-		t0 = startX.getDouble();
 		for (int i = 0; i < dim; i++) {
 			y0[i] = ((GeoNumeric) startY.get(i)).getDouble();
 		}
@@ -148,6 +146,7 @@ public class AlgoNSolveODE extends AlgoElement {
 
 		integrator.addStepHandler(stepHandler);
 
+		double t0 = startX.getDouble();
 		for (int i = 0; i < dim; i++) {
 			al.get(i).add(new MyPoint(startX.getDouble(), y0[i], SegmentType.MOVE_TO));
 		}
@@ -172,7 +171,7 @@ public class AlgoNSolveODE extends AlgoElement {
 		}
 	}
 
-	private StepHandler stepHandler = new StepHandler() {
+	private final StepHandler stepHandler = new StepHandler() {
 
 		@Override
 		public void init(double ts0, double[] ys0, double t) {

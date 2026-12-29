@@ -35,7 +35,7 @@ public class ColorObjectModel extends OptionsModel {
 	private boolean hasBackground;
 	private boolean hasImageGeo;
 	private IColorObjectListener listener;
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	public interface IColorObjectListener extends PropertyListener {
 

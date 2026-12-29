@@ -37,7 +37,7 @@ import org.geogebra.common.plugin.script.Script;
 public class ButtonDialogModel {
 
 	private GeoElement linkedGeo = null;
-	private boolean textField = false;
+	private final boolean textField;
 
 	private final App app;
 

@@ -29,7 +29,7 @@ import org.geogebra.common.kernel.commands.Commands;
  */
 public final class CommandTableFilter implements CommandFilter {
 
-	private Set<Integer> filteredTables;
+	private final Set<Integer> filteredTables;
 
 	/**
 	 * Creates a Command Table filter instance.

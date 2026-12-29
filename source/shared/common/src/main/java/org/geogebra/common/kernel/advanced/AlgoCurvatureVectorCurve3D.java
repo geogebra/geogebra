@@ -39,14 +39,14 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoCurvatureVectorCurve3D extends AlgoElement {
 
-	private GeoPointND A; // input
+	private final GeoPointND A; // input
 	private GeoCurveCartesian3D f; // input
 	private GeoCurveCartesian3D f1; // f1 = f'
 	private GeoCurveCartesian3D f2; // f2 = f''
-	private GeoVector3D v; // output
+	private final GeoVector3D v; // output
 
-	private double[] f1eval = new double[3];
-	private double[] f2eval = new double[3];
+	private final double[] f1eval = new double[3];
+	private final double[] f2eval = new double[3];
 
 	private AlgoDerivative algoCAS;
 	private AlgoDerivative algoCAS2;

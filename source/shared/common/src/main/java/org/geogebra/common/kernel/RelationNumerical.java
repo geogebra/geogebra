@@ -49,11 +49,11 @@ import org.geogebra.common.util.DoubleUtil;
  * @author Zoltan Kovacs, based on code by Markus
  */
 public class RelationNumerical {
-	private App app;
-	private Localization loc;
-	private Construction cons;
+	private final App app;
+	private final Localization loc;
+	private final Construction cons;
 
-	private Set<Report> reports;
+	private final Set<Report> reports;
 
 	/**
 	 * Stores information about geometric facts being computed numerically.

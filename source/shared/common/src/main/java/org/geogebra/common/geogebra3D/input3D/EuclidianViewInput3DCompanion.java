@@ -53,20 +53,19 @@ public class EuclidianViewInput3DCompanion extends EuclidianView3DCompanion {
 	private Coords completingCursorOrigin;
 
 	private Coords mouse3DScreenPosition = null;
-	private Coords mouse3DScenePosition;
 
 	protected CoordMatrix4x4 tmpMatrix4x4_3 = CoordMatrix4x4.identity();
 	private GeoSegment3D stylusBeam;
 	private DrawSegment3D stylusBeamDrawable;
 	boolean stylusBeamIsVisible;
 
-	private static int STYLUS_BEAM_THICKNESS = 9;
+	private static final int STYLUS_BEAM_THICKNESS = 9;
 
-	private HitGeo hitGeo = new HitGeo();
+	private final HitGeo hitGeo = new HitGeo();
 
-	private StationaryCoords stationaryCoords = new StationaryCoords();
+	private final StationaryCoords stationaryCoords = new StationaryCoords();
 
-	private Coords tmpCoords1 = new Coords(4);
+	private final Coords tmpCoords1 = new Coords(4);
 
 	protected static final float LONG_DELAY = 1500f;
 
@@ -78,9 +77,6 @@ public class EuclidianViewInput3DCompanion extends EuclidianView3DCompanion {
 	 */
 	public EuclidianViewInput3DCompanion(EuclidianView view) {
 		super(view);
-
-		mouse3DScenePosition = new Coords(4);
-		mouse3DScenePosition.setW(1);
 	}
 
 	/**
@@ -712,11 +708,11 @@ public class EuclidianViewInput3DCompanion extends EuclidianView3DCompanion {
 
 	public class StationaryCoords {
 
-		private Coords startCoords = new Coords(4);
-		private Coords currentCoords = new Coords(4);
+		private final Coords startCoords = new Coords(4);
+		private final Coords currentCoords = new Coords(4);
 		private long startTime;
 		private long delay;
-		private Coords newCoords = Coords.createInhomCoorsInD3();
+		private final Coords newCoords = Coords.createInhomCoorsInD3();
 
 		/**
 		 * New coords.

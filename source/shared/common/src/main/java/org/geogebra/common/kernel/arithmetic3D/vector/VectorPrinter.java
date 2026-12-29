@@ -23,9 +23,9 @@ import org.geogebra.common.main.Localization;
 
 class VectorPrinter implements Printer {
 
-	private Printer defaultPrinter;
-	private Printer editPrinter;
-	private Printer latexPrinter;
+	private final Printer defaultPrinter;
+	private final Printer editPrinter;
+	private final Printer latexPrinter;
 
 	VectorPrinter() {
 		defaultPrinter = new CartesianPrinter3D(null);

@@ -23,7 +23,7 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 public class AnsProvider {
 
-	private HasLastItem lastItemProvider;
+	private final HasLastItem lastItemProvider;
 
 	public AnsProvider(HasLastItem lastItemProvider) {
 		this.lastItemProvider = lastItemProvider;

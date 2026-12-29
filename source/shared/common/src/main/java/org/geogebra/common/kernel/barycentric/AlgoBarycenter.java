@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoBarycenter extends AlgoElement {
 
-	private GeoList poly; // input
-	private GeoList list; // input
-	private GeoPointND point; // output
+	private final GeoList poly; // input
+	private final GeoList list; // input
+	private final GeoPointND point; // output
 
 	/**
 	 *

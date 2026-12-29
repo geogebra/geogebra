@@ -33,9 +33,9 @@ import org.jspecify.annotations.Nullable;
 public class GridStyleIconProperty extends AbstractEnumeratedProperty<Integer>
 		implements IconsEnumeratedProperty<Integer>, SettingsDependentProperty {
 
-	private EuclidianSettings euclidianSettings;
+	private final EuclidianSettings euclidianSettings;
 
-	private PropertyResource[] icons = new PropertyResource[] {
+	private final PropertyResource[] icons = new PropertyResource[] {
 		PropertyResource.ICON_CARTESIAN_MINOR, PropertyResource.ICON_CARTESIAN,
 		PropertyResource.ICON_POLAR, PropertyResource.ICON_ISOMETRIC,
 		PropertyResource.ICON_DOTS

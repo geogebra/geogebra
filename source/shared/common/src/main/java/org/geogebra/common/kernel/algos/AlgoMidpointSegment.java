@@ -40,8 +40,8 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoMidpointSegment extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgo {
 
-	private GeoSegment segment; // input
-	private GeoPoint M; // output
+	private final GeoSegment segment; // input
+	private final GeoPoint M; // output
 	private GeoPoint P; // endpoints of segment
 	private GeoPoint Q; // endpoints of segment
 

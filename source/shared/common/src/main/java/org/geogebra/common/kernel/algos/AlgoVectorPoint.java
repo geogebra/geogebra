@@ -32,8 +32,8 @@ import org.geogebra.common.kernel.kernelND.GeoVectorND;
  */
 public class AlgoVectorPoint extends AlgoElement {
 
-	private GeoPointND P; // input
-	private GeoVectorND v; // output
+	private final GeoPointND P; // input
+	private final GeoVectorND v; // output
 
 	/**
 	 * @param cons

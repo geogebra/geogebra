@@ -34,9 +34,8 @@ import org.geogebra.common.util.DoubleUtil;
 public class AlgoDivisorsList extends AlgoElement {
 
 	GeoList result;
-	private GeoNumberValue number;
-	private AlgoPrimeFactorization factors;
-	private GeoList factorList;
+	private final GeoNumberValue number;
+	private final GeoList factorList;
 	List<Long> factList = new ArrayList<>();
 
 	/**
@@ -50,7 +49,7 @@ public class AlgoDivisorsList extends AlgoElement {
 	public AlgoDivisorsList(Construction cons, String label, GeoNumberValue number) {
 		super(cons);
 		this.number = number;
-		factors = new AlgoPrimeFactorization(cons, number);
+		AlgoPrimeFactorization factors = new AlgoPrimeFactorization(cons, number);
 		factorList = factors.getResult();
 		result = new GeoList(cons);
 		setInputOutput();

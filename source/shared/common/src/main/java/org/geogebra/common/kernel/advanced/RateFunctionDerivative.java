@@ -29,10 +29,10 @@ import org.apache.commons.math3.analysis.UnivariateFunction;
  */
 public class RateFunctionDerivative implements UnivariateFunction {
 
-	private double n;
-	private double pv;
-	private double pmt;
-	private double pmtType;
+	private final double n;
+	private final double pv;
+	private final double pmt;
+	private final double pmtType;
 
 	/**
 	 * @param n

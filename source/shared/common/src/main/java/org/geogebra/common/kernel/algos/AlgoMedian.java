@@ -35,10 +35,9 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoMedian extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList freqList; // input
-	private GeoNumeric median; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList freqList; // input
+	private final GeoNumeric median; // output
 
 	/**
 	 * @param cons
@@ -97,7 +96,7 @@ public class AlgoMedian extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size == 0) {
 			median.setUndefined();
 			return;

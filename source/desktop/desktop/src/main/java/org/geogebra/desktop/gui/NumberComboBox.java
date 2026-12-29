@@ -32,8 +32,8 @@ public class NumberComboBox extends JComboBox<String> {
 	private static final long serialVersionUID = 1L;
 
 	private static final int MAX_FRAC_DIGITS = 5;
-	private NumberFormatAdapter nf;
-	private Kernel kernel;
+	private final NumberFormatAdapter nf;
+	private final Kernel kernel;
 
 	public NumberComboBox(final AppD app) {
 		this(app, true);

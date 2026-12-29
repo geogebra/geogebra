@@ -33,7 +33,7 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 public class DrawIntersectionCurve3D extends Drawable3DCurves implements Previewable {
 
-	private ArrayList<Drawable3D> drawables;
+	private final ArrayList<Drawable3D> drawables;
 
 	/**
 	 * Common constructor

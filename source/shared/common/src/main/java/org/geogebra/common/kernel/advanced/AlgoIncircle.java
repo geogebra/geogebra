@@ -36,12 +36,12 @@ import org.geogebra.common.util.MyMath;
 public class AlgoIncircle extends AlgoElement implements SymbolicParametersBotanaAlgo {
 
 	// input
-	private GeoPointND A;
-	private GeoPointND B;
-	private GeoPointND C;
+	private final GeoPointND A;
+	private final GeoPointND B;
+	private final GeoPointND C;
 
-	private GeoConicND circle; // output
-	private GeoPointND incenter;
+	private final GeoConicND circle; // output
+	private final GeoPointND incenter;
 
 	private BotanaIncircle botanaParams;
 

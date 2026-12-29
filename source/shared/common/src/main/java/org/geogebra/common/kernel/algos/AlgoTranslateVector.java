@@ -34,7 +34,7 @@ import org.geogebra.common.kernel.kernelND.GeoVectorND;
  */
 public class AlgoTranslateVector extends AlgoElement {
 
-	private GeoPointND A; // input
+	private final GeoPointND A; // input
 	protected GeoVectorND v; // input
 	protected GeoVectorND w; // output
 

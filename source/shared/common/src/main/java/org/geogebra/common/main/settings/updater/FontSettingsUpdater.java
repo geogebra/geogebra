@@ -30,9 +30,9 @@ import com.google.j2objc.annotations.Weak;
 public class FontSettingsUpdater {
 
 	@Weak
-	private App app;
+	private final App app;
 
-	private FontSettings fontSettings;
+	private final FontSettings fontSettings;
 
 	/**
 	 * This constructor is protected because it should be called only by the SettingsUpdaterBuilder.

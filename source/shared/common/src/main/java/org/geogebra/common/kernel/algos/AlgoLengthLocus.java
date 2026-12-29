@@ -27,8 +27,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoLengthLocus extends AlgoElement {
 
-	private GeoLocusable locus; // input
-	private GeoNumeric length; // output
+	private final GeoLocusable locus; // input
+	private final GeoNumeric length; // output
 
 	/**
 	 * @param cons

@@ -27,7 +27,7 @@ import org.geogebra.common.kernel.kernelND.GeoSegmentND;
  */
 public class AlgoMidpointSegment3D extends AlgoMidpoint3D {
 
-	private GeoSegmentND segment;
+	private final GeoSegmentND segment;
 
 	/**
 	 *

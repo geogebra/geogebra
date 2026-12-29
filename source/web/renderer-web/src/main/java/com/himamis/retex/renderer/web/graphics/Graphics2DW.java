@@ -92,7 +92,7 @@ public class Graphics2DW implements Graphics2DInterface {
 
 	private DrawingFinishedCallback drawingFinishedCallback;
 	private static final CSSStyleDeclaration FONT_PARSER = initFontParser();
-	private double[] coords = new double[6];
+	private final double[] coords = new double[6];
 
 	/**
 	 * Creates a DIV for parsing CSS font definitions.
@@ -278,14 +278,14 @@ public class Graphics2DW implements Graphics2DInterface {
 	}
 
 	private static class FontDrawContext {
-		private Graphics2DW graphics;
-		private String text;
-		private int x;
-		private int y;
+		private final Graphics2DW graphics;
+		private final String text;
+		private final int x;
+		private final int y;
 
-		private AffineTransform transformCopy;
-		private FontW font;
-		private GColor color;
+		private final AffineTransform transformCopy;
+		private final FontW font;
+		private final GColor color;
 
 		public FontDrawContext(Graphics2DW graphics, String text, int x, int y) {
 			this.graphics = graphics;
@@ -318,7 +318,7 @@ public class Graphics2DW implements Graphics2DInterface {
 		}
 	}
 
-	private ArrayList<FontLoadCallback> charDrawingRequests = new ArrayList<>();
+	private final ArrayList<FontLoadCallback> charDrawingRequests = new ArrayList<>();
 
 	public void drawText(String text, int x, int y) {
 		if (!font.isLoaded()) {

@@ -32,8 +32,8 @@ public class ARException extends Exception {
 		CAMERA
 	}
 
-	private Type type;
-	private Source source;
+	private final Type type;
+	private final Source source;
 
 	public ARException(String message, Type type, Source source, Throwable cause) {
 		super(message, cause);

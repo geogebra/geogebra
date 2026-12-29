@@ -30,7 +30,7 @@ public class ArchiveEntry {
 	public final String string;
 	public final Uint8Array data;
 	private final FileExtensions extension;
-	private String fileName;
+	private final String fileName;
 
 	private ArchiveEntry(String fileName, String string, Uint8Array blob) {
 		this.string = string;

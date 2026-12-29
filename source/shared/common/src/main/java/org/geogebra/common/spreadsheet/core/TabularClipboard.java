@@ -26,7 +26,7 @@ import org.geogebra.common.gui.view.spreadsheet.HasTabularValues;
  * @param <T> type of the content.
  */
 public final class TabularClipboard<T> implements HasTabularValues<T> {
-	private List<List<T>> data = new ArrayList<>();
+	private final List<List<T>> data = new ArrayList<>();
 	private TabularRange sourceRange;
 	private SelectionType type;
 

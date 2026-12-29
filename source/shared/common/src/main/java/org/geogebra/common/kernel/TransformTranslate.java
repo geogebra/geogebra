@@ -27,7 +27,7 @@ import org.geogebra.common.kernel.geos.GeoVec3D;
  */
 public class TransformTranslate extends Transform {
 
-	private GeoVec3D transVec;
+	private final GeoVec3D transVec;
 
 	/**
 	 * @param cons
@@ -42,7 +42,6 @@ public class TransformTranslate extends Transform {
 
 	@Override
 	protected AlgoTransformation getTransformAlgo(GeoElement geo) {
-		AlgoTranslate algo = new AlgoTranslate(cons, geo, transVec);
-		return algo;
+		return new AlgoTranslate(cons, geo, transVec);
 	}
 }

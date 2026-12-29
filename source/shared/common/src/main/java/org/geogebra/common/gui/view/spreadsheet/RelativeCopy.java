@@ -62,7 +62,7 @@ import org.geogebra.regexp.shared.RegExp;
 public class RelativeCopy {
 
 	protected Kernel kernel;
-	private ErrorHandler errorHandler;
+	private final ErrorHandler errorHandler;
 
 	private final App app;
 	private final SpreadsheetTableModel tableModel;

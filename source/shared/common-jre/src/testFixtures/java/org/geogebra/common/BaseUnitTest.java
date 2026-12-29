@@ -48,10 +48,10 @@ public class BaseUnitTest {
 	/** allowed error for double comparison */
 	protected static final double DELTA = 1E-15;
 
-	private Kernel kernel;
-	private Construction construction;
-	private AppCommon app;
-	private GeoElementFactory elementFactory;
+	private final Kernel kernel;
+	private final Construction construction;
+	private final AppCommon app;
+	private final GeoElementFactory elementFactory;
 	private ErrorHandler errorHandler = TestErrorHandler.INSTANCE;
 	private static TypeSafeMatcher<GeoElementND> isDefined;
 

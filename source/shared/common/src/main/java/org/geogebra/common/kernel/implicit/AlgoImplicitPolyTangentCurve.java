@@ -38,11 +38,11 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoImplicitPolyTangentCurve extends AlgoElement implements AlgoTangentHelper {
 
-	private GeoImplicit poly;
-	private GeoPointND point;
+	private final GeoImplicit poly;
+	private final GeoPointND point;
 
-	private GeoImplicit tangentPoly;
-	private boolean pointOnPath;
+	private final GeoImplicit tangentPoly;
+	private final boolean pointOnPath;
 
 	/**
 	 * @param c

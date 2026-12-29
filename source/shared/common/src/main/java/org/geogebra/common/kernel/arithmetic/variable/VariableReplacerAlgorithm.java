@@ -35,8 +35,8 @@ import org.geogebra.editor.share.util.Unicode;
  */
 public class VariableReplacerAlgorithm {
 
-	private Kernel kernel;
-	private DerivativeCreator derivativeCreator;
+	private final Kernel kernel;
+	private final DerivativeCreator derivativeCreator;
 
 	private boolean multipleUnassignedAllowed = false;
 

@@ -35,9 +35,9 @@ import org.geogebra.common.util.debug.Log;
  *
  */
 public class DrawVector3D extends DrawJoinPoints {
-	private Coords[] points = {Coords.createInhomCoorsInD3(), Coords.createInhomCoorsInD3()};
-	private Coords boundsMin = new Coords(3);
-	private Coords boundsMax = new Coords(3);
+	private final Coords[] points = {Coords.createInhomCoorsInD3(), Coords.createInhomCoorsInD3()};
+	private final Coords boundsMin = new Coords(3);
+	private final Coords boundsMax = new Coords(3);
 	private double radius = 0;
 
 	/**

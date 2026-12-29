@@ -25,7 +25,7 @@ import org.geogebra.common.geogebra3D.euclidian3D.openGL.ManagerShaders.TypeElem
  */
 class GeometriesSetPacking extends GeometriesSet {
 
-	private GLBufferManager bufferManager;
+	private final GLBufferManager bufferManager;
 	private static final long serialVersionUID = 1L;
 	private GColor color;
 	private int layer;

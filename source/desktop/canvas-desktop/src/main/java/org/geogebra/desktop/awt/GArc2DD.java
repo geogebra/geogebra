@@ -27,7 +27,7 @@ import org.geogebra.common.awt.GRectangle2D;
 
 public class GArc2DD implements GRectangularShapeD, GArc2D {
 
-	private Arc2D.Double impl;
+	private final Arc2D.Double impl;
 
 	public GArc2DD() {
 		impl = new Arc2D.Double();

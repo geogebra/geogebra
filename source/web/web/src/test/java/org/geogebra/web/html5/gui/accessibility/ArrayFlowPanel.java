@@ -23,7 +23,7 @@ import org.gwtproject.user.client.ui.IsWidget;
 import org.gwtproject.user.client.ui.Widget;
 
 final class ArrayFlowPanel extends FlowPanel {
-	private ArrayList<Widget> contents = new ArrayList<>();
+	private final ArrayList<Widget> contents = new ArrayList<>();
 
 	@Override
 	public void clear() {

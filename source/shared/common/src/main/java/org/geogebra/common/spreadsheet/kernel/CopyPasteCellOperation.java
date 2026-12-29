@@ -29,9 +29,9 @@ import org.geogebra.common.spreadsheet.core.TabularData;
  *
  */
 final class CopyPasteCellOperation {
-	private GeoElement geoToCopy;
-	private int destRow;
-	private int destCol;
+	private final GeoElement geoToCopy;
+	private final int destRow;
+	private final int destCol;
 
 	CopyPasteCellOperation(GeoElement geoToCopy, int destRow, int destCol) {
 		this.geoToCopy = geoToCopy;

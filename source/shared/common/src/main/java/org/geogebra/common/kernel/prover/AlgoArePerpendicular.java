@@ -43,10 +43,10 @@ import org.geogebra.common.util.debug.Log;
 public class AlgoArePerpendicular extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgoAre {
 
-	private GeoLine inputLine1; // input
-	private GeoLine inputLine2; // input
+	private final GeoLine inputLine1; // input
+	private final GeoLine inputLine2; // input
 
-	private GeoBoolean outputBoolean; // output
+	private final GeoBoolean outputBoolean; // output
 	private PPolynomial[] polynomials;
 	private PPolynomial[][] botanaPolynomials;
 

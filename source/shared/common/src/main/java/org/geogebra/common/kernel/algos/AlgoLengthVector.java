@@ -31,10 +31,10 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoLengthVector extends AlgoElement {
 
-	private GeoVec3D v; // input
-	private GeoNumeric num; // output
+	private final GeoVec3D v; // input
+	private final GeoNumeric num; // output
 
-	private double[] coords = new double[2];
+	private final double[] coords = new double[2];
 
 	/**
 	 * @param cons

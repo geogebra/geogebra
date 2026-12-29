@@ -34,7 +34,7 @@ public class AlgoRandomPointInPoints extends AlgoElement implements SetRandomVal
 
 	protected GeoPointND[] points; // input
 	protected GeoPoint randomPoint; // output
-	private GeoList list;
+	private final GeoList list;
 
 	/**
 	 * @param cons

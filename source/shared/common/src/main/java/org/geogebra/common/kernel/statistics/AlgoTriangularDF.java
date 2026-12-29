@@ -34,11 +34,11 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class AlgoTriangularDF extends AlgoElement {
 
-	private GeoNumberValue a;
-	private GeoNumberValue b;
-	private GeoNumberValue mode; // input
-	private BooleanValue cumulative; // optional input
-	private GeoFunction ret; // output
+	private final GeoNumberValue a;
+	private final GeoNumberValue b;
+	private final GeoNumberValue mode; // input
+	private final BooleanValue cumulative; // optional input
+	private final GeoFunction ret; // output
 
 	/**
 	 * @param cons

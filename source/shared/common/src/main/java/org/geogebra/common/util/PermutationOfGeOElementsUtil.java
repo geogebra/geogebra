@@ -28,7 +28,7 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 class PermutationOfGeOElementsUtil {
 	private GeoElement[] arr;
-	private int[] permSwaps;
+	private final int[] permSwaps;
 
 	/**
 	 * @param arr

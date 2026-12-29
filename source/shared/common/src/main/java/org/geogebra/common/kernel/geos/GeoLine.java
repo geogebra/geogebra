@@ -105,7 +105,7 @@ public class GeoLine extends GeoVec3D
 
 	private StringBuilder sbToString;
 
-	private static StringBuilder sbToStringLHS = new StringBuilder("\u221E");
+	private static final StringBuilder sbToStringLHS = new StringBuilder("\u221E");
 
 	/** list of points on this line */
 	protected ArrayList<GeoPoint> pointsOnLine;

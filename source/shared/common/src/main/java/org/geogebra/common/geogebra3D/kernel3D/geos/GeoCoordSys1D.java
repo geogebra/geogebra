@@ -73,7 +73,7 @@ public abstract class GeoCoordSys1D extends GeoElement3D
 	/** end point */
 	protected GeoPointND endPoint;
 
-	private boolean isIntersection;
+	private final boolean isIntersection;
 	/** list of points on this line */
 	protected ArrayList<GeoPointND> pointsOnLine;
 

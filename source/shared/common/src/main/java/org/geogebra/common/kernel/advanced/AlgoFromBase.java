@@ -27,9 +27,9 @@ import org.geogebra.common.util.StringUtil;
 
 public class AlgoFromBase extends AlgoElement {
 
-	private GeoNumberValue base;
-	private GeoText number;
-	private GeoNumeric result;
+	private final GeoNumberValue base;
+	private final GeoText number;
+	private final GeoNumeric result;
 
 	/**
 	 * @param c

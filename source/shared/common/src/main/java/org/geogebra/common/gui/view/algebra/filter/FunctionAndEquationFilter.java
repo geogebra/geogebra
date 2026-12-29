@@ -35,7 +35,7 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class FunctionAndEquationFilter implements AlgebraOutputFilter {
 
-	private List<Commands> fitCommands = Arrays.asList(
+	private final List<Commands> fitCommands = Arrays.asList(
 			Commands.FitExp,
 			Commands.Fit,
 			Commands.FitGrowth,

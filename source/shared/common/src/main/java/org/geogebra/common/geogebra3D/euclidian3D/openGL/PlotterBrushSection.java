@@ -43,17 +43,17 @@ public class PlotterBrushSection {
 		OUT
 	}
 
-	private Manager manager;
+	private final Manager manager;
 
 	/** center and clock vectors */
-	private Coords center;
+	private final Coords center;
 
-	private Coords clockU;
+	private final Coords clockU;
 
-	private Coords clockV;
+	private final Coords clockV;
 
 	/** direction from last point */
-	private Coords direction;
+	private final Coords direction;
 
 	double length;
 
@@ -68,7 +68,7 @@ public class PlotterBrushSection {
 	/** thickness = radius of the section */
 	private float thickness;
 
-	private Coords tmpCoords = new Coords(3);
+	private final Coords tmpCoords = new Coords(3);
 
 	/**
 	 * constructor

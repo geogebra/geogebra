@@ -24,7 +24,7 @@ import org.geogebra.editor.share.input.KeyboardInputAdapter;
  */
 public class EditorTyper {
 
-	private MathFieldCommon mathField;
+	private final MathFieldCommon mathField;
 	private int modifiers = 0;
 
 	/**

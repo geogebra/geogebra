@@ -29,8 +29,8 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoTextLength extends AlgoElement {
 
-	private GeoText text; // input
-	private GeoNumeric length; // output
+	private final GeoText text; // input
+	private final GeoNumeric length; // output
 
 	/**
 	 * @param cons

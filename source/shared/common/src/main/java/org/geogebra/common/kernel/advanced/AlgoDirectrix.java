@@ -33,14 +33,14 @@ import org.geogebra.common.kernel.kernelND.GeoConicNDConstants;
  */
 public class AlgoDirectrix extends AlgoElement {
 
-	private GeoConic c; // input
-	private GeoLine directrix; // output
-	private GeoLine directrix2; // output
+	private final GeoConic c; // input
+	private final GeoLine directrix; // output
+	private final GeoLine directrix2; // output
 
-	private GeoVec2D[] eigenvec;
-	private GeoVec2D b;
-	private GeoPoint P;
-	private GeoPoint P2;
+	private final GeoVec2D[] eigenvec;
+	private final GeoVec2D b;
+	private final GeoPoint P;
+	private final GeoPoint P2;
 
 	/**
 	 * @param cons

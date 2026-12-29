@@ -24,7 +24,7 @@ import org.geogebra.common.main.Localization;
 public class InvalidValuesException extends Exception {
 
 	private static final long serialVersionUID = 1L;
-	private String key;
+	private final String key;
 
 	/**
 	 * Construct an InvalidValuesException.

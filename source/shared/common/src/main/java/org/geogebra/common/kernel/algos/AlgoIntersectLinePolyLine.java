@@ -48,7 +48,7 @@ public class AlgoIntersectLinePolyLine extends AlgoElement {
 	protected OutputHandler<GeoElement> outputPoints; // output
 	// protected OutputHandler<GeoElement> outputSegments; // output
 
-	private TreeMap<Double, Coords> newCoords;
+	private final TreeMap<Double, Coords> newCoords;
 
 	// private TreeMap<Double, Coords[]> newSegmentCoords;
 

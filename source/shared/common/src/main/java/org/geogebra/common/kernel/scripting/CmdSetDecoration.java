@@ -35,7 +35,7 @@ import org.geogebra.common.main.MyError;
  */
 public class CmdSetDecoration extends CmdScripting {
 
-	private Set<FillType> availableTypes;
+	private final Set<FillType> availableTypes;
 
 	/**
 	 * Create new command processor

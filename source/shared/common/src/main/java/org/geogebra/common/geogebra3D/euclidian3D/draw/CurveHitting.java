@@ -24,11 +24,11 @@ import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.kernel.matrix.Coords;
 
 public class CurveHitting {
-	private GeoPoint3D hittingPoint;
-	private Coords project;
-	private double[] lineCoords;
-	private EuclidianView3D view;
-	private HasZPick parent;
+	private final GeoPoint3D hittingPoint;
+	private final Coords project;
+	private final double[] lineCoords;
+	private final EuclidianView3D view;
+	private final HasZPick parent;
 
 	/**
 	 * @param parent

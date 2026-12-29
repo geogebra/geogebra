@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public abstract class AlgoEllipseHyperbolaFociPointND extends AlgoElement {
 
-	private GeoPointND A; // input
-	private GeoPointND B; // input
-	private GeoPointND C; // input
+	private final GeoPointND A; // input
+	private final GeoPointND B; // input
+	private final GeoPointND C; // input
 	protected GeoConicND conic; // output
 
 	protected final int type; // ellipse or hyperbola

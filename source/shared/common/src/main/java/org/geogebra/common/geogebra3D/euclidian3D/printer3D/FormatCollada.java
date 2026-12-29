@@ -28,7 +28,7 @@ import org.geogebra.common.kernel.geos.GeoElement;
  */
 public class FormatCollada extends Format {
 
-	private static float AMBIENT = Renderer.AMBIENT_0;
+	private static final float AMBIENT = Renderer.AMBIENT_0;
 	private ArrayList<IdColor> idColors;
 
 	private HashMap<Integer, GColor> materials;
@@ -38,7 +38,7 @@ public class FormatCollada extends Format {
 	private int currentCount = 0;
 	private GColor currentColor;
 
-	private StringBuilder sb2 = new StringBuilder();
+	private final StringBuilder sb2 = new StringBuilder();
 
 	private static class IdColor {
 		private final String id;

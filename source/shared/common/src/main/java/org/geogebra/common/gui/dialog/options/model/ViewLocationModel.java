@@ -24,7 +24,7 @@ import org.geogebra.common.kernel.geos.GeoElement;
 import org.geogebra.common.main.App;
 
 public class ViewLocationModel extends OptionsModel {
-	private IGraphicsViewLocationListener listener;
+	private final IGraphicsViewLocationListener listener;
 
 	public interface IGraphicsViewLocationListener extends PropertyListener {
 		@MissingDoc

@@ -3869,7 +3869,7 @@ public class StringTemplate implements ExpressionNodeConstants {
 	 * @return copy of this with display style = true
 	 */
 	public StringTemplate deriveWithDisplayStyle() {
-		assert stringType == StringType.LATEX;
+		assert stringType == StringType.LATEX : "Display style only supported for LaTeX";
 		StringTemplate copy = copy();
 		copy.displayStyle = true;
 		return copy;

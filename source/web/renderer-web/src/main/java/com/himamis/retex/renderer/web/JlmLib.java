@@ -61,7 +61,7 @@ import elemental2.dom.HTMLCanvasElement;
 
 public class JlmLib {
 
-	private StringBuilder initString;
+	private final StringBuilder initString;
 
 	public JlmLib() {
 		initString = new StringBuilder();

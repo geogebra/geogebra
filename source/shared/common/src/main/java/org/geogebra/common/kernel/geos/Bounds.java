@@ -49,7 +49,7 @@ public class Bounds {
 	private ExpressionNode condition;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	private final FunctionVariable fv;
 

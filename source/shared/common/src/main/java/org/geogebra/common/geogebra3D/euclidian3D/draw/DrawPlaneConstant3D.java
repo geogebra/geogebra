@@ -33,8 +33,8 @@ import org.geogebra.common.plugin.EuclidianStyleConstants;
  */
 public class DrawPlaneConstant3D extends DrawPlane3D {
 
-	private DrawAxis3D xAxis;
-	private DrawAxis3D yAxis;
+	private final DrawAxis3D xAxis;
+	private final DrawAxis3D yAxis;
 
 	/**
 	 * Common constructor
@@ -44,9 +44,9 @@ public class DrawPlaneConstant3D extends DrawPlane3D {
 	 * @param a_plane3D
 	 *            plane
 	 * @param xAxis
-	 *            x axis
+	 *            x-axis
 	 * @param yAxis
-	 *            y axis
+	 *            y-axis
 	 */
 	public DrawPlaneConstant3D(
 			EuclidianView3D a_view3D, GeoPlane3D a_plane3D, DrawAxis3D xAxis, DrawAxis3D yAxis) {

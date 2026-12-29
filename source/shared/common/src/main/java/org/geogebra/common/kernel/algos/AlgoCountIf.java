@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoCountIf extends AlgoElement {
 
-	private GeoFunction boolFun; // input
-	private GeoList list;
-	private GeoNumeric result; // output
+	private final GeoFunction boolFun; // input
+	private final GeoList list;
+	private final GeoNumeric result; // output
 
 	/**
 	 * Algorithm for handling of a CountIf construct

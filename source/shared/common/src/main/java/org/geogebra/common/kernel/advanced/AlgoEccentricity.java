@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.kernelND.GeoConicNDConstants;
  */
 public class AlgoEccentricity extends AlgoElement {
 
-	private GeoConicND c; // input
-	private GeoNumeric num; // output
+	private final GeoConicND c; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

@@ -43,11 +43,11 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoAreConcurrent extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgoAre {
 
-	private GeoLine inputLine1;
-	private GeoLine inputLine2;
-	private GeoLine inputLine3;
+	private final GeoLine inputLine1;
+	private final GeoLine inputLine2;
+	private final GeoLine inputLine3;
 
-	private GeoBoolean outputBoolean;
+	private final GeoBoolean outputBoolean;
 	private PPolynomial[] polynomials;
 	private PPolynomial[][] botanaPolynomials;
 

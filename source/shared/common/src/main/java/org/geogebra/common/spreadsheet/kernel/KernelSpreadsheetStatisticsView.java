@@ -212,7 +212,7 @@ public abstract class KernelSpreadsheetStatisticsView<I extends SpreadsheetStati
 		if (result == null) {
 			recalculate();
 		}
-		assert result != null;
+		assert result != null : "Statistics result should not be null";
 		return result;
 	}
 

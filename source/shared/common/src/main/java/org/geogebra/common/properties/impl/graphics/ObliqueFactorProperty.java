@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 public class ObliqueFactorProperty extends AbstractValuedProperty<String>
 		implements StringProperty, SettingsDependentProperty {
-	private EuclidianView3DInterface euclidianView;
+	private final EuclidianView3DInterface euclidianView;
 
 	/**
 	 * Creates a distance from screen property used for

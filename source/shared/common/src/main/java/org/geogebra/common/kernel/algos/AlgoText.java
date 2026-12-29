@@ -34,14 +34,14 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoText extends AlgoElement {
 
-	private GeoElement geo; // input
-	private GeoBoolean substituteVars; // optional input
-	private GeoBoolean latex; // optional input
-	private GeoPointND startPoint; // optional input
+	private final GeoElement geo; // input
+	private final GeoBoolean substituteVars; // optional input
+	private final GeoBoolean latex; // optional input
+	private final GeoPointND startPoint; // optional input
 	private GeoPointND startPointCopy; // optional input
-	private GeoNumeric horizontalAlign; // optional input
-	private GeoNumeric verticalAlign; // optional input
-	private GeoText text; // output
+	private final GeoNumeric horizontalAlign; // optional input
+	private final GeoNumeric verticalAlign; // optional input
+	private final GeoText text; // output
 
 	public AlgoText(Construction cons, String label, GeoElement geo) {
 		this(cons, label, geo, null, null, null);

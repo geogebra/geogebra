@@ -30,7 +30,7 @@ public final class BinomialCache {
 	public static final int MAX_N = 100;
 	public static final int MAX_K = 100;
 	private static BinomialCache INSTANCE = null;
-	private double[][] table;
+	private final double[][] table;
 	private final boolean[] completeRows = new boolean[MAX_N];
 
 	private BinomialCache() {

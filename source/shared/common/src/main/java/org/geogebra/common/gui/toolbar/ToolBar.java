@@ -30,7 +30,7 @@ import org.geogebra.common.ownership.GlobalScope;
  * @author gabor
  */
 public class ToolBar {
-	private static ToolsRemover defaultToolsRemover = new ToolsRemover();
+	private static final ToolsRemover defaultToolsRemover = new ToolsRemover();
 
 	/**
 	 * any toolbar composed of a set of following menus should be considered as

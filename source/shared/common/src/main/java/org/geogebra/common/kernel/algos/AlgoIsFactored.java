@@ -48,7 +48,7 @@ public class AlgoIsFactored extends AlgoElement {
 	protected EquationSolverInterface eqnSolver;
 	private final Solution solution = new Solution();
 
-	private ArrayList<MySpecialDouble> multiplyCoeffs = new ArrayList<>();
+	private final ArrayList<MySpecialDouble> multiplyCoeffs = new ArrayList<>();
 
 	/**
 	 * @param cons construction

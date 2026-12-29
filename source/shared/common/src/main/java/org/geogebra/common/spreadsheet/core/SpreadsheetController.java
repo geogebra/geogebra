@@ -2129,7 +2129,7 @@ public final class SpreadsheetController<T> {
 		 * Note: must only be called when the editor is active and bounds is not null.
 		 */
 		private @NonNull Rectangle editorBoundsFittingContent() {
-			assert bounds != null;
+			assert bounds != null : "Bounds should not be null";
 			double availableWidth = Math.max(0, viewport.getWidth() - bounds.origin.x - 1);
 			double clampedFittingWidth = Math.min(availableWidth, cellEditor.getFittingContentWidth());
 			double finalWidth = Math.max(bounds.getWidth(), clampedFittingWidth);

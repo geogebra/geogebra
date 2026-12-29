@@ -24,7 +24,7 @@ import org.geogebra.common.plugin.Operation;
  * Checks and counts the given operator in the expression.
  */
 public class OperationCountChecker implements Inspecting {
-	private List<Operation> operations;
+	private final List<Operation> operations;
 	private int count = 0;
 
 	/**

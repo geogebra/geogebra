@@ -35,7 +35,7 @@ package org.geogebra.common.util;
  * Ported to Java by Daniel Wilson                      */
 public class LambertW {
 
-	private static double GSL_DBL_EPSILON = 2.2204460492503131e-16;
+	private static final double GSL_DBL_EPSILON = 2.2204460492503131e-16;
 	private static final double[] c = {
 		-1.0,
 		2.331643981597124203363536062168,

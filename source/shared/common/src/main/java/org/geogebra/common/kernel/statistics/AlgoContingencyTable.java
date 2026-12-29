@@ -42,14 +42,14 @@ public class AlgoContingencyTable extends AlgoElement implements TableAlgo {
 	private GeoList rowList;
 	private GeoList colList;
 	private GeoList freqMatrix;
-	private GeoText args;
+	private final GeoText args;
 	// output
-	private GeoText table;
+	private final GeoText table;
 
 	// for compute
 	private AlgoFrequency freq;
-	private StringBuilder tableSb = new StringBuilder();
-	private boolean isRawData;
+	private final StringBuilder tableSb = new StringBuilder();
+	private final boolean isRawData;
 
 	private String[] rowValues;
 	private String[] colValues;
@@ -59,8 +59,6 @@ public class AlgoContingencyTable extends AlgoElement implements TableAlgo {
 	private int[] rowSum;
 	private int[] colSum;
 	private int totalSum;
-	private int rowCount;
-	private int colCount;
 	private int lastRow;
 
 	// display option flags
@@ -283,12 +281,12 @@ public class AlgoContingencyTable extends AlgoElement implements TableAlgo {
 
 		// TODO: reuse value arrays
 
-		rowCount = rowList.size();
+		int rowCount = rowList.size();
 		if (freqMatrix.size() != rowCount) {
 			table.setUndefined();
 			return false;
 		}
-		colCount = colList.size();
+		int colCount = colList.size();
 		rowValues = new String[rowCount];
 		colValues = new String[colCount];
 		rowSum = new int[rowCount];

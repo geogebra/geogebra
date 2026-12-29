@@ -32,7 +32,7 @@ import org.geogebra.common.main.MyError;
  */
 public class CmdInvert extends CommandProcessor {
 
-	private boolean numeric;
+	private final boolean numeric;
 
 	/**
 	 * Create new command processor

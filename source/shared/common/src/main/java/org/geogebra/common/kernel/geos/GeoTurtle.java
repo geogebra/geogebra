@@ -39,10 +39,10 @@ public class GeoTurtle extends GeoPoint {
 	// private GeoPointND[] points;
 	// List to store sequential turtle drawing commands.
 	// TODO: use a better data structure?
-	private ArrayList<TurtleCommand> cmdList;
+	private final ArrayList<TurtleCommand> cmdList;
 
 	// turtle status fields
-	private GeoPointND startPoint = new GeoPoint(cons, 0d, 0d, 1d);
+	private final GeoPointND startPoint = new GeoPoint(cons, 0d, 0d, 1d);
 	/** current position */
 	protected double[] position = {0d, 0d, 1d};
 	/** pen color */
@@ -592,8 +592,8 @@ public class GeoTurtle extends GeoPoint {
 	 * @author arno Command: Move turtle forward
 	 */
 	public class CmdForward implements TurtleCommand {
-		private double length;
-		private double time;
+		private final double length;
+		private final double time;
 		private GeoPoint destination;
 
 		/**
@@ -702,7 +702,7 @@ public class GeoTurtle extends GeoPoint {
 	 * @author arno + judit Set turtle position
 	 */
 	public class CmdSetPosition extends CmdSetCoords {
-		private double time;
+		private final double time;
 
 		/**
 		 * @param x
@@ -730,9 +730,9 @@ public class GeoTurtle extends GeoPoint {
 	 * @author arno Command: turn turtle
 	 */
 	public class CmdTurn implements TurtleCommand {
-		private double degAngle;
-		private double angle;
-		private double time;
+		private final double degAngle;
+		private final double angle;
+		private final double time;
 
 		/**
 		 * @param a
@@ -784,7 +784,7 @@ public class GeoTurtle extends GeoPoint {
 	 * @author arno Command: set pen color
 	 */
 	public class CmdSetColor implements TurtleCommand {
-		private GColor color;
+		private final GColor color;
 
 		/**
 		 * @param c
@@ -829,7 +829,7 @@ public class GeoTurtle extends GeoPoint {
 	 * @author arno Command: set pen state (up or down)
 	 */
 	public class CmdSetPen implements TurtleCommand {
-		private boolean down;
+		private final boolean down;
 
 		/**
 		 * @param d
@@ -874,7 +874,7 @@ public class GeoTurtle extends GeoPoint {
 	 * @author arno Command: set pen thickness
 	 */
 	public class CmdSetThickness implements TurtleCommand {
-		private int thickness;
+		private final int thickness;
 
 		/**
 		 * @param th

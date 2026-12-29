@@ -34,17 +34,17 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoZip extends AlgoElement {
 
-	private GeoElement expression; // input expression dependent on var
-	private GeoElement[] vars; // input: local variable
-	private int varCount;
-	private int listCount;
-	private GeoList[] over;
-	private GeoList list; // output
+	private final GeoElement expression; // input expression dependent on var
+	private final GeoElement[] vars; // input: local variable
+	private final int varCount;
+	private final int listCount;
+	private final GeoList[] over;
+	private final GeoList list; // output
 
 	private int last_length = 0;
-	private boolean expIsFunctionOrCurve;
+	private final boolean expIsFunctionOrCurve;
 	private boolean isEmpty;
-	private AlgoElement expressionParentAlgo;
+	private final AlgoElement expressionParentAlgo;
 
 	// we need to check that some Object[] reference didn't cause infinite
 	// update cycle

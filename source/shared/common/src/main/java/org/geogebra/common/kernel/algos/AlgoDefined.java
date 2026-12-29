@@ -32,8 +32,8 @@ import org.geogebra.common.kernel.kernelND.GeoVectorND;
  */
 public class AlgoDefined extends AlgoElement {
 
-	private GeoElement inputGeo; // input
-	private GeoBoolean outputBoolean; // output
+	private final GeoElement inputGeo; // input
+	private final GeoBoolean outputBoolean; // output
 
 	/**
 	 * @param cons

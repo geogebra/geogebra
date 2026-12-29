@@ -35,10 +35,10 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoTextElement extends AlgoElement {
 
-	private GeoText text; // input
-	private GeoNumberValue num = null; // input
-	private GeoElement numGeo;
-	private GeoText textOut; // output
+	private final GeoText text; // input
+	private final GeoNumberValue num; // input
+	private final GeoElement numGeo;
+	private final GeoText textOut; // output
 
 	/**
 	 * @param cons

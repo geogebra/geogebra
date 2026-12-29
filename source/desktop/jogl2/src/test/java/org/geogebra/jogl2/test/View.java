@@ -33,8 +33,6 @@ public class View implements GLEventListener {
 
 	protected RendererJogl jogl;
 
-	private Animator animator;
-
 	/** canvas usable for a JPanel */
 	public Component3D canvas;
 
@@ -65,7 +63,7 @@ public class View implements GLEventListener {
 
 		canvas.addGLEventListener(this);
 
-		animator = RendererJogl.createAnimator(canvas, 60);
+		Animator animator = RendererJogl.createAnimator(canvas, 60);
 		// animator.setRunAsFastAsPossible(true);
 		// animator.setRunAsFastAsPossible(false);
 

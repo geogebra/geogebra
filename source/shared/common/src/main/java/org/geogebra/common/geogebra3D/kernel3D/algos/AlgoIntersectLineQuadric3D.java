@@ -47,16 +47,16 @@ public class AlgoIntersectLineQuadric3D extends AlgoIntersect3D {
 	/** INTERSECTION TYPE: passing line */
 	public static final int INTERSECTION_PASSING_LINE = 6;
 
-	private GeoLineND g; // input
-	private GeoQuadricND q; // input
-	private GeoPoint3D[] D; // D: old points;
+	private final GeoLineND g; // input
+	private final GeoQuadricND q; // input
+	private final GeoPoint3D[] D; // D: old points;
 	/** output points permutation of Q according to D */
 	protected GeoPoint3D[] P;
 	/** new output points, not yet permuted */
 	protected GeoPoint3D[] Q;
 
 	private int intersectionType;
-	private boolean permuted;
+	private final boolean permuted;
 
 	/**
 	 *

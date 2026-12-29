@@ -223,7 +223,7 @@ public class AlgoSolveODE extends AlgoElement {
 		locus.setDefined(true);
 	}
 
-	private StepHandler stepHandler = new StepHandler() {
+	private final StepHandler stepHandler = new StepHandler() {
 
 		@Override
 		public void handleStep(StepInterpolator interpolator, boolean isLast)
@@ -248,7 +248,7 @@ public class AlgoSolveODE extends AlgoElement {
 
 	private static final class ODE implements FirstOrderDifferentialEquations {
 
-		FunctionalNVar f;
+		private final FunctionalNVar f;
 
 		ODE(FunctionalNVar f) {
 			this.f = f;
@@ -276,8 +276,8 @@ public class AlgoSolveODE extends AlgoElement {
 
 	private static final class ODE2 implements FirstOrderDifferentialEquations {
 
-		FunctionalNVar y0;
-		FunctionalNVar y1;
+		private final FunctionalNVar y0;
+		private final FunctionalNVar y1;
 
 		ODE2(FunctionalNVar y, FunctionalNVar x) {
 			this.y0 = y;

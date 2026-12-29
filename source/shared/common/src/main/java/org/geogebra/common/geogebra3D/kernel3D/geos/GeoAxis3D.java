@@ -37,7 +37,7 @@ public class GeoAxis3D extends GeoLine3D implements GeoAxisND {
 	private int type;
 
 	// for numbers and ticks
-	private int ticksize = 5; // TODO
+	private static final int ticksize = 5; // TODO
 
 	/** color used when axis is colored (not black) in 3D view */
 	private GColor coloredColorFor3D;

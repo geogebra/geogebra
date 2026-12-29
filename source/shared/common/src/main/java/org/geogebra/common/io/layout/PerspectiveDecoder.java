@@ -49,7 +49,7 @@ public class PerspectiveDecoder {
 	private static final double MAX_TOOLBAR_WIDTH = 380;
 	private static final double DEFAULT_TOOLBAR_RATIO = 0.4;
 
-	private static Map<String, DockPanelData> viewCodes = new HashMap<>();
+	private static final Map<String, DockPanelData> viewCodes = new HashMap<>();
 
 	static {
 		viewCodes.put(

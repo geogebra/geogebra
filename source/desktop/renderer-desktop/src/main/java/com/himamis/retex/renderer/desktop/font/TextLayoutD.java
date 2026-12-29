@@ -52,7 +52,7 @@ import com.himamis.retex.renderer.share.platform.graphics.Graphics2DInterface;
 
 public class TextLayoutD implements TextLayout {
 
-	private java.awt.font.TextLayout layout;
+	private final java.awt.font.TextLayout layout;
 
 	public TextLayoutD(
 			String string, java.awt.Font font, java.awt.font.FontRenderContext fontRenderContext) {

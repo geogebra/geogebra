@@ -32,11 +32,11 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 public class AlgoZMeanEstimate extends AlgoElement {
 
 	private GeoNumeric mean;
-	private GeoNumeric sd;
+	private final GeoNumeric sd;
 	private GeoNumeric n;
-	private GeoNumeric level; // input
-	GeoList list;
-	private GeoList result; // output
+	private final GeoNumeric level; // input
+	private GeoList list;
+	private final GeoList result; // output
 	private double me;
 
 	/**

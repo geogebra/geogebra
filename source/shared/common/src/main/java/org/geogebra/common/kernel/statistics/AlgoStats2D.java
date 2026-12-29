@@ -34,16 +34,16 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public abstract class AlgoStats2D extends AlgoElement {
 
-	private GeoList geoListx; // input
+	private final GeoList geoListx; // input
 	private GeoList geoListy; // input
-	private GeoNumeric result; // output
+	private final GeoNumeric result; // output
 
-	private int mode;
+	private final int mode;
 
 	static final int MODE_DOUBLELIST = 0;
 	static final int MODE_LISTOFPOINTS = 1;
 
-	private int stat;
+	private final int stat;
 
 	static final int STATS_MEANX = 0;
 	static final int STATS_MEANY = 1;

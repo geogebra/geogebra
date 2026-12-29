@@ -29,15 +29,15 @@ import org.geogebra.common.util.DoubleUtil;
 
 public class AlgoContinuedFraction extends AlgoElement {
 
-	private GeoNumberValue num; // input
-	private GeoNumberValue level; // input
-	private GeoText text; // output
-	private GeoBoolean shorthand;
+	private final GeoNumberValue num; // input
+	private final GeoNumberValue level; // input
+	private final GeoText text; // output
+	private final GeoBoolean shorthand;
 	private static final int MAX_QUOTIENTS = 15;
 	// the loop in decimalToFraction may write one more quotient after MAX_QUOTIENTS
-	private long[] denominators = new long[MAX_QUOTIENTS + 1];
+	private final long[] denominators = new long[MAX_QUOTIENTS + 1];
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 	private boolean dotsNeeded;
 
 	/**

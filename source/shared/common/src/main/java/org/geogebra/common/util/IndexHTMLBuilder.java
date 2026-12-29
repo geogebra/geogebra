@@ -20,7 +20,7 @@ package org.geogebra.common.util;
  * Builds HTML code of string with indices.
  */
 public class IndexHTMLBuilder {
-	private StringBuilder sb;
+	private final StringBuilder sb;
 	private boolean needsTag;
 
 	/**

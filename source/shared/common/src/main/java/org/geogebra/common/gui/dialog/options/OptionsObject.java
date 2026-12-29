@@ -30,7 +30,7 @@ public class OptionsObject {
 	protected static final int MIN_HEIGHT = 300;
 	protected GeoElement geoAdded = null;
 	private ArrayList<GeoElement> selection;
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	protected OptionsObject() {
 		// no instances

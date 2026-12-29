@@ -39,7 +39,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public class TextDispatcher3D extends TextDispatcher {
 
-	private EuclidianView3D view3D;
+	private final EuclidianView3D view3D;
 
 	/**
 	 * @param kernel

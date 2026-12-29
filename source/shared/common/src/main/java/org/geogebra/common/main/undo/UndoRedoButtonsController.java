@@ -33,10 +33,10 @@ import com.google.j2objc.annotations.Weak;
 public class UndoRedoButtonsController implements UndoPossibleListener {
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
-	private ActionView undoWidget;
-	private ActionView redoWidget;
+	private final ActionView undoWidget;
+	private final ActionView redoWidget;
 
 	/**
 	 * @param kernel The kernel.

@@ -21,9 +21,9 @@ import org.geogebra.common.awt.GFont;
 import org.geogebra.common.kernel.geos.GeoElement;
 
 public class Caption3D implements CaptionText {
-	private GeoElement geo;
-	private CaptionText staticCaption;
-	private CaptionText dynamicCaption;
+	private final GeoElement geo;
+	private final CaptionText staticCaption;
+	private final CaptionText dynamicCaption;
 	private CaptionText caption;
 
 	/**

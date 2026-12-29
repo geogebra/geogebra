@@ -39,16 +39,15 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoSemicircle3D extends AlgoElement {
 
-	private GeoPointND A; // input
-	private GeoPointND B; // input
-	private GeoDirectionND orientation; // input
-	private GeoConicPart3D conicPart; // output
+	private final GeoPointND A; // input
+	private final GeoPointND B; // input
+	private final GeoDirectionND orientation; // input
+	private final GeoConicPart3D conicPart; // output
 
-	private PathParameter param;
+	private final PathParameter param;
 
-	private GeoPointND M; // midpoint of AB
-	private GeoConic3D conic;
-	private Coords p2d;
+	private final GeoConic3D conic;
+	private final Coords p2d;
 
 	/**
 	 * Creates new semicircle algorithm
@@ -98,11 +97,12 @@ public class AlgoSemicircle3D extends AlgoElement {
 			algom = new AlgoMidpoint(cons, (GeoPoint) A, (GeoPoint) B);
 		}
 		cons.removeFromConstructionList(algom);
-		M = algom.getPoint();
+		// midpoint of AB
+		GeoPointND m = algom.getPoint();
 
 		// helper algo to get circle
 		AlgoCircle3DPointPointDirection algo =
-				new AlgoCircle3DPointPointDirection(cons, M, B, orientation);
+				new AlgoCircle3DPointPointDirection(cons, m, B, orientation);
 		cons.removeFromConstructionList(algo);
 		conic = algo.getCircle();
 

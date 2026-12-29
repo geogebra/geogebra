@@ -34,7 +34,7 @@ import org.geogebra.common.scientific.LabelController;
 
 public final class SuggestionStatistics extends Suggestion {
 
-	private static Suggestion INSTANCE = new SuggestionStatistics();
+	private static final Suggestion INSTANCE = new SuggestionStatistics();
 
 	private static final int MIN = 0;
 	private static final int Q1 = 1;
@@ -42,7 +42,7 @@ public final class SuggestionStatistics extends Suggestion {
 	private static final int Q3 = 3;
 	private static final int MAX = 4;
 
-	private ArrayList<String> statCommands = new ArrayList<>(Arrays.asList(
+	private final ArrayList<String> statCommands = new ArrayList<>(Arrays.asList(
 			Commands.Min.getCommand(),
 			Commands.Q1.getCommand(),
 			Commands.Median.getCommand(),

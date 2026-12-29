@@ -33,10 +33,10 @@ class CheckboxPanel extends OptionPanel
 	private static final long serialVersionUID = 1L;
 	private final LocalizationD loc;
 	private BooleanOptionModel model;
-	private JCheckBox checkbox;
-	private AppD app;
-	private String title;
-	private UpdateTabs tabs;
+	private final JCheckBox checkbox;
+	private final AppD app;
+	private final String title;
+	private final UpdateTabs tabs;
 
 	CheckboxPanel(AppD app, UpdateTabs tabs, BooleanOptionModel model) {
 		this(app, model.getTitle(), tabs);

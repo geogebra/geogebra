@@ -32,7 +32,7 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoDependentText extends AlgoElement implements DependentAlgo {
 
-	private GeoText text; // output
+	private final GeoText text; // output
 	private StringTemplate oldTpl;
 	// Curve[If[t>1,(t,t)],t,0,5]
 	private ExpressionValue numToTrace;

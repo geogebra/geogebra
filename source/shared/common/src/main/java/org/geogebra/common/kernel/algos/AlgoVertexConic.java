@@ -37,10 +37,8 @@ public class AlgoVertexConic extends AlgoElement {
 	protected GeoConicND c; // input
 	protected GeoPointND[] vertex; // output
 
-	private double temp1;
-	private double temp2;
-	private GeoVec2D b;
-	private GeoVec2D[] eigenvec;
+	private final GeoVec2D b;
+	private final GeoVec2D[] eigenvec;
 
 	/**
 	 * @param cons
@@ -156,8 +154,8 @@ public class AlgoVertexConic extends AlgoElement {
 		switch (c.type) {
 			case GeoConicNDConstants.CONIC_CIRCLE:
 			case GeoConicNDConstants.CONIC_ELLIPSE:
-				temp1 = c.halfAxes[0] * eigenvec[0].getX();
-				temp2 = c.halfAxes[0] * eigenvec[0].getY();
+				double temp1 = c.halfAxes[0] * eigenvec[0].getX();
+				double temp2 = c.halfAxes[0] * eigenvec[0].getY();
 				setCoords(0, b.getX() - temp1, b.getY() - temp2);
 				setCoords(1, b.getX() + temp1, b.getY() + temp2);
 

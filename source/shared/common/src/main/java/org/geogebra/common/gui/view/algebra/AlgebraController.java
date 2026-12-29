@@ -45,7 +45,7 @@ public class AlgebraController {
 	@Weak
 	private AlgebraView view;
 
-	private boolean isAutoCreateSliders = true;
+	private final boolean isAutoCreateSliders;
 	private boolean isStoringUndo = true;
 
 	/**

@@ -37,8 +37,8 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoFunctionFreehand extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoFunction g; // output g
+	private final GeoList inputList; // input
+	private final GeoFunction g; // output g
 
 	/**
 	 * Creates new AlgoDependentFunction

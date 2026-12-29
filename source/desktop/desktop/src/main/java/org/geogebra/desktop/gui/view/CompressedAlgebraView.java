@@ -39,16 +39,12 @@ import org.geogebra.desktop.gui.view.algebra.AlgebraViewD;
 public class CompressedAlgebraView extends AlgebraViewD implements CompressedView {
 	private static final long serialVersionUID = 6383245533545749844L;
 
-	private int ups;
-	private Timer updateTimer;
-	private Set<GeoElement> updateSet;
-	private ActionListener updateListener;
+	private final Timer updateTimer;
+	private final Set<GeoElement> updateSet;
 
 	private final ReentrantLock lock = new ReentrantLock();
 
-	private int rps;
-	private Timer repaintTimer;
-	private ActionListener repaintListener;
+	private final Timer repaintTimer;
 
 	private boolean needRepaint;
 
@@ -75,16 +71,15 @@ public class CompressedAlgebraView extends AlgebraViewD implements CompressedVie
 	public CompressedAlgebraView(
 			AlgebraControllerD algCtrl, int updatesPerSecond, int repaintsPerSecond) {
 		super(algCtrl);
-		ups = updatesPerSecond;
-		rps = repaintsPerSecond;
-		updateTimer = new Timer(1000 / ups, null);
+		updateTimer = new Timer(1000 / updatesPerSecond, null);
 		updateTimer.setRepeats(false);
-		repaintTimer = new Timer(1000 / rps, null);
+		repaintTimer = new Timer(1000 / repaintsPerSecond, null);
 		repaintTimer.setRepeats(false);
 		updateSet = new HashSet<>();
-		updateListener = new CompressedUpdateListener(this, updateTimer, updateSet, lock);
+		ActionListener updateListener =
+				new CompressedUpdateListener(this, updateTimer, updateSet, lock);
 		updateTimer.addActionListener(updateListener);
-		repaintListener = new CompressedRepaintListener(this);
+		ActionListener repaintListener = new CompressedRepaintListener(this);
 		repaintTimer.addActionListener(repaintListener);
 		needRepaint = false;
 	}

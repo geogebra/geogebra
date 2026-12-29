@@ -225,11 +225,11 @@ public class MyMathExact {
 
 	public static class FixedScaleDecimalMatrix implements AnyMatrix {
 
-		private int fixedScale;
-		private int rowD;
-		private int colD;
+		private final int fixedScale;
+		private final int rowD;
+		private final int colD;
 
-		private FixedScaleDecimal[][] data;
+		private final FixedScaleDecimal[][] data;
 
 		/**
 		 * @param significance

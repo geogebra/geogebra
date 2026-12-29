@@ -26,7 +26,7 @@ import org.geogebra.common.kernel.statistics.Regression;
  * Settings for DA view.
  */
 public class DataAnalysisSettings {
-	private ArrayList<String> items = new ArrayList<>();
+	private final ArrayList<String> items = new ArrayList<>();
 	private String frequencies = null;
 	private int mode = DataAnalysisModel.MODE_ONEVAR;
 	private Regression regression = Regression.NONE;

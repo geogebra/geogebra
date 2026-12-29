@@ -70,13 +70,13 @@ public class SpreadsheetTraceManager {
 	private final SpreadsheetTableModel tableModel;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	// collection of all geos currently traced
 	protected HashMap<GeoElement, SpreadsheetTraceSettings> traceGeoCollection;
 
 	// temporary collection of trace geos, held during construction updates
-	private HashSet<GeoElement> storedTraces;
+	private final HashSet<GeoElement> storedTraces;
 	private boolean collectingTraces = false;
 
 	// misc variables

@@ -41,16 +41,15 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoTriangleCurve extends AlgoElement implements ExpressionNodeConstants {
 
-	private GeoPoint A;
-	private GeoPoint B;
-	private GeoPoint C;
-	private GeoImplicit n; // number of curve
-	private GeoElement poly; // output
-	private Equation eq;
-	private GeoNumeric[] xcoef;
-	private GeoNumeric[] ycoef;
-	private GeoNumeric[] constant;
-	private AlgoDependentImplicitPoly dd;
+	private final GeoPoint A;
+	private final GeoPoint B;
+	private final GeoPoint C;
+	private final GeoImplicit n; // number of curve
+	private final GeoElement poly; // output
+	private final GeoNumeric[] xcoef;
+	private final GeoNumeric[] ycoef;
+	private final GeoNumeric[] constant;
+	private final AlgoDependentImplicitPoly dd;
 
 	/**
 	 * @param cons
@@ -116,7 +115,7 @@ public class AlgoTriangleCurve extends AlgoElement implements ExpressionNodeCons
 					constant[i]);
 		}
 
-		eq = new Equation(kernel, lhs, rhs);
+		Equation eq = new Equation(kernel, lhs, rhs);
 		eq.traverse(Replacer.getReplacer(a, abcExp[0]));
 		eq.traverse(Replacer.getReplacer(b, abcExp[1]));
 		eq.traverse(Replacer.getReplacer(c, abcExp[2]));

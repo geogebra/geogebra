@@ -20,8 +20,8 @@ import java.util.Arrays;
 
 class Event {
 
-	private String name;
-	private Object[] parameters;
+	private final String name;
+	private final Object[] parameters;
 
 	Event(String name, Object[] parameters) {
 		this.name = name;

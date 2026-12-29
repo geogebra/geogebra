@@ -50,10 +50,10 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoFunctionInvert extends AlgoElement implements UsesCAS {
 
-	private GeoFunction f; // input
-	private GeoFunction g; // output
-	private boolean numeric;
-	private ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
+	private final GeoFunction f; // input
+	private final GeoFunction g; // output
+	private final boolean numeric;
+	private final ArbitraryConstantRegistry arbconst = new ArbitraryConstantRegistry(this);
 
 	/**
 	 * @param cons

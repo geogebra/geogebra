@@ -223,7 +223,7 @@ public enum QuadTreeEdgeConfig implements MarchingConfig {
 
 	private final int flag;
 
-	private static Map<Integer, QuadTreeEdgeConfig> map = new HashMap<>();
+	private static final Map<Integer, QuadTreeEdgeConfig> map = new HashMap<>();
 
 	static {
 		for (QuadTreeEdgeConfig config : QuadTreeEdgeConfig.values()) {

@@ -31,8 +31,8 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoIsInteger extends AlgoElement {
 
-	private GeoNumeric inputGeo; // input
-	private GeoBoolean outputBoolean; // output
+	private final GeoNumeric inputGeo; // input
+	private final GeoBoolean outputBoolean; // output
 
 	/**
 	 * @param cons

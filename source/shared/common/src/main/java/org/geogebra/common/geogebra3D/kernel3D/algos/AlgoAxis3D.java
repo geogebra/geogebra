@@ -26,7 +26,7 @@ import org.geogebra.common.kernel.kernelND.GeoLineND;
  * Major axis
  */
 public class AlgoAxis3D extends AlgoAxis {
-	private GeoLine3D axis; // output
+	private final GeoLine3D axis; // output
 
 	/**
 	 * @param cons

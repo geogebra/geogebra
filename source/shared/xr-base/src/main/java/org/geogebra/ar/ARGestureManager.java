@@ -23,9 +23,9 @@ import org.geogebra.common.main.App;
 
 public abstract class ARGestureManager {
 
-	private EuclidianView3D mView;
+	private final EuclidianView3D mView;
 	protected float mScaleFactor = 1.0f;
-	private Coords mPos = new Coords(2);
+	private final Coords mPos = new Coords(2);
 	private boolean isTouched = false;
 	private boolean mUpdateOriginIsWanted = false;
 	private float mAngle;

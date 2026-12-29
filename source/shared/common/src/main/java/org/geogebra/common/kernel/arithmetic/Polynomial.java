@@ -41,7 +41,7 @@ public class Polynomial implements HasDebugString {
 	private ArrayList<Term> terms = new ArrayList<>();
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * @param kernel

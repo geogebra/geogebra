@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.geos.GeoVector;
  */
 public class AlgoRayPointVector extends AlgoElement {
 
-	private GeoPoint P; // input
-	private GeoVector v; // input
-	private GeoRay ray; // output
+	private final GeoPoint P; // input
+	private final GeoVector v; // input
+	private final GeoRay ray; // output
 
 	/**
 	 * Creates new ray algo

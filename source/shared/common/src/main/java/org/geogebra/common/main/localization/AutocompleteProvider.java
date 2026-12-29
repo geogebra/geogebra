@@ -52,7 +52,7 @@ public class AutocompleteProvider {
 	private final boolean isForClassicCAS;
 	private LocalizedCommandSyntax englishCommandSyntax;
 	private @Nullable OperationFilter operationFilter;
-	private static Map<String, String> functionAliasSyntaxes =
+	private static final Map<String, String> functionAliasSyntaxes =
 			Map.of(Commands.nCr.name(), ParserFunctions.COMBINATORIAL_SUFFIX);
 
 	/**

@@ -32,8 +32,8 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoOrthoVectorVector extends AlgoElement {
 
-	private GeoVec3D v; // input
-	private GeoVector n; // output
+	private final GeoVec3D v; // input
+	private final GeoVector n; // output
 
 	/** Creates new AlgoOrthoVectorVector */
 	public AlgoOrthoVectorVector(Construction cons, String label, GeoVec3D v) {

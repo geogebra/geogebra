@@ -42,8 +42,8 @@ public abstract class ProbabilityTable {
 	 */
 	private App app;
 
-	private ProbabilityManager probManager;
-	private ProbabilityCalculatorView probCalc;
+	private final ProbabilityManager probManager;
+	private final ProbabilityCalculatorView probCalc;
 	private String[] columnNames;
 
 	private Dist distType;

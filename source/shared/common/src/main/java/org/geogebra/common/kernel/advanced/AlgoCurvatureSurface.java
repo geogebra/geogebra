@@ -40,15 +40,15 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoCurvatureSurface extends AlgoElement {
 	// input
-	private GeoPointND A;
-	private GeoFunctionNVar f;
+	private final GeoPointND A;
+	private final GeoFunctionNVar f;
 	// partial derivatives
 	private ExpressionNode fx;
 	private ExpressionNode fxx;
 	private ExpressionNode fy;
 	private ExpressionNode fyy;
 	private ExpressionNode fxy;
-	private GeoNumeric n; // output
+	private final GeoNumeric n; // output
 	private ExpressionNode lastExpression;
 
 	/**

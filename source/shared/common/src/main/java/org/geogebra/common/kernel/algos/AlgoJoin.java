@@ -26,10 +26,8 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoJoin extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private int size;
-	private int size2;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons
@@ -87,7 +85,7 @@ public class AlgoJoin extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 
 		if (!inputList.isDefined()) {
 			outputList.setUndefined();
@@ -106,7 +104,7 @@ public class AlgoJoin extends AlgoElement {
 			}
 
 			GeoList list = (GeoList) geo;
-			size2 = list.size();
+			int size2 = list.size();
 
 			if (size2 > 0) {
 				for (int j = 0; j < size2; j++) {

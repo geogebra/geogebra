@@ -50,20 +50,20 @@ public class AlgoSpline extends AlgoElement {
 	/**
 	 * list of points
 	 */
-	private GeoList inputList;
+	private final GeoList inputList;
 
-	private GeoCurveCartesianND spline;
-	private GeoNumberValue degree;
+	private final GeoCurveCartesianND spline;
+	private final GeoNumberValue degree;
 	private double[][] doublePoints;
-	private double[][] parameters;
+	private final double[][] parameters;
 	private int length;
 	private double[] cumulativeValueOfParameter;
 	private int degreeValue;
 	private double[] parametersValues;
 	private double[] parameterIntervalLimits;
 	private int dimension = 2;
-	private GeoFunctionNVar weight;
-	private FunctionVariable fv;
+	private final GeoFunctionNVar weight;
+	private final FunctionVariable fv;
 
 	/**
 	 * @param cons

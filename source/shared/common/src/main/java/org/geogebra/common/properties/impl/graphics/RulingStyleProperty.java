@@ -32,8 +32,8 @@ import org.geogebra.common.properties.impl.AbstractNamedEnumeratedProperty;
  */
 public class RulingStyleProperty extends AbstractNamedEnumeratedProperty<BackgroundType>
 		implements SettingsDependentProperty {
-	private EuclidianSettings euclidianSettings;
-	private EuclidianView euclidianView;
+	private final EuclidianSettings euclidianSettings;
+	private final EuclidianView euclidianView;
 
 	/**
 	 * Controls a grid style property.

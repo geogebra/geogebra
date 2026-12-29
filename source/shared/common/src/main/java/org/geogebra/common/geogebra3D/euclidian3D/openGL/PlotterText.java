@@ -25,7 +25,7 @@ package org.geogebra.common.geogebra3D.euclidian3D.openGL;
 public class PlotterText {
 
 	/** geometry manager */
-	private Manager manager;
+	private final Manager manager;
 
 	/**
 	 * common constructor

@@ -38,12 +38,12 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoConicPartCircle3D extends AlgoConicPart {
 
-	private GeoPointND center;
-	private GeoPointND startPoint;
-	private GeoPointND endPoint;
+	private final GeoPointND center;
+	private final GeoPointND startPoint;
+	private final GeoPointND endPoint;
 
-	private PathParameter paramP;
-	private PathParameter paramQ;
+	private final PathParameter paramP;
+	private final PathParameter paramQ;
 	private Coords p2d;
 
 	/**

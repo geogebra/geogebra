@@ -27,7 +27,7 @@ import org.geogebra.common.main.App;
 @Deprecated
 public class InvalidToolFilter implements ToolCollectionFilter {
 
-	private App app;
+	private final App app;
 
 	/**
 	 * Constructs an InvalidToolFilter.

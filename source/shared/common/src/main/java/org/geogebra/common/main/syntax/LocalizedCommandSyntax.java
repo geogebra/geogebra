@@ -33,7 +33,7 @@ public class LocalizedCommandSyntax implements CommandSyntax {
 
 	private final Localization loc;
 
-	private List<SyntaxFilter> syntaxFilters = new ArrayList<>();
+	private final List<SyntaxFilter> syntaxFilters = new ArrayList<>();
 
 	/**
 	 *

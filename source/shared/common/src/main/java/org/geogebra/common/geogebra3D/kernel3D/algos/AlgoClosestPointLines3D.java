@@ -30,10 +30,10 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoClosestPointLines3D extends AlgoElement3D {
 
-	private GeoLineND g3D;
-	private GeoLineND h3D;
+	private final GeoLineND g3D;
+	private final GeoLineND h3D;
 
-	private GeoPoint3D geoPointOnG;
+	private final GeoPoint3D geoPointOnG;
 
 	/**
 	 * @param c

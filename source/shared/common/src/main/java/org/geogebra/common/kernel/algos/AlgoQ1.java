@@ -33,10 +33,9 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoQ1 extends AlgoElement {
 
-	private GeoList inputList;
-	private GeoList freqList; // input
-	private GeoNumeric Q1; // output
-	private int size;
+	private final GeoList inputList;
+	private final GeoList freqList; // input
+	private final GeoNumeric Q1; // output
 
 	/**
 	 * @param cons
@@ -98,7 +97,7 @@ public class AlgoQ1 extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size < 2) {
 			Q1.setUndefined();
 			return;

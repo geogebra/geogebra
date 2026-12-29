@@ -37,8 +37,8 @@ public class AxisModel {
 	public static final int AXIS_Z = 2;
 	protected int axis;
 	protected EuclidianView view;
-	private IAxisModelListener listener;
-	private App app;
+	private final IAxisModelListener listener;
+	private final App app;
 
 	/******************************************************
 	 * @param app application

@@ -40,9 +40,8 @@ import java.util.Set;
  */
 public class Combinations<T> implements Iterator<Set<T>> {
 
-	private Set<T> set;
-	private int r;
-	private int n;
+	private final int r;
+	private final int n;
 	private int[] num; // representation with numbers
 	private boolean done = false;
 
@@ -57,7 +56,6 @@ public class Combinations<T> implements Iterator<Set<T>> {
 	 *            the order
 	 */
 	public Combinations(Set<T> inputSet, int order) {
-		set = inputSet;
 		n = inputSet.size();
 		r = order;
 		if (n < r) { // in this case we don't have to do anything
@@ -69,7 +67,7 @@ public class Combinations<T> implements Iterator<Set<T>> {
 			num[i] = i + 1;
 		}
 		list = new ArrayList<>(n);
-		list.addAll(set);
+		list.addAll(inputSet);
 	}
 
 	@Override

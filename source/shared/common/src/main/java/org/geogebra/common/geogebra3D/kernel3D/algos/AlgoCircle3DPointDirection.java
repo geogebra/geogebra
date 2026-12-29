@@ -37,7 +37,7 @@ public abstract class AlgoCircle3DPointDirection extends AlgoElement3D {
 	protected GeoPointND point; // input
 	protected GeoElementND secondInput; // input
 	protected GeoElementND forAxis; // input
-	private GeoConic3D circle; // output
+	private final GeoConic3D circle; // output
 	protected CoordSys coordsys;
 
 	/**

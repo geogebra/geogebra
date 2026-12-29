@@ -34,10 +34,9 @@ import org.geogebra.common.kernel.geos.GeoPoint;
  */
 public class AlgoSumSquaredErrors extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoFunctionable function; // input
-	private GeoNumeric sse; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoFunctionable function; // input
+	private final GeoNumeric sse; // output
 
 	/**
 	 * @param cons
@@ -100,7 +99,7 @@ public class AlgoSumSquaredErrors extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || !function.toGeoElement().isDefined()) {
 			sse.setUndefined();
 			return;

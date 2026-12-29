@@ -28,7 +28,7 @@ import com.himamis.retex.renderer.share.TeXIcon;
  */
 public final class LaTeXRenderer implements CellRenderer {
 
-	private AwtReTeXGraphicsBridge bridge;
+	private final AwtReTeXGraphicsBridge bridge;
 
 	public LaTeXRenderer(AwtReTeXGraphicsBridge bridge) {
 		this.bridge = bridge;

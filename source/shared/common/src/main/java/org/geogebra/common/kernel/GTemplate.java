@@ -17,8 +17,8 @@
 package org.geogebra.common.kernel;
 
 public class GTemplate {
-	private StringTemplate tpl;
-	private Kernel kernel;
+	private final StringTemplate tpl;
+	private final Kernel kernel;
 
 	/**
 	 * @param tpl

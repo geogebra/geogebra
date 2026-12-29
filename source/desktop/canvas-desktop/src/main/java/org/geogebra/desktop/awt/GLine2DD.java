@@ -28,7 +28,7 @@ import org.geogebra.common.awt.GRectangle;
 import org.geogebra.common.awt.GRectangle2D;
 
 public class GLine2DD implements GLine2D, GShapeD {
-	private Line2D impl;
+	private final Line2D impl;
 
 	public GLine2DD() {
 		impl = new Line2D.Double();

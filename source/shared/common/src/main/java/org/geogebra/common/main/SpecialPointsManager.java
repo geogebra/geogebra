@@ -68,10 +68,10 @@ import com.google.j2objc.annotations.Weak;
 public class SpecialPointsManager implements UpdateSelection, EventListener, CoordSystemListener {
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	private List<GeoElement> specPoints;
-	private List<SpecialPointsListener> specialPointsListeners = new ArrayList<>();
+	private final List<SpecialPointsListener> specialPointsListeners = new ArrayList<>();
 	private final GeoPoint defaultPoint;
 	private boolean isUpdating = false;
 	private boolean restrictedToGraphicsViewSelection = false;
@@ -80,7 +80,7 @@ public class SpecialPointsManager implements UpdateSelection, EventListener, Coo
 	 * storing the special points parent algos: needed for iOS as GeoElement as only weak
 	 * reference to its parent algo
 	 */
-	private List<AlgoElement> specPointAlgos;
+	private final List<AlgoElement> specPointAlgos;
 
 	/**
 	 * @param kernel

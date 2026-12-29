@@ -22,7 +22,7 @@ import org.geogebra.common.properties.aliases.BooleanProperty;
 import org.geogebra.common.properties.impl.AbstractValuedProperty;
 
 public class AxesBoldProperty extends AbstractValuedProperty<Boolean> implements BooleanProperty {
-	private EuclidianSettings euclidianSettings;
+	private final EuclidianSettings euclidianSettings;
 
 	/**
 	 * Creates bold property for axes

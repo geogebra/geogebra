@@ -30,10 +30,10 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
  */
 public class AlgoPrimeFactors extends AlgoElement {
 
-	private GeoNumberValue num; // input
-	private GeoList outputList; // output
+	private final GeoNumberValue num; // input
+	private final GeoList outputList; // output
 
-	private static double LARGEST_INTEGER = 9007199254740992d;
+	private static final double LARGEST_INTEGER = 9007199254740992d;
 
 	/**
 	 * @param cons

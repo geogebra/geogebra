@@ -17,9 +17,9 @@
 package org.geogebra.web.full.gui.components.radiobutton;
 
 public final class RadioButtonData<T> {
-	private String label;
-	private boolean disabled;
-	private T value;
+	private final String label;
+	private final boolean disabled;
+	private final T value;
 
 	/**
 	 * radio button data

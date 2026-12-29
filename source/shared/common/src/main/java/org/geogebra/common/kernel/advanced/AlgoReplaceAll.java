@@ -25,10 +25,10 @@ import org.geogebra.common.kernel.geos.GeoText;
 
 public class AlgoReplaceAll extends AlgoElement {
 
-	private GeoText inputText;
-	private GeoText textToMatch;
-	private GeoText textToReplace;
-	private GeoText replacedText;
+	private final GeoText inputText;
+	private final GeoText textToMatch;
+	private final GeoText textToReplace;
+	private final GeoText replacedText;
 
 	/**
 	 * constructor for replace all command

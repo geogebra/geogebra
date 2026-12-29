@@ -27,7 +27,7 @@ import org.geogebra.common.awt.GColor;
  */
 public class GColorD {
 
-	private static HashMap<GColor, Color> map = new HashMap<>();
+	private static final HashMap<GColor, Color> map = new HashMap<>();
 
 	/**
 	 * @param gColor

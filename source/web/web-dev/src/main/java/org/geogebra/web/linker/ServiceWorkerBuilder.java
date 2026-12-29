@@ -56,9 +56,9 @@ public class ServiceWorkerBuilder {
 		"js/properties_",
 		CAS_CHUNK_FILENAME
 	};
-	private LinkerContext context;
-	private TreeLogger logger;
-	private ArtifactSet artifacts;
+	private final LinkerContext context;
+	private final TreeLogger logger;
+	private final ArtifactSet artifacts;
 
 	/**
 	 * @param context

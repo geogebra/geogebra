@@ -38,7 +38,7 @@ public class CurveEvaluableForPlane implements CurveEvaluable {
 	Coords parentOutInView;
 	EuclidianViewForPlaneCompanion companion;
 
-	private FunMustBeZero funZ;
+	private final FunMustBeZero funZ;
 
 	/**
 	 * Function that returns NaN if parent z != 0

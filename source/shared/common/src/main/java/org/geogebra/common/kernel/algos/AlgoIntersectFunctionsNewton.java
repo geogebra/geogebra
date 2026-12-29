@@ -36,12 +36,12 @@ import org.geogebra.common.kernel.geos.GeoPoint;
  */
 public class AlgoIntersectFunctionsNewton extends AlgoRootNewton {
 
-	private GeoFunctionable f; // input
-	private GeoFunctionable g; // input
-	private GeoPoint startPoint;
-	private GeoPoint rootPoint; // output
+	private final GeoFunctionable f; // input
+	private final GeoFunctionable g; // input
+	private final GeoPoint startPoint;
+	private final GeoPoint rootPoint; // output
 
-	private Function diffFunction;
+	private final Function diffFunction;
 
 	/**
 	 * @param cons

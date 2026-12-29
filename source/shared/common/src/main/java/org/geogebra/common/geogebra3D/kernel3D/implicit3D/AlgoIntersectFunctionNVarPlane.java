@@ -40,9 +40,9 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoIntersectFunctionNVarPlane extends AlgoElement {
 
-	private GeoFunctionNVar surface;
-	private GeoPlaneND plane;
-	private GeoImplicitCurve3D curve;
+	private final GeoFunctionNVar surface;
+	private final GeoPlaneND plane;
+	private final GeoImplicitCurve3D curve;
 
 	/**
 	 * @param c

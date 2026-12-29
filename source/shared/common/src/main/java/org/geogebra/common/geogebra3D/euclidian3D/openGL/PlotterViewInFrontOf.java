@@ -27,10 +27,10 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class PlotterViewInFrontOf {
 
-	private static float start = 60f;
-	private static float end = 0f;
+	private static final float start = 60f;
+	private static final float end = 0f;
 
-	private int[] index;
+	private final int[] index;
 
 	/**
 	 * common constructor

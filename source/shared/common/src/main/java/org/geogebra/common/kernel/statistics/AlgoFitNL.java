@@ -55,17 +55,17 @@ import org.geogebra.common.util.debug.Log;
 @SuppressWarnings("deprecation")
 public class AlgoFitNL extends AlgoElement implements FitAlgo {
 
-	private GeoList pointlist; // input
-	private GeoFunction inputfunction; // input
-	private GeoFunction outputfunction; // output
+	private final GeoList pointlist; // input
+	private final GeoFunction inputfunction; // input
+	private final GeoFunction outputfunction; // output
 
 	// variables:
 	private int datasize = 0; // rows in M and Y
 	private double[] xdata = null;
 	private double[] ydata = null;
 	private FitRealFunction prfunction = null; // function for Apache lib
-	private LevenbergMarquardtOptimizer LMO = new LevenbergMarquardtOptimizer();
-	private CurveFitter<ParametricUnivariateFunction> curvefitter = new CurveFitter<>(LMO);
+	private final LevenbergMarquardtOptimizer LMO = new LevenbergMarquardtOptimizer();
+	private final CurveFitter<ParametricUnivariateFunction> curvefitter = new CurveFitter<>(LMO);
 
 	/**
 	 * @param cons

@@ -42,12 +42,12 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoAreConcyclic extends AlgoElement
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgoAre {
 
-	private GeoPoint inputPoint1; // input
-	private GeoPoint inputPoint2; // input
-	private GeoPoint inputPoint3; // input
-	private GeoPoint inputPoint4; // input
+	private final GeoPoint inputPoint1; // input
+	private final GeoPoint inputPoint2; // input
+	private final GeoPoint inputPoint3; // input
+	private final GeoPoint inputPoint4; // input
 
-	private GeoBoolean outputBoolean; // output
+	private final GeoBoolean outputBoolean; // output
 	private PPolynomial[] polynomials;
 	private PPolynomial[][] botanaPolynomials;
 

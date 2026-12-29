@@ -24,7 +24,7 @@ import org.geogebra.common.plugin.Operation;
  */
 public final class ArcTrigReplacer implements Traversing {
 
-	private static ArcTrigReplacer replacer = new ArcTrigReplacer();
+	private static final ArcTrigReplacer replacer = new ArcTrigReplacer();
 
 	private ArcTrigReplacer() {
 		// singleton constructor

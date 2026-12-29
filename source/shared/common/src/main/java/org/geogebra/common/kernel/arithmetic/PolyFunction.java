@@ -29,9 +29,9 @@ import org.geogebra.common.util.DoubleUtil;
 @SuppressWarnings("deprecation")
 public class PolyFunction implements RealRootDerivFunction, DifferentiableUnivariateFunction {
 	/** coefficients */
-	protected double[] coeffs;
+	protected final double[] coeffs;
 
-	private int degree;
+	private final int degree;
 
 	private PolyFunction derivative;
 	private PolyFunction integral;

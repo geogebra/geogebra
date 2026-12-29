@@ -26,8 +26,8 @@ import org.geogebra.editor.share.util.Unicode;
  */
 public class StatisticsCalculatorHTML {
 
-	private StatisticsCalculator statCalc;
-	private StatisticsCollection sc;
+	private final StatisticsCalculator statCalc;
+	private final StatisticsCollection sc;
 
 	private String strSample1;
 	private String strSample2;
@@ -46,7 +46,7 @@ public class StatisticsCalculatorHTML {
 	private String strZ;
 	private String strT;
 	private String strPooled;
-	private Localization loc;
+	private final Localization loc;
 
 	private static final String newline = "<br/>";
 

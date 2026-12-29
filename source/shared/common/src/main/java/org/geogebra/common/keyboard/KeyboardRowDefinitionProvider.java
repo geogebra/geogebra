@@ -27,7 +27,7 @@ public class KeyboardRowDefinitionProvider {
 	private static final String DEFAULT_MIDDLE_ROW = "asdfghjkl";
 	private static final String DEFAULT_BOTTOM_ROW = "zxcvbnm";
 
-	private LocalizationI localization;
+	private final LocalizationI localization;
 
 	public KeyboardRowDefinitionProvider(LocalizationI localization) {
 		this.localization = localization;

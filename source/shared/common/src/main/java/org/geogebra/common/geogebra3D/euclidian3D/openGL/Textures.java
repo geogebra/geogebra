@@ -76,9 +76,9 @@ public class Textures {
 	public static final int DASH_ID_LENGTH = DASH_ID_NONE + 1;
 
 	/** number of dash styles */
-	private static int DASH_NUMBER = 10;
+	private static final int DASH_NUMBER = 10;
 	/** description of the dash styles */
-	private static boolean[][] DASH_DESCRIPTION = {
+	private static final boolean[][] DASH_DESCRIPTION = {
 		{true}, // DASH_NONE
 		{true, false, true, false}, // DASH_SHORT
 		{true, false, false, false}, // DASH_LONG_HIDDEN
@@ -102,7 +102,7 @@ public class Textures {
 	/** fading texture for surfaces */
 	public static final int FADING = DASH_NUMBER;
 
-	private static int TEXTURES_NUMBER = FADING + 1;
+	private static final int TEXTURES_NUMBER = FADING + 1;
 
 	protected Renderer renderer;
 

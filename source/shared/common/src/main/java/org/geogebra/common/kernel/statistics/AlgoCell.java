@@ -33,10 +33,9 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
 public class AlgoCell extends AlgoElement {
 
 	private GeoElement geo; // output
-	private GeoNumberValue a; // input
-	private GeoNumberValue b; // input
+	private final GeoNumberValue a; // input
+	private final GeoNumberValue b; // input
 
-	private String currentLabel;
 	private GeoElement refObject; // referenced object
 	private GeoElement[] inputForUpdateSetPropagation;
 
@@ -130,7 +129,7 @@ public class AlgoCell extends AlgoElement {
 
 	private void updateReferencedObject() {
 		// get new object
-		currentLabel = GeoElementSpreadsheet.getSpreadsheetCellName(
+		String currentLabel = GeoElementSpreadsheet.getSpreadsheetCellName(
 				(int) a.getDouble() - 1, (int) b.getDouble() - 1);
 
 		/*

@@ -106,7 +106,7 @@ public class AlgoDispatcher {
 	 */
 	protected ArrayList<AlgoIntersectAbstract> intersectionAlgos = new ArrayList<>();
 
-	private Set<DisabledAlgorithms> disabledAlgos = new HashSet<>();
+	private final Set<DisabledAlgorithms> disabledAlgos = new HashSet<>();
 
 	/**
 	 * @param cons

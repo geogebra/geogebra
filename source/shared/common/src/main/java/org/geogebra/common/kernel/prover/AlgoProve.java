@@ -36,8 +36,8 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoProve extends AlgoElement implements UsesCAS {
 
-	private GeoElement root; // input
-	private GeoBoolean bool; // output
+	private final GeoElement root; // input
+	private final GeoBoolean bool; // output
 	private String inputFingerprint;
 
 	/**

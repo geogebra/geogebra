@@ -50,15 +50,15 @@ public class AlgoIntersectConics3D extends AlgoIntersect3D {
 	private GeoPoint3D[] D; // output
 
 	/** 2d line description of intersection of the two coord sys when exists */
-	private GeoLine l2d;
+	private final GeoLine l2d;
 	/** 2d conic description of A and B when B included in A coord sys */
-	private GeoConic A2d;
+	private final GeoConic A2d;
 
-	private GeoConic B2d;
+	private final GeoConic B2d;
 	/** 2d points created by using AlgoIntersectLineConic.intersectLineConic */
-	private GeoPoint[] points2d;
+	private final GeoPoint[] points2d;
 	/** 2d intersect conics helper algo */
-	private AlgoIntersectConics algo2d;
+	private final AlgoIntersectConics algo2d;
 
 	private AlgoIntersectPlaneQuadric algoPlane;
 

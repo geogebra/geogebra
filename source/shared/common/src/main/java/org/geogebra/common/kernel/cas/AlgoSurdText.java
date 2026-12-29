@@ -1225,14 +1225,13 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 
 		// constants (defined later)
 		private final FixedScaleDecimal zero;
-		FixedScaleDecimal zeroLess;
+		private final FixedScaleDecimal zeroLess;
 		private final FixedScaleDecimal oneLess;
 
-		double err; // error bound for x
+		private final double err; // error bound for x
 
 		// input
 		private final int n;
-		private double[] x;
 		private FixedScaleDecimal[] x_full;
 		private FixedScaleDecimal[] x_double;
 
@@ -1250,7 +1249,7 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 		private int r;
 
 		// results
-		ArrayList<IntRelation> result;
+		private final ArrayList<IntRelation> result;
 
 		// PSLQ with initialization for exact calculation
 		IntRelationFinder(
@@ -1302,14 +1301,12 @@ public class AlgoSurdText extends AlgoElement implements UsesCAS {
 				return;
 			}
 
-			this.x = new double[n];
 			this.x_full = new FixedScaleDecimal[n]; // normalized, full precision
 			this.x_double = new FixedScaleDecimal[n]; // normalized, double precision
 
 			// int[] orthoIndices = new int[n];
 
 			for (int i = 0; i < n; i++) {
-				this.x[i] = x[i];
 				this.x_full[i] = new FixedScaleDecimal(fullScale1, x[i]);
 			}
 

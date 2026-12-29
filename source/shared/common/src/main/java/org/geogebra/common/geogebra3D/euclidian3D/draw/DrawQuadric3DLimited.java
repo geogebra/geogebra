@@ -34,9 +34,9 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class DrawQuadric3DLimited extends Drawable3D {
 
-	private DrawConic3D drawBottom;
-	private DrawConic3D drawTop;
-	private DrawQuadric3DPart drawSide;
+	private final DrawConic3D drawBottom;
+	private final DrawConic3D drawTop;
+	private final DrawQuadric3DPart drawSide;
 
 	/**
 	 * common constructor

@@ -30,9 +30,9 @@ import org.geogebra.common.kernel.geos.GeoVector;
  */
 public class AlgoRotateVector extends AlgoElement {
 
-	private GeoVector A; // input
-	private GeoNumeric angle; // input
-	private GeoVector B; // output
+	private final GeoVector A; // input
+	private final GeoNumeric angle; // input
+	private final GeoVector B; // output
 
 	/**
 	 * Creates new algo for vector rotation

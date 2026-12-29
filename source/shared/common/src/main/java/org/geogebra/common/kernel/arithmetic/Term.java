@@ -33,7 +33,7 @@ public class Term implements Comparable<Term> {
 	/** coefficient */
 	ExpressionValue coefficient; // has to evaluate() to NumberValue
 
-	private StringBuilder variables;
+	private final StringBuilder variables;
 	private String cachedVariables;
 
 	// private Kernel kernel;

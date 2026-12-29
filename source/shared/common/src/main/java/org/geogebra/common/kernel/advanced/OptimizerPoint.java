@@ -26,7 +26,7 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class OptimizerPoint extends Optimizer {
 
-	private GeoPointND indep;
+	private final GeoPointND indep;
 
 	/**
 	 * @param dep

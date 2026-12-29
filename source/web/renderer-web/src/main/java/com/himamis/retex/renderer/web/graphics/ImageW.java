@@ -50,9 +50,9 @@ import elemental2.dom.HTMLCanvasElement;
 
 public class ImageW implements Image {
 
-	private HTMLCanvasElement canvas;
-	private int width;
-	private int height;
+	private final HTMLCanvasElement canvas;
+	private final int width;
+	private final int height;
 
 	public ImageW(HTMLCanvasElement canvas, int width, int height, int type) {
 		this.canvas = canvas;

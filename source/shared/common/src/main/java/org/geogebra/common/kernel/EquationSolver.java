@@ -122,7 +122,7 @@ public class EquationSolver implements EquationSolverInterface {
 
 	@Override
 	public final int polynomialComplexRoots(double[] real, double[] complex) {
-		int ret = -1;
+		int ret;
 		switch (real.length - 1) { // degree of polynomial
 			case 0:
 				ret = 0;

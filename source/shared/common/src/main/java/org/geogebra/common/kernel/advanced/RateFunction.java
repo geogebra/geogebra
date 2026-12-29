@@ -32,12 +32,12 @@ import org.apache.commons.math3.analysis.UnivariateFunction;
 @SuppressWarnings("deprecation")
 public class RateFunction implements DifferentiableUnivariateFunction {
 
-	private double n;
-	private double pv;
-	private double fv;
-	private double pmt;
-	private double pmtType;
-	private RateFunctionDerivative deriv;
+	private final double n;
+	private final double pv;
+	private final double fv;
+	private final double pmt;
+	private final double pmtType;
+	private final RateFunctionDerivative deriv;
 
 	/**
 	 * @param n

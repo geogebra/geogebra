@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.kernelND.GeoQuadricND;
  */
 public class AlgoRadius extends AlgoElement {
 
-	private GeoQuadricND c; // input
-	private GeoNumeric num; // output
+	private final GeoQuadricND c; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

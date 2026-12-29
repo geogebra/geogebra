@@ -38,10 +38,10 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
  */
 public class AlgoIsTangent extends AlgoElement implements SymbolicParametersBotanaAlgoAre {
 
-	private GeoLine inputElement1; // input
-	private GeoConic inputElement2; // input
+	private final GeoLine inputElement1; // input
+	private final GeoConic inputElement2; // input
 
-	private GeoBoolean outputBoolean; // output
+	private final GeoBoolean outputBoolean; // output
 	private PPolynomial[][] botanaPolynomials;
 
 	/**

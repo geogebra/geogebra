@@ -32,10 +32,8 @@ import org.geogebra.common.util.MyMath;
  */
 public class AlgoUnitOrthoVectorLine extends AlgoElement {
 
-	private GeoLine g; // input
-	private GeoVector n; // output
-
-	private double length;
+	private final GeoLine g; // input
+	private final GeoVector n; // output
 
 	/** Creates new AlgoOrthoVectorLine */
 	public AlgoUnitOrthoVectorLine(Construction cons, String label, GeoLine g) {
@@ -85,7 +83,7 @@ public class AlgoUnitOrthoVectorLine extends AlgoElement {
 	// line through P normal to v
 	@Override
 	public final void compute() {
-		length = MyMath.length(g.x, g.y);
+		double length = MyMath.length(g.x, g.y);
 		n.x = g.x / length;
 		n.y = g.y / length;
 	}

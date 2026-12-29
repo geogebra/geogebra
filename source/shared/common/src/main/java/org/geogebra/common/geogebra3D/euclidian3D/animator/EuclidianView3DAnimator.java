@@ -47,13 +47,13 @@ public class EuclidianView3DAnimator {
 	private static final double ROTATION_CONTINUE_MAX_DELAY = 200;
 	private static final double ROTATION_CONTINUE_MIN_ROT_SPEED = 0.01;
 
-	private EuclidianView3D view3D;
-	private LinkedList<EuclidianView3DAnimation> animationList;
+	private final EuclidianView3D view3D;
+	private final LinkedList<EuclidianView3DAnimation> animationList;
 	private EuclidianView3DAnimation animation;
-	private EuclidianView3DAnimationMouseMove animationMouse;
-	private EuclidianView3DAnimationAxisScale animationAxis;
-	private EuclidianView3DAnimationScreenScale animationScreenScale;
-	private EuclidianView3DAnimationScale animationScale;
+	private final EuclidianView3DAnimationMouseMove animationMouse;
+	private final EuclidianView3DAnimationAxisScale animationAxis;
+	private final EuclidianView3DAnimationScreenScale animationScreenScale;
+	private final EuclidianView3DAnimationScale animationScale;
 
 	/**
 	 *

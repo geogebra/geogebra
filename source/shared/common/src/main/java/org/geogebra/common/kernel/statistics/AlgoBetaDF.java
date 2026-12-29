@@ -31,7 +31,7 @@ import org.geogebra.common.kernel.geos.GeoNumberValue;
 import org.geogebra.common.plugin.Operation;
 
 public class AlgoBetaDF extends AlgoElement implements AlgoDistributionDF {
-	private GeoNumberValue alpha; // input
+	private final GeoNumberValue alpha; // input
 	private final GeoNumberValue beta; // input
 	private final BooleanValue cumulative; // optional input
 	private final GeoFunction ret; // output

@@ -35,10 +35,10 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoRootInterval extends AlgoElement {
 
-	private GeoFunctionable f; // input
-	private GeoNumberValue a;
-	private GeoNumberValue b; // interval bounds
-	private GeoPoint rootPoint; // output
+	private final GeoFunctionable f; // input
+	private final GeoNumberValue a;
+	private final GeoNumberValue b; // interval bounds
+	private final GeoPoint rootPoint; // output
 
 	private BrentSolver rootFinder;
 	NewtonSolver rootPolisher;

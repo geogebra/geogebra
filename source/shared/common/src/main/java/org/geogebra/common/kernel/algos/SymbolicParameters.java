@@ -36,7 +36,7 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class SymbolicParameters {
 
 	private HashSet<PVariable> variables;
-	private SymbolicParametersAlgo spa;
+	private final SymbolicParametersAlgo spa;
 
 	/**
 	 *

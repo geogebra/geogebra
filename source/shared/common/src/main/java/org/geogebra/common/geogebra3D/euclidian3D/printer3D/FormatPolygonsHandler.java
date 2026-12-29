@@ -32,8 +32,7 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class FormatPolygonsHandler {
 
-	private ArrayList<Polygon> polygons;
-	private TreeSet<Integer> polygonsLeft;
+	private final ArrayList<Polygon> polygons;
 	private Polygon currentPolygon;
 
 	private final Coords tmp1;
@@ -42,8 +41,8 @@ public class FormatPolygonsHandler {
 	private static class Polygon {
 		private Coords normal;
 		private ArrayList<Coords> normalsList;
-		private ArrayList<Coords> vertices;
-		private ArrayList<Integer> indices;
+		private final ArrayList<Coords> vertices;
+		private final ArrayList<Integer> indices;
 		private final int id;
 		private final boolean isFlat;
 
@@ -230,8 +229,8 @@ public class FormatPolygonsHandler {
 	}
 
 	private static class PolygonWithTraversedNormal {
-		private Polygon p;
-		private Coords traversedNormal;
+		private final Polygon p;
+		private final Coords traversedNormal;
 
 		PolygonWithTraversedNormal(Polygon p, Coords traversedNormal) {
 			this.p = p;
@@ -322,13 +321,13 @@ public class FormatPolygonsHandler {
 		Random r = new Random();
 		TreeMap<Double, PolygonWithTraversedNormal> sortedPolygons = new TreeMap<>();
 
-		polygonsLeft = new TreeSet<>();
+		TreeSet<Integer> polygonsLeft = new TreeSet<>();
 		for (int i = 0; i < polygons.size(); i++) {
 			polygonsLeft.add(i);
 		}
 		// always stop after some attempts
 		int attempts = polygons.size();
-		while (attempts > 0 && polygonsLeft.size() > 0) {
+		while (attempts > 0 && !polygonsLeft.isEmpty()) {
 			int currentId = polygonsLeft.first();
 			Polygon p0 = polygons.get(currentId);
 			int triangleIndex = p0.getRandomPointAndNormal(start, normal, tmp1, r);

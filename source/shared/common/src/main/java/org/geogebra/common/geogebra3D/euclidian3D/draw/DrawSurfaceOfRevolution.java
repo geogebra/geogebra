@@ -39,7 +39,7 @@ import org.geogebra.common.kernel.kernelND.GeoAxisND;
  */
 public class DrawSurfaceOfRevolution extends Drawable3DSurfaces implements Previewable {
 
-	private ArrayList<Path> selectedFunctions;
+	private final ArrayList<Path> selectedFunctions;
 	private GeoElement previewSurface;
 	private GeoAngle angle;
 

@@ -23,7 +23,7 @@ import org.geogebra.common.main.App;
  */
 public class SettingsUpdaterBuilder {
 
-	private App app;
+	private final App app;
 	SettingsUpdater prototype;
 
 	/**

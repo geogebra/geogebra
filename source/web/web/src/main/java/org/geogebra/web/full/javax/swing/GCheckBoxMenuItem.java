@@ -30,9 +30,9 @@ import org.gwtproject.user.client.ui.FlowPanel;
  */
 public final class GCheckBoxMenuItem {
 
-	private ComponentCheckbox checkBox;
+	private final ComponentCheckbox checkBox;
 	private AriaMenuItem menuItem;
-	private FlowPanel itemPanel;
+	private final FlowPanel itemPanel;
 
 	/**
 	 * @param icon - icon

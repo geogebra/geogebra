@@ -34,7 +34,7 @@ import org.geogebra.common.util.debug.Log;
  */
 public abstract class DataAnalysisController {
 
-	private Construction cons;
+	private final Construction cons;
 	// private DataAnalysisModel view;
 	private StatGeo statGeo;
 

@@ -23,7 +23,7 @@ import java.util.Vector;
  */
 public class ToolbarItem {
 	private Vector<Integer> menu;
-	private Integer mode;
+	private final Integer mode;
 
 	/**
 	 * @param menu

@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoConicFromCoeffList extends AlgoElement {
 
-	private GeoList L; // input A list of 6 coeffs
-	private GeoConic conic; // output
+	private final GeoList L; // input A list of 6 coeffs
+	private final GeoConic conic; // output
 
 	/**
 	 * @param cons

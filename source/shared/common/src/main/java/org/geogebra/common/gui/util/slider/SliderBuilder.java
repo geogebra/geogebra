@@ -33,12 +33,12 @@ public class SliderBuilder {
 
 	private GeoNumeric slider;
 
-	private NumberInputHandler inputHandler;
-	private ErrorHandler errorHandler;
-	private Construction construction;
+	private final NumberInputHandler inputHandler;
+	private final ErrorHandler errorHandler;
+	private final Construction construction;
 
-	private SliderData<String> input;
-	private SliderData<GeoNumberValue> processedData;
+	private final SliderData<String> input;
+	private final SliderData<GeoNumberValue> processedData;
 	private GPoint2D location;
 
 	/**

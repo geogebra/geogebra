@@ -24,7 +24,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 
 public class GrayScaleProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty, SettingsDependentProperty {
-	private EuclidianView3DInterface euclidianView;
+	private final EuclidianView3DInterface euclidianView;
 
 	/**
 	 * Creates a gray scale property used for

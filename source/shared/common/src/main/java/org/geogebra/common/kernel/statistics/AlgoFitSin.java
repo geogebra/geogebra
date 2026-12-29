@@ -101,13 +101,12 @@ public class AlgoFitSin extends AlgoElement implements FitAlgo {
 	private double[] yd;
 	private int size;
 
-	private int iterations; // LM iterations
 	private boolean error = false; // General catch-all
 
 	// / --- GeoGebra obligatory: --- ///
 
-	private GeoList geolist; // input
-	private GeoFunction geofunction; // output
+	private final GeoList geolist; // input
+	private final GeoFunction geofunction; // output
 
 	/**
 	 * Implements AlgoElement
@@ -323,7 +322,7 @@ public class AlgoFitSin extends AlgoElement implements FitAlgo {
 		double b1, b2, b3, b4; // At*beta
 		double m11, m22, m33, m44; // At*A
 		double x, y;
-		iterations = 0;
+		// LM iterations
 		// LM: Optimal startlambda
 		b1 = b2 = b3 = b4 = 0.0d;
 		m11 = m22 = m33 = m44 = 0.0d;
@@ -352,6 +351,7 @@ public class AlgoFitSin extends AlgoElement implements FitAlgo {
 		double da = EPSILON, db = EPSILON, dc = EPSILON, dd = EPSILON;
 		double m12, m13, m14, m23, m24, m34;
 		double multfaktor = LMFACTORMULT; // later?: divfaktor=LMFACTORDIV;
+		int iterations = 0;
 		while (Math.abs(da) + Math.abs(db) + Math.abs(dc) + Math.abs(dd) > EPSILON) {
 
 			iterations++; // debug(""+iterations+" : ");

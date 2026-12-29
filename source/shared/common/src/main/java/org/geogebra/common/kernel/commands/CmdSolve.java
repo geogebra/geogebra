@@ -33,7 +33,7 @@ import org.geogebra.common.kernel.geos.GeoFunction;
  */
 public class CmdSolve extends CommandProcessor {
 
-	private Commands type;
+	private final Commands type;
 
 	/**
 	 * @param kernel kernel

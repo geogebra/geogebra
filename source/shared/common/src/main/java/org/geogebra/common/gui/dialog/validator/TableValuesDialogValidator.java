@@ -27,8 +27,8 @@ import org.geogebra.common.main.Localization;
  */
 public class TableValuesDialogValidator {
 
-	private NumberValidator numberValidator;
-	private Localization localization;
+	private final NumberValidator numberValidator;
+	private final Localization localization;
 
 	/**
 	 * @param app

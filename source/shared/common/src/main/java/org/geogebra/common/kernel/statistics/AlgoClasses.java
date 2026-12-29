@@ -33,12 +33,12 @@ import org.geogebra.common.plugin.GeoClass;
  */
 public class AlgoClasses extends AlgoElement {
 
-	private GeoList dataList; // input
-	private GeoNumeric start; // input
-	private GeoNumeric width; // input
-	private GeoNumeric numClasses; // input
+	private final GeoList dataList; // input
+	private final GeoNumeric start; // input
+	private final GeoNumeric width; // input
+	private final GeoNumeric numClasses; // input
 
-	private GeoList classList; // output
+	private final GeoList classList; // output
 
 	// for compute
 

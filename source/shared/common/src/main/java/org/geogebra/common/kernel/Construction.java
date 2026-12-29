@@ -94,11 +94,11 @@ import com.google.j2objc.annotations.Weak;
  */
 public class Construction {
 
-	private ConstructionCompanion companion;
+	private final ConstructionCompanion companion;
 	/** maps arbconst indices to related numbers */
 	private final Map<Integer, GeoNumeric> arbitraryConstantsMap = new TreeMap<>();
 	/** List of arbitrary constants that were loaded from a file but were not claimed yet */
-	private List<GeoNumeric> unclaimedArbitraryConstants = new ArrayList<>();
+	private final List<GeoNumeric> unclaimedArbitraryConstants = new ArrayList<>();
 	/** maps arbint indices to related numbers */
 	private final Map<Integer, GeoNumeric> arbitraryIntegersMap = new TreeMap<>();
 	/** maps arbcomplex indices to related numbers */
@@ -110,7 +110,7 @@ public class Construction {
 	 * cleared in Construction.newConstructionDefaults() (after default geos are
 	 * loaded)
 	 */
-	private TreeSet<GeoClass> usedGeos = new TreeSet<>();
+	private final TreeSet<GeoClass> usedGeos = new TreeSet<>();
 
 	// list of Macro commands used in this construction
 	// TODO: specify type once Macro is ported
@@ -125,7 +125,7 @@ public class Construction {
 	private String author;
 	private String date;
 	// text for dynamic worksheets: 0 .. above, 1 .. below
-	private String[] worksheetText = new String[2];
+	private final String[] worksheetText = new String[2];
 
 	// showOnlyBreakpoints in construction protocol
 	private boolean showOnlyBreakpoints;
@@ -146,7 +146,7 @@ public class Construction {
 	// specific types
 	// (points, lines, etc.)
 	//
-	private HashMap<GeoClass, TreeSet<GeoElement>> geoSetsTypeMap;
+	private final HashMap<GeoClass, TreeSet<GeoElement>> geoSetsTypeMap;
 
 	// ConstructionElement List (for objects of type ConstructionElement)
 	private final ArrayList<ConstructionElement> ceList;
@@ -158,7 +158,7 @@ public class Construction {
 	protected HashMap<String, GeoElement> geoTable;
 
 	// list of algorithms that need to be updated when EuclidianView changes
-	private ArrayList<EuclidianViewCE> euclidianViewCE;
+	private final ArrayList<EuclidianViewCE> euclidianViewCE;
 	private ArrayList<EuclidianViewCE> corner5Algos;
 	private ArrayList<EuclidianViewCE> corner11Algos;
 
@@ -166,11 +166,11 @@ public class Construction {
 	protected HashMap<String, GeoElement> localVariableTable;
 
 	// set with all labeled GeoElements in ceList order
-	private TreeSet<GeoElement> geoSetConsOrder;
+	private final TreeSet<GeoElement> geoSetConsOrder;
 
 	// set with all labeled GeoElements in alphabetical order
-	private TreeSet<GeoElement> geoSetLabelOrder;
-	private TreeSet<GeoElement> geoSetWithCasCells;
+	private final TreeSet<GeoElement> geoSetLabelOrder;
+	private final TreeSet<GeoElement> geoSetWithCasCells;
 	// table of arbitraryConstants with casTable row key
 	private HashMap<Integer, ArbitraryConstantRegistry> arbitraryConsTable = new HashMap<>();
 
@@ -202,7 +202,7 @@ public class Construction {
 	private String yAxisLocalName;
 	private GeoPoint origin;
 
-	private Stack<GeoElement> selfGeoStack = new Stack<>();
+	private final Stack<GeoElement> selfGeoStack = new Stack<>();
 
 	private boolean isGettingXMLForReplace;
 	private boolean spreadsheetTraces;
@@ -215,7 +215,7 @@ public class Construction {
 
 	private GeoElement outputGeo;
 
-	private ArrayList<String> registeredFV = new ArrayList<>();
+	private final ArrayList<String> registeredFV = new ArrayList<>();
 
 	private boolean fileLoading;
 	private boolean casCellUpdate = false;
@@ -223,9 +223,9 @@ public class Construction {
 	private boolean updateConstructionRunning;
 	private LabelManager labelManager;
 
-	private ArrayList<Group> groups;
+	private final ArrayList<Group> groups;
 
-	private LayerManager layerManager;
+	private final LayerManager layerManager;
 
 	/**
 	 * Creates a new Construction.

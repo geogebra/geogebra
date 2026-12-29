@@ -33,8 +33,8 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoListGCD extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoNumeric num; // output
+	private final GeoList geoList; // input
+	private final GeoNumeric num; // output
 
 	/**
 	 * @param cons

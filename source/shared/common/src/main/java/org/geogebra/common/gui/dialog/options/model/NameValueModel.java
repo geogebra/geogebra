@@ -29,7 +29,7 @@ import org.geogebra.common.util.StringUtil;
  *
  */
 public class NameValueModel extends ShowLabelModel {
-	private ObjectNameModel nameModel;
+	private final ObjectNameModel nameModel;
 	private boolean forceCaption = false;
 
 	public interface INameValueListener extends IObjectNameListener, IShowLabelListener {

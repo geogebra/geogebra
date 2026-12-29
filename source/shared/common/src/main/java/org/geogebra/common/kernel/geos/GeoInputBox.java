@@ -73,7 +73,7 @@ public class GeoInputBox extends GeoButton implements HasSymbolicMode, HasAlignm
 	private @NonNull GeoElementND linkedGeo;
 
 	private @NonNull InputBoxProcessor inputBoxProcessor;
-	private @NonNull InputBoxRenderer inputBoxRenderer;
+	private final @NonNull InputBoxRenderer inputBoxRenderer;
 
 	private String tempUserEvalInput;
 	private String tempUserDisplayInput;

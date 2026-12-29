@@ -30,8 +30,8 @@ import java.util.Random;
  * @author Joshua O'Madadhain
  */
 public class WeightedChoice<T> {
-	private List<ItemPair> item_pairs;
-	private Random random;
+	private final List<ItemPair> item_pairs;
+	private final Random random;
 
 	/**
 	 * The default minimum value that is treated as a valid probability (as

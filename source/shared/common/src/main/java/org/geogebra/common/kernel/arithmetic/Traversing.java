@@ -81,7 +81,7 @@ public interface Traversing {
 	final class Replacer implements Traversing {
 		private ExpressionValue oldObj;
 		private ExpressionValue newObj;
-		private static Replacer replacerInstance = new Replacer();
+		private static final Replacer replacerInstance = new Replacer();
 
 		private Replacer() {
 			// singleton constructor
@@ -119,7 +119,7 @@ public interface Traversing {
 		private ExpressionValue oldObj;
 		private ExpressionValue newObj;
 		private Kernel kernel;
-		private static CopyReplacer replacer = new CopyReplacer();
+		private static final CopyReplacer replacer = new CopyReplacer();
 
 		private CopyReplacer() {
 			// singleton constructor
@@ -161,7 +161,7 @@ public interface Traversing {
 	final class CommandReplacer implements Traversing {
 		private Kernel kernel;
 		private boolean cas;
-		private static CommandReplacer replacer = new CommandReplacer();
+		private static final CommandReplacer replacer = new CommandReplacer();
 
 		private CommandReplacer() {
 			// singleton constructor
@@ -212,7 +212,7 @@ public interface Traversing {
 	 */
 	final class DegreeReplacer implements Traversing {
 		private Kernel kernel;
-		private static DegreeReplacer replacer = new DegreeReplacer();
+		private static final DegreeReplacer replacer = new DegreeReplacer();
 
 		private DegreeReplacer() {
 			// singleton constructor
@@ -350,7 +350,7 @@ public interface Traversing {
 	final class VariablePolyReplacer implements Traversing {
 		private FunctionVariable fv;
 		private int replacements;
-		private static VariablePolyReplacer replacer = new VariablePolyReplacer();
+		private static final VariablePolyReplacer replacer = new VariablePolyReplacer();
 
 		private VariablePolyReplacer() {
 			// singleton constructor
@@ -397,7 +397,7 @@ public interface Traversing {
 		private ExpressionValue newObj;
 		private boolean didReplacement;
 		private boolean replaceFVs;
-		private static GeoDummyReplacer replacer = new GeoDummyReplacer();
+		private static final GeoDummyReplacer replacer = new GeoDummyReplacer();
 
 		private GeoDummyReplacer() {
 			// singleton constructor
@@ -447,8 +447,8 @@ public interface Traversing {
 	 *
 	 */
 	final class VariableReplacer implements Traversing {
-		private List<String> vars = new ArrayList<>();
-		private List<ExpressionValue> newObjs = new ArrayList<>();
+		private final List<String> vars = new ArrayList<>();
+		private final List<ExpressionValue> newObjs = new ArrayList<>();
 		private int replacements;
 		private final Kernel kernel;
 
@@ -540,11 +540,11 @@ public interface Traversing {
 	 * Replaces GeoNumerics with given expression
 	 */
 	final class GeoNumericReplacer implements Traversing {
-		private List<GeoNumeric> geoNums = new ArrayList<>();
-		private List<ExpressionValue> newExps = new ArrayList<>();
+		private final List<GeoNumeric> geoNums = new ArrayList<>();
+		private final List<ExpressionValue> newExps = new ArrayList<>();
 		private int replacements;
 		private Kernel kernel;
-		private static GeoNumericReplacer replacer = new GeoNumericReplacer();
+		private static final GeoNumericReplacer replacer = new GeoNumericReplacer();
 
 		private GeoNumericReplacer() {
 			// singleton constructor
@@ -650,9 +650,9 @@ public interface Traversing {
 	 *
 	 */
 	final class SpreadsheetVariableRenamer implements Traversing {
-		private int dx;
-		private int dy;
-		private ArrayList<Variable> variables = new ArrayList<>();
+		private final int dx;
+		private final int dy;
+		private final ArrayList<Variable> variables = new ArrayList<>();
 
 		/**
 		 * Renames Spreadsheet Variables with new name according to offset
@@ -725,9 +725,9 @@ public interface Traversing {
 	 */
 	final class ReplaceUndefinedVariables implements Traversing {
 		private final Kernel kernel;
-		private String[] except;
-		private Set<GeoNumeric> undefined;
-		private VariableReplacerAlgorithm variableReplacerAlgorithm;
+		private final String[] except;
+		private final Set<GeoNumeric> undefined;
+		private final VariableReplacerAlgorithm variableReplacerAlgorithm;
 
 		/**
 		 * Replaces undefined variables by sliders
@@ -830,9 +830,9 @@ public interface Traversing {
 	 */
 	final class CollectUndefinedVariables implements Inspecting {
 
-		private TreeSet<String> tree = new TreeSet<>();
-		private TreeSet<String> localTree = new TreeSet<>();
-		private boolean multipleUnassignedAllowed;
+		private final TreeSet<String> tree = new TreeSet<>();
+		private final TreeSet<String> localTree = new TreeSet<>();
+		private final boolean multipleUnassignedAllowed;
 
 		public CollectUndefinedVariables() {
 			this(false);
@@ -932,7 +932,7 @@ public interface Traversing {
 	 */
 	final class CollectFunctionVariables implements Traversing {
 
-		private ArrayList<FunctionVariable> al = new ArrayList<>();
+		private final ArrayList<FunctionVariable> al = new ArrayList<>();
 
 		/**
 		 *
@@ -959,9 +959,9 @@ public interface Traversing {
 	final class PowerRootReplacer implements Traversing {
 		private boolean toRoot;
 		/** functions with 100th root are numerically unstable */
-		private static int MAX_ROOT = 99;
+		private static final int MAX_ROOT = 99;
 
-		private static PowerRootReplacer replacer = new PowerRootReplacer();
+		private static final PowerRootReplacer replacer = new PowerRootReplacer();
 
 		private PowerRootReplacer() {
 			// singleton constructor
@@ -1067,7 +1067,7 @@ public interface Traversing {
 	 * expression nodes into arrays
 	 */
 	final class PrefixRemover implements Traversing {
-		private static PrefixRemover collector = new PrefixRemover();
+		private static final PrefixRemover collector = new PrefixRemover();
 
 		private PrefixRemover() {
 			// singleton constructor
@@ -1099,7 +1099,7 @@ public interface Traversing {
 	 */
 	final class CommandCollector implements Traversing {
 		private Set<Command> commands;
-		private static CommandCollector collector = new CommandCollector();
+		private static final CommandCollector collector = new CommandCollector();
 
 		private CommandCollector() {
 			// singleton constructor
@@ -1133,7 +1133,7 @@ public interface Traversing {
 	 */
 	final class GeoCollector implements Traversing {
 		private HashMap<GeoElement, Integer> commands;
-		private static GeoCollector collector = new GeoCollector();
+		private static final GeoCollector collector = new GeoCollector();
 
 		private GeoCollector() {
 			// singleton constructor
@@ -1174,7 +1174,7 @@ public interface Traversing {
 	 */
 	final class NonFunctionCollector implements Traversing {
 		private Set<String> commands;
-		private static NonFunctionCollector collector = new NonFunctionCollector();
+		private static final NonFunctionCollector collector = new NonFunctionCollector();
 
 		private NonFunctionCollector() {
 			// singleton constructor
@@ -1228,7 +1228,7 @@ public interface Traversing {
 	 */
 	final class DummyVariableCollector implements Traversing {
 		private Set<String> commands;
-		private static DummyVariableCollector collector = new DummyVariableCollector();
+		private static final DummyVariableCollector collector = new DummyVariableCollector();
 
 		private DummyVariableCollector() {
 			// singleton constructor
@@ -1288,7 +1288,7 @@ public interface Traversing {
 	 */
 	final class GeoNumericLabelCollector implements Traversing {
 		private Set<String> labels;
-		private static GeoNumericLabelCollector collector = new GeoNumericLabelCollector();
+		private static final GeoNumericLabelCollector collector = new GeoNumericLabelCollector();
 
 		private GeoNumericLabelCollector() {
 			// singleton constructor
@@ -1336,7 +1336,7 @@ public interface Traversing {
 	 */
 	final class NonFunctionReplacer implements Traversing {
 		private Set<String> commands;
-		private static NonFunctionReplacer collector = new NonFunctionReplacer();
+		private static final NonFunctionReplacer collector = new NonFunctionReplacer();
 
 		private NonFunctionReplacer() {
 			// singleton constructor
@@ -1402,7 +1402,7 @@ public interface Traversing {
 	 * @author Balazs Bencze
 	 */
 	final class FunctionCreator implements Traversing {
-		private static FunctionCreator creator = new FunctionCreator();
+		private static final FunctionCreator creator = new FunctionCreator();
 
 		private FunctionCreator() {
 			// singleton constructor
@@ -1435,7 +1435,7 @@ public interface Traversing {
 	 * of the command
 	 */
 	final class CommandRemover implements Traversing {
-		private static CommandRemover remover = new CommandRemover();
+		private static final CommandRemover remover = new CommandRemover();
 		private static String[] commands;
 
 		private CommandRemover() {

@@ -33,8 +33,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoSelectedElement extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoElement element; // output
+	private final GeoList geoList; // input
+	private final GeoElement element; // output
 
 	/**
 	 * Creates new selected element algo

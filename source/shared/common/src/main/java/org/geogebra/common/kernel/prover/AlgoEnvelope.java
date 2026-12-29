@@ -44,9 +44,9 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoEnvelope extends AlgoElement implements UsesCAS {
 
-	private GeoPoint movingPoint;
-	private Path path;
-	private GeoImplicit geoPoly;
+	private final GeoPoint movingPoint;
+	private final Path path;
+	private final GeoImplicit geoPoly;
 	private GeoElement[] efficientInput;
 	private GeoElement[] standardInput;
 	private String efficientInputFingerprint;

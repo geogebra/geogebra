@@ -23,7 +23,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 
 public class GridFixedDistanceProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty {
-	private EuclidianSettings euclidianSettings;
+	private final EuclidianSettings euclidianSettings;
 
 	/** Creates a grid fixed distance property.
 	 * @param localization localization

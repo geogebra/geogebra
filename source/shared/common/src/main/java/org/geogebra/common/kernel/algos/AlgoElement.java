@@ -251,8 +251,8 @@ public abstract class AlgoElement extends ConstructionElement implements Euclidi
 	 * @param <T> extends GeoElement: type of the OutputHandler
 	 */
 	public class OutputHandler<T extends GeoElementND> {
-		private ElementFactory<T> fac;
-		private ArrayList<T> outputList;
+		private final ElementFactory<T> fac;
+		private final ArrayList<T> outputList;
 		private String[] labels;
 		private String indexLabel;
 		/**

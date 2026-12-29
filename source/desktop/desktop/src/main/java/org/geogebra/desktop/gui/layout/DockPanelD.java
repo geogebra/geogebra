@@ -100,7 +100,7 @@ public abstract class DockPanelD extends JPanel
 	/**
 	 * The title of this dock panel.
 	 */
-	private String title;
+	private final String title;
 
 	/**
 	 * If this panel is visible.
@@ -235,7 +235,7 @@ public abstract class DockPanelD extends JPanel
 	 * this panel has no toolbar. This string is specified in the constructor
 	 * and won't change.
 	 */
-	private String defaultToolbarString;
+	private final String defaultToolbarString;
 
 	/**
 	 * The window which holds this DockPanel if the DockPanel is opened in an
@@ -252,13 +252,13 @@ public abstract class DockPanelD extends JPanel
 	 * The location of this panel in the view menu. If -1 this panel won't
 	 * appear there at all.
 	 */
-	private int menuOrder;
+	private final int menuOrder;
 
 	/**
 	 * Shortcut to show this panel, SHIFT is automatically used as modifier,
 	 * \u0000 is the default value.
 	 */
-	private char menuShortcut;
+	private final char menuShortcut;
 
 	/**
 	 * Indicator whether this panel is the last one in the main frame. In this

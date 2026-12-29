@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 class EditorMatrixTest {
 	private static final String matrix3x3 = "{{1,2,3}, {4,5,6}, {7,8,9}}";
 	private static EditorChecker checker;
-	private static AppCommon app = AppCommonFactory.create();
+	private static final AppCommon app = AppCommonFactory.create();
 
 	@BeforeEach
 	void setUp() {

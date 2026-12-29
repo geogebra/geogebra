@@ -40,7 +40,7 @@ import jsinterop.base.Js;
  */
 public final class NativeRegExp implements RegExp {
 
-	private JsRegExp jsRegExp;
+	private final JsRegExp jsRegExp;
 
 	private NativeRegExp(String pattern) {
 		this();

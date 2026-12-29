@@ -36,7 +36,7 @@ import com.github.quickhull3d.QuickHull3D;
 
 public class AlgoPolyhedronConvex extends AlgoElement3D {
 
-	private GeoPointND[] pointList;
+	private final GeoPointND[] pointList;
 
 	protected OutputHandler<GeoPolyhedron> outputPolyhedron;
 
@@ -44,8 +44,8 @@ public class AlgoPolyhedronConvex extends AlgoElement3D {
 	protected OutputHandler<GeoPolygon3D> outputPolygons;
 
 	// convex hull stuff
-	private Point3d[] point3dList;
-	private QuickHull3D quickHull3D;
+	private final Point3d[] point3dList;
+	private final QuickHull3D quickHull3D;
 
 	/**
 	 * @param c

@@ -48,7 +48,7 @@ public class GeoQuadric3DPart extends GeoQuadric3D
 	/** max value for limits */
 	private double max;
 
-	private double[] tmpDouble2bis = new double[2];
+	private final double[] tmpDouble2bis = new double[2];
 	private double area;
 	private GeoElement meta = null;
 

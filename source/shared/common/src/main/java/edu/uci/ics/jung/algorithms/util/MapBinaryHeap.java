@@ -36,9 +36,9 @@ import edu.uci.ics.jung.collections.UnmodifiableIterator;
  * @author Joshua O'Madadhain
  */
 public class MapBinaryHeap<T> extends AbstractCollection<T> implements Queue<T> {
-	private Vector<T> heap = new Vector<T>(); // holds the heap as an implicit
+	private final Vector<T> heap = new Vector<>(); // holds the heap as an implicit
 	// binary tree
-	private Map<T, Integer> object_indices = new HashMap<T, Integer>(); // maps
+	private final Map<T, Integer> object_indices = new HashMap<>(); // maps
 	// each
 	// object
 	// in

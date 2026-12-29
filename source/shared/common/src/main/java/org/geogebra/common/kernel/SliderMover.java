@@ -28,7 +28,7 @@ public class SliderMover extends PathMoverGeneric {
 	private static final int BOUNDS_FIXED_INFINITE = 3;
 	private static final int BOUNDS_INFINITE_FIXED = 4;
 	/** slider */
-	private GeoNumeric slider;
+	private final GeoNumeric slider;
 
 	/**
 	 * Creates new path mover for given path

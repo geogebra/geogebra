@@ -328,7 +328,7 @@ public class EuclidianViewForPlaneCompanion extends EuclidianViewFor3DCompanion
 	@Override
 	public void settingsChanged(EuclidianSettings settings) {
 		super.settingsChanged(settings);
-		assert settings instanceof EuclidianSettingsForPlane;
+		assert settings instanceof EuclidianSettingsForPlane : "Expected settings for plane";
 		EuclidianSettingsForPlane evs = (EuclidianSettingsForPlane) settings;
 
 		// transform

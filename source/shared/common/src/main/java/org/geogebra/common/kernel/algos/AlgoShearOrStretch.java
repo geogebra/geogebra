@@ -42,9 +42,9 @@ import org.geogebra.common.util.MyMath;
 public class AlgoShearOrStretch extends AlgoTransformation {
 
 	private MatrixTransformable out;
-	private GeoVec3D line;
-	private GeoNumberValue num;
-	private boolean shear;
+	private final GeoVec3D line;
+	private final GeoNumberValue num;
+	private final boolean shear;
 	private double n;
 
 	/**

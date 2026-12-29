@@ -24,7 +24,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 
 public class OmitGreenChannelProperty extends AbstractValuedProperty<Boolean>
 		implements BooleanProperty, SettingsDependentProperty {
-	private EuclidianView3DInterface euclidianView;
+	private final EuclidianView3DInterface euclidianView;
 
 	/**
 	 * Creates a  property for toggling green channel in

@@ -29,8 +29,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoSelectedIndex extends AlgoElement {
 
-	private GeoList geoList; // input
-	private GeoNumeric index; // output
+	private final GeoList geoList; // input
+	private final GeoNumeric index; // output
 
 	/**
 	 * Creates new selected index algo

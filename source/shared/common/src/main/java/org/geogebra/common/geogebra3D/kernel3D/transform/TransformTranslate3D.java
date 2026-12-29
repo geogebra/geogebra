@@ -29,7 +29,7 @@ import org.geogebra.common.kernel.kernelND.GeoVectorND;
  */
 public class TransformTranslate3D extends Transform {
 
-	private GeoElement transVec;
+	private final GeoElement transVec;
 
 	/**
 	 * @param cons

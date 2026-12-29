@@ -86,7 +86,6 @@ public final class AlgoFitLogistic extends AlgoElement implements FitAlgo {
 	private double[] xd;
 	private double[] yd;
 	private int size; // of xd and yd
-	private int iterations; // LM iterations
 	private boolean error = false; // general error flag
 
 	// Flags for y-values, set by getPoints();
@@ -94,12 +93,9 @@ public final class AlgoFitLogistic extends AlgoElement implements FitAlgo {
 	private boolean allneg;
 
 	// GeoGebra obligatory:
-	private GeoList geolist; // input
-	private GeoFunction geofunction; // output
-	// Variables in calculations that tries to prevent rounding off errors:
-	private double x1;
+	private final GeoList geolist; // input
+	private final GeoFunction geofunction; // output
 	private double y1;
-	private double x2;
 	private double y2;
 	private double ymult;
 	private double e1;
@@ -186,9 +182,10 @@ public final class AlgoFitLogistic extends AlgoElement implements FitAlgo {
 
 	private void findParameters() {
 		// Remember some values to speed up later calculations:
-		x1 = xd[0];
+		// Variables in calculations that tries to prevent rounding off errors:
+		double x1 = xd[0];
 		y1 = yd[0];
-		x2 = xd[size - 1];
+		double x2 = xd[size - 1];
 		y2 = yd[size - 1];
 		ymult = y1 * y2;
 		e1 = Math.exp(x1);
@@ -258,7 +255,8 @@ public final class AlgoFitLogistic extends AlgoElement implements FitAlgo {
 	}
 
 	private void logisticReg() {
-		iterations = 0;
+		// LM iterations
+		int iterations = 0;
 		double oldResidual = beta2(xd, yd, a, b, c);
 		double x, y;
 		// ****checked up to here

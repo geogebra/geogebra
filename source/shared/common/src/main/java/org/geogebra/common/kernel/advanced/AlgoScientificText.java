@@ -35,11 +35,11 @@ import org.geogebra.common.kernel.geos.GeoText;
  */
 public class AlgoScientificText extends AlgoElement {
 
-	private GeoNumeric num; // input
-	private NumberValue precision; // input
-	private GeoText text; // output
+	private final GeoNumeric num; // input
+	private final NumberValue precision; // input
+	private final GeoText text; // output
 
-	private StringBuilder sb = new StringBuilder();
+	private final StringBuilder sb = new StringBuilder();
 
 	/**
 	 * @param cons

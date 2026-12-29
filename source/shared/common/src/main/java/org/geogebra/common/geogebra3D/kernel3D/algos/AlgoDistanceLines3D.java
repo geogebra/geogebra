@@ -28,10 +28,10 @@ import org.geogebra.common.kernel.kernelND.GeoLineND;
  */
 public class AlgoDistanceLines3D extends AlgoElement3D {
 
-	private GeoLineND g3D;
-	private GeoLineND h3D;
+	private final GeoLineND g3D;
+	private final GeoLineND h3D;
 
-	private GeoNumeric dist;
+	private final GeoNumeric dist;
 
 	/**
 	 * @param c

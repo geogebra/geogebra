@@ -34,8 +34,8 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoRotate3DPointOrientation extends AlgoRotate3D {
 
-	private GeoPointND center;
-	private GeoDirectionND orientation;
+	private final GeoPointND center;
+	private final GeoDirectionND orientation;
 
 	AlgoRotate3DPointOrientation(
 			Construction cons,

@@ -29,11 +29,11 @@ import org.geogebra.common.kernel.kernelND.GeoSegmentND;
  */
 public class AlgoVertexSegment extends AlgoElement {
 
-	private GeoSegmentND segment; // input
-	private GeoNumberValue index; // input
-	private GeoPointND M; // output
-	private GeoPointND P;
-	private GeoPointND Q; // endpoints of segment
+	private final GeoSegmentND segment; // input
+	private final GeoNumberValue index; // input
+	private final GeoPointND M; // output
+	private final GeoPointND P;
+	private final GeoPointND Q; // endpoints of segment
 
 	/** Creates new AlgoVector */
 	public AlgoVertexSegment(

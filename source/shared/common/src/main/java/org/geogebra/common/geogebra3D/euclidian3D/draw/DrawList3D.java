@@ -29,7 +29,7 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class DrawList3D extends DrawComposite3D {
 
-	private GeoList geoList;
+	private final GeoList geoList;
 
 	/**
 	 * common constructor

@@ -52,11 +52,11 @@ public class MyVecNode extends ValidExpression
 	 */
 	protected ExpressionValue y;
 
-	private VectorNodeStringifier stringifier;
+	private final VectorNodeStringifier stringifier;
 	private int mode = Kernel.COORD_CARTESIAN;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	private boolean isCASVector;
 

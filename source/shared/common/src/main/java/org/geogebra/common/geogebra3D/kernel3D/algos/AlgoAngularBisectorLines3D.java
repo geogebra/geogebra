@@ -24,7 +24,6 @@ import org.geogebra.common.kernel.StringTemplate;
 import org.geogebra.common.kernel.algos.AlgoElement;
 import org.geogebra.common.kernel.commands.Commands;
 import org.geogebra.common.kernel.geos.GeoElement;
-import org.geogebra.common.kernel.geos.GeoVector;
 import org.geogebra.common.kernel.geos.LabelManager;
 import org.geogebra.common.kernel.kernelND.GeoLineND;
 import org.geogebra.common.kernel.matrix.CoordMatrixUtil;
@@ -37,17 +36,14 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoAngularBisectorLines3D extends AlgoElement {
 
-	private GeoLineND g; // input
-	private GeoLineND h; // input
-	private GeoLine3D[] bisector; // output
+	private final GeoLineND g; // input
+	private final GeoLineND h; // input
+	private final GeoLine3D[] bisector; // output
 
-	private GeoVector[] wv; // direction of bisector line bisector
-	private GeoPoint3D B; // intersection point of g, h
-
-	private Coords vn = new Coords(3);
-	private Coords tmpCoords = new Coords(3);
-	private Coords d1 = new Coords(3);
-	private Coords d2 = new Coords(3);
+	private final Coords vn = new Coords(3);
+	private final Coords tmpCoords = new Coords(3);
+	private final Coords d1 = new Coords(3);
+	private final Coords d2 = new Coords(3);
 
 	/**
 	 * @param cons
@@ -90,16 +86,11 @@ public class AlgoAngularBisectorLines3D extends AlgoElement {
 		bisector[0] = new GeoLine3D(cons);
 		bisector[1] = new GeoLine3D(cons);
 		setInputOutput(); // for AlgoElement
+		// intersection point of g, h
+		GeoPoint3D b = new GeoPoint3D(cons);
 
-		wv = new GeoVector[2];
-		wv[0] = new GeoVector(cons);
-		wv[0].setCoords(0, 0, 0);
-		wv[1] = new GeoVector(cons);
-		wv[1].setCoords(0, 0, 0);
-		B = new GeoPoint3D(cons);
-
-		bisector[0].setStartPoint(B);
-		bisector[1].setStartPoint(B);
+		bisector[0].setStartPoint(b);
+		bisector[1].setStartPoint(b);
 
 		// compute bisectors of lines g, h
 		compute();

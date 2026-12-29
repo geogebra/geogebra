@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 
 class RelativeCopyTest extends BaseUnitTest {
 
-	private DefaultSpreadsheetCellDataSerializer serializer =
+	private final DefaultSpreadsheetCellDataSerializer serializer =
 			new DefaultSpreadsheetCellDataSerializer();
 
 	@Test

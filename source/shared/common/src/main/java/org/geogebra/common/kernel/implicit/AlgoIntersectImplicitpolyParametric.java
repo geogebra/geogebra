@@ -43,7 +43,7 @@ public class AlgoIntersectImplicitpolyParametric extends AlgoSimpleRootsPolynomi
 
 	private PolynomialFunction tx;
 	private PolynomialFunction ty;
-	private GeoImplicit p;
+	private final GeoImplicit p;
 	private GeoLine l;
 	private GeoFunctionable f;
 	private GeoPoint[] tangentPoints;

@@ -81,18 +81,18 @@ public class AlgoIntersectLineConic extends AlgoIntersect implements SymbolicPar
 	private boolean isPermutationNeeded = true;
 	private GeoPointND tangentPoint;
 
-	private PointPairList pointList = new PointPairList();
+	private final PointPairList pointList = new PointPairList();
 
 	// for segments, rays and conic parts we need to check the
 	// intersection points at the end of compute()
-	private boolean isLimitedPathSituation;
+	private final boolean isLimitedPathSituation;
 	protected boolean possibleSpecialCase = false;
 	protected int specialCasePointOnCircleIndex = 0; // index of point on line
 	// and conic
 	private GeoPointND existingIntersection = null;
 
 	// not initializing this is important for performance
-	private static double[] xyz = new double[3];
+	private static final double[] xyz = new double[3];
 
 	@Override
 	public Commands getClassName() {

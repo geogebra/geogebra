@@ -33,7 +33,7 @@ import org.geogebra.common.main.MyError;
  *
  */
 public class CmdToComplexPolar extends CommandProcessor {
-	private int coordStyle;
+	private final int coordStyle;
 
 	/**
 	 * @param kernel

@@ -26,7 +26,7 @@ import org.geogebra.common.main.error.ErrorHandler;
 import org.geogebra.common.util.StringUtil;
 
 public class ImageCornerModel extends MultipleGeosModel {
-	private Kernel kernel;
+	private final Kernel kernel;
 	private int cornerIdx;
 
 	public ImageCornerModel(App app) {

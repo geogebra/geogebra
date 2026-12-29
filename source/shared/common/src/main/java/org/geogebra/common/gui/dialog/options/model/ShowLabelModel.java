@@ -28,7 +28,7 @@ public class ShowLabelModel extends OptionsModel {
 	protected Kernel kernel;
 
 	private boolean showNameValue;
-	private IShowLabelListener listener;
+	private final IShowLabelListener listener;
 
 	public interface IShowLabelListener extends PropertyListener {
 		@MissingDoc

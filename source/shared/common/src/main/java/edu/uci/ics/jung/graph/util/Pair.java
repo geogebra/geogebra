@@ -26,8 +26,8 @@ import java.util.Iterator;
  */
 @SuppressWarnings("serial")
 public final class Pair<T> implements Collection<T>, Serializable {
-	private T first;
-	private T second;
+	private final T first;
+	private final T second;
 
 	/**
 	 * Creates a <code>Pair</code> from the specified elements.

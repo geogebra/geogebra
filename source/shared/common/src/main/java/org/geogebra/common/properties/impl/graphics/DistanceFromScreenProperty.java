@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 public class DistanceFromScreenProperty extends AbstractValuedProperty<String>
 		implements StringProperty, SettingsDependentProperty {
-	private EuclidianSettings3D euclidianSettings;
+	private final EuclidianSettings3D euclidianSettings;
 
 	/**
 	 * Creates a distance from screen property used for

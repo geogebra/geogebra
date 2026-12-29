@@ -340,7 +340,7 @@ public class AlgorithmSet implements Iterable<AlgoElement> {
 	}
 
 	private static class Link {
-		AlgoElement algo;
+		final AlgoElement algo;
 		Link next;
 
 		Link(AlgoElement a, Link n) {

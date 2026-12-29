@@ -173,7 +173,7 @@ public final class SettingsViewModel {
 
 	private @NonNull ColorHistory getColorHistory() {
 		SuiteScope suiteScope = GlobalScope.getSuiteScope(app);
-		assert suiteScope != null;
+		assert suiteScope != null : "Suite scope should not be null";
 		return suiteScope.colorHistory;
 	}
 }

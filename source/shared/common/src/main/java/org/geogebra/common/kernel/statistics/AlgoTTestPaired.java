@@ -35,10 +35,10 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoTTestPaired extends AlgoElement {
 
-	private GeoList geoList0; // input
-	private GeoList geoList1; // input
-	private GeoText tail; // input
-	private GeoList result; // output
+	private final GeoList geoList0; // input
+	private final GeoList geoList1; // input
+	private final GeoText tail; // input
+	private final GeoList result; // output
 	private TTest tTestImpl;
 	private double[] val0;
 	private double[] val1;

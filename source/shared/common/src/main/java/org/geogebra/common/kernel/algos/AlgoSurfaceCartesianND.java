@@ -38,12 +38,12 @@ import org.geogebra.common.kernel.kernelND.GeoSurfaceCartesianND;
  */
 public class AlgoSurfaceCartesianND extends AlgoElement {
 
-	private GeoNumberValue[] coords; // input
-	private GeoNumberValue[] from;
-	private GeoNumberValue[] to; // input
-	private GeoNumeric[] localVar; // input
-	private GeoSurfaceCartesianND surface; // output
-	private boolean vectorFunctions;
+	private final GeoNumberValue[] coords; // input
+	private final GeoNumberValue[] from;
+	private final GeoNumberValue[] to; // input
+	private final GeoNumeric[] localVar; // input
+	private final GeoSurfaceCartesianND surface; // output
+	private final boolean vectorFunctions;
 
 	/**
 	 * Creates new algo for Surface

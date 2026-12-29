@@ -30,11 +30,10 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoTake extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoNumeric m; // input
-	private GeoNumeric n; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoNumeric m; // input
+	private final GeoNumeric n; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons
@@ -100,7 +99,7 @@ public class AlgoTake extends AlgoElement {
 			return;
 		}
 
-		size = inputList.size();
+		int size = inputList.size();
 		int start = (int) m.getDouble();
 		double nVal = n == null ? size : n.getDouble();
 		int end = (int) nVal;

@@ -34,10 +34,10 @@ import com.google.j2objc.annotations.Weak;
 public class PolygonFactory {
 
 	@Weak
-	private Construction cons;
+	private final Construction cons;
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	/**
 	 * @param kernel

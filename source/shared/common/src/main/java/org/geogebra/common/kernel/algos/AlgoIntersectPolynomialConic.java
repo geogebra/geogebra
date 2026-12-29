@@ -38,8 +38,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoIntersectPolynomialConic extends AlgoSimpleRootsPolynomial {
 
-	private GeoFunction h; // input
-	private GeoConic c;
+	private final GeoFunction h; // input
+	private final GeoConic c;
 
 	/**
 	 *

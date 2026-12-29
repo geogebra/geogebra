@@ -35,14 +35,14 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoTangentImplicitpoly extends AlgoElement implements TangentAlgo {
 
-	private GeoImplicit p;
+	private final GeoImplicit p;
 
 	private GeoPoint[] ip; // tangent points.
 	private OutputHandler<GeoLine> tangents;
 
 	private AlgoIntersect algoIntersect;
 
-	private String[] labels;
+	private final String[] labels;
 	private AlgoTangentHelper algoTangentPoly;
 
 	/**

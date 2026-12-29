@@ -32,7 +32,7 @@ import org.geogebra.common.scientific.LabelController;
  */
 public class GeoElementFactory {
 
-	private BaseUnitTest unitTest;
+	private final BaseUnitTest unitTest;
 
 	/**
 	 * Constructs a GeoElementFactory.

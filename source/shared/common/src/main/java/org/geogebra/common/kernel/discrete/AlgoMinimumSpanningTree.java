@@ -44,7 +44,7 @@ public class AlgoMinimumSpanningTree extends AlgoDiscrete {
 	/** number of edges */
 	protected int edgeCount;
 
-	private static Function<TreeLink, Double> wtTransformer = link -> link.weight;
+	private static final Function<TreeLink, Double> wtTransformer = link -> link.weight;
 
 	/**
 	 * @param cons

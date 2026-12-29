@@ -33,8 +33,8 @@ public class RedefinitionRules {
 
 	private static final class OneWayRule implements RedefinitionRule {
 
-		private GeoClass fromType;
-		private GeoClass toType;
+		private final GeoClass fromType;
+		private final GeoClass toType;
 
 		private OneWayRule(GeoClass fromType, GeoClass toType) {
 			this.fromType = fromType;

@@ -50,9 +50,9 @@ public class AlgoJoinPointsSegment extends AlgoElement
 
 	private GeoPoint P; // input
 	private GeoPoint Q; // input
-	private GeoSegment s; // output: GeoSegment subclasses GeoLine
+	private final GeoSegment s; // output: GeoSegment subclasses GeoLine
 
-	private GeoPolygon poly; // for polygons
+	private final GeoPolygon poly; // for polygons
 
 	private PVariable[] botanaVars;
 	private PPolynomial[] polynomials;

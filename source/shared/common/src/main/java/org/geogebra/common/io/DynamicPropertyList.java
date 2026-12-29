@@ -24,7 +24,7 @@ import org.geogebra.common.util.debug.Log;
 
 public class DynamicPropertyList {
 
-	private LinkedList<GeoExpPair> pairs = new LinkedList<>();
+	private final LinkedList<GeoExpPair> pairs = new LinkedList<>();
 
 	/**
 	 * Consumer of (geo, property value) pairs.

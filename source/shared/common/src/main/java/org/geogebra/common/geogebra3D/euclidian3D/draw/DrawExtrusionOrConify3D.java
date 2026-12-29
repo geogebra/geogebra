@@ -44,9 +44,9 @@ public abstract sealed class DrawExtrusionOrConify3D extends Drawable3DSurfaces
 		implements Previewable permits DrawConify3D, DrawExtrusion3D {
 
 	/** basis */
-	private ArrayList<GeoPolygon> selectedPolygons;
+	private final ArrayList<GeoPolygon> selectedPolygons;
 
-	private ArrayList<GeoConicND> selectedConics;
+	private final ArrayList<GeoConicND> selectedConics;
 
 	/** extrusion computer */
 	protected ExtrusionComputer extrusionComputer;

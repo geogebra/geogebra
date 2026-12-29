@@ -77,8 +77,8 @@ public class Opentype implements FontLoaderWrapper {
 		}
 	}
 
-	private List<OpentypeFontStatusListener> listeners;
-	private Map<String, FontContainer> fonts;
+	private final List<OpentypeFontStatusListener> listeners;
+	private final Map<String, FontContainer> fonts;
 	private String fontBaseUrl = GWT.getModuleBaseURL();
 
 	private Opentype() {

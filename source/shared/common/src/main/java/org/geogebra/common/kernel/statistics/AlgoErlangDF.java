@@ -34,10 +34,10 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoErlangDF extends AlgoElement {
 
-	private GeoNumberValue k; // input
-	private GeoNumberValue l; // input
-	private BooleanValue cumulative; // optional input
-	private GeoFunction ret; // output
+	private final GeoNumberValue k; // input
+	private final GeoNumberValue l; // input
+	private final BooleanValue cumulative; // optional input
+	private final GeoFunction ret; // output
 
 	/**
 	 *

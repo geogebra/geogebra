@@ -78,20 +78,20 @@ public class AutoCompleteTextFieldD extends MathTextField
 
 	private transient AppD app;
 	private transient Localization loc;
-	private StringBuilder curWord;
+	private final StringBuilder curWord;
 	private int curWordStart;
 
 	protected AutoCompleteDictionary dict;
 	protected boolean isCASInput = false;
 	protected boolean autoComplete;
 	private int historyIndex;
-	private ArrayList<String> history;
+	private final ArrayList<String> history;
 
 	private KeyNavigation handleEscapeKey = KeyNavigation.IGNORE;
 
 	private List<String> completions;
 	private String cmdPrefix;
-	private CompletionsPopup completionsPopup;
+	private final CompletionsPopup completionsPopup;
 
 	private HistoryPopupD historyPopup;
 
@@ -119,7 +119,7 @@ public class AutoCompleteTextFieldD extends MathTextField
 	// *(?=[,\\]])");
 	// Simplified to this as there are too many non-alphabetic character in
 	// parameter descriptions:
-	private static Pattern syntaxArgPattern =
+	private static final Pattern syntaxArgPattern =
 			Pattern.compile("[,\\[\\(] *(?:<.*?>|\"<.*?>\"|\\.\\.\\.) *(?=[,\\]\\)])");
 
 	/**

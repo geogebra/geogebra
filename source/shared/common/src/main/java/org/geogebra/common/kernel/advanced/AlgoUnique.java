@@ -35,8 +35,8 @@ import org.geogebra.common.plugin.GeoClass;
  */
 public class AlgoUnique extends AlgoElement {
 
-	private GeoList dataList; // input
-	private GeoList uniqueList; // output
+	private final GeoList dataList; // input
+	private final GeoList uniqueList; // output
 
 	private Frequency f;
 	private GeoClass lastElementType;

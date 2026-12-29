@@ -26,7 +26,7 @@ import org.geogebra.common.main.App;
 import org.geogebra.common.main.Localization;
 
 public abstract class MultipleGeosModel extends MultipleOptionsModel {
-	private List<String> choices;
+	private final List<String> choices;
 
 	public MultipleGeosModel(App app) {
 		super(app);

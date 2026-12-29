@@ -23,7 +23,7 @@ import java.util.LinkedList;
  */
 class DimensionCache {
 
-	private TableValuesViewDimensions dimensions;
+	private final TableValuesViewDimensions dimensions;
 	private LinkedList<Integer> widths;
 
 	/**

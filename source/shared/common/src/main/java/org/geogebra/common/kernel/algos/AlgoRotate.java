@@ -33,8 +33,8 @@ import org.geogebra.common.kernel.geos.Rotatable;
  */
 public class AlgoRotate extends AlgoTransformation {
 
-	private GeoNumberValue angle;
-	private GeoElement angleGeo;
+	private final GeoNumberValue angle;
+	private final GeoElement angleGeo;
 
 	/**
 	 * Creates new generic rotation algo

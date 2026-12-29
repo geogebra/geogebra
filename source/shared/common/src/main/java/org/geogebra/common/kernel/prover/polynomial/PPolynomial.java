@@ -40,7 +40,7 @@ import org.geogebra.common.util.debug.Log;
  *
  */
 public class PPolynomial implements Comparable<PPolynomial> {
-	private TreeMap<PTerm, BigInteger> terms;
+	private final TreeMap<PTerm, BigInteger> terms;
 
 	/**
 	 * Creates the 0 polynomial

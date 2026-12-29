@@ -43,11 +43,11 @@ public class AlgoIterationList extends AlgoElement {
 	private GeoFunction f; // input
 	private GeoFunctionNVar fNVar;
 	private GeoNumberValue startValue;
-	private GeoNumberValue n;
+	private final GeoNumberValue n;
 	private GeoList startValues;
 	private GeoElement startValueGeo;
-	private GeoElement nGeo;
-	private GeoList list; // output
+	private final GeoElement nGeo;
+	private final GeoList list; // output
 
 	private GeoElement expression; // input expression dependent on var
 	private GeoElement[] vars; // input: local variable

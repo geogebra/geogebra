@@ -32,7 +32,7 @@ import org.geogebra.common.main.MyError;
  *
  */
 public class CmdLeftRightSide extends CommandProcessor {
-	private boolean left;
+	private final boolean left;
 
 	/**
 	 *

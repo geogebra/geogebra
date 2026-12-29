@@ -36,10 +36,10 @@ import org.geogebra.common.util.DoubleUtil;
  */
 public class AlgoAsymptoteImplicitPoly extends AlgoElement {
 
-	private GeoImplicit ip; // input
+	private final GeoImplicit ip; // input
 	// private OutputHandler<GeoLine> lines;
-	private GeoList g; // output
-	private EquationSolverInterface solver;
+	private final GeoList g; // output
+	private final EquationSolverInterface solver;
 
 	/**
 	 * @param c

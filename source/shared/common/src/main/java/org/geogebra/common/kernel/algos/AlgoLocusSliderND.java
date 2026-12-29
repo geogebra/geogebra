@@ -54,24 +54,20 @@ public abstract class AlgoLocusSliderND<T extends MyPoint> extends AlgoElement
 	public static final int MAX_TIME_FOR_ONE_STEP = 500;
 
 	protected static final int MAX_X_PIXEL_DIST = 5;
-	private static int MAX_Y_PIXEL_DIST = 5;
+	private static final int MAX_Y_PIXEL_DIST = 5;
 
-	private GeoPointND locusPoint; // input (Q)
-	private GeoNumeric movingSlider; // input (P)
+	private final GeoPointND locusPoint; // input (Q)
+	private final GeoNumeric movingSlider; // input (P)
 	protected GeoLocusND<T> locus; // output
 
-	// for efficient dependency handling
-	private GeoElement[] efficientInput;
-	private GeoElement[] standardInput;
-
-	private SliderMover sliderMover;
+	private final SliderMover sliderMover;
 	protected int pointCount;
 
 	// copies of P and Q in a macro kernel
 	private GeoPointND copyQ;
 	protected GeoPointND startQPos;
 	private GeoNumeric copyP;
-	private GeoNumeric startPPos;
+	private final GeoNumeric startPPos;
 	protected double lastX;
 	protected double lastY;
 
@@ -247,7 +243,8 @@ public abstract class AlgoLocusSliderND<T extends MyPoint> extends AlgoElement
 		// don't do this as we doesn't have anything else
 		// inSet.remove(movingSlider);
 
-		efficientInput = new GeoElement[inSet.size()];
+		// for efficient dependency handling
+		GeoElement[] efficientInput = new GeoElement[inSet.size()];
 		it = inSet.iterator();
 		int i = 0;
 		while (it.hasNext()) {
@@ -257,7 +254,7 @@ public abstract class AlgoLocusSliderND<T extends MyPoint> extends AlgoElement
 
 		// the standardInput array should be used for
 		// the dependency graph
-		standardInput = new GeoElement[2];
+		GeoElement[] standardInput = new GeoElement[2];
 		standardInput[0] = locusPoint.toGeoElement();
 		standardInput[1] = movingSlider;
 

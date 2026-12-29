@@ -30,10 +30,9 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoLast extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoNumeric n; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoNumeric n; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons
@@ -92,7 +91,7 @@ public class AlgoLast extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 
 		int outsize = n == null ? 1 : (int) n.getDouble();
 

@@ -40,7 +40,7 @@ import org.geogebra.common.ownership.GlobalScope;
 
 public class FillingModel extends MultipleOptionsModel {
 
-	private Kernel kernel;
+	private final Kernel kernel;
 	private boolean hasGeoButton;
 	private boolean hasGeoTurtle;
 	private List<FillType> fillTypes;

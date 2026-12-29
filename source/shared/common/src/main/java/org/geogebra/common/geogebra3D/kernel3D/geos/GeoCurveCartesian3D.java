@@ -448,7 +448,7 @@ public class GeoCurveCartesian3D extends GeoCurveCartesianND
 		private Coords distCoords;
 		private Coords distDirection;
 
-		private GeoCurveCartesian3D curve;
+		private final GeoCurveCartesian3D curve;
 
 		/**
 		 * Creates a function for evaluating squared distance of (px,py) from

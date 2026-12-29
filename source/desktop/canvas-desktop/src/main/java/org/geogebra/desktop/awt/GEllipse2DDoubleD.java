@@ -27,7 +27,7 @@ import org.geogebra.common.awt.GRectangle2D;
 
 public class GEllipse2DDoubleD implements GRectangularShapeD, GEllipse2DDouble {
 
-	private Ellipse2D.Double impl;
+	private final Ellipse2D.Double impl;
 
 	public GEllipse2DDoubleD() {
 		impl = new Ellipse2D.Double();

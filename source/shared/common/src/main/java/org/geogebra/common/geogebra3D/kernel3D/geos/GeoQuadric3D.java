@@ -90,11 +90,12 @@ public class GeoQuadric3D extends GeoQuadricND
 				EquationValue,
 				MatrixTransformable {
 
-	private static String[] vars3D = {
+	private static final String[] vars3D = {
 		"x\u00b2", "y\u00b2", "z\u00b2", "x y", "x z", "y z", "x", "y", "z"
 	};
 
-	private static String[] vars3DCAS = {"x^2", "y^2", "z^2", "x*y", "x*z", "y*z", "x", "y", "z"};
+	private static final String[] vars3DCAS = {"x^2", "y^2", "z^2", "x*y", "x*z", "y*z", "x", "y", "z"
+	};
 
 	private CoordMatrix4x4 eigenMatrix = CoordMatrix4x4.identity();
 	/** helper for 2d projection */
@@ -118,7 +119,7 @@ public class GeoQuadric3D extends GeoQuadricND
 	private CoordMatrix4x4 tmpMatrix4x4;
 	private double[] tmpEqn;
 
-	private Coords tmpCoords = new Coords(4);
+	private final Coords tmpCoords = new Coords(4);
 
 	private double[] lastHitParameters = null;
 

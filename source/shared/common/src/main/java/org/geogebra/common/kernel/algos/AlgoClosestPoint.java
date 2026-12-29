@@ -31,7 +31,7 @@ import org.geogebra.common.kernel.matrix.Coords;
 
 public class AlgoClosestPoint extends AlgoElement implements FixedPathRegionAlgo {
 
-	private Path path; // input
+	private final Path path; // input
 	protected GeoPointND point; // input
 	protected GeoPointND P; // output
 

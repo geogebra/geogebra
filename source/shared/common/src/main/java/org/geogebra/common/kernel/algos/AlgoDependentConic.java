@@ -33,9 +33,9 @@ import org.geogebra.common.kernel.geos.GeoConic;
  */
 public class AlgoDependentConic extends AlgoElement implements DependentAlgo {
 
-	private Equation equation;
-	private ExpressionValue[] ev = new ExpressionValue[6]; // input
-	private GeoConic conic; // output
+	private final Equation equation;
+	private final ExpressionValue[] ev = new ExpressionValue[6]; // input
+	private final GeoConic conic; // output
 
 	/**
 	 * Creates new AlgoDependentConic

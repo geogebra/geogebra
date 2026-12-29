@@ -48,7 +48,7 @@ import com.himamis.retex.renderer.web.font.FontW;
 
 public class FontRenderContextW implements FontRenderContext {
 
-	private Graphics2DW graphics;
+	private final Graphics2DW graphics;
 
 	public FontRenderContextW(Graphics2DW graphics) {
 		this.graphics = graphics;

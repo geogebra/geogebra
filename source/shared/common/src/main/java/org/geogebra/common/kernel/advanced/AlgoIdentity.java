@@ -31,8 +31,8 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  *
  */
 public class AlgoIdentity extends AlgoElement {
-	private GeoNumberValue n;
-	private GeoList result;
+	private final GeoNumberValue n;
+	private final GeoList result;
 
 	/**
 	 * @param c

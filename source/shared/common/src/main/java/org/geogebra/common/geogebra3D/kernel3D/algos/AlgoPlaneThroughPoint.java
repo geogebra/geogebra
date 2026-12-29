@@ -34,9 +34,9 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public abstract class AlgoPlaneThroughPoint extends AlgoElement3D {
 
-	private GeoPointND point; // input
+	private final GeoPointND point; // input
 
-	private GeoPlane3D plane; // output
+	private final GeoPlane3D plane; // output
 
 	/**
 	 * @param cons

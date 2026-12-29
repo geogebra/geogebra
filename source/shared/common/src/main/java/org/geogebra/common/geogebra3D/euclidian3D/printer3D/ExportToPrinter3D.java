@@ -69,12 +69,12 @@ public class ExportToPrinter3D {
 
 	protected EuclidianView3D view;
 
-	private StringBuilder sb;
+	private final StringBuilder sb;
 
 	private boolean reverse = false;
 
 	private double xInvScale;
-	private Coords tmpNormal = new Coords(3);
+	private final Coords tmpNormal = new Coords(3);
 
 	/**
 	 * default newline string

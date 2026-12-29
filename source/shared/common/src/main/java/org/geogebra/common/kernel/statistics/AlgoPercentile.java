@@ -31,10 +31,10 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
  */
 public class AlgoPercentile extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList freqList; // input
-	private GeoNumeric value; // input
-	private GeoNumeric result; // output
+	private final GeoList inputList; // input
+	private final GeoList freqList; // input
+	private final GeoNumeric value; // input
+	private final GeoNumeric result; // output
 	private int size;
 	private Percentile percentile;
 	private double[] inputArray;

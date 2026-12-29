@@ -36,11 +36,11 @@ import org.geogebra.common.kernel.geos.GeoVector;
  */
 public class AlgoCurvatureVector extends AlgoElement {
 
-	private GeoPoint A; // input
-	private GeoFunction f; // input
-	private GeoFunction f1; // f1 = f'
-	private GeoFunction f2; // f2 = f''
-	private GeoVector v; // output
+	private final GeoPoint A; // input
+	private final GeoFunction f; // input
+	private final GeoFunction f1; // f1 = f'
+	private final GeoFunction f2; // f2 = f''
+	private final GeoVector v; // output
 
 	AlgoDerivative algoCAS;
 	AlgoDerivative algoCAS2;

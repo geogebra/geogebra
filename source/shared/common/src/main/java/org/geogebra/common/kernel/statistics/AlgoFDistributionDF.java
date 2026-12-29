@@ -34,10 +34,10 @@ import org.geogebra.common.plugin.Operation;
  */
 public class AlgoFDistributionDF extends AlgoElement implements AlgoDistributionDF {
 
-	private GeoNumberValue d1; // input
-	private GeoNumberValue d2; // input
-	private BooleanValue cumulative; // optional input
-	private GeoFunction ret; // output
+	private final GeoNumberValue d1; // input
+	private final GeoNumberValue d2; // input
+	private final BooleanValue cumulative; // optional input
+	private final GeoFunction ret; // output
 
 	/**
 	 * @param cons

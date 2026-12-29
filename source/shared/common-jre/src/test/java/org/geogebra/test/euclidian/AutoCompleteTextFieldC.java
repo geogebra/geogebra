@@ -42,8 +42,8 @@ public class AutoCompleteTextFieldC implements AutoCompleteTextField {
 	private HorizontalAlignment alignment;
 	private boolean focus = false;
 	private GeoInputBox geoInputBox = null;
-	private List<FocusListenerDelegate> focusListeners = new ArrayList<>();
-	private List<KeyHandler> keyHandlers = new ArrayList<>();
+	private final List<FocusListenerDelegate> focusListeners = new ArrayList<>();
+	private final List<KeyHandler> keyHandlers = new ArrayList<>();
 
 	@Override
 	public void showPopupSymbolButton(boolean b) {

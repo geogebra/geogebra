@@ -133,7 +133,7 @@ public class GeoPoint extends GeoPointVector
 
 	private PathParameter tempPathParameter;
 
-	private StringBuilder sbToString = new StringBuilder(50);
+	private final StringBuilder sbToString = new StringBuilder(50);
 
 	private Coords coords2D;
 	private Coords inhomCoords3D;

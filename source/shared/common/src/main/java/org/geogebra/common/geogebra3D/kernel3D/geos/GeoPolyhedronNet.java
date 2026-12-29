@@ -34,7 +34,7 @@ public class GeoPolyhedronNet extends GeoPolyhedron {
 	private int oldFacesIndex;
 
 	private GeoSegment3D[] oldSegments;
-	private StringBuilder sbToString = new StringBuilder(50);
+	private final StringBuilder sbToString = new StringBuilder(50);
 
 	/**
 	 * @param c

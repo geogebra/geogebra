@@ -30,8 +30,8 @@ import org.geogebra.common.util.GgbMat;
  */
 public class AlgoMatrixRank extends AlgoElement {
 
-	private GeoList inputList;
-	private GeoNumeric rank;
+	private final GeoList inputList;
+	private final GeoNumeric rank;
 
 	/**
 	 * @param cons

@@ -36,10 +36,9 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoKeepIf extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private GeoFunction boolFun; // input
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
+	private final GeoFunction boolFun; // input
 
 	/**
 	 * @param cons
@@ -89,7 +88,7 @@ public class AlgoKeepIf extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 
 		if (!inputList.isDefined() || !boolFun.isBooleanFunction()) {
 			outputList.setUndefined();

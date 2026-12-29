@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 
 class IntervalNodeFunctionTest {
 	private final IntervalFunctionVariable functionVariable = new IntervalFunctionVariable();
-	private IntervalNodeEvaluator evaluator = new IntervalNodeEvaluator();
+	private final IntervalNodeEvaluator evaluator = new IntervalNodeEvaluator();
 
 	@Test
 	void testEvalSin() {

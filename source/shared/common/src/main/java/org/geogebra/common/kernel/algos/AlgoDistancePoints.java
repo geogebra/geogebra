@@ -36,9 +36,9 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoDistancePoints extends AlgoElement
 		implements DistanceAlgo, SymbolicParametersBotanaAlgo {
 
-	private GeoPointND P; // input
-	private GeoPointND Q; // input
-	private GeoNumeric dist; // output
+	private final GeoPointND P; // input
+	private final GeoPointND Q; // input
+	private final GeoNumeric dist; // output
 
 	private PVariable[] botanaVars;
 

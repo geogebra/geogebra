@@ -30,8 +30,8 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class AlgoAngleConic extends AlgoAngle {
 
-	private GeoConic c; // input
-	private GeoAngle angle; // output
+	private final GeoConic c; // input
+	private final GeoAngle angle; // output
 
 	/**
 	 * @param cons

@@ -31,9 +31,9 @@ import org.geogebra.common.kernel.geos.GeoVec3D;
  */
 public class TransformShearOrStretch extends Transform {
 
-	private boolean shear;
-	private GeoVec3D line;
-	private GeoNumberValue num;
+	private final boolean shear;
+	private final GeoVec3D line;
+	private final GeoNumberValue num;
 
 	/**
 	 * @param cons

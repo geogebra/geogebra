@@ -31,8 +31,8 @@ import org.geogebra.common.util.GgbMat;
  */
 public class AlgoInvert extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 
 	/**
 	 * @param cons

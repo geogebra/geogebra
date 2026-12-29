@@ -31,7 +31,7 @@ import org.geogebra.common.util.StringUtil;
 
 public class StartPointModel extends MultipleGeosModel {
 
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	public StartPointModel(App app) {
 		super(app);

@@ -27,7 +27,7 @@ import org.geogebra.common.properties.impl.AbstractValuedProperty;
 
 public class AxesLabelItalicProperty extends AbstractValuedProperty<Boolean>
 		implements ToggleableIconProperty {
-	private EuclidianSettings euclidianSettings;
+	private final EuclidianSettings euclidianSettings;
 
 	/**
 	 * Create an axes label italic property.

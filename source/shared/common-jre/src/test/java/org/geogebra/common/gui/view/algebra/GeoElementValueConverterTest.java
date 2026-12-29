@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 
 class GeoElementValueConverterTest extends BaseUnitTest {
 
-	private GeoElementValueConverter converter = new GeoElementValueConverter();
+	private final GeoElementValueConverter converter = new GeoElementValueConverter();
 
 	@BeforeEach
 	void setRounding() {

@@ -28,7 +28,7 @@ import org.geogebra.common.kernel.geos.GeoNumeric;
 public class AlgoAxisStep extends AlgoElement {
 
 	protected GeoNumeric num; // output
-	private int axis;
+	private final int axis;
 
 	/**
 	 * @param cons

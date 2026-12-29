@@ -36,10 +36,10 @@ import org.geogebra.common.kernel.kernelND.GeoElementND;
  */
 public class AlgoDependentList extends AlgoElement implements DependentAlgo {
 
-	private ArrayList<? extends GeoElementND> listItems; // input GeoElements
-	private GeoList geoList; // output
+	private final ArrayList<? extends GeoElementND> listItems; // input GeoElements
+	private final GeoList geoList; // output
 
-	private boolean isCellRange;
+	private final boolean isCellRange;
 	private StringBuilder sb;
 
 	/**

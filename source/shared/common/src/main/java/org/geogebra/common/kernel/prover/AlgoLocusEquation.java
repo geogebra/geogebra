@@ -40,13 +40,11 @@ import org.geogebra.common.util.debug.Log;
  */
 public class AlgoLocusEquation extends AlgoElement implements UsesCAS {
 
-	private GeoPoint movingPoint;
+	private final GeoPoint movingPoint;
 	private GeoPoint locusPoint;
-	private GeoImplicit geoPoly;
-	private GeoElement[] efficientInput;
-	private GeoElement[] standardInput;
+	private final GeoImplicit geoPoly;
 	private String efficientInputFingerprint;
-	private GeoElement implicitLocus = null;
+	private final GeoElement implicitLocus;
 	private long myPrecision = 0;
 
 	/**
@@ -103,7 +101,7 @@ public class AlgoLocusEquation extends AlgoElement implements UsesCAS {
 		// and the path as input
 		TreeSet<GeoElement> inSet = new TreeSet<>();
 		Iterator<GeoElement> it;
-		standardInput = new GeoElement[2];
+		GeoElement[] standardInput = new GeoElement[2];
 
 		if (implicitLocus != null) {
 			inSet.add(this.movingPoint);
@@ -127,7 +125,7 @@ public class AlgoLocusEquation extends AlgoElement implements UsesCAS {
 		// remove P from input set!
 		inSet.remove(movingPoint);
 
-		efficientInput = new GeoElement[inSet.size()];
+		GeoElement[] efficientInput = new GeoElement[inSet.size()];
 		efficientInput = inSet.toArray(efficientInput);
 		standardInput[1] = this.movingPoint;
 

@@ -31,7 +31,7 @@ public class NumberValidator {
 	public static final String NUMBER_NEGATIVE_ERROR_MESSAGE_KEY =
 			"InputError." + "Enter_a_number_greater_than_0";
 
-	private AlgebraProcessor stringParser;
+	private final AlgebraProcessor stringParser;
 
 	/**
 	 * @param algebraProcessor

@@ -26,9 +26,9 @@ import org.geogebra.common.kernel.matrix.Coords;
  */
 public class PlotterMouseCursor {
 
-	private static float coeff = 30f;
+	private static final float coeff = 30f;
 
-	private int index;
+	private final int index;
 
 	/**
 	 * common constructor

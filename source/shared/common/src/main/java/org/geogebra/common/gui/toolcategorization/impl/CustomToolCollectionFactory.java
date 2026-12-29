@@ -32,7 +32,7 @@ import com.google.j2objc.annotations.Weak;
 public class CustomToolCollectionFactory extends AbstractToolCollectionFactory {
 
 	@Weak
-	private App app;
+	private final App app;
 
 	private String toolbarDefinition;
 

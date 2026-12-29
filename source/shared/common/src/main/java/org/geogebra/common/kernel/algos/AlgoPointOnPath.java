@@ -44,7 +44,7 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoPointOnPath extends AlgoElement
 		implements FixedPathRegionAlgo, SymbolicParametersAlgo, SymbolicParametersBotanaAlgo {
 
-	private Path path; // input
+	private final Path path; // input
 	/** output */
 	protected GeoPointND P;
 

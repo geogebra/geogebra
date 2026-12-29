@@ -34,7 +34,7 @@ import org.geogebra.common.kernel.kernelND.GeoPointND;
  */
 public class AlgoAxis extends AlgoElement {
 
-	private GeoConicND c; // input
+	private final GeoConicND c; // input
 	private GeoLine axis; // output
 
 	private GeoVec2D[] eigenvec;

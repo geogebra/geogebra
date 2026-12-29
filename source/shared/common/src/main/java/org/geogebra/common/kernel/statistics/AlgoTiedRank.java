@@ -30,9 +30,8 @@ import org.geogebra.common.kernel.geos.GeoList;
  */
 public class AlgoTiedRank extends AlgoElement {
 
-	private GeoList inputList; // input
-	private GeoList outputList; // output
-	private int size;
+	private final GeoList inputList; // input
+	private final GeoList outputList; // output
 	private NaturalRanking rankingAlgorithm;
 	private double[] inputArray;
 	private double[] outputArray;
@@ -80,7 +79,7 @@ public class AlgoTiedRank extends AlgoElement {
 	@Override
 	public final void compute() {
 
-		size = inputList.size();
+		int size = inputList.size();
 		if (!inputList.isDefined() || size == 0) {
 			outputList.setUndefined();
 			return;

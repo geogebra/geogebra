@@ -43,9 +43,9 @@ import org.geogebra.common.kernel.prover.polynomial.PVariable;
 public class AlgoIntersectLines extends AlgoIntersectAbstract
 		implements SymbolicParametersAlgo, SymbolicParametersBotanaAlgo {
 
-	private GeoLine g; // input
-	private GeoLine h; // input
-	private GeoPoint S; // output
+	private final GeoLine g; // input
+	private final GeoLine h; // input
+	private final GeoPoint S; // output
 	private PPolynomial[] polynomials;
 	private PPolynomial[] botanaPolynomials;
 	private PVariable[] botanaVars;

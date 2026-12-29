@@ -31,7 +31,7 @@ public class DrawList3DArray extends DrawListArray {
 
 	private static final long serialVersionUID = 1L;
 
-	private transient DrawComposite3D drawList3D;
+	private final transient DrawComposite3D drawList3D;
 
 	/**
 	 * common constructor

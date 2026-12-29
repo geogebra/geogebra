@@ -46,15 +46,13 @@ public class InputPanelD extends JPanel implements FocusListener, VirtualKeyboar
 
 	private static final long serialVersionUID = 1L;
 
-	private AppD app;
+	private final AppD app;
 	private JTextComponent textComponent;
 
 	/**
 	 * panel to hold the text field; needs to be a global to set the popup width
 	 */
 	private JPanel tfPanel;
-
-	private boolean showSymbolPopup;
 
 	/** JScrollpane for the textComponent */
 	private JScrollPane scrollPane;
@@ -103,7 +101,6 @@ public class InputPanelD extends JPanel implements FocusListener, VirtualKeyboar
 			DialogType type) {
 
 		this.app = app;
-		this.showSymbolPopup = showSymbolPopupIcon;
 
 		// set up the text component:
 		// either a textArea, textfield or HTML textpane
@@ -126,7 +123,7 @@ public class InputPanelD extends JPanel implements FocusListener, VirtualKeyboar
 		} else {
 
 			textComponent = new AutoCompleteTextFieldD(columns, app, KeyNavigation.HISTORY);
-			((MyTextFieldD) textComponent).setShowSymbolTableIcon(showSymbolPopup);
+			((MyTextFieldD) textComponent).setShowSymbolTableIcon(showSymbolPopupIcon);
 		}
 
 		textComponent.addFocusListener(this);

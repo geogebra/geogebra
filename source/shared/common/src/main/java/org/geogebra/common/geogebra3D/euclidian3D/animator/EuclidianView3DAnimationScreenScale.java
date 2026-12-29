@@ -43,7 +43,7 @@ public class EuclidianView3DAnimationScreenScale extends EuclidianView3DAnimatio
 	private double screenTranslateAndScaleDX;
 	private double screenTranslateAndScaleDY;
 	private double screenTranslateAndScaleDZ;
-	private Coords tmpCoords1 = new Coords(4);
+	private final Coords tmpCoords1 = new Coords(4);
 
 	/**
 	 *

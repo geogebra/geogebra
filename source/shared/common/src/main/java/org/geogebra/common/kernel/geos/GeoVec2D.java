@@ -59,7 +59,7 @@ public final class GeoVec2D extends ValidExpression implements VectorValue, GeoV
 	private int mode; // POLAR or CARTESIAN
 
 	@Weak
-	private Kernel kernel;
+	private final Kernel kernel;
 
 	private StringBuilder sbToString;
 
