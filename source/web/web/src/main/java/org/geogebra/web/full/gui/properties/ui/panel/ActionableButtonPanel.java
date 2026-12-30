@@ -16,29 +16,34 @@
 
 package org.geogebra.web.full.gui.properties.ui.panel;
 
-import static org.geogebra.common.properties.PropertyView.*;
+import static org.geogebra.common.properties.PropertyView.ActionableButtonRow;
+
+import java.util.List;
 
 import org.geogebra.web.html5.gui.view.button.StandardButton;
 import org.gwtproject.user.client.ui.FlowPanel;
+import org.gwtproject.user.client.ui.Widget;
 
 public final class ActionableButtonPanel extends FlowPanel {
 
 	/**
 	 * Create the actionable button panel
 	 * @param actionableButtonRow {@link ActionableButtonRow}
+	 * @param widgets List of focusable widgets
 	 */
-	public ActionableButtonPanel(ActionableButtonRow actionableButtonRow) {
+	public ActionableButtonPanel(ActionableButtonRow actionableButtonRow, List<Widget> widgets) {
 		addStyleName("actionableButtonPanel");
-		buildGUI(actionableButtonRow);
+		buildGUI(actionableButtonRow, widgets);
 	}
 
-	private void buildGUI(ActionableButtonRow actionableButtonRow) {
+	private void buildGUI(ActionableButtonRow actionableButtonRow, List<Widget> widgets) {
 		for (int i = 0; i < actionableButtonRow.count(); i++) {
 			StandardButton button = new StandardButton(actionableButtonRow.getLabel(i));
 			button.addStyleName(actionableButtonRow.getStyleName(i));
 			int finalI = i;
 			button.addFastClickHandler(source -> actionableButtonRow.performAction(finalI));
 			add(button);
+			widgets.add(button);
 		}
 	}
 }

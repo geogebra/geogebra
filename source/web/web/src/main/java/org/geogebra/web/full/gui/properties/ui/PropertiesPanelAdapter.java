@@ -90,6 +90,10 @@ public final class PropertiesPanelAdapter {
 	private final Map<String, ExpandableList> expandableLists = new HashMap<>();
 
 	private @Nullable String panelKey;
+	/** Index of the widget to focus once the current event is handled, -1 if none. */
+	private int pendingFocusIndex = -1;
+
+	private boolean pendingKeyboardFocus;
 
 	/**
 	 * @param loc localization
@@ -112,6 +116,7 @@ public final class PropertiesPanelAdapter {
 		panelKey = null;
 		if (!keepExpandedLists) {
 			expandableLists.clear();
+			pendingFocusIndex = -1;
 		}
 	}
 
@@ -139,10 +144,7 @@ public final class PropertiesPanelAdapter {
 		new FocusableWidget(accessibilityGroup, null, widgets).attachTo(app);
 	}
 
-	/**
-	 * @return Index of the widget that currently has focus, -1 if there is none.
-	 */
-	public int getFocusedWidgetIndex() {
+	private int getFocusedWidgetIndex() {
 		for (int i = 0; i < widgets.size(); i++) {
 			if (widgets.get(i).getElement().isOrHasChild(Dom.getActiveElement())) {
 				return i;
@@ -152,21 +154,38 @@ public final class PropertiesPanelAdapter {
 	}
 
 	/**
-	 * Focuses the widget with the given index.
-	 * @param index Index
+	 * Call before the panels are rebuilt. Remembers the focused widget and, once the current
+	 * event is handled, focuses the widget at the same position in the rebuilt panels.
 	 */
-	public void focusWidget(int index) {
+	public void keepFocusOnRebuild() {
+		if (pendingFocusIndex >= 0) {
+			// Already rebuilt previously
+			return;
+		}
+		int index = getFocusedWidgetIndex();
+		if (index < 0) {
+			return;
+		}
+		pendingFocusIndex = index;
+		pendingKeyboardFocus = widgets.get(index).getElement().hasClassName("keyboardFocus");
+		Scheduler.get().scheduleDeferred(this::restoreFocus);
+	}
+
+	private void restoreFocus() {
+		int index = pendingFocusIndex;
+		pendingFocusIndex = -1;
 		if (index < 0 || index >= widgets.size()) {
 			return;
 		}
 		Widget widget = widgets.get(index);
-		Scheduler.get().scheduleDeferred(() -> {
-			if (widget instanceof HasFocus focusable) {
-				focusable.focus();
-			} else {
-				widget.getElement().focus();
-			}
-		});
+		if (widget instanceof HasFocus focusable) {
+			focusable.focus();
+		} else {
+			widget.getElement().focus();
+		}
+		if (pendingKeyboardFocus) {
+			widget.addStyleName("keyboardFocus");
+		}
 	}
 
 	/**
@@ -219,7 +238,7 @@ public final class PropertiesPanelAdapter {
 			return new ComponentSlider(app, sliderProperty);
 		}
 		if (propertyView instanceof ActionableButtonRow buttonRow) {
-			return new ActionableButtonPanel(buttonRow);
+			return new ActionableButtonPanel(buttonRow, widgets);
 		}
 		if (propertyView instanceof MultiSelectionIconRow multiSelectRow) {
 			return new MultiSelectionIconRowPanel(multiSelectRow, app);

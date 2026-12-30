@@ -464,7 +464,9 @@ public final class PropertiesViewW extends PropertiesView
 		boolean keepViewState = settingsTab != null;
 		int scrollTop =
 				keepViewState ? settingsTab.getSelectedTabPanel().getElement().getScrollTop() : 0;
-		int focusedWidget = keepViewState ? panelAdapter.getFocusedWidgetIndex() : -1;
+		if (keepViewState) {
+			panelAdapter.keepFocusOnRebuild();
+		}
 		rebuildTabs(tree, keepViewState);
 		if (sideSheet == null) {
 			wrappedPanel.clear();
@@ -483,7 +485,6 @@ public final class PropertiesViewW extends PropertiesView
 		}
 		if (keepViewState) {
 			settingsTab.getSelectedTabPanel().getElement().setScrollTop(scrollTop);
-			panelAdapter.focusWidget(focusedWidget);
 		}
 	}
 

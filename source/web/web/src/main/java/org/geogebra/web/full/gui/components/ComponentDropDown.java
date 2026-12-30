@@ -165,6 +165,7 @@ public final class ComponentDropDown extends FlowPanel
 				},
 				styler);
 		controller.addChangeHandler(() -> {
+			getElement().focus();
 			if (dropDown != null) {
 				dropDown.setSelectedItemIndex(controller.getSelectedIndex());
 			}

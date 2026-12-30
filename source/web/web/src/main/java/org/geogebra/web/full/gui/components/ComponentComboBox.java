@@ -201,11 +201,14 @@ public final class ComponentComboBox extends FlowPanel
 	private void addFieldKeyAndPointerHandler() {
 		inputTextField.addKeyUpHandler(event -> {
 			if (DOM.isEnterKey(event.getNativeEvent())) {
-				if (controller.isOpened()) {
+				boolean wasOpened = controller.isOpened();
+				if (wasOpened) {
 					inputTextField.setText(getSelectedText());
-					setExpanded(false);
 				}
 				controller.onInputChange(inputTextField.getText());
+				if (wasOpened) {
+					setExpanded(false);
+				}
 				Scheduler.get().scheduleDeferred(() -> inputTextField.setFocus(true));
 			} else if (DOM.isEscapeKey(event.getNativeEvent())) {
 				inputTextField.setText(previousValue);
